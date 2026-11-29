@@ -119,6 +119,17 @@ const nextConfig: NextConfig = {
         destination: 'https://www.toyotawaits.ca/:path*',
         permanent: true,
       },
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'toyotawaits.com',
+          },
+        ],
+        destination: 'https://www.toyotawaits.com/:path*',
+        permanent: true,
+      },
       { source: '/rav4', destination: '/wait-times/rav4', permanent: true },
       { source: '/rav4-prime', destination: '/wait-times/rav4', permanent: true },
       { source: '/sienna', destination: '/wait-times/sienna', permanent: true },

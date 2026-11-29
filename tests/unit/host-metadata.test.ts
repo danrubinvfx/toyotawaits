@@ -253,6 +253,12 @@ describe('Host-Aware Server Metadata (toyotawaits.com vs. toyotawaits.ca)', () =
       expect(
         entries.some((e) => e.url === 'https://www.toyotawaits.com/guides/toyota-rav4-2026-vs-2027')
       ).toBe(true);
+      expect(
+        entries.some((e) => /\/(on|bc|ab|qc|ns|nb|nl|pe|mb|sk|yt|nt|nu)$/.test(e.url))
+      ).toBe(false);
+      expect(
+        entries.some((e) => /^https:\/\/www\.toyotawaits\.com\/[^/]+\/(hev|phev|gas)$/.test(e.url))
+      ).toBe(false);
 
       const rav4GuideEntry = entries.find(
         (e) => e.url === 'https://www.toyotawaits.com/guides/toyota-rav4-2026-vs-2027'

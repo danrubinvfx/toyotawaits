@@ -57,6 +57,12 @@ export function getStaticBaselinePriors(
       source: 'baseline',
     };
   }
+  if (model === 'crown-signia') {
+    return { medianDays: 180, p25Days: 120, p75Days: 270, sampleCount: 42, source: 'baseline' };
+  }
+  if (model === 'lexus-gx550') {
+    return { medianDays: 360, p25Days: 270, p75Days: 420, sampleCount: 34, source: 'baseline' };
+  }
 
   return { medianDays: 265, p25Days: 190, p75Days: 360, sampleCount: 65, source: 'baseline' };
 }

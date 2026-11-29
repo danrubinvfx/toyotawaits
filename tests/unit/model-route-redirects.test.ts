@@ -184,9 +184,23 @@ describe('Duplicate Model Route Equity & 301 Redirect Consolidation', () => {
       'camry',
       'grand-highlander',
       'corolla',
+      'rav4',
+      'lexus-tx',
+      'lexus-gx550',
+      'lexus-rx',
+      'lexus-nx',
+      'prius',
     ];
     for (const model of gscLegacyFacetedModels) {
       expect(facetedRule?.source).toContain(model);
     }
+
+    const comApexRedirect = redirects.find(
+      (r) =>
+        r.source === '/:path*' &&
+        r.destination === 'https://www.toyotawaits.com/:path*' &&
+        r.permanent === true
+    );
+    expect(comApexRedirect).toBeDefined();
   });
 });
