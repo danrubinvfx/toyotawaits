@@ -234,7 +234,38 @@ export default function Rav4MustHaveAccessoriesPage() {
             showCheckbox={false}
             className="w-full"
           />
+        </div>
 
+        {/* High-Contrast RAV4 Wait-Time & 2027 NACS Cross-Link Banner */}
+        <div
+          data-testid="rav4-wait-time-nacs-banner"
+          className="rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-500/15 via-zinc-900 to-zinc-950 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md"
+        >
+          <div className="space-y-1 max-w-2xl">
+            <h2 className="text-base sm:text-lg font-black tracking-tight text-white">
+              Waiting on a 2026 or 2027 RAV4?
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              Check live dealer wait times and see how the 2027 native NACS charging port affects Level 2 home charger compatibility.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <Link
+              href="/wait-times/rav4"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs shadow-sm transition-colors"
+            >
+              Check RAV4 Wait Times -&gt;
+            </Link>
+            <Link
+              href="/guides/toyota-rav4-2026-vs-2027"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-amber-300 font-semibold text-xs transition-colors"
+            >
+              2026 vs 2027 RAV4 Guide -&gt;
+            </Link>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <GearCard
             item={{
               id: 'console-tray-rav4-delivery',

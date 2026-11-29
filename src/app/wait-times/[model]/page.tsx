@@ -20,6 +20,7 @@ import {
 import { CrossShopBridge } from '@/components/wait-times/CrossShopBridge';
 import { DayOneGearShelf } from '@/components/gear/DayOneGearShelf';
 import { ModelDeliveryShelf } from '@/components/gear/ModelDeliveryShelf';
+import { GearCard } from '@/components/gear/GearCard';
 import { SeasonalDealBanner } from '@/components/monetization/SeasonalDealBanner';
 import { ModelSubmissionsTable } from '@/components/wait-times/ModelSubmissionsTable';
 import { EstimatorDisclaimer } from '@/components/wait-times/EstimatorDisclaimer';
@@ -1233,6 +1234,104 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
         modelSlug={modelConfig.slug}
         modelName={modelConfig.name}
       />
+
+      {/* Muslogy 2% Off Direct Deal Cards for Sienna & Grand Highlander */}
+      {(modelConfig.slug === 'sienna' || modelConfig.slug === 'grand-highlander') && (
+        <section
+          aria-label={`Muslogy Direct Partner Deals for ${modelConfig.name}`}
+          data-testid={`${modelConfig.slug}-muslogy-partner-shelf`}
+          className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+        >
+          <GearCard
+            item={
+              modelConfig.slug === 'sienna'
+                ? {
+                    id: 'muslogy-sienna',
+                    slug: 'muslogy-sienna',
+                    title: 'Muslogy Center Console Organizer (Sienna)',
+                    brand: 'Muslogy',
+                    category: 'Cabin Organization',
+                    destinationType: 'direct_partner',
+                    discountCode: 'Toyotawaits',
+                    discountText: '2% off',
+                    badge: 'Use code Toyotawaits (2% OFF)',
+                    destinationUrl: '/out/muslogy-sienna',
+                    description: 'Dual-tier armrest storage divider for 2021–2026 Sienna.',
+                    buttonLabel: 'Get 2% Off on Muslogy ↗',
+                    imageUrl: '/assets/gear/muslogy-sienna-organizer.webp',
+                    fallbackIcon: 'layout-grid',
+                    models: ['sienna', 'sienna-hybrid'],
+                    activeModel: 'sienna',
+                  }
+                : {
+                    id: 'muslogy-grand-highlander',
+                    slug: 'muslogy-grand-highlander',
+                    title: 'Muslogy Center Console Organizer (Grand Highlander)',
+                    brand: 'Muslogy',
+                    category: 'Interior & Organization',
+                    destinationType: 'direct_partner',
+                    discountCode: 'Toyotawaits',
+                    discountText: '2% off',
+                    badge: 'Use code Toyotawaits (2% OFF)',
+                    destinationUrl: '/out/muslogy-grand-highlander',
+                    description: 'Dual-tier armrest storage divider for 2024–2026 Grand Highlander.',
+                    buttonLabel: 'Get 2% Off on Muslogy ↗',
+                    imageUrl: '/assets/gear/muslogy-grand-highlander-organizer.webp',
+                    fallbackIcon: 'layout-grid',
+                    models: ['grand-highlander', 'grand-highlander-hybrid'],
+                    activeModel: 'grand-highlander',
+                  }
+            }
+            placement="wait_times_muslogy_shelf"
+            showCheckbox={false}
+            className="w-full"
+          />
+          <GearCard
+            item={
+              modelConfig.slug === 'sienna'
+                ? {
+                    id: 'muslogy-sienna-armrest-cover',
+                    slug: 'muslogy-sienna-armrest-cover',
+                    title: 'Muslogy Padded Center Console Armrest Cover (Sienna)',
+                    brand: 'Muslogy',
+                    category: 'Comfort & Protection',
+                    destinationType: 'direct_partner',
+                    discountCode: 'Toyotawaits',
+                    discountText: '2% off',
+                    badge: 'Use code Toyotawaits (2% OFF)',
+                    destinationUrl: '/out/muslogy-sienna',
+                    description: 'Memory-foam padded vegan leather armrest cover for 2021–2026 Sienna.',
+                    buttonLabel: 'Get 2% Off on Muslogy ↗',
+                    imageUrl: '/assets/gear/muslogy-armrest-cover.webp',
+                    fallbackIcon: 'layers',
+                    models: ['sienna', 'sienna-hybrid'],
+                    activeModel: 'sienna',
+                  }
+                : {
+                    id: 'muslogy-grand-highlander-armrest-cover',
+                    slug: 'muslogy-grand-highlander-armrest-cover',
+                    title: 'Muslogy Padded Center Console Armrest Cover (Grand Highlander)',
+                    brand: 'Muslogy',
+                    category: 'Comfort & Protection',
+                    destinationType: 'direct_partner',
+                    discountCode: 'Toyotawaits',
+                    discountText: '2% off',
+                    badge: 'Use code Toyotawaits (2% OFF)',
+                    destinationUrl: '/out/muslogy-grand-highlander',
+                    description: 'Memory-foam padded vegan leather armrest cover for Grand Highlander.',
+                    buttonLabel: 'Get 2% Off on Muslogy ↗',
+                    imageUrl: '/assets/gear/muslogy-armrest-cover.webp',
+                    fallbackIcon: 'layers',
+                    models: ['grand-highlander', 'grand-highlander-hybrid'],
+                    activeModel: 'grand-highlander',
+                  }
+            }
+            placement="wait_times_muslogy_shelf"
+            showCheckbox={false}
+            className="w-full"
+          />
+        </section>
+      )}
 
       {/* Inline Benchmark My Order Acquisition Widget */}
       <section aria-label="Benchmark My Order Queue Placement">

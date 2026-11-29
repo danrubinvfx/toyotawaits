@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { GuideHero } from '@/components/guides/guide-hero';
 import { ToolChecklist } from '@/components/guides/tool-checklist';
 import { ModComparisonCard } from '@/components/guides/mod-comparison-card';
+import { GearCard } from '@/components/gear/GearCard';
 import { GuideDisclaimer } from '@/components/common/GuideDisclaimer';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -62,6 +63,61 @@ export default function GrandHighlanderModsGuidePage() {
 
       {/* Upgrades Section */}
       <section className="space-y-6">
+        {/* Muslogy 2% Off Direct Partner Gear Shelf */}
+        <div
+          data-testid="grand-highlander-muslogy-partner-shelf"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+        >
+          <GearCard
+            item={{
+              id: 'muslogy-grand-highlander',
+              slug: 'muslogy-grand-highlander',
+              title: 'Muslogy Center Console Organizer (Grand Highlander)',
+              brand: 'Muslogy',
+              category: 'Interior & Organization',
+              destinationType: 'direct_partner',
+              discountCode: 'Toyotawaits',
+              discountText: '2% off',
+              badge: 'Use code Toyotawaits (2% OFF)',
+              destinationUrl: '/out/muslogy-grand-highlander',
+              description: 'Custom-fit dual-tier armrest storage divider for 2024–2026 Grand Highlander.',
+              whyBuy: 'Official Muslogy direct-fit console organizer with exclusive 2% discount with code Toyotawaits.',
+              buttonLabel: 'Get 2% Off on Muslogy ↗',
+              imageUrl: '/assets/gear/muslogy-grand-highlander-organizer.webp',
+              fallbackIcon: 'layout-grid',
+              models: ['grand-highlander', 'grand-highlander-hybrid'],
+              activeModel: 'grand-highlander',
+            }}
+            placement="guide_grand_highlander_mods"
+            showCheckbox={false}
+            className="w-full"
+          />
+          <GearCard
+            item={{
+              id: 'muslogy-grand-highlander-armrest-cover',
+              slug: 'muslogy-grand-highlander-armrest-cover',
+              title: 'Muslogy Padded Center Console Armrest Cover (Grand Highlander)',
+              brand: 'Muslogy',
+              category: 'Comfort & Protection',
+              destinationType: 'direct_partner',
+              discountCode: 'Toyotawaits',
+              discountText: '2% off',
+              badge: 'Use code Toyotawaits (2% OFF)',
+              destinationUrl: '/out/muslogy-grand-highlander',
+              description: 'Memory-foam padded vegan leather armrest cover protecting the Grand Highlander console lid.',
+              whyBuy: 'Official Muslogy authorized padded armrest cover for Grand Highlander with exclusive 2% discount with code Toyotawaits.',
+              buttonLabel: 'Get 2% Off on Muslogy ↗',
+              imageUrl: '/assets/gear/muslogy-armrest-cover.webp',
+              fallbackIcon: 'layers',
+              models: ['grand-highlander', 'grand-highlander-hybrid'],
+              activeModel: 'grand-highlander',
+            }}
+            placement="guide_grand_highlander_mods"
+            showCheckbox={false}
+            className="w-full"
+          />
+        </div>
+
         {/* Mod 1: Rear Cargo Hatch LED Lamps */}
         <ModComparisonCard
           stepNumber={1}

@@ -466,4 +466,34 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     spy.mockRestore();
     unmount();
   });
+
+  it('surfaces Muslogy 2% Off Direct Deal cards (Code: Toyotawaits) on /wait-times/sienna and /wait-times/grand-highlander', async () => {
+    const siennaJsx = await ModelWaitTimePage({
+      params: Promise.resolve({ model: 'sienna' }),
+    });
+    const siennaRender = render(siennaJsx);
+    const siennaShelf = siennaRender.getByTestId('sienna-muslogy-partner-shelf');
+    expect(siennaShelf).toHaveTextContent(/Use code Toyotawaits \(2% OFF\)/i);
+    const siennaLinks = siennaShelf.querySelectorAll('a[href="/out/muslogy-sienna"]');
+    expect(siennaLinks.length).toBe(4);
+    siennaLinks.forEach((link) => {
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'sponsored noopener noreferrer');
+    });
+    siennaRender.unmount();
+
+    const ghJsx = await ModelWaitTimePage({
+      params: Promise.resolve({ model: 'grand-highlander' }),
+    });
+    const ghRender = render(ghJsx);
+    const ghShelf = ghRender.getByTestId('grand-highlander-muslogy-partner-shelf');
+    expect(ghShelf).toHaveTextContent(/Use code Toyotawaits \(2% OFF\)/i);
+    const ghLinks = ghShelf.querySelectorAll('a[href="/out/muslogy-grand-highlander"]');
+    expect(ghLinks.length).toBe(4);
+    ghLinks.forEach((link) => {
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'sponsored noopener noreferrer');
+    });
+    ghRender.unmount();
+  });
 });

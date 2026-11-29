@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { GuideHero } from '@/components/guides/guide-hero';
 import { ToolChecklist } from '@/components/guides/tool-checklist';
 import { ModComparisonCard } from '@/components/guides/mod-comparison-card';
+import { GearCard } from '@/components/gear/GearCard';
 import { GuideDisclaimer } from '@/components/common/GuideDisclaimer';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -70,6 +71,61 @@ export default function SiennaModsGuidePage() {
 
       {/* Upgrades Section */}
       <section className="space-y-6">
+        {/* Muslogy 2% Off Direct Partner Gear Shelf */}
+        <div
+          data-testid="sienna-muslogy-partner-shelf"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+        >
+          <GearCard
+            item={{
+              id: 'muslogy-sienna',
+              slug: 'muslogy-sienna',
+              title: 'Muslogy Center Console Organizer (Sienna)',
+              brand: 'Muslogy',
+              category: 'Cabin Organization',
+              destinationType: 'direct_partner',
+              discountCode: 'Toyotawaits',
+              discountText: '2% off',
+              badge: 'Use code Toyotawaits (2% OFF)',
+              destinationUrl: '/out/muslogy-sienna',
+              description: 'Custom-fit dual-tier armrest storage divider for 2021–2026 Toyota Sienna.',
+              whyBuy: 'Official Muslogy authorized partner organizer with an exclusive 2% discount with code Toyotawaits.',
+              buttonLabel: 'Get 2% Off on Muslogy ↗',
+              imageUrl: '/assets/gear/muslogy-sienna-organizer.webp',
+              fallbackIcon: 'layout-grid',
+              models: ['sienna', 'sienna-hybrid'],
+              activeModel: 'sienna',
+            }}
+            placement="guide_sienna_mods"
+            showCheckbox={false}
+            className="w-full"
+          />
+          <GearCard
+            item={{
+              id: 'muslogy-sienna-armrest-cover',
+              slug: 'muslogy-sienna-armrest-cover',
+              title: 'Muslogy Padded Center Console Armrest Cover (Sienna)',
+              brand: 'Muslogy',
+              category: 'Comfort & Protection',
+              destinationType: 'direct_partner',
+              discountCode: 'Toyotawaits',
+              discountText: '2% off',
+              badge: 'Use code Toyotawaits (2% OFF)',
+              destinationUrl: '/out/muslogy-sienna',
+              description: 'Memory-foam padded vegan leather armrest cover that relieves highway elbow fatigue and protects against pet claws.',
+              whyBuy: 'Official Muslogy authorized padded armrest cover for Sienna with exclusive 2% discount with code Toyotawaits.',
+              buttonLabel: 'Get 2% Off on Muslogy ↗',
+              imageUrl: '/assets/gear/muslogy-armrest-cover.webp',
+              fallbackIcon: 'layers',
+              models: ['sienna', 'sienna-hybrid'],
+              activeModel: 'sienna',
+            }}
+            placement="guide_sienna_mods"
+            showCheckbox={false}
+            className="w-full"
+          />
+        </div>
+
         {/* Mod 1: Center Console Bridge */}
         <ModComparisonCard
           stepNumber={1}
