@@ -115,7 +115,7 @@ export async function ingestDealerListings(
         // Match by true 17-character VIN
         const { data: existingVinVehicle, error: vinSearchError } = await supabase
           .from('vehicles')
-          .select('id, make, model')
+          .select('id, make, model, trim, drive_train, powertrain')
           .eq('vin', item.vehicle.vin)
           .maybeSingle();
 
@@ -126,6 +126,15 @@ export async function ingestDealerListings(
         if (existingVinVehicle) {
           vehicleId = existingVinVehicle.id;
           summary.vehiclesLinked++;
+          const vUpdates: Record<string, unknown> = {};
+          if (item.vehicle.model && existingVinVehicle.model !== item.vehicle.model) vUpdates.model = item.vehicle.model;
+          if (item.vehicle.trim && existingVinVehicle.trim !== item.vehicle.trim) vUpdates.trim = item.vehicle.trim;
+          if (item.vehicle.driveTrain && existingVinVehicle.drive_train !== item.vehicle.driveTrain) vUpdates.drive_train = item.vehicle.driveTrain;
+          if (item.vehicle.powertrain && !existingVinVehicle.powertrain) vUpdates.powertrain = item.vehicle.powertrain;
+          if (Object.keys(vUpdates).length > 0) {
+            vUpdates.updated_at = sweepTimestamp;
+            await supabase.from('vehicles').update(vUpdates).eq('id', existingVinVehicle.id);
+          }
         } else {
           // Insert new verified vehicle
           const { data: newVehicle, error: vinInsertError } = await supabase
@@ -163,7 +172,7 @@ export async function ingestDealerListings(
         const provisionalId = item.vehicle.provisionalId;
         const { data: existingProvVehicle, error: provSearchError } = await supabase
           .from('vehicles')
-          .select('id')
+          .select('id, model, trim, drive_train, powertrain')
           .eq('provisional_id', provisionalId)
           .maybeSingle();
 
@@ -174,6 +183,15 @@ export async function ingestDealerListings(
         if (existingProvVehicle) {
           vehicleId = existingProvVehicle.id;
           summary.vehiclesLinked++;
+          const vUpdates: Record<string, unknown> = {};
+          if (item.vehicle.model && existingProvVehicle.model !== item.vehicle.model) vUpdates.model = item.vehicle.model;
+          if (item.vehicle.trim && existingProvVehicle.trim !== item.vehicle.trim) vUpdates.trim = item.vehicle.trim;
+          if (item.vehicle.driveTrain && existingProvVehicle.drive_train !== item.vehicle.driveTrain) vUpdates.drive_train = item.vehicle.driveTrain;
+          if (item.vehicle.powertrain && !existingProvVehicle.powertrain) vUpdates.powertrain = item.vehicle.powertrain;
+          if (Object.keys(vUpdates).length > 0) {
+            vUpdates.updated_at = sweepTimestamp;
+            await supabase.from('vehicles').update(vUpdates).eq('id', existingProvVehicle.id);
+          }
         } else {
           const { data: newVehicle, error: provInsertError } = await supabase
             .from('vehicles')

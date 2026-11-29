@@ -6,6 +6,7 @@
  */
 
 import { ConvertusRawVehicle } from './convertus';
+import { normalizeDrivetrain, normalizeModelName, normalizeTrimLabel } from '../normalize';
 
 export const LANGLEY_TYPESENSE_ENDPOINT =
   'https://typesense.goauto.io/collections/inventory/documents/search';
@@ -46,10 +47,10 @@ export function mapGoAutoDocToConvertusItem(doc: GoAutoDocument): ConvertusRawVe
     ? `https://res.cloudinary.com/goauto-images/image/upload/v1/${photoId}.jpg`
     : null;
 
-  let model = doc.model_name || 'Unknown';
-  if (model === 'bZ' || model === 'bZ Woodland') {
-    model = 'bZ4X';
-  }
+  const rawModel = doc.model_name || 'Unknown';
+  const model = normalizeModelName(rawModel);
+  const trim = normalizeTrimLabel(doc.trim, model) || (rawModel === 'bZ Woodland' ? 'Woodland' : doc.trim || null);
+  const driveTrain = normalizeDrivetrain(doc.drive_type_name, doc.trim, rawModel);
 
   return {
     vehicle_id: doc.id,
@@ -59,10 +60,10 @@ export function mapGoAutoDocToConvertusItem(doc: GoAutoDocument): ConvertusRawVe
     year: doc.year,
     make: doc.make_name || 'Toyota',
     model,
-    trim: doc.trim || null,
+    trim,
     body_style: doc.body_type || null,
     sale_class: 'New',
-    drive_train: doc.drive_type_name || null,
+    drive_train: driveTrain,
     fuel_type: doc.fuel_type_category || doc.fuel_type_name || null,
     transmission: doc.transmission_name || null,
     exterior_color: doc.exterior_colour_value || null,

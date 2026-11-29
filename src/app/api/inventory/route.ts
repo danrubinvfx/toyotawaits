@@ -3,6 +3,11 @@ import { createServerClient, isLiveSupabaseConfigured } from '@/lib/supabase/ser
 import { INITIAL_SAMPLE_LISTINGS } from '@/components/discovery/InventoryExplorer';
 import { VehicleListingCardProps } from '@/components/discovery/VehicleListingCard';
 import { evaluateListingLifecycle } from '../../../../lib/discovery/services/lifecycle-service';
+import {
+  normalizeDrivetrain,
+  normalizeModelName,
+  normalizeTrimLabel,
+} from '../../../../lib/discovery/normalize';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,6 +22,8 @@ export async function GET(request?: Request) {
   let includeStale = false;
   let cancellationsOnly = false;
   let modelFilter: string | null = null;
+  let trimFilter: string | null = null;
+  let drivetrainFilter: string | null = null;
   let regionFilter: string | null = null;
   if (request) {
     try {
@@ -27,6 +34,8 @@ export async function GET(request?: Request) {
         url.searchParams.get('cancellationsOnly') === 'true' ||
         url.searchParams.get('cancellations') === 'true';
       modelFilter = url.searchParams.get('model');
+      trimFilter = url.searchParams.get('trim');
+      drivetrainFilter = url.searchParams.get('drivetrain');
       regionFilter = url.searchParams.get('region') || url.searchParams.get('province');
     } catch {
       // Ignored in non-standard request context
@@ -39,6 +48,9 @@ export async function GET(request?: Request) {
   const applyQueryFilters = <
     T extends {
       model?: string | null;
+      trim?: string | null;
+      driveTrain?: string | null;
+      powertrain?: string | null;
       dealerProvince?: string | null;
       dealer?: { province?: string | null } | null;
       lifecycleStatus?: string | null;
@@ -54,10 +66,25 @@ export async function GET(request?: Request) {
   ): T[] => {
     let result = items;
     if (modelFilter && modelFilter.trim()) {
-      const normModel = modelFilter.trim().toLowerCase();
+      const normModel = normalizeModelName(modelFilter).toLowerCase();
       result = result.filter((item) => {
-        const m = (item.model || '').toLowerCase();
+        const m = normalizeModelName(item.model).toLowerCase();
         return m === normModel || m.includes(normModel) || normModel.includes(m);
+      });
+    }
+    if (trimFilter && trimFilter.trim()) {
+      const normTrim = trimFilter.trim().toLowerCase();
+      result = result.filter((item) => {
+        const rawT = (item.trim || '').trim().toLowerCase();
+        const cleanT = (normalizeTrimLabel(item.trim, item.model) || '').toLowerCase();
+        return cleanT === normTrim || rawT === normTrim;
+      });
+    }
+    if (drivetrainFilter && drivetrainFilter.trim()) {
+      const targetDt = (normalizeDrivetrain(drivetrainFilter) || drivetrainFilter.trim()).toUpperCase();
+      result = result.filter((item) => {
+        const itemDt = normalizeDrivetrain(item.driveTrain, item.trim, item.model, item.powertrain);
+        return itemDt === targetDt;
       });
     }
     if (regionFilter && regionFilter.trim()) {
@@ -241,6 +268,32 @@ export async function GET(request?: Request) {
     const error = initialResult.error;
     let enforceTimeCutoff = true;
 
+    // Paginate past PostgREST 1,000-row cap when live Supabase returns a full 1,000-row page
+    if (!error && Array.isArray(data) && data.length === 1000 && typeof supabase.from === 'function') {
+      let from = 1000;
+      while (from < (totalCount ?? 10000)) {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        let pageQuery: any = supabase.from('dealer_listings').select(selectClause);
+        if (typeof pageQuery.eq === 'function') pageQuery = pageQuery.eq('lifecycle_status', 'active');
+        if (!includeStale) {
+          if (typeof pageQuery.gte === 'function') pageQuery = pageQuery.gte('last_observed_at', cutoffIso);
+          if (typeof pageQuery.not === 'function') {
+            pageQuery = pageQuery.not(
+              'current_status',
+              'in',
+              '("stale","removed","quarantined","No longer observed / stale","No longer observed")'
+            );
+          }
+        }
+        if (typeof pageQuery.order !== 'function' || typeof pageQuery.range !== 'function') break;
+        const pageRes = await pageQuery.order('last_observed_at', { ascending: false }).range(from, from + 999);
+        if (pageRes.error || !Array.isArray(pageRes.data) || pageRes.data.length === 0) break;
+        data = data.concat(pageRes.data);
+        if (pageRes.data.length < 1000) break;
+        from += 1000;
+      }
+    }
+
     // If strict 48h window yielded 0 rows on live DB (e.g. between sweeps), query all active rows without 48h cutoff
     if (!includeStale && !error && (!data || data.length === 0)) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -320,7 +373,7 @@ export async function GET(request?: Request) {
       return {
         id: item.id,
         make: veh.make || 'Toyota',
-        model: veh.model || 'Unknown',
+        model: normalizeModelName(veh.model || 'Unknown'),
         trim: veh.trim || null,
         modelYear: veh.model_year || 2026,
         vin: veh.vin || null,
@@ -347,7 +400,7 @@ export async function GET(request?: Request) {
           latestObs.mandatory_fees != null ? Number(latestObs.mandatory_fees) : null,
         hasUnverifiedFees: latestObs.has_unverified_fees ?? true,
         powertrain: veh.powertrain || null,
-        driveTrain: veh.drive_train || null,
+        driveTrain: normalizeDrivetrain(veh.drive_train, veh.trim, veh.model, veh.powertrain),
         exteriorColor: veh.exterior_color || null,
         stockNumber: item.stock_number || null,
         imageUrl: item.image_url || null,

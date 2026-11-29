@@ -21,6 +21,11 @@ import {
   ParsedVehicleListing,
   QuarantinedRecord,
 } from '../types';
+import {
+  normalizeDrivetrain,
+  normalizeModelName,
+  normalizeTrimLabel,
+} from '../normalize';
 
 /**
  * Raw Convertus VMS vehicle item structure from API payload.
@@ -120,11 +125,8 @@ export function parseNumericPrice(val: unknown): number | null {
  */
 export function normalizeConvertusModel(rawModel: string): string {
   const trimmed = rawModel.trim();
-  if (!trimmed) return trimmed;
-  if (/^sienna\b/i.test(trimmed)) {
-    return 'Sienna';
-  }
-  return trimmed;
+  if (!trimmed) return '';
+  return normalizeModelName(trimmed);
 }
 
 export function formatRawPrice(val: unknown): string | null {
@@ -623,14 +625,14 @@ export function parseConvertusRecord(
       isProvisionalVin,
       make,
       model,
-      trim: raw.trim ? String(raw.trim).trim() : (raw.search_trim ? String(raw.search_trim).trim() : null),
+      trim: raw.trim ? String(raw.trim).trim() : (raw.search_trim ? String(raw.search_trim).trim() : (/\bwoodland\b/i.test(String(raw.model || '')) ? 'Woodland' : null)),
       modelYear,
       modelCode: raw.model_code ? String(raw.model_code).trim() : null,
       packageCode: raw.package_code ? String(raw.package_code).trim() : null,
       bodyStyle: raw.body_style ? String(raw.body_style).trim() : null,
-      powertrain: raw.fuel_type ? String(raw.fuel_type).trim() : null,
+      powertrain: (raw.fuel_type ? String(raw.fuel_type).trim() : null) || (/^(Sienna|Camry|Crown|Sequoia|Crown Signia|Prius|C-HR)$/i.test(model) ? 'Hybrid' : null),
       transmission: raw.transmission ? String(raw.transmission).trim() : null,
-      driveTrain: raw.drive_train ? String(raw.drive_train).trim() : null,
+      driveTrain: raw.drive_train ? String(raw.drive_train).trim() : normalizeDrivetrain(null, raw.trim ? String(raw.trim).trim() : (raw.search_trim ? String(raw.search_trim).trim() : null), raw.model ? String(raw.model).trim() : null, vdpUrl, raw.fuel_type ? String(raw.fuel_type).trim() : null),
       exteriorColor: raw.manu_exterior_color
         ? String(raw.manu_exterior_color).trim()
         : (raw.exterior_color ? String(raw.exterior_color).trim() : null),

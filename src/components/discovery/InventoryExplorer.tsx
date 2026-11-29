@@ -28,6 +28,11 @@ import {
 import { useDonationReminder } from '@/hooks/useDonationReminder';
 import { NewsletterToast } from '@/components/newsletter/NewsletterToast';
 import { Car, AlertCircle, Bell, AlertTriangle } from 'lucide-react';
+import {
+  normalizeDrivetrain,
+  normalizeModelName,
+  normalizeTrimLabel,
+} from '../../../lib/discovery/normalize';
 
 function getListingProvince(item: VehicleListingCardProps): 'BC' | 'ON' | 'AB' {
   if (item.dealerProvince) {
@@ -401,6 +406,8 @@ export function InventoryExplorer({
   let isAlertVerifiedQuery = false;
   let isAlertUnsubscribedQuery = false;
   let isCancellationsOnlyQuery = false;
+  let queryTrim = '';
+  let queryDrivetrain = '';
 
   try {
     const sp = useSearchParams();
@@ -419,6 +426,14 @@ export function InventoryExplorer({
     const paramModel = sp?.get('model');
     if (paramModel && !queryModel) {
       queryModel = paramModel.trim();
+    }
+    const paramTrim = sp?.get('trim');
+    if (paramTrim) {
+      queryTrim = paramTrim.trim();
+    }
+    const paramDrivetrain = sp?.get('drivetrain');
+    if (paramDrivetrain) {
+      queryDrivetrain = normalizeDrivetrain(paramDrivetrain) || paramDrivetrain.trim().toUpperCase();
     }
     const paramVins = sp?.get('vins') || sp?.get('vin');
     if (paramVins) {
@@ -503,6 +518,8 @@ export function InventoryExplorer({
     return {
       make: '',
       model: initialM,
+      trim: queryTrim,
+      drivetrain: queryDrivetrain,
       status: 'advertised',
       cancellationsOnly: isCancellationsOnlyQuery,
       dealer: '',
@@ -535,6 +552,18 @@ export function InventoryExplorer({
   const handleFilterChange = (newFilters: FilterState) => {
     setFilters(newFilters);
     setVisibleCount(PAGE_SIZE);
+    if (typeof window !== 'undefined') {
+      try {
+        const url = new URL(window.location.href);
+        if (newFilters.trim) url.searchParams.set('trim', newFilters.trim);
+        else url.searchParams.delete('trim');
+        if (newFilters.drivetrain) url.searchParams.set('drivetrain', newFilters.drivetrain);
+        else url.searchParams.delete('drivetrain');
+        window.history.replaceState({}, '', url.toString());
+      } catch {
+        // Ignore history errors in test/sandboxed environments
+      }
+    }
   };
 
   const { activeAlertMatches, soldCount } = useMemo(() => {
@@ -588,13 +617,36 @@ export function InventoryExplorer({
 
   const availableModels = useMemo(() => {
     const set = new Set<string>();
-    listings.forEach((item) => set.add(item.model));
+    listings.forEach((item) => set.add(normalizeModelName(item.model)));
     DEFAULT_MODELS.forEach((m) => set.add(m));
     if (filters.model) {
-      set.add(filters.model);
+      set.add(normalizeModelName(filters.model));
     }
     return Array.from(set).sort();
   }, [listings, filters.model]);
+
+  const availableTrims = useMemo(() => {
+    const set = new Set<string>();
+    const targetMake = (filters.make || '').toLowerCase().trim();
+    const targetModel = filters.model ? normalizeModelName(filters.model).toLowerCase() : '';
+    listings.forEach((item) => {
+      if (targetMake && (item.make || '').toLowerCase().trim() !== targetMake) {
+        return;
+      }
+      const itemModelNorm = normalizeModelName(item.model).toLowerCase();
+      if (targetModel && itemModelNorm !== targetModel) {
+        return;
+      }
+      const cleanTrim = normalizeTrimLabel(item.trim, item.model);
+      if (cleanTrim) {
+        set.add(cleanTrim);
+      }
+    });
+    if (filters.trim) {
+      set.add(filters.trim);
+    }
+    return Array.from(set).sort((a, b) => a.localeCompare(b));
+  }, [listings, filters.make, filters.model, filters.trim]);
 
   const availableLocations = useMemo(() => {
     const locMap = new Map<string, string>([
@@ -869,6 +921,24 @@ export function InventoryExplorer({
         }
 
         if (!matchesModel) {
+          return false;
+        }
+      }
+
+      // Trim facet
+      if (filters.trim) {
+        const targetTrim = filters.trim.toLowerCase().trim();
+        const itemCleanTrim = (normalizeTrimLabel(item.trim, item.model) || item.trim || '').toLowerCase().trim();
+        if (itemCleanTrim !== targetTrim) {
+          return false;
+        }
+      }
+
+      // Drivetrain facet (FWD / AWD)
+      if (filters.drivetrain) {
+        const targetDt = (normalizeDrivetrain(filters.drivetrain) || filters.drivetrain).toUpperCase();
+        const itemDt = normalizeDrivetrain(item.driveTrain, item.trim, item.model, item.powertrain);
+        if (itemDt !== targetDt) {
           return false;
         }
       }
@@ -1222,6 +1292,7 @@ export function InventoryExplorer({
         filters={filters}
         onFilterChange={handleFilterChange}
         availableModels={availableModels}
+        availableTrims={availableTrims}
         availableLocations={availableLocations}
         availableDealers={availableDealers}
         totalResults={displayCount}

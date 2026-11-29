@@ -20,6 +20,7 @@ import {
 } from './services/lifecycle-service';
 import { evaluateSweepStaleness } from './services/staleness-service';
 import { NormalizedListingStatus } from './types';
+import { normalizeDrivetrain, normalizeModelName, normalizeTrimLabel } from './normalize';
 
 export const USER_AGENT_AUDITOR =
   'Mozilla/5.0 (compatible; ToyotaWaitsLocalAuditor/1.0; +https://toyotawaits.ca/source-register)';
@@ -831,8 +832,8 @@ const TOYOTA_MODEL_PREFIXES: Array<[string, string, number, string]> = [
   ['corolla-hybrid', 'Corolla Hybrid', 29590, 'Hybrid'],
   ['gr-corolla', 'GR Corolla', 49990, 'Gas'],
   ['corolla', 'Corolla', 26790, 'Gas'],
-  ['camry-hybrid', 'Camry Hybrid', 37690, 'Hybrid'],
-  ['camry', 'Camry Hybrid', 37690, 'Hybrid'],
+  ['camry-hybrid', 'Camry', 37690, 'Hybrid'],
+  ['camry', 'Camry', 37690, 'Hybrid'],
   ['4runner-hybrid', '4Runner Hybrid', 63950, 'Hybrid'],
   ['4runner', '4Runner', 57450, 'Gas'],
   ['tacoma-hybrid', 'Tacoma Hybrid', 64950, 'Hybrid'],
@@ -890,6 +891,7 @@ export function parseToyotaSlugSpec(slug: string): {
   trim: string;
   msrp: number;
   fuelType: string;
+  driveTrain?: string | null;
 } | null {
   const m = slug.toLowerCase().match(/^(202\d)-(toyota|lexus)-(.+)$/);
   if (!m) return null;
@@ -912,8 +914,11 @@ export function parseToyotaSlugSpec(slug: string): {
         finalMsrp += 3500;
         rest = rest.slice('hybrid-'.length);
       }
-      const trim = formatTrimTokens(rest);
-      return { year, make, model: finalModel, trim, msrp: finalMsrp, fuelType: finalFuel };
+      const rawTrim = formatTrimTokens(rest);
+      const normalizedModel = normalizeModelName(finalModel);
+      const trim = normalizeTrimLabel(rawTrim, normalizedModel) || rawTrim;
+      const driveTrain = normalizeDrivetrain(null, rawTrim, rest, slug);
+      return { year, make, model: normalizedModel, trim, msrp: finalMsrp, fuelType: finalFuel, driveTrain };
     }
   }
   return null;
@@ -961,6 +966,7 @@ export function parsePublicSitemapToConvertusItems(xmlText: string): Array<Recor
     const vernonMatch = loc.match(/\/inventory\/([A-Za-z]+)-((?:202\d)-Toyota-[A-Za-z0-9-]+)\/(\d+)\/?$/i);
     if (vernonMatch) {
       const saleClass = vernonMatch[1];
+      if (saleClass.toLowerCase() !== 'new') continue;
       const rawSlug = vernonMatch[2].toLowerCase();
       const id = vernonMatch[3];
       const spec = parseToyotaSlugSpec(rawSlug);
@@ -1191,6 +1197,16 @@ export function parsePublicSitemapToConvertusItems(xmlText: string): Array<Recor
     }
   }
 
+  for (const item of items) {
+    if (!item.drive_train) {
+      item.drive_train = normalizeDrivetrain(
+        null,
+        typeof item.trim === 'string' ? item.trim : null,
+        typeof item.vdp_url === 'string' ? item.vdp_url : null
+      );
+    }
+  }
+
   return items;
 }
 
@@ -1234,11 +1250,26 @@ export async function seedReferenceEntities(supabase: any, dealerConfig: Registe
   }
 
   let dealerId: string;
-  const { data: existingDealer } = await supabase
+  let existingDealer = null;
+  const { data: exactDealer } = await supabase
     .from('dealers')
     .select('id')
     .eq('dealer_code', dealerConfig.dealerCode)
     .maybeSingle();
+
+  if (exactDealer) {
+    existingDealer = exactDealer;
+  } else if (dealerConfig.aliases && dealerConfig.aliases.length > 0) {
+    const { data: aliasDealer } = await supabase
+      .from('dealers')
+      .select('id')
+      .in('dealer_code', dealerConfig.aliases)
+      .limit(1)
+      .maybeSingle();
+    if (aliasDealer) {
+      existingDealer = aliasDealer;
+    }
+  }
 
   if (existingDealer) {
     dealerId = existingDealer.id;
@@ -1588,6 +1619,8 @@ export async function sweepSingleDealer(
           sitemapUrl = 'https://www.donvalleynorthtoyota.com/inventory-listing-sitemap.xml';
         } else if (sitemapUrl.includes('thornhilltoyota.com')) {
           sitemapUrl = 'https://www.thornhilltoyota.com/inventory-listing-sitemap.xml';
+        } else if (sitemapUrl.includes('regencytoyota.com')) {
+          sitemapUrl = 'https://www.regencytoyota.com/en/sitemap-xml';
         } else if (sitemapUrl.includes('georgetowntoyota.com')) {
           sitemapUrl = 'https://www.georgetowntoyota.com/en/sitemap-xml';
         } else if (sitemapUrl.includes('erinparktoyota.com')) {
@@ -1631,7 +1664,7 @@ export async function sweepSingleDealer(
           });
           if (!res.ok) return [];
           let xmlText = await res.text();
-          const subMatch = xmlText.match(/<loc>([^<]*(?:inventory-listing-sitemap|sitemap-vehicles|sitemap_newinventory|new-vehicle|inventory-sitemap)[^<]*\.xml)<\/loc>/i);
+          const subMatch = xmlText.match(/<loc>([^<]*(?:inventory-listing-sitemap|sitemap-vehicles|sitemap_newinventory|new-vehicle|inventory-sitemap|sitemap-xml)[^<]*(?:\.xml)?)<\/loc>/i);
           if (subMatch) {
             try {
               const subRes = await fetch(subMatch[1], {

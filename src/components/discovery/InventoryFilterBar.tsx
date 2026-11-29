@@ -24,6 +24,8 @@ export type SortOption =
 export interface FilterState {
   make?: string;
   model: string;
+  trim?: string;
+  drivetrain?: string;
   status: string;
   cancellationsOnly?: boolean;
   dealer?: string;
@@ -42,6 +44,7 @@ export interface InventoryFilterBarProps {
   filters: FilterState;
   onFilterChange: (newFilters: FilterState) => void;
   availableModels?: string[];
+  availableTrims?: string[];
   availableLocations?: (LocationOption | string)[];
   availableDealers?: string[];
   totalResults?: number;
@@ -57,14 +60,14 @@ export const LEXUS_MODELS = ['GX 550', 'TX', 'NX', 'RX'];
 
 export const DEFAULT_MODELS = [
   'RAV4 Hybrid',
-  'RAV4 Prime',
+  'RAV4 Plug-in Hybrid',
   'Sienna',
   'Grand Highlander',
   'Grand Highlander Hybrid',
   'Land Cruiser',
   'Tacoma',
-  'Prius Prime',
-  'Camry Hybrid',
+  'Prius Plug-in Hybrid',
+  'Camry',
   'Corolla Cross Hybrid',
   'GX 550',
   'TX',
@@ -88,6 +91,7 @@ export function InventoryFilterBar({
   filters,
   onFilterChange,
   availableModels = DEFAULT_MODELS,
+  availableTrims = [],
   totalResults,
   totalFleetCount,
   totalCount,
@@ -108,7 +112,12 @@ export function InventoryFilterBar({
     } else if (selectedMake === 'Toyota' && nextModel && isLexusModelName(nextModel)) {
       nextModel = '';
     }
-    onFilterChange({ ...filters, make: selectedMake, model: nextModel });
+    onFilterChange({
+      ...filters,
+      make: selectedMake,
+      model: nextModel,
+      ...(filters.trim !== undefined ? { trim: '' } : {}),
+    });
   };
 
   const displayedModels = useMemo(() => {
@@ -122,7 +131,19 @@ export function InventoryFilterBar({
   }, [filters.make, availableModels]);
 
   const handleModelChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    onFilterChange({ ...filters, model: e.target.value });
+    onFilterChange({
+      ...filters,
+      model: e.target.value,
+      ...(filters.trim !== undefined ? { trim: '' } : {}),
+    });
+  };
+
+  const handleTrimChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    onFilterChange({ ...filters, trim: e.target.value });
+  };
+
+  const handleDrivetrainChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    onFilterChange({ ...filters, drivetrain: e.target.value });
   };
 
   const handleStatusChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -261,12 +282,20 @@ export function InventoryFilterBar({
     if (filters.make !== undefined) {
       resetState.make = '';
     }
+    if (filters.trim !== undefined) {
+      resetState.trim = '';
+    }
+    if (filters.drivetrain !== undefined) {
+      resetState.drivetrain = '';
+    }
     onFilterChange(resetState);
   };
 
   const activeFacetCount = [
     Boolean(filters.make),
     Boolean(filters.model),
+    Boolean(filters.trim),
+    Boolean(filters.drivetrain),
     Boolean(filters.status && filters.status !== 'advertised'),
     Boolean(filters.cancellationsOnly),
     Boolean(filters.location || filters.dealer || filters.userCoordinates),
@@ -278,6 +307,8 @@ export function InventoryFilterBar({
   const hasActiveFilters = Boolean(
     filters.make ||
       filters.model ||
+      filters.trim ||
+      filters.drivetrain ||
       (filters.status && filters.status !== 'advertised') ||
       filters.cancellationsOnly ||
       filters.location ||
@@ -450,6 +481,45 @@ export function InventoryFilterBar({
                   </option>
                 ))}
               </select>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5 pt-0.5">
+              <div>
+                <label htmlFor="filter-trim" className="text-[11px] font-medium text-zinc-400 block mb-0.5">
+                  Trim
+                </label>
+                <select
+                  id="filter-trim"
+                  data-testid="filter-trim-select"
+                  aria-label="Filter by vehicle trim"
+                  value={filters.trim || ''}
+                  onChange={handleTrimChange}
+                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-2 py-1.5 text-xs text-zinc-200 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
+                >
+                  <option value="">All Trims</option>
+                  {availableTrims.map((t: string) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="filter-drivetrain" className="text-[11px] font-medium text-zinc-400 block mb-0.5">
+                  Drivetrain
+                </label>
+                <select
+                  id="filter-drivetrain"
+                  data-testid="filter-drivetrain-select"
+                  aria-label="Filter by vehicle drivetrain"
+                  value={filters.drivetrain || ''}
+                  onChange={handleDrivetrainChange}
+                  className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-2 py-1.5 text-xs text-zinc-200 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500"
+                >
+                  <option value="">All Drivetrains</option>
+                  <option value="FWD">FWD</option>
+                  <option value="AWD">AWD</option>
+                </select>
+              </div>
             </div>
           </div>
 
