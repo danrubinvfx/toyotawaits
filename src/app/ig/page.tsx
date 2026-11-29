@@ -1,6 +1,7 @@
+import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { buildHostAwarePageMetadata, getRequestMarketMetadata } from '@/lib/seo/host-metadata';
-import { IgBioHubClient } from './IgBioHubClient';
+import { IgBioHubClient } from '@/components/social/IgBioHubClient';
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseMeta = await buildHostAwarePageMetadata({
@@ -22,8 +23,25 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+function IgBioHubFallback() {
+  return (
+    <div className="min-h-[calc(100vh-4rem)] bg-zinc-950 text-zinc-50">
+      <div className="max-w-md mx-auto px-4 py-6 flex flex-col gap-5 animate-pulse">
+        <div className="h-14 rounded-xl bg-zinc-900" />
+        <div className="h-44 rounded-xl bg-zinc-900" />
+        <div className="h-10 rounded-full bg-zinc-900" />
+        <div className="h-52 rounded-xl bg-zinc-900" />
+      </div>
+    </div>
+  );
+}
+
 export default async function IgBioLinksPage() {
   const { market } = await getRequestMarketMetadata('/ig');
 
-  return <IgBioHubClient initialMarket={market} />;
+  return (
+    <Suspense fallback={<IgBioHubFallback />}>
+      <IgBioHubClient initialMarket={market} />
+    </Suspense>
+  );
 }
