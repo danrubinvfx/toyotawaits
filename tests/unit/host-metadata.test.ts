@@ -247,7 +247,7 @@ describe('Host-Aware Server Metadata (toyotawaits.com vs. toyotawaits.ca)', () =
 
       const entries = await sitemap();
       expect(entries.some((e) => e.url === 'https://www.toyotawaits.com')).toBe(true);
-      expect(entries.some((e) => e.url === 'https://www.toyotawaits.com/faq')).toBe(true);
+      expect(entries.some((e) => e.url.endsWith('/faq'))).toBe(false);
       expect(entries.some((e) => e.url === 'https://www.toyotawaits.com/calculator/rav4-hybrid')).toBe(true);
       expect(entries.some((e) => e.url === 'https://www.toyotawaits.com/wait-times/rav4')).toBe(true);
       expect(

@@ -6,6 +6,7 @@ export type { RecentActivityItem };
 import { CANADIAN_VEHICLE_CATALOG } from '@/lib/data/vehicles';
 import { CommunityRecord, INITIAL_COMMUNITY_RECORDS, INITIAL_US_COMMUNITY_RECORDS } from '@/lib/data/community-records';
 import { isSubmissionStale } from '@/lib/utils/confidence-decay';
+import { withTimeout } from '@/lib/utils/timeout';
 
 /**
  * Maps frontend/domain stage string to valid PostgreSQL `submission_stage` ENUM:
@@ -1835,7 +1836,7 @@ export async function getCommunitySubmissions(countryCode?: CountryCode | string
       if (typeof (ordered as any).limit === 'function') {
         ordered = ordered.limit(rowLimit);
       }
-      const { data, error } = await ordered;
+      const { data, error } = await withTimeout(ordered, 3500);
 
       if (!error && Array.isArray(data) && data.length > 0) {
         const dbRecords: CommunityRecord[] = data

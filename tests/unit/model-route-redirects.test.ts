@@ -105,7 +105,6 @@ describe('Duplicate Model Route Equity & 301 Redirect Consolidation', () => {
       '/winter-prep',
       '/guides',
       '/inventory',
-      '/faq',
       '/api',
       '/api/stats',
       '/api/export',
@@ -152,5 +151,42 @@ describe('Duplicate Model Route Equity & 301 Redirect Consolidation', () => {
         r.permanent === true
     );
     expect(apexRedirect).toBeDefined();
+  });
+
+  it('configures permanent (301) redirects for /faq, /wait-times/prius-prime, and all legacy GSC 404 model/powertrain/province paths', async () => {
+    const redirects = await (nextConfig.redirects ? nextConfig.redirects() : []);
+
+    const faqRedirect = redirects.find((r) => r.source === '/faq');
+    expect(faqRedirect).toBeDefined();
+    expect(faqRedirect?.destination).toBe('/');
+    expect(faqRedirect?.permanent).toBe(true);
+
+    const priusPrimeHubRedirect = redirects.find(
+      (r) => r.source === '/wait-times/prius-prime' && !r.has
+    );
+    expect(priusPrimeHubRedirect).toBeDefined();
+    expect(priusPrimeHubRedirect?.destination).toBe('/wait-times/prius');
+    expect(priusPrimeHubRedirect?.permanent).toBe(true);
+
+    const facetedRule = redirects.find(
+      (r) =>
+        r.source.includes(':powertrain/:province') &&
+        r.destination === '/wait-times/:model' &&
+        r.permanent === true
+    );
+    expect(facetedRule).toBeDefined();
+
+    const gscLegacyFacetedModels = [
+      'highlander',
+      'crown-signia',
+      'tundra',
+      '4runner',
+      'camry',
+      'grand-highlander',
+      'corolla',
+    ];
+    for (const model of gscLegacyFacetedModels) {
+      expect(facetedRule?.source).toContain(model);
+    }
   });
 });

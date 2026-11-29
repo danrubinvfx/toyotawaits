@@ -27,7 +27,12 @@ import { EstimatorDisclaimer } from '@/components/wait-times/EstimatorDisclaimer
 import { ShareRegionalSnapshotButton } from '@/components/wait-times/ShareRegionalSnapshotButton';
 import { OrderRolloverCalculator } from '@/components/calculators/OrderRolloverCalculator';
 import { getModelRolloverDeltas } from '@/lib/data/rollover-deltas';
-import { getTrimTransparencyMetrics, findTrimMetric } from '@/lib/data/trim-metrics';
+import {
+  getTrimTransparencyMetrics,
+  computeTrimTransparencyMetrics,
+  findTrimMetric,
+  type TrimTransparencySummary,
+} from '@/lib/data/trim-metrics';
 import {
   MODEL_REGISTRY,
   getModelConfig,
@@ -134,7 +139,10 @@ async function fetchModelSubmissions(modelConfig: ModelRegistryEntry): Promise<{
 
   if (records.length === 0) {
     try {
-      const allSubmissions = await getCommunitySubmissions('CA', { revalidate: 3600, tags: ['submissions', 'benchmarks'], limit: 50 });
+      const allSubmissions = await withTimeout(
+        getCommunitySubmissions('CA', { revalidate: 3600, tags: ['submissions', 'benchmarks'], limit: 50 }),
+        3500
+      );
       const filtered = allSubmissions.filter((s) => {
         const slugMatch = s.modelSlug?.toLowerCase() === modelConfig.slug.toLowerCase();
         const nameMatch = s.model?.toLowerCase().includes(modelConfig.dbFilter.toLowerCase());
@@ -462,20 +470,49 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
     permanentRedirect(`/wait-times/${modelConfig.slug}`);
   }
 
-  const [{ submissions, latestSubmissionDate }, popularityWeights, ctaVariant, framingVariant] =
-    await Promise.all([
-      fetchModelSubmissions(modelConfig),
-      getPopularAccessoryWeights(),
-      evaluateFlagSafely(dropAlertCtaVariant, 'control'),
-      evaluateFlagSafely(calculatorBridgeFraming, 'control'),
+  const currentDateFallback = new Date().toISOString().split('T')[0];
+  let submissions: RawSubmissionRecord[] = [];
+  let latestSubmissionDate = currentDateFallback;
+  let popularityWeights: Record<string, number> = {};
+  let ctaVariant: Awaited<ReturnType<typeof dropAlertCtaVariant>> = 'control';
+  let framingVariant: Awaited<ReturnType<typeof calculatorBridgeFraming>> = 'control';
+
+  try {
+    const [submissionsRes, weightsRes, ctaRes, framingRes] = await Promise.all([
+      fetchModelSubmissions(modelConfig).catch(() => ({
+        submissions: [] as RawSubmissionRecord[],
+        latestSubmissionDate: currentDateFallback,
+      })),
+      withTimeout(getPopularAccessoryWeights(), 3000).catch(() => ({} as Record<string, number>)),
+      evaluateFlagSafely(dropAlertCtaVariant, 'control' as const).catch(() => 'control' as const),
+      evaluateFlagSafely(calculatorBridgeFraming, 'control' as const).catch(() => 'control' as const),
     ]);
+    submissions = submissionsRes.submissions;
+    latestSubmissionDate = submissionsRes.latestSubmissionDate;
+    popularityWeights = weightsRes;
+    ctaVariant = ctaRes;
+    framingVariant = framingRes;
+  } catch {
+    // Defensive fallback to static baseline estimator priors
+  }
+
   const stats = computeModelStats(modelConfig, submissions);
   const { isUS } = await getRequestMarketMetadata(`/wait-times/${modelConfig.slug}`);
+  const marketCode: 'CA' | 'US' = isUS ? 'US' : 'CA';
   const startingPricing = getModelStartingPricing(modelConfig.slug);
   const resolvedUsdMsrp =
     startingPricing.startingMsrpUsd ?? Math.round(startingPricing.startingMsrpCad * 0.74);
   const resolvedUsdDest = startingPricing.destinationUsd ?? 1395;
-  const trimMetrics = await getTrimTransparencyMetrics(modelConfig.slug, isUS ? 'US' : 'CA');
+
+  let trimMetrics: TrimTransparencySummary;
+  try {
+    trimMetrics = await withTimeout(
+      getTrimTransparencyMetrics(modelConfig.slug, marketCode),
+      3500
+    );
+  } catch {
+    trimMetrics = computeTrimTransparencyMetrics(modelConfig.slug, marketCode, [], []);
+  }
   const topTrimAllocation =
     trimMetrics.trims.length > 0 && trimMetrics.trims[0].allocationSharePct !== null
       ? `${trimMetrics.trims[0].trim} (${trimMetrics.trims[0].allocationSharePct}%)`

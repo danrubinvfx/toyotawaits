@@ -23,7 +23,7 @@ export function middleware(request: NextRequest) {
     normalizedPathname === '/prius-prime' ||
     normalizedPathname.startsWith('/prius-prime/') ||
     normalizedPathname === '/wait-times/prius-prime' ||
-    normalizedPathname === '/wait-times/prius-prime/';
+    normalizedPathname.startsWith('/wait-times/prius-prime/');
 
   if (isLegacyPriusPrime) {
     const redirectUrl = new URL(
