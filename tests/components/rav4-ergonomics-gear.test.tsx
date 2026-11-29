@@ -28,7 +28,7 @@ describe('RAV4 Interior Comfort & Ergonomics Gear Integration', () => {
       const item = GEAR_MARKET_CATALOG['rav4-padded-armrest-cover'];
       expect(item).toBeDefined();
       expect(item.title).toBe('Custom-Fit Padded Center Console Armrest Cover');
-      expect(item.badge).toBe('Long-Drive Pick');
+      expect(item.badge).toBe('Long-Drive & Pet Pick');
       expect(item.searchKeywordsCA).toContain('Toyota RAV4');
       expect(item.searchKeywordsCA).toContain('armrest cover');
       expect(item.searchKeywordsUS).toContain('Toyota RAV4');
