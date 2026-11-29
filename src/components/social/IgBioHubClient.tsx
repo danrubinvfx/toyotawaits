@@ -1,15 +1,17 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
   Calculator,
   Car,
   CheckSquare,
   Clock,
+  Flame,
   GitCompare,
   MapPin,
   PlusCircle,
@@ -18,184 +20,114 @@ import {
   Wrench,
 } from 'lucide-react';
 import { useMarket, type Market } from '@/context/MarketContext';
+import {
+  ESSENTIAL_ACCESSORIES,
+  getAccessoriesForModel,
+  isAudioEquipmentItem,
+  sortAccessoriesByPopularity,
+  type AccessoryItem,
+} from '@/data/accessories';
+import type { PopularityWeights } from '@/lib/data/accessories-popularity';
+import { buildAmazonAffiliateUrl, injectActiveModelIntoQuery } from '@/lib/gear/affiliate';
 import { cn } from '@/lib/utils';
 
-interface ReelSpotlightItem {
+export interface IgGuideSpotlight {
+  slug: string;
   title: string;
   href: string;
   badge: string;
 }
 
-/**
- * Top featured Reels — edit this array to swap bio spotlight links in seconds.
- */
-const REEL_SPOTLIGHTS: ReelSpotlightItem[] = [
-  {
-    title: '2026 RAV4 Must-Have Delivery Accessories',
-    href: '/guides/toyota-rav4-must-have-accessories',
-    badge: 'Latest Reel',
-  },
-  {
-    title: '2026 vs. 2027 Toyota RAV4: NACS & Rollover',
-    href: '/guides/toyota-rav4-2026-vs-2027',
-    badge: 'Trending',
-  },
-  {
-    title: 'Delivery-Day Fee & Inspection Checklist',
-    href: '/delivery-prep',
-    badge: 'Must-Read',
-  },
-];
-
-interface ModelConfig {
+export interface IgModelConfig {
   slug: string;
   label: string;
   fullName: string;
   waitTimesHref: string;
-  waitTimesTitle?: string;
   rolloverHref?: string;
-  rolloverTitle?: string;
   gearHref: string;
-  gearTitle?: string;
   inventoryModelQuery: string;
 }
 
-const MODEL_PILLS: ModelConfig[] = [
-  {
-    slug: 'rav4',
-    label: 'RAV4',
-    fullName: 'RAV4',
-    waitTimesHref: '/wait-times/rav4',
-    rolloverHref: '/guides/toyota-rav4-2026-vs-2027',
-    gearHref: '/guides/toyota-rav4-must-have-accessories',
-    inventoryModelQuery: 'Toyota RAV4',
-  },
-  {
-    slug: 'sienna',
-    label: 'Sienna',
-    fullName: 'Sienna',
-    waitTimesHref: '/wait-times/sienna',
-    rolloverHref: '/guides/toyota-sienna-2026-vs-2027',
-    gearHref: '/guides/toyota-sienna-trailer-hitch-guide',
-    inventoryModelQuery: 'Toyota Sienna',
-  },
-  {
-    slug: 'grand-highlander',
-    label: 'Grand Highlander',
-    fullName: 'Grand Highlander',
-    waitTimesHref: '/wait-times/grand-highlander',
-    rolloverHref: '/guides/toyota-grand-highlander-2026-vs-2027',
-    gearHref: '/guides/grand-highlander-mods',
-    inventoryModelQuery: 'Toyota Grand Highlander',
-  },
-  {
-    slug: 'corolla-cross',
-    label: 'Corolla Cross',
-    fullName: 'Corolla Cross',
-    waitTimesHref: '/wait-times/corolla-cross',
-    rolloverHref: '/guides/toyota-corolla-cross-2026-vs-2027',
-    gearHref: '/wait-times/corolla-cross#gear',
-    inventoryModelQuery: 'Toyota Corolla Cross',
-  },
-  {
-    slug: 'corolla',
-    label: 'Corolla',
-    fullName: 'Corolla',
-    waitTimesHref: '/wait-times/corolla',
-    gearHref: '/guides/corolla-mods',
-    inventoryModelQuery: 'Toyota Corolla',
-  },
-  {
-    slug: 'tacoma',
-    label: 'Tacoma',
-    fullName: 'Tacoma',
-    waitTimesHref: '/wait-times/tacoma',
-    rolloverHref: '/guides/toyota-tacoma-2026-vs-2027',
-    gearHref: '/wait-times/tacoma#gear',
-    inventoryModelQuery: 'Toyota Tacoma',
-  },
-  {
-    slug: 'prius',
-    label: 'Prius',
-    fullName: 'Prius',
-    waitTimesHref: '/wait-times/prius',
-    rolloverHref: '/guides/toyota-prius-2026-vs-2027',
-    gearHref: '/guides/prius-mods',
-    inventoryModelQuery: 'Toyota Prius',
-  },
-  {
-    slug: 'camry',
-    label: 'Camry',
-    fullName: 'Camry',
-    waitTimesHref: '/wait-times/camry',
-    rolloverHref: '/guides/toyota-camry-2026-vs-2027',
-    gearHref: '/wait-times/camry#gear',
-    inventoryModelQuery: 'Toyota Camry',
-  },
-  {
-    slug: '4runner',
-    label: '4Runner',
-    fullName: '4Runner',
-    waitTimesHref: '/wait-times/4runner',
-    rolloverHref: '/guides/toyota-4runner-2026-vs-2027',
-    gearHref: '/wait-times/4runner#gear',
-    inventoryModelQuery: 'Toyota 4Runner',
-  },
-  {
-    slug: 'land-cruiser',
-    label: 'Land Cruiser',
-    fullName: 'Land Cruiser',
-    waitTimesHref: '/wait-times/land-cruiser',
-    rolloverHref: '/guides/toyota-land-cruiser-2026-vs-2027',
-    gearHref: '/guides/land-cruiser-mods',
-    inventoryModelQuery: 'Toyota Land Cruiser',
-  },
-  {
-    slug: 'lexus',
-    label: 'Lexus',
-    fullName: 'Lexus',
-    waitTimesHref: '/wait-times/lexus-tx',
-    waitTimesTitle: 'Live Lexus TX & RX Wait Times',
-    rolloverHref: '/guides/lexus-tx-vs-rx',
-    rolloverTitle: 'Lexus TX vs. RX Comparison Guide',
-    gearHref: '/guides/lexus-gx550-must-have-accessories',
-    gearTitle: 'Lexus GX 550 & TX Day-One Gear',
-    inventoryModelQuery: 'Lexus',
-  },
-];
-
-const MODEL_BY_SLUG = new Map<string, ModelConfig>(
-  MODEL_PILLS.map((model) => [model.slug, model])
-);
-
 const UNIVERSAL_TOOLS = [
   {
-    title: 'Hybrid Payback Calculator',
-    href: '/calculator',
-    icon: Calculator,
-  },
-  {
-    title: 'Winter Tire Sizing Lookup',
-    href: '/tires',
-    icon: Snowflake,
-  },
-  {
-    title: 'Delivery Prep Checklist',
+    title: 'Delivery-Day Fee & Quote Auditor',
     href: '/delivery-prep',
     icon: CheckSquare,
   },
   {
-    title: 'Submit Your Order Wait Time',
+    title: 'Hybrid Fuel & Wait-vs-Switch Calculator',
+    href: '/calculator',
+    icon: Calculator,
+  },
+  {
+    title: 'Winter Tire Sizing Finder',
+    href: '/tires',
+    icon: Snowflake,
+  },
+  {
+    title: 'Log Your Order Wait Time',
     href: '/submit',
     icon: PlusCircle,
   },
 ];
 
-interface IgBioHubClientProps {
-  initialMarket: Market;
+function extractAccessorySearchQuery(item: AccessoryItem, modelSlug?: string): string {
+  if (item.searchQuery) {
+    return injectActiveModelIntoQuery(item.searchQuery, modelSlug, item.id);
+  }
+  if (item.amazonFallbackQuery) {
+    return injectActiveModelIntoQuery(item.amazonFallbackQuery, modelSlug, item.id);
+  }
+  if (item.url.includes('/s?') || item.url.includes('k=')) {
+    try {
+      const parsed = new URL(item.url);
+      const q = parsed.searchParams.get('k');
+      if (q) return q;
+    } catch {
+      // fall back to item title
+    }
+  }
+  return modelSlug && modelSlug !== 'all'
+    ? `Toyota ${modelSlug.replace(/-/g, ' ')} ${item.title}`
+    : `Toyota ${item.title}`;
 }
 
-export function IgBioHubClient({ initialMarket }: IgBioHubClientProps) {
+function getTopTrendingGear(
+  popularityWeights: PopularityWeights,
+  selectedModel?: IgModelConfig
+): AccessoryItem[] {
+  const pool = selectedModel
+    ? getAccessoriesForModel(selectedModel.fullName, popularityWeights)
+    : sortAccessoriesByPopularity(
+        ESSENTIAL_ACCESSORIES.filter((item) => !isAudioEquipmentItem(item)),
+        popularityWeights
+      );
+
+  const seenTitles = new Set<string>();
+  const topItems: AccessoryItem[] = [];
+  for (const item of pool) {
+    const normTitle = item.title.trim().toLowerCase();
+    if (seenTitles.has(normTitle)) continue;
+    seenTitles.add(normTitle);
+    topItems.push(item);
+    if (topItems.length >= 3) break;
+  }
+  return topItems;
+}
+
+interface IgBioHubClientProps {
+  initialMarket: Market;
+  latestGuides: IgGuideSpotlight[];
+  models: IgModelConfig[];
+  popularityWeights: PopularityWeights;
+}
+
+export function IgBioHubClient({
+  initialMarket,
+  latestGuides,
+  models,
+  popularityWeights,
+}: IgBioHubClientProps) {
   const { market, setMarket } = useMarket();
   const activeMarket = market || initialMarket;
   const isUs = activeMarket === 'US';
@@ -204,9 +136,19 @@ export function IgBioHubClient({ initialMarket }: IgBioHubClientProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
+  const modelBySlug = useMemo(
+    () => new Map<string, IgModelConfig>(models.map((model) => [model.slug, model])),
+    [models]
+  );
+
   const rawParam = searchParams.get('m')?.toLowerCase().trim() || 'all';
-  const activeSlug = rawParam !== 'all' && MODEL_BY_SLUG.has(rawParam) ? rawParam : 'all';
-  const selectedModel = activeSlug !== 'all' ? MODEL_BY_SLUG.get(activeSlug) : undefined;
+  const activeSlug = rawParam !== 'all' && modelBySlug.has(rawParam) ? rawParam : 'all';
+  const selectedModel = activeSlug !== 'all' ? modelBySlug.get(activeSlug) : undefined;
+
+  const trendingGear = useMemo(
+    () => getTopTrendingGear(popularityWeights, selectedModel),
+    [popularityWeights, selectedModel]
+  );
 
   const handleSelectModel = (slug: string) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -280,17 +222,17 @@ export function IgBioHubClient({ initialMarket }: IgBioHubClientProps) {
           </p>
         </header>
 
-        {/* Zone A — Latest Reel Spotlights */}
-        <section aria-labelledby="reel-spotlights-heading" className="flex flex-col gap-2">
+        {/* Zone A — Latest Guides & Rollover Alerts */}
+        <section aria-labelledby="latest-guides-heading" className="flex flex-col gap-2">
           <h2
-            id="reel-spotlights-heading"
+            id="latest-guides-heading"
             className="text-[11px] font-bold uppercase tracking-wider text-amber-400 px-0.5"
           >
-            Latest Reel Spotlights
+            Latest Guides &amp; Rollover Alerts
           </h2>
 
           <div className="flex flex-col gap-2">
-            {REEL_SPOTLIGHTS.map((item, idx) => (
+            {latestGuides.map((item, idx) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -370,7 +312,7 @@ export function IgBioHubClient({ initialMarket }: IgBioHubClientProps) {
             >
               All
             </button>
-            {MODEL_PILLS.map((model) => {
+            {models.map((model) => {
               const isSelected = activeSlug === model.slug;
               return (
                 <button
@@ -405,7 +347,9 @@ export function IgBioHubClient({ initialMarket }: IgBioHubClientProps) {
                     <p className="text-sm font-bold text-zinc-100 group-hover:text-amber-300 transition-colors">
                       Live Wait-Time Tracker
                     </p>
-                    <p className="text-xs text-zinc-400">Compare 13 Toyota &amp; Lexus models</p>
+                    <p className="text-xs text-zinc-400">
+                      Compare {models.length} Toyota &amp; Lexus models
+                    </p>
                   </div>
                 </div>
                 <ArrowRight className="h-4 w-4 shrink-0 text-zinc-500 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-all" />
@@ -419,7 +363,7 @@ export function IgBioHubClient({ initialMarket }: IgBioHubClientProps) {
                   <MapPin className="h-4 w-4 shrink-0 text-amber-400" />
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-zinc-100 group-hover:text-amber-300 transition-colors">
-                      Live Lower Mainland Stock
+                      Live Dealer Inventory
                     </p>
                     <p className="text-xs text-zinc-400">Skip the waitlist with incoming lot units</p>
                   </div>
@@ -452,7 +396,7 @@ export function IgBioHubClient({ initialMarket }: IgBioHubClientProps) {
                 <div className="flex items-center gap-3 min-w-0">
                   <Clock className="h-4 w-4 shrink-0 text-amber-400" />
                   <span className="text-sm font-bold text-zinc-100 group-hover:text-amber-300 transition-colors">
-                    {selectedModel.waitTimesTitle ?? `Live ${selectedModel.fullName} Wait Times`}
+                    Live {selectedModel.fullName} Wait Times
                   </span>
                 </div>
                 <ArrowRight className="h-4 w-4 shrink-0 text-zinc-500 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-all" />
@@ -466,8 +410,7 @@ export function IgBioHubClient({ initialMarket }: IgBioHubClientProps) {
                   <div className="flex items-center gap-3 min-w-0">
                     <GitCompare className="h-4 w-4 shrink-0 text-zinc-400 group-hover:text-amber-400 transition-colors" />
                     <span className="text-sm font-semibold text-zinc-100 group-hover:text-amber-300 transition-colors">
-                      {selectedModel.rolloverTitle ??
-                        `2026 vs. 2027 ${selectedModel.fullName} Rollover Guide`}
+                      2026 vs. 2027 {selectedModel.fullName} Comparison
                     </span>
                   </div>
                   <ArrowRight className="h-4 w-4 shrink-0 text-zinc-500 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-all" />
@@ -481,7 +424,7 @@ export function IgBioHubClient({ initialMarket }: IgBioHubClientProps) {
                 <div className="flex items-center gap-3 min-w-0">
                   <Wrench className="h-4 w-4 shrink-0 text-zinc-400 group-hover:text-amber-400 transition-colors" />
                   <span className="text-sm font-semibold text-zinc-100 group-hover:text-amber-300 transition-colors">
-                    {selectedModel.gearTitle ?? `${selectedModel.fullName} Day-One Gear & Mods`}
+                    {selectedModel.fullName} Day-One Gear &amp; Mods
                   </span>
                 </div>
                 <ArrowRight className="h-4 w-4 shrink-0 text-zinc-500 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-all" />
@@ -503,7 +446,60 @@ export function IgBioHubClient({ initialMarket }: IgBioHubClientProps) {
           )}
         </section>
 
-        {/* Zone C — Universal Buyer Tools (Always Visible) */}
+        {/* Zone C — Trending Day-One Gear Strip (30-Day Telemetry) */}
+        <section aria-labelledby="trending-gear-heading" className="flex flex-col gap-2">
+          <div className="flex items-center justify-between px-0.5">
+            <h2
+              id="trending-gear-heading"
+              className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5"
+            >
+              <Flame className="h-3.5 w-3.5 text-amber-400" />
+              <span>Trending Day-One Gear</span>
+            </h2>
+            <span className="text-[10px] font-medium text-zinc-500">
+              {isUs ? 'Amazon.com' : 'Amazon.ca'}
+            </span>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            {trendingGear.map((item) => {
+              const query = extractAccessorySearchQuery(item, selectedModel?.slug);
+              const affiliateHref = buildAmazonAffiliateUrl({
+                query,
+                market: activeMarket,
+              });
+
+              return (
+                <a
+                  key={item.id}
+                  href={affiliateHref}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer nofollow"
+                  className="group flex items-center justify-between gap-3 min-h-[54px] rounded-xl border border-zinc-800 bg-zinc-900/75 px-3.5 py-2.5 hover:border-amber-500/50 hover:bg-zinc-900 active:scale-[0.99] transition-all"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="text-sm font-bold text-zinc-100 group-hover:text-amber-300 transition-colors truncate">
+                        {item.title}
+                      </span>
+                      {item.badge && (
+                        <span className="inline-flex items-center rounded-full bg-zinc-800 border border-zinc-700 px-2 py-0.5 text-[10px] font-semibold text-zinc-300">
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-zinc-400 truncate mt-0.5">
+                      {item.description}
+                    </p>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-500 group-hover:text-amber-400 transition-colors" />
+                </a>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Zone D — Evergreen Universal Buyer Tools (2x2 Grid) */}
         <section aria-labelledby="universal-tools-heading" className="flex flex-col gap-2">
           <h2
             id="universal-tools-heading"
