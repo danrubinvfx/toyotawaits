@@ -185,4 +185,28 @@ describe('WinterPrepPage Route & Essential Kit Shelf', () => {
     expect(slot2Links[0]).toHaveAttribute('href', expect.stringContaining('tag=toyotawaits07-20'));
     expect(slot2Links[0]).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
   });
+
+  it('renders compact 1-line affiliate cue at top and full disclosure at bottom', async () => {
+    vi.spyOn(hostMetadata, 'getRequestMarketMetadata').mockResolvedValue({
+      market: 'CA',
+      isUS: false,
+      baseUrl: 'https://www.toyotawaits.ca',
+      alternatesLanguages: {
+        'en-CA': 'https://www.toyotawaits.ca/winter-prep',
+        'en-US': 'https://www.toyotawaits.com/winter-prep',
+        'x-default': 'https://www.toyotawaits.ca/winter-prep',
+      },
+    });
+    vi.spyOn(popularityData, 'getPopularAccessoryWeights').mockResolvedValue({});
+
+    render(await WinterPrepPage());
+
+    expect(
+      screen.getByText(/Curated owner picks · Qualifying Amazon & partner links support ToyotaWaits\./i)
+    ).toBeInTheDocument();
+
+    const bottomDisclosure = screen.getByTestId('bottom-affiliate-disclosure');
+    expect(bottomDisclosure).toBeInTheDocument();
+    expect(bottomDisclosure).toHaveTextContent(/FTC & Ad Standards Canada Notice/i);
+  });
 });

@@ -157,7 +157,7 @@ const structuredArticleSchema = {
 
 export default function BestToyotaAllWeatherFloorMatsPage() {
   return (
-    <div className="container mx-auto max-w-4xl px-4 sm:px-6 py-10 sm:py-16 space-y-12">
+    <div className="container mx-auto max-w-4xl px-4 sm:px-6 pt-4 pb-10 sm:pt-6 sm:pb-14 space-y-8">
       {/* Schema.org JSON-LD Structured Metadata */}
       <script
         type="application/ld+json"
@@ -195,25 +195,143 @@ export default function BestToyotaAllWeatherFloorMatsPage() {
           Best Toyota All-Weather Floor Mats (2026): TuxMat vs. WeatherTech vs. OEM
         </h1>
 
-        <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
-          Canadian winters are brutal on vehicle interiors. Between rock salt, calcium chloride brine, melting snow, and slush, substandard floor mats will ruin virgin carpeting within a single winter. We compare Canada&apos;s top high-wall floor liner brands across dead pedal protection, sidewall coverage, Sienna sliding tracks, and hybrid battery ventilation.
+        <p className="text-xs text-zinc-400">
+          Curated owner picks &middot; Qualifying Amazon &amp; partner links support ToyotaWaits.
         </p>
       </div>
 
-      {/* FTC & Canadian Ad Standards Affiliate Disclosure Banner */}
-      <div
-        role="region"
-        aria-label="Affiliate and Editorial Transparency Notice"
-        className="rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-500/5 p-4 sm:p-5 text-xs text-zinc-700 dark:text-zinc-300 space-y-2 shadow-xs"
-      >
-        <div className="flex items-center gap-2 text-amber-600 dark:text-amber-300 font-bold text-xs uppercase tracking-wider">
-          <ShieldCheck className="h-4 w-4 shrink-0" />
-          <span>Affiliate &amp; Community Transparency Disclosure</span>
+      {/* Section 4: Dynamic Model-Specific Floor Liner Cards */}
+      <section className="space-y-6 pt-4">
+        <div className="space-y-1 border-b border-zinc-200 dark:border-zinc-800 pb-3">
+          <div className="flex items-center gap-2">
+            <Sparkles className="h-5 w-5 text-amber-500" />
+            <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+              Model-Specific Floor Liner Recommendations
+            </h2>
+          </div>
+          <p className="text-sm text-zinc-500">
+            Laser-measured, community-verified high-wall all-weather liners for Toyota&apos;s highest-demand Canadian models.
+          </p>
         </div>
-        <p className="leading-relaxed text-[11px] sm:text-xs">
-          <strong>FTC &amp; Ad Standards Canada Notice:</strong> toyotawaits.ca participates in verified affiliate programs, including the Amazon Associates Program. If you make a purchase through product search links in this guide, we may earn an affiliate commission at zero additional cost to you. Our recommendations reflect hundreds of hours of Canadian community member reviews across Ontario, Quebec, the Prairies, and British Columbia.
-        </p>
-      </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {/* Card 1: RAV4 */}
+          <GearCard
+            item={{
+              id: 'best-floor-mats-rav4',
+              slug: 'high-wall-floor-liners-rav4',
+              title: 'TuxMat Custom High-Wall Floor Liners (RAV4 2019–2026)',
+              brand: 'TuxMat',
+              category: 'Floor Protection',
+              badge: 'Top Pick · RAV4',
+              priceEstCad: '$260 – $320 CAD',
+              description: 'Maximum high-wall laser-measured coverage containing snow, salt, mud, and water spills. Full coverage of the left dead pedal.',
+              whyBuy: 'Protects the left dead pedal that OEM mats leave bare. Millimeter clearance for the hybrid battery intake grille.',
+              searchQuery: 'TuxMat Toyota RAV4 custom all weather floor mats',
+              searchKeywordsCA: 'TuxMat Toyota RAV4 custom all weather floor mats',
+              searchKeywordsUS: 'TuxMat Toyota RAV4 custom all weather floor mats',
+              compatibility: 'RAV4 Hybrid, Prime & Gas (2019-2026)',
+              fitment: '2019–2026 RAV4 Direct Fit',
+              buttonLabel: 'Search Live Stock on Amazon ↗',
+              imageUrl: '/assets/gear/tuxmat-floor-liners.webp',
+              fallbackIcon: 'layers',
+              models: ['rav4', 'rav4-hybrid', 'rav4-prime'],
+              activeModel: 'rav4',
+            }}
+            placement="guide_floor_mats"
+            showCheckbox={false}
+            className="w-full"
+          />
+
+          {/* Card 2: Sienna */}
+          <GearCard
+            item={{
+              id: 'best-floor-mats-sienna',
+              slug: 'sienna-all-weather-liners',
+              title: '3-Row All-Weather High-Wall Liners (Sienna 2021–2026)',
+              brand: 'TuxMat / Custom Fit',
+              category: 'Floor Protection',
+              badge: 'Top Pick · Sienna 3-Row',
+              priceEstCad: '$360 – $430 CAD',
+              description: 'Complete 3-row high-wall liner coverage engineered with precision sliding channels for 7- and 8-passenger Sienna Super Long Slide tracks.',
+              whyBuy: 'Maximized spill containment along sliding seat tracks and rear deep well cargo area. Preserves full seat adjustability.',
+              searchQuery: 'Toyota Sienna 2021-2026 all weather floor mats liners 7 8 passenger',
+              searchKeywordsCA: 'Toyota Sienna 2021-2026 all weather floor mats liners 7 8 passenger',
+              searchKeywordsUS: 'Toyota Sienna 2021-2026 all weather floor mats liners 7 8 passenger',
+              compatibility: 'Sienna 7-Passenger & 8-Passenger (2021-2026)',
+              fitment: 'Sienna 4th-Gen 3-Row Fit',
+              buttonLabel: 'Search Live Stock on Amazon ↗',
+              imageUrl: '/assets/gear/tuxmat-floor-liners.webp',
+              fallbackIcon: 'layers',
+              models: ['sienna', 'sienna-hybrid'],
+              activeModel: 'sienna',
+            }}
+            placement="guide_floor_mats"
+            showCheckbox={false}
+            className="w-full"
+          />
+
+          {/* Card 3: Grand Highlander */}
+          <GearCard
+            item={{
+              id: 'best-floor-mats-grand-highlander',
+              slug: 'grand-highlander-all-weather-liners',
+              title: 'Custom-Fit All-Weather 3-Row Floor Liners (Grand Highlander)',
+              brand: 'Custom Fit',
+              category: 'Floor Protection',
+              badge: 'Top Pick · Grand Highlander',
+              priceEstCad: '$340 – $410 CAD',
+              description: 'Laser-measured 3-row floor liner and cargo well protection custom-engineered for Grand Highlander captain chairs and bench configurations.',
+              whyBuy: 'Full-cabin protection for 3-row family road trips with deep channels for snow melt, muddy sports gear, and grocery spills.',
+              searchQuery: 'Toyota Grand Highlander all weather floor mats liners 3 row',
+              searchKeywordsCA: 'Toyota Grand Highlander all weather floor mats liners 3 row',
+              searchKeywordsUS: 'Toyota Grand Highlander all weather floor mats liners 3 row',
+              compatibility: 'Grand Highlander Gas & Hybrid (2024-2026)',
+              fitment: 'Grand Highlander 3-Row Fit',
+              buttonLabel: 'Search Live Stock on Amazon ↗',
+              imageUrl: '/assets/gear/tuxmat-floor-liners.webp',
+              fallbackIcon: 'layers',
+              models: ['grand-highlander', 'grand-highlander-hybrid'],
+              activeModel: 'grand-highlander',
+            }}
+            placement="guide_floor_mats"
+            showCheckbox={false}
+            className="w-full"
+          />
+
+          {/* Card 4: Corolla Cross */}
+          <GearCard
+            item={{
+              id: 'best-floor-mats-corolla-cross',
+              slug: 'corolla-all-weather-liners',
+              title: 'Custom-Fit All-Weather Floor Liners (Corolla Cross)',
+              brand: 'Custom Fit',
+              category: 'Floor Protection',
+              badge: 'Top Pick · Corolla Cross',
+              priceEstCad: '$220 – $280 CAD',
+              description: 'Laser-scanned high-wall floor liners tailored for Toyota Corolla Cross compact SUV footwells and cargo compartment.',
+              whyBuy: 'Traps Canadian road grit, mud, and slush with raised perimeter walls while anchoring securely to factory floor twist-locks.',
+              searchQuery: 'Toyota Corolla Cross custom fit all weather floor liners',
+              searchKeywordsCA: 'Toyota Corolla Cross custom fit all weather floor liners',
+              searchKeywordsUS: 'Toyota Corolla Cross custom fit all weather floor liners',
+              compatibility: 'Corolla Cross Gas & Hybrid (2022-2026)',
+              fitment: 'Corolla Cross Direct Fit',
+              buttonLabel: 'Search Live Stock on Amazon ↗',
+              imageUrl: '/assets/gear/tuxmat-floor-liners.webp',
+              fallbackIcon: 'layers',
+              models: ['corolla-cross', 'corolla'],
+              activeModel: 'corolla-cross',
+            }}
+            placement="guide_floor_mats"
+            showCheckbox={false}
+            className="w-full"
+          />
+        </div>
+      </section>
+
+      <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
+        Canadian winters are brutal on vehicle interiors. Between rock salt, calcium chloride brine, melting snow, and slush, substandard floor mats will ruin virgin carpeting within a single winter. We compare Canada&apos;s top high-wall floor liner brands across dead pedal protection, sidewall coverage, Sienna sliding tracks, and hybrid battery ventilation.
+      </p>
 
       {/* Cross-Link Bridges */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -449,135 +567,6 @@ export default function BestToyotaAllWeatherFloorMatsPage() {
         </div>
       </section>
 
-      {/* Section 4: Dynamic Model-Specific Floor Liner Cards */}
-      <section className="space-y-6 pt-4">
-        <div className="space-y-1 border-b border-zinc-200 dark:border-zinc-800 pb-3">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-amber-500" />
-            <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-              Model-Specific Floor Liner Recommendations
-            </h2>
-          </div>
-          <p className="text-sm text-zinc-500">
-            Laser-measured, community-verified high-wall all-weather liners for Toyota&apos;s highest-demand Canadian models.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {/* Card 1: RAV4 */}
-          <GearCard
-            item={{
-              id: 'best-floor-mats-rav4',
-              slug: 'high-wall-floor-liners-rav4',
-              title: 'TuxMat Custom High-Wall Floor Liners (RAV4 2019–2026)',
-              brand: 'TuxMat',
-              category: 'Floor Protection',
-              badge: 'Top Pick · RAV4',
-              priceEstCad: '$260 – $320 CAD',
-              description: 'Maximum high-wall laser-measured coverage containing snow, salt, mud, and water spills. Full coverage of the left dead pedal.',
-              whyBuy: 'Protects the left dead pedal that OEM mats leave bare. Millimeter clearance for the hybrid battery intake grille.',
-              searchQuery: 'TuxMat Toyota RAV4 custom all weather floor mats',
-              searchKeywordsCA: 'TuxMat Toyota RAV4 custom all weather floor mats',
-              searchKeywordsUS: 'TuxMat Toyota RAV4 custom all weather floor mats',
-              compatibility: 'RAV4 Hybrid, Prime & Gas (2019-2026)',
-              fitment: '2019–2026 RAV4 Direct Fit',
-              buttonLabel: 'Search Live Stock on Amazon ↗',
-              imageUrl: '/assets/gear/tuxmat-floor-liners.webp',
-              fallbackIcon: 'layers',
-              models: ['rav4', 'rav4-hybrid', 'rav4-prime'],
-              activeModel: 'rav4',
-            }}
-            placement="guide_floor_mats"
-            showCheckbox={false}
-            className="w-full"
-          />
-
-          {/* Card 2: Sienna */}
-          <GearCard
-            item={{
-              id: 'best-floor-mats-sienna',
-              slug: 'sienna-all-weather-liners',
-              title: '3-Row All-Weather High-Wall Liners (Sienna 2021–2026)',
-              brand: 'TuxMat / Custom Fit',
-              category: 'Floor Protection',
-              badge: 'Top Pick · Sienna 3-Row',
-              priceEstCad: '$360 – $430 CAD',
-              description: 'Complete 3-row high-wall liner coverage engineered with precision sliding channels for 7- and 8-passenger Sienna Super Long Slide tracks.',
-              whyBuy: 'Maximized spill containment along sliding seat tracks and rear deep well cargo area. Preserves full seat adjustability.',
-              searchQuery: 'Toyota Sienna 2021-2026 all weather floor mats liners 7 8 passenger',
-              searchKeywordsCA: 'Toyota Sienna 2021-2026 all weather floor mats liners 7 8 passenger',
-              searchKeywordsUS: 'Toyota Sienna 2021-2026 all weather floor mats liners 7 8 passenger',
-              compatibility: 'Sienna 7-Passenger & 8-Passenger (2021-2026)',
-              fitment: 'Sienna 4th-Gen 3-Row Fit',
-              buttonLabel: 'Search Live Stock on Amazon ↗',
-              imageUrl: '/assets/gear/tuxmat-floor-liners.webp',
-              fallbackIcon: 'layers',
-              models: ['sienna', 'sienna-hybrid'],
-              activeModel: 'sienna',
-            }}
-            placement="guide_floor_mats"
-            showCheckbox={false}
-            className="w-full"
-          />
-
-          {/* Card 3: Grand Highlander */}
-          <GearCard
-            item={{
-              id: 'best-floor-mats-grand-highlander',
-              slug: 'grand-highlander-all-weather-liners',
-              title: 'Custom-Fit All-Weather 3-Row Floor Liners (Grand Highlander)',
-              brand: 'Custom Fit',
-              category: 'Floor Protection',
-              badge: 'Top Pick · Grand Highlander',
-              priceEstCad: '$340 – $410 CAD',
-              description: 'Laser-measured 3-row floor liner and cargo well protection custom-engineered for Grand Highlander captain chairs and bench configurations.',
-              whyBuy: 'Full-cabin protection for 3-row family road trips with deep channels for snow melt, muddy sports gear, and grocery spills.',
-              searchQuery: 'Toyota Grand Highlander all weather floor mats liners 3 row',
-              searchKeywordsCA: 'Toyota Grand Highlander all weather floor mats liners 3 row',
-              searchKeywordsUS: 'Toyota Grand Highlander all weather floor mats liners 3 row',
-              compatibility: 'Grand Highlander Gas & Hybrid (2024-2026)',
-              fitment: 'Grand Highlander 3-Row Fit',
-              buttonLabel: 'Search Live Stock on Amazon ↗',
-              imageUrl: '/assets/gear/tuxmat-floor-liners.webp',
-              fallbackIcon: 'layers',
-              models: ['grand-highlander', 'grand-highlander-hybrid'],
-              activeModel: 'grand-highlander',
-            }}
-            placement="guide_floor_mats"
-            showCheckbox={false}
-            className="w-full"
-          />
-
-          {/* Card 4: Corolla Cross */}
-          <GearCard
-            item={{
-              id: 'best-floor-mats-corolla-cross',
-              slug: 'corolla-all-weather-liners',
-              title: 'Custom-Fit All-Weather Floor Liners (Corolla Cross)',
-              brand: 'Custom Fit',
-              category: 'Floor Protection',
-              badge: 'Top Pick · Corolla Cross',
-              priceEstCad: '$220 – $280 CAD',
-              description: 'Laser-scanned high-wall floor liners tailored for Toyota Corolla Cross compact SUV footwells and cargo compartment.',
-              whyBuy: 'Traps Canadian road grit, mud, and slush with raised perimeter walls while anchoring securely to factory floor twist-locks.',
-              searchQuery: 'Toyota Corolla Cross custom fit all weather floor liners',
-              searchKeywordsCA: 'Toyota Corolla Cross custom fit all weather floor liners',
-              searchKeywordsUS: 'Toyota Corolla Cross custom fit all weather floor liners',
-              compatibility: 'Corolla Cross Gas & Hybrid (2022-2026)',
-              fitment: 'Corolla Cross Direct Fit',
-              buttonLabel: 'Search Live Stock on Amazon ↗',
-              imageUrl: '/assets/gear/tuxmat-floor-liners.webp',
-              fallbackIcon: 'layers',
-              models: ['corolla-cross', 'corolla'],
-              activeModel: 'corolla-cross',
-            }}
-            placement="guide_floor_mats"
-            showCheckbox={false}
-            className="w-full"
-          />
-        </div>
-      </section>
-
       {/* Model Hub Cross-Sell Teasers */}
       <section className="space-y-4 pt-4">
         <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-50">
@@ -633,6 +622,22 @@ export default function BestToyotaAllWeatherFloorMatsPage() {
           ))}
         </div>
       </section>
+
+      {/* Full FTC & Canadian Ad Standards Affiliate Disclosure */}
+      <div
+        role="region"
+        aria-label="Affiliate and Editorial Transparency Notice"
+        data-testid="bottom-affiliate-disclosure"
+        className="rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-500/5 p-4 sm:p-5 text-xs text-zinc-700 dark:text-zinc-300 space-y-2 shadow-xs"
+      >
+        <div className="flex items-center gap-2 text-amber-600 dark:text-amber-300 font-bold text-xs uppercase tracking-wider">
+          <ShieldCheck className="h-4 w-4 shrink-0" />
+          <span>Affiliate &amp; Community Transparency Disclosure</span>
+        </div>
+        <p className="leading-relaxed text-[11px] sm:text-xs">
+          <strong>FTC &amp; Ad Standards Canada Notice:</strong> toyotawaits.ca participates in verified affiliate programs, including the Amazon Associates Program. If you make a purchase through product search links in this guide, we may earn an affiliate commission at zero additional cost to you. Our recommendations reflect hundreds of hours of Canadian community member reviews across Ontario, Quebec, the Prairies, and British Columbia.
+        </p>
+      </div>
 
       {/* Legal & Editorial Disclaimer */}
       <GuideDisclaimer />

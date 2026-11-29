@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 
 export default function GrandHighlanderModsGuidePage() {
   return (
-    <div className="container mx-auto max-w-4xl px-4 sm:px-6 py-10 sm:py-16 space-y-12">
+    <div className="container mx-auto max-w-4xl px-4 sm:px-6 pt-4 pb-10 sm:pt-6 sm:pb-14 space-y-6">
       {/* Hero Header */}
       <GuideHero
         badgeText="Grand Highlander Playbook"
@@ -56,26 +56,9 @@ export default function GrandHighlanderModsGuidePage() {
         description="The Toyota Grand Highlander delivers limousine-grade cabin space, but Canadian owners quickly run into small ergonomic oversights: smartphones sliding off the slick Qi charging pad, a pitch-black trunk at night, and a center console deep enough to lose a hockey puck. Here are the top community-proven fixes."
       />
 
-      {/* Compliant Affiliate Transparency Notice */}
-      <div className="inline-flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 border-l-2 border-amber-500/60 pl-3 py-1">
-        <ShieldCheck className="h-3.5 w-3.5 text-amber-500 shrink-0" />
-        <span>
-          Curated enthusiast guide. As an Amazon Associate, toyotawaits.ca earns from qualifying purchases at no extra cost to you.
-        </span>
-      </div>
-
-      {/* Pre-Flight Checklist */}
-      <ToolChecklist
-        timeEst="45 Minutes Total"
-        difficulty="Easy (Plug & Play)"
-        warrantyFriendly={true}
-        tools={[
-          'Nylon non-marring pry tool kit',
-          'Small flathead screwdriver (wrapped in painter tape)',
-          'Microfiber cleaning cloth & isopropyl alcohol wipe',
-          'Flashlight or work headlamp',
-        ]}
-      />
+      <p className="text-xs text-zinc-400">
+        Curated owner picks · Qualifying Amazon &amp; partner links support ToyotaWaits.
+      </p>
 
       {/* Upgrades Section */}
       <section className="space-y-6">
@@ -182,6 +165,19 @@ export default function GrandHighlanderModsGuidePage() {
           </CardContent>
         </Card>
       </section>
+
+      {/* Pre-Flight Checklist */}
+      <ToolChecklist
+        timeEst="45 Minutes Total"
+        difficulty="Easy (Plug & Play)"
+        warrantyFriendly={true}
+        tools={[
+          'Nylon non-marring pry tool kit',
+          'Small flathead screwdriver (wrapped in painter tape)',
+          'Microfiber cleaning cloth & isopropyl alcohol wipe',
+          'Flashlight or work headlamp',
+        ]}
+      />
 
       {/* Disclaimers & Zero-PII Notice */}
       <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 text-xs text-zinc-500 space-y-2 bg-zinc-50 dark:bg-zinc-900/40">

@@ -545,5 +545,18 @@ describe('DeliveryPrepPage Route', () => {
       expect(screen.getByTestId('model-pill-rav4')).toHaveAttribute('aria-selected', 'true');
       expect(screen.getByTestId('model-pdi-callout-pill')).toHaveTextContent(/120V Level 1 charging cable/i);
     });
+
+    it('renders compact 1-line affiliate cue at top and full disclosure at bottom', async () => {
+      render(await DeliveryPrepPage());
+
+      const cue = screen.getByText(
+        /Curated owner picks · Qualifying Amazon & partner links support ToyotaWaits\./i
+      );
+      expect(cue).toBeInTheDocument();
+
+      const bottomDisclosure = screen.getByTestId('bottom-affiliate-disclosure');
+      expect(bottomDisclosure).toBeInTheDocument();
+      expect(bottomDisclosure).toHaveTextContent(/FTC & Ad Standards Canada Notice/i);
+    });
   });
 });

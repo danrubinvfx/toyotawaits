@@ -190,20 +190,20 @@ export default async function DeliveryPrepPage(props?: {
   const topDayOneItems = getUniversalDayOneEssentials(weights);
 
   return (
-    <main className="min-h-screen pt-4 sm:pt-6 pb-16">
+    <main className="min-h-screen pt-3 sm:pt-4 pb-16">
       {/* FAQPage JSON-LD Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(deliveryFaqPageSchema) }}
       />
 
-      <div className="container mx-auto max-w-5xl px-4 sm:px-6 space-y-8">
-        <BackButton className="mb-2" />
+      <div className="container mx-auto max-w-5xl px-4 sm:px-6 space-y-6">
+        <BackButton className="mb-1" />
 
         {/* Page Hero */}
-        <div className="border border-zinc-800 rounded-2xl bg-gradient-to-br from-zinc-900/90 to-zinc-950/80 p-5 sm:p-7 shadow-xl">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-2">
+        <div className="border border-zinc-800 rounded-2xl bg-gradient-to-br from-zinc-900/90 to-zinc-950/80 p-4 sm:p-5 shadow-xl">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-1.5">
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-0.5 text-xs font-semibold text-emerald-400">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 <span>Pickup Day Inspection</span>
@@ -213,9 +213,8 @@ export default async function DeliveryPrepPage(props?: {
               <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
                 Toyota Canada Delivery Tracking &amp; Pickup Day Checklist
               </h1>
-              <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl leading-relaxed">
-                Track your Toyota order through factory allocation, rail logistics (Status A, F, G), and conduct
-                a rigorous pre-delivery inspection before signing your final handover agreement.
+              <p className="text-xs text-zinc-400">
+                Curated owner picks · Qualifying Amazon &amp; partner links support ToyotaWaits.
               </p>
             </div>
 
@@ -224,9 +223,19 @@ export default async function DeliveryPrepPage(props?: {
               <PrintButton />
             </div>
           </div>
+        </div>
+
+        <DeliveryPrepModelProvider initialModel={initialModel}>
+          {/* Top-Picked Day-One Pickup Kit (Above the Fold) */}
+          <Suspense fallback={null}>
+            <DeliveryPrepDayOneKit
+              universalItems={topDayOneItems}
+              market={isUS ? 'US' : 'CA'}
+            />
+          </Suspense>
 
           {/* Quick Pillars */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t border-zinc-800/80 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div className="flex items-start gap-2.5 p-2.5 rounded-xl bg-zinc-950/50 border border-zinc-800/60">
               <Car className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
               <div>
@@ -263,16 +272,6 @@ export default async function DeliveryPrepPage(props?: {
               </div>
             </div>
           </div>
-        </div>
-
-        <DeliveryPrepModelProvider initialModel={initialModel}>
-          {/* Top-Picked Day-One Pickup Kit (Above the Fold) */}
-          <Suspense fallback={null}>
-            <DeliveryPrepDayOneKit
-              universalItems={topDayOneItems}
-              market={isUS ? 'US' : 'CA'}
-            />
-          </Suspense>
 
           {/* Winter Tire Seasonal Callout Banner */}
           <div
@@ -552,6 +551,22 @@ export default async function DeliveryPrepPage(props?: {
               Essential Gear 🛡️
             </Link>
           </div>
+        </div>
+
+        {/* Full FTC & Canadian Ad Standards Affiliate Disclosure */}
+        <div
+          role="region"
+          aria-label="Affiliate and Editorial Transparency Notice"
+          data-testid="bottom-affiliate-disclosure"
+          className="rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-500/5 p-4 sm:p-5 text-xs text-zinc-700 dark:text-zinc-300 space-y-2 shadow-xs"
+        >
+          <div className="flex items-center gap-2 text-amber-600 dark:text-amber-300 font-bold text-xs uppercase tracking-wider">
+            <ShieldCheck className="h-4 w-4 shrink-0" />
+            <span>Affiliate &amp; Community Transparency Disclosure</span>
+          </div>
+          <p className="leading-relaxed text-[11px] sm:text-xs">
+            <strong>FTC &amp; Ad Standards Canada Notice:</strong> toyotawaits.ca is an independent, enthusiast-run tracking platform and community resource. We participate in verified affiliate partner programs, including the Amazon Associates Program. As an Amazon Associate, toyotawaits.ca earns from qualifying purchases at no extra cost to you.
+          </p>
         </div>
 
         {/* Legal & Safety Disclaimer */}

@@ -56,7 +56,7 @@ export const metadata: Metadata = {
 
 export default function SiennaTrailerHitchGuidePage() {
   return (
-    <div className="container mx-auto max-w-4xl px-4 sm:px-6 py-10 sm:py-16 space-y-12">
+    <div className="container mx-auto max-w-4xl px-4 sm:px-6 pt-4 pb-10 sm:pt-6 sm:pb-14 space-y-8">
       {/* Header & Breadcrumbs */}
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-4 mb-2">
@@ -81,30 +81,8 @@ export default function SiennaTrailerHitchGuidePage() {
           2021–2026 Toyota Sienna Trailer Hitch &amp; Kick-Sensor Guide
         </h1>
 
-        <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
-          Everything Canadian and North American Sienna owners need to know about Class 3 hitches,
-          ground clearance scrape risks, trailer wiring harnesses, rear suspension squat, and
-          preserving hands-free power tailgate kick sensors.
-        </p>
-      </div>
-
-      {/* TOP CALLOUT BANNER: FTC & Canadian Ad Standards Compliance */}
-      <div
-        role="region"
-        aria-label="Affiliate and Editorial Transparency Notice"
-        className="rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-500/5 p-4 sm:p-5 text-xs text-zinc-700 dark:text-zinc-300 space-y-2 shadow-xs"
-      >
-        <div className="flex items-center gap-2 text-amber-600 dark:text-amber-300 font-bold text-xs uppercase tracking-wider">
-          <ShieldCheck className="h-4 w-4 shrink-0" />
-          <span>Affiliate &amp; Community Transparency Disclosure</span>
-        </div>
-        <p className="leading-relaxed text-[11px] sm:text-xs">
-          <strong>FTC &amp; Ad Standards Canada Notice:</strong> toyotawaits.ca participates in
-          affiliate partner programs, including the Amazon Associates Program. If you choose to
-          purchase through links on this guide, we may earn an affiliate commission at{' '}
-          <strong>no additional cost to you</strong>. Our technical recommendations are based strictly
-          on real-world owner measurements, frame bolt geometry, and enthusiast community fitment
-          testing.
+        <p className="text-xs text-zinc-400">
+          Curated owner picks &middot; Qualifying Amazon &amp; partner links support ToyotaWaits.
         </p>
       </div>
 
@@ -175,6 +153,12 @@ export default function SiennaTrailerHitchGuidePage() {
           </div>
         </CardContent>
       </Card>
+
+      <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
+        Everything Canadian and North American Sienna owners need to know about Class 3 hitches,
+        ground clearance scrape risks, trailer wiring harnesses, rear suspension squat, and
+        preserving hands-free power tailgate kick sensors.
+      </p>
 
       {/* HEAD-TO-HEAD COMPARISON TABLE */}
       <section className="space-y-4">
@@ -765,6 +749,27 @@ export default function SiennaTrailerHitchGuidePage() {
           </div>
         </div>
       </section>
+
+      {/* Full Affiliate & Community Transparency Disclosure */}
+      <div
+        role="region"
+        aria-label="Affiliate and Editorial Transparency Notice"
+        data-testid="bottom-affiliate-disclosure"
+        className="rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-500/5 p-4 sm:p-5 text-xs text-zinc-700 dark:text-zinc-300 space-y-2 shadow-xs"
+      >
+        <div className="flex items-center gap-2 text-amber-600 dark:text-amber-300 font-bold text-xs uppercase tracking-wider">
+          <ShieldCheck className="h-4 w-4 shrink-0" />
+          <span>Affiliate &amp; Community Transparency Disclosure</span>
+        </div>
+        <p className="leading-relaxed text-[11px] sm:text-xs">
+          <strong>FTC &amp; Ad Standards Canada Notice:</strong> toyotawaits.ca participates in
+          affiliate partner programs, including the Amazon Associates Program. If you choose to
+          purchase through links on this guide, we may earn an affiliate commission at{' '}
+          <strong>no additional cost to you</strong>. Our technical recommendations are based strictly
+          on real-world owner measurements, frame bolt geometry, and enthusiast community fitment
+          testing.
+        </p>
+      </div>
 
       {/* BOTTOM ACCORDION / COLLAPSIBLE CALLOUT NOTICES & STATUTORY DISCLAIMERS */}
       <section className="space-y-3 border-t border-zinc-200 dark:border-zinc-800 pt-8" aria-label="Legal Disclaimers and Notices">

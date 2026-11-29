@@ -36,15 +36,17 @@ describe('Toyota Sienna Trailer Hitch Guide Page', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders top alert banner with FTC and Canadian Ad Standards disclosure', () => {
+  it('renders compact 1-line cue at top and full FTC and Canadian Ad Standards disclosure at bottom', () => {
     render(<SiennaTrailerHitchGuidePage />);
 
     expect(
-      screen.getByText(/Affiliate & Community Transparency Disclosure/i)
+      screen.getByText(/Curated owner picks · Qualifying Amazon & partner links support ToyotaWaits\./i)
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/FTC & Ad Standards Canada Notice/i)
-    ).toBeInTheDocument();
+
+    const bottomDisclosure = screen.getByTestId('bottom-affiliate-disclosure');
+    expect(bottomDisclosure).toBeInTheDocument();
+    expect(bottomDisclosure).toHaveTextContent(/Affiliate & Community Transparency Disclosure/i);
+    expect(bottomDisclosure).toHaveTextContent(/FTC & Ad Standards Canada Notice/i);
   });
 
   it('covers trailer wiring harnesses and the Sienna hybrid 12V rear battery advantage', () => {

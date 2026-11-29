@@ -10,6 +10,7 @@ import { getRequestMarketMetadata } from '@/lib/seo/host-metadata';
 import { getPopularAccessoryWeights } from '@/lib/data/accessories-popularity';
 import { GEAR_MARKET_CATALOG } from '@/data/gear/catalog';
 import { sortAccessoriesByPopularity } from '@/data/accessories';
+import { ShieldCheck } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 export const { instant } = { instant: false };
@@ -137,15 +138,17 @@ export default async function WinterPrepPage() {
   const topWinterItems = getUniversalWinterEssentials(weights);
 
   return (
-    <main className="min-h-screen pt-4 sm:pt-6">
-      <div className="container mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex items-center justify-between gap-4 mb-4">
+    <main className="min-h-screen pt-3 sm:pt-4">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 space-y-2">
+        <div className="flex items-center justify-between gap-4">
           <BackButton />
           <ShareButton variant="header" title="Canadian Toyota Winter Prep & 12V AGM Battery Guide" />
         </div>
+        <p className="text-xs text-zinc-400">
+          Curated owner picks · Qualifying Amazon &amp; partner links support ToyotaWaits.
+        </p>
       </div>
-      <WinterPrepView />
-      <section className="container mx-auto max-w-6xl px-4 sm:px-6 pt-4 pb-6">
+      <section className="container mx-auto max-w-6xl px-4 sm:px-6 pt-3 pb-4">
         <DayOneGearShelf
           items={topWinterItems}
           title="Essential Winter & Cold-Weather Kit"
@@ -154,7 +157,22 @@ export default async function WinterPrepPage() {
           placement="winter_prep_essential_kit"
         />
       </section>
-      <div className="container mx-auto max-w-6xl px-4 sm:px-6 pt-8 pb-16">
+      <WinterPrepView />
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 pt-6 pb-16 space-y-6">
+        <div
+          role="region"
+          aria-label="Affiliate and Editorial Transparency Notice"
+          data-testid="bottom-affiliate-disclosure"
+          className="rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-500/5 p-4 sm:p-5 text-xs text-zinc-700 dark:text-zinc-300 space-y-2 shadow-xs"
+        >
+          <div className="flex items-center gap-2 text-amber-600 dark:text-amber-300 font-bold text-xs uppercase tracking-wider">
+            <ShieldCheck className="h-4 w-4 shrink-0" />
+            <span>Affiliate &amp; Community Transparency Disclosure</span>
+          </div>
+          <p className="leading-relaxed text-[11px] sm:text-xs">
+            <strong>FTC &amp; Ad Standards Canada Notice:</strong> toyotawaits.ca is an independent, enthusiast-run tracking platform and community resource. We participate in verified affiliate partner programs, including the Amazon Associates Program. As an Amazon Associate, toyotawaits.ca earns from qualifying purchases at no extra cost to you.
+          </p>
+        </div>
         <GuideDisclaimer />
       </div>
     </main>

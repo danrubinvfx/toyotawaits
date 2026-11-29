@@ -113,22 +113,22 @@ function CatalogLoadingFallback() {
 
 export default function TiresPage() {
   return (
-    <main className="min-h-screen pt-4 sm:pt-6">
+    <main className="min-h-screen pt-3 sm:pt-4">
       {/* FAQPage JSON-LD Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema) }}
       />
 
-      <div className="container mx-auto max-w-6xl px-4 sm:px-6 flex items-center justify-between gap-4 mb-4">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 flex items-center justify-between gap-4 mb-2">
         <BackButton />
         <ShareButton variant="header" title='Toyota Winter Tire Sizing, 17" Downsizing & Provincial Mandates' />
       </div>
 
       {/* 1. Server-Rendered Hero Section */}
-      <section className="container mx-auto max-w-6xl px-4 sm:px-6 pt-2 pb-6">
-        <div className="relative overflow-hidden border border-zinc-800 bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 py-10 sm:py-14 text-white rounded-2xl px-5 sm:px-8 shadow-2xl">
-          <div className="max-w-4xl mx-auto text-center space-y-4">
+      <section className="container mx-auto max-w-6xl px-4 sm:px-6 pt-1 pb-4">
+        <div className="relative overflow-hidden border border-zinc-800 bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 py-5 sm:py-7 text-white rounded-2xl px-5 sm:px-8 shadow-2xl">
+          <div className="max-w-4xl mx-auto text-center space-y-2.5">
             <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-semibold text-cyan-400">
               <Snowflake className="h-3.5 w-3.5 text-cyan-400" />
               <span>🇨🇦 Canadian Toyota Winter &amp; All-Weather Guide</span>
@@ -136,20 +136,19 @@ export default function TiresPage() {
               <span>2026/2027 Season</span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white leading-tight">
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
               Toyota Winter Tire Sizing, 17&quot; Downsizing &amp; Provincial Mandates
             </h1>
 
-            <p className="text-xs sm:text-sm md:text-base text-zinc-300 max-w-2xl mx-auto leading-relaxed">
-              Factory OEM sizing matrices, cost-saving 17-inch winter downsizing specs, Quebec Dec 1 mandates,
-              BC mountain highway rules, and Ontario/Alberta insurance discount guides for Canadian Toyota deliveries.
+            <p className="text-xs text-zinc-400">
+              Curated owner picks · Qualifying Amazon &amp; partner links support ToyotaWaits.
             </p>
 
             {/* Top-of-Page Jump Links for RAV4, Sienna, and Corolla Cross OEM Sizes */}
             <nav
               aria-label="Jump to Model OEM Tire Sizes"
               data-testid="tire-oem-jump-links"
-              className="flex flex-wrap items-center justify-center gap-2 pt-2"
+              className="flex flex-wrap items-center justify-center gap-2 pt-1"
             >
               <a
                 href="#rav4-oem-sizes"
@@ -170,45 +169,47 @@ export default function TiresPage() {
                 <span>Corolla Cross OEM Sizes &darr;</span>
               </a>
             </nav>
-
-            {/* Quick Context Highlights */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-zinc-800/80 text-left text-xs">
-              <div className="p-3 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-1">
-                <div className="flex items-center gap-1.5 text-cyan-400 font-bold">
-                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                  <span>17&quot; Downsize Approved</span>
-                </div>
-                <p className="text-zinc-400 text-[11px] leading-snug">
-                  RAV4 (including Prime PHEV) &amp; Sienna safely clear 17&quot; wheels, saving $200–$350 CAD per set.
-                </p>
-              </div>
-
-              <div className="p-3 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-1">
-                <div className="flex items-center gap-1.5 text-amber-400 font-bold">
-                  <Calendar className="w-3.5 h-3.5 shrink-0" />
-                  <span>QC Dec 1 &amp; BC Oct 1 Mandates</span>
-                </div>
-                <p className="text-zinc-400 text-[11px] leading-snug">
-                  Quebec mandates 3PMSF Dec 1–Mar 15; BC requires 3PMSF or M+S with ≥3.5mm tread on highways.
-                </p>
-              </div>
-
-              <div className="p-3 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-1">
-                <div className="flex items-center gap-1.5 text-emerald-400 font-bold">
-                  <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                  <span>2%–5% Insurance Discount</span>
-                </div>
-                <p className="text-zinc-400 text-[11px] leading-snug">
-                  Ontario FSRA mandates discounts for certified 4-tire winter setups; Alberta insurers offer equal savings.
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
       {/* 2. Direct-Fit Sizing Quick-Lookup Matrix (Server Rendered Directly Beneath Hero) */}
       <DirectFitSizingMatrix />
+
+      {/* Quick Context Highlights */}
+      <section className="container mx-auto max-w-6xl px-4 sm:px-6 py-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left text-xs">
+          <div className="p-3 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-1">
+            <div className="flex items-center gap-1.5 text-cyan-400 font-bold">
+              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+              <span>17&quot; Downsize Approved</span>
+            </div>
+            <p className="text-zinc-400 text-[11px] leading-snug">
+              RAV4 (including Prime PHEV) &amp; Sienna safely clear 17&quot; wheels, saving $200–$350 CAD per set.
+            </p>
+          </div>
+
+          <div className="p-3 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-1">
+            <div className="flex items-center gap-1.5 text-amber-400 font-bold">
+              <Calendar className="w-3.5 h-3.5 shrink-0" />
+              <span>QC Dec 1 &amp; BC Oct 1 Mandates</span>
+            </div>
+            <p className="text-zinc-400 text-[11px] leading-snug">
+              Quebec mandates 3PMSF Dec 1–Mar 15; BC requires 3PMSF or M+S with ≥3.5mm tread on highways.
+            </p>
+          </div>
+
+          <div className="p-3 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-1">
+            <div className="flex items-center gap-1.5 text-emerald-400 font-bold">
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>2%–5% Insurance Discount</span>
+            </div>
+            <p className="text-zinc-400 text-[11px] leading-snug">
+              Ontario FSRA mandates discounts for certified 4-tire winter setups; Alberta insurers offer equal savings.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* 2b. Installed Winter Tire & Rim Packages Retailer CTA */}
       <section
@@ -303,8 +304,22 @@ export default function TiresPage() {
         </Card>
       </section>
 
-      {/* Guide Legal Disclaimer */}
-      <div className="container mx-auto max-w-6xl px-4 sm:px-6 pt-4 pb-16">
+      {/* Full FTC & Canadian Ad Standards Affiliate Disclosure + Guide Legal Disclaimer */}
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 pt-4 pb-16 space-y-6">
+        <div
+          role="region"
+          aria-label="Affiliate and Editorial Transparency Notice"
+          data-testid="bottom-affiliate-disclosure"
+          className="rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-500/5 p-4 sm:p-5 text-xs text-zinc-700 dark:text-zinc-300 space-y-2 shadow-xs"
+        >
+          <div className="flex items-center gap-2 text-amber-600 dark:text-amber-300 font-bold text-xs uppercase tracking-wider">
+            <ShieldCheck className="h-4 w-4 shrink-0" />
+            <span>Affiliate &amp; Community Transparency Disclosure</span>
+          </div>
+          <p className="leading-relaxed text-[11px] sm:text-xs">
+            <strong>FTC &amp; Ad Standards Canada Notice:</strong> toyotawaits.ca is an independent, enthusiast-run tracking platform and community resource. We participate in verified affiliate partner programs, including the Amazon Associates Program and tire retailer partner programs. As an Amazon Associate, toyotawaits.ca earns from qualifying purchases at no extra cost to you.
+          </p>
+        </div>
         <GuideDisclaimer />
       </div>
     </main>

@@ -155,4 +155,16 @@ describe('TiresPage Route', () => {
     expect(faqScript?.innerHTML).toMatch(/(When do I need to switch to winter tires in BC and Quebec\?|What are the legal winter tire requirements in BC and Quebec\?)/);
     expect(faqScript?.innerHTML).toContain('What tire size fits a Toyota RAV4 Hybrid?');
   });
+
+  it('renders compact 1-line affiliate cue at top and full disclosure at bottom', () => {
+    render(<TiresPage />);
+
+    expect(
+      screen.getByText(/Curated owner picks · Qualifying Amazon & partner links support ToyotaWaits\./i)
+    ).toBeInTheDocument();
+
+    const bottomDisclosure = screen.getByTestId('bottom-affiliate-disclosure');
+    expect(bottomDisclosure).toBeInTheDocument();
+    expect(bottomDisclosure).toHaveTextContent(/FTC & Ad Standards Canada Notice/i);
+  });
 });

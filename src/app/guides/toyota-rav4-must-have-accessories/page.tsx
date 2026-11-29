@@ -20,14 +20,14 @@ export const dynamic = 'force-dynamic';
 export const { instant } = { instant: false };
 
 export const metadata: Metadata = {
-  title: 'Top 7 Must-Have Toyota RAV4 Accessories (2026) — Delivery Day Gear | ToyotaWaits',
+  title: 'Top 10 Must-Have Toyota RAV4 Accessories (2026) — Delivery Day Gear | ToyotaWaits',
   description:
     'Community-vetted delivery day gear and must-have accessories for 2019–2026 Toyota RAV4 Hybrid & PHEV owners. Floor liners, dashcams, screen protectors, and console organization.',
   alternates: {
     canonical: 'https://www.toyotawaits.ca/guides/toyota-rav4-must-have-accessories',
   },
   openGraph: {
-    title: 'Top 7 Must-Have Toyota RAV4 Accessories (2026) — Delivery Day Gear | ToyotaWaits',
+    title: 'Top 10 Must-Have Toyota RAV4 Accessories (2026) — Delivery Day Gear | ToyotaWaits',
     description:
       'Community-vetted delivery day gear and must-have accessories for 2019–2026 Toyota RAV4 Hybrid & PHEV owners. Floor liners, dashcams, screen protectors, and console organization.',
     url: 'https://www.toyotawaits.ca/guides/toyota-rav4-must-have-accessories',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Top 7 Must-Have Toyota RAV4 Accessories (2026) — Delivery Day Gear | ToyotaWaits',
+    title: 'Top 10 Must-Have Toyota RAV4 Accessories (2026) — Delivery Day Gear | ToyotaWaits',
     description:
       'Community-vetted delivery day gear and must-have accessories for 2019–2026 Toyota RAV4 Hybrid & PHEV owners.',
   },
@@ -87,7 +87,7 @@ const structuredFaqSchema = {
 const structuredArticleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Top 7 Must-Have Toyota RAV4 Accessories (2026) — Delivery Day Gear',
+  headline: 'Top 10 Must-Have Toyota RAV4 Accessories (2026) — Delivery Day Gear',
   description:
     'Community-vetted delivery day gear and must-have accessories for 2019–2026 Toyota RAV4 Hybrid & PHEV owners. Floor liners, dashcams, screen protectors, and console organization.',
   author: {
@@ -108,7 +108,7 @@ const structuredArticleSchema = {
 
 export default function Rav4MustHaveAccessoriesPage() {
   return (
-    <div className="container mx-auto max-w-4xl px-4 sm:px-6 py-10 sm:py-16 space-y-12">
+    <div className="container mx-auto max-w-4xl px-4 sm:px-6 pt-4 pb-10 sm:pt-6 sm:pb-14 space-y-8">
       {/* Schema.org JSON-LD Structured Metadata */}
       <script
         type="application/ld+json"
@@ -123,10 +123,10 @@ export default function Rav4MustHaveAccessoriesPage() {
       <Suspense fallback={null}>
         <SeasonalDealBanner modelSlug="rav4" modelName="Toyota RAV4" />
       </Suspense>
-      <div className="space-y-4">
-        <div className="flex items-center justify-between gap-4 mb-2">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between gap-4">
           <BackButton label="← Back to Guides Almanac" fallbackHref="/guides" />
-          <ShareButton variant="header" title="Top 7 Must-Have Toyota RAV4 Accessories" />
+          <ShareButton variant="header" title="Top 10 Must-Have Toyota RAV4 Accessories" />
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -138,33 +138,215 @@ export default function Rav4MustHaveAccessoriesPage() {
             2019–2026 Hybrid &amp; Prime
           </Badge>
           <Badge variant="secondary" className="text-xs">
-            7 Community Essentials
+            10 Community Essentials
           </Badge>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
+        <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
           Top Must-Have Toyota RAV4 Accessories for Delivery Day &amp; Beyond
         </h1>
 
-        <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
-          Taking delivery of a new 5th-Gen Toyota RAV4, RAV4 Hybrid, or RAV4 Prime is the culmination of months on a Canadian allocation waitlist. These 7 community-tested accessories protect your vehicle from day one, fix factory cabin ergonomic oversights, prevent theft, and save you thousands over overpriced dealership add-on packages.
+        <p className="text-xs text-zinc-400">
+          Curated owner picks &middot; Qualifying Amazon &amp; partner links support ToyotaWaits.
         </p>
       </div>
 
-      {/* FTC & Canadian Ad Standards Affiliate Disclosure Banner */}
-      <div
-        role="region"
-        aria-label="Affiliate and Editorial Transparency Notice"
-        className="rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-500/5 p-4 sm:p-5 text-xs text-zinc-700 dark:text-zinc-300 space-y-2 shadow-xs"
-      >
-        <div className="flex items-center gap-2 text-amber-600 dark:text-amber-300 font-bold text-xs uppercase tracking-wider">
-          <ShieldCheck className="h-4 w-4 shrink-0" />
-          <span>Affiliate &amp; Community Transparency Disclosure</span>
+      {/* Top 7 RAV4 GearCard Grid (Above the Fold) */}
+      <section aria-label="Top 7 RAV4 Delivery Day Essentials" className="space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <GearCard
+            item={{
+              id: 'tuxmat-rav4-delivery',
+              slug: 'high-wall-floor-liners-rav4',
+              title: 'TuxMat Custom-Fit All-Weather Floor Liners (RAV4 2019–2026)',
+              brand: 'TuxMat',
+              category: 'Floor Protection',
+              badge: 'Hero Pick · Max Coverage',
+              priceEstCad: '$260 – $320 CAD',
+              description: 'Full-coverage laser-measured Canadian winter liners protecting left dead pedal, footwells, and sidewalls from salt brine and melted snow.',
+              whyBuy: 'Provides full dead pedal coverage that factory OEM rubber mats leave exposed. Installs in minutes with secure perimeter trim clips.',
+              searchQuery: 'TuxMat Toyota RAV4 custom all weather floor mats',
+              searchKeywordsCA: 'TuxMat Toyota RAV4 custom all weather floor mats',
+              searchKeywordsUS: 'TuxMat Toyota RAV4 custom all weather floor mats',
+              compatibility: 'RAV4 Gen 5 Hybrid & Prime (2019-2026)',
+              fitment: '2019–2026 RAV4 Direct Fit',
+              buttonLabel: 'Search Live Stock on Amazon ↗',
+              imageUrl: '/assets/gear/tuxmat-floor-liners.webp',
+              fallbackIcon: 'layers',
+              models: ['rav4', 'rav4-hybrid', 'rav4-prime'],
+              activeModel: 'rav4',
+            }}
+            placement="guide_rav4_accessories"
+            showCheckbox={false}
+            className="w-full"
+          />
+
+          <GearCard
+            item={{
+              id: 'fitcamx-rav4-delivery',
+              slug: 'fitcamx-rav4',
+              title: 'FitcamX OEM Integrated 4K Mirror Dashcam (RAV4)',
+              brand: 'FitcamX',
+              category: 'Tech & Security',
+              badge: 'Direct OEM Fit',
+              priceEstCad: '$210 – $280 CAD',
+              description: 'Factory-integrated 4K dashcam that snaps into the RAV4 rearview mirror shroud with plug-and-play wiring tap.',
+              whyBuy: 'Discrete OEM look tapping into rearview mirror power with zero dangling cables and no fuse tapping.',
+              searchQuery: 'Fitcamx dash cam Toyota RAV4 OEM 4K',
+              searchKeywordsCA: 'Fitcamx dash cam Toyota RAV4 OEM 4K',
+              searchKeywordsUS: 'Fitcamx dash cam Toyota RAV4 OEM 4K',
+              compatibility: 'RAV4 Gen 5 TSS 2.0 / 2.5 (2019-2026)',
+              fitment: 'RAV4 Model A TSS Shroud',
+              buttonLabel: 'Search Live Stock on Amazon ↗',
+              imageUrl: '/assets/gear/fitcamx-rav4.webp',
+              fallbackIcon: 'camera',
+              models: ['rav4', 'rav4-hybrid', 'rav4-prime'],
+              activeModel: 'rav4',
+            }}
+            placement="guide_rav4_accessories"
+            showCheckbox={false}
+            className="w-full"
+          />
+
+          <GearCard
+            item={{
+              id: 'spigen-screen-protector-rav4',
+              slug: 'screen-protector-rav4',
+              title: 'Spigen 9H Tempered Glass Screen Protector (RAV4)',
+              brand: 'Spigen',
+              category: 'Interior Protection',
+              badge: 'Anti-Glare 9H',
+              priceEstCad: '$24 – $35 CAD',
+              description: 'Matte anti-glare oleophobic 9H tempered glass screen shield custom-cut for RAV4 8", 10.5", and 12.3" multimedia displays.',
+              whyBuy: 'Protects costly digital display against scratches, cuts low-angle sun glare, and repels fingerprint oils.',
+              searchQuery: 'Spigen screen protector Toyota RAV4 tempered glass 10.5 12.3',
+              searchKeywordsCA: 'Spigen screen protector Toyota RAV4 tempered glass 10.5 12.3',
+              searchKeywordsUS: 'Spigen screen protector Toyota RAV4 tempered glass 10.5 12.3',
+              compatibility: 'RAV4 8-in, 10.5-in, and 12.3-in Infotainment (2019-2026)',
+              fitment: 'Exact Screen Fit',
+              buttonLabel: 'Search Live Stock on Amazon ↗',
+              imageUrl: '/assets/gear/spigen-screen-protector.webp',
+              fallbackIcon: 'layout-grid',
+              models: ['rav4', 'rav4-hybrid', 'rav4-prime'],
+              activeModel: 'rav4',
+            }}
+            placement="guide_rav4_accessories"
+            showCheckbox={false}
+            className="w-full"
+          />
+
+          <GearCard
+            item={{
+              id: 'console-tray-rav4-delivery',
+              slug: 'muslogy-rav4',
+              title: 'Center Console Drop-In Divider Tray (RAV4)',
+              brand: 'Custom Fit',
+              category: 'Cabin Organization',
+              badge: 'Instant Organization',
+              priceEstCad: '$19 – $28 CAD',
+              description: 'Precision OEM-fit dual-tier drop-in tray that divides the deep factory console bin with anti-slip silicone pads.',
+              whyBuy: 'Eliminates cabin clutter and provides rapid access to parking cards, coins, and phones without digging through the deep console bin.',
+              searchQuery: 'Toyota RAV4 center console organizer divider tray 2019-2026',
+              searchKeywordsCA: 'Toyota RAV4 center console organizer divider tray 2019-2026',
+              searchKeywordsUS: 'Toyota RAV4 center console organizer divider tray 2019-2026',
+              compatibility: 'RAV4 (2019–2026 All Trims)',
+              fitment: 'Direct Drop-In Fit',
+              buttonLabel: 'Search Live Stock on Amazon ↗',
+              imageUrl: '/assets/gear/muslogy-rav4-organizer.webp',
+              fallbackIcon: 'layout-grid',
+              models: ['rav4', 'rav4-hybrid', 'rav4-prime'],
+              activeModel: 'rav4',
+            }}
+            placement="guide_rav4_accessories"
+            showCheckbox={false}
+            className="w-full"
+          />
+
+          <GearCard
+            item={{
+              id: 'rav4-padded-armrest-cover',
+              slug: 'rav4-padded-armrest-cover',
+              title: 'Custom-Fit Padded Center Console Armrest Cover',
+              brand: 'Custom Fit',
+              category: 'Comfort & Ergonomics',
+              badge: 'Highway & Pet Pick',
+              priceEstCad: '$24 – $32 CAD',
+              description: 'Memory-foam padded leatherette cover that adds extra elbow cushioning on highway drives and grippy, no-scratch protection against dog paws and claws.',
+              whyBuy: 'Adds ~0.5" memory foam elbow cushioning on highway drives and shields the factory armrest from dog claws, pet paws, sweat, and everyday wear.',
+              searchQuery: 'Toyota RAV4 center console armrest cover padded leatherette 2019-2026',
+              searchKeywordsCA: 'Toyota RAV4 center console armrest cover padded leatherette 2019-2026',
+              searchKeywordsUS: 'Toyota RAV4 center console armrest cover padded leatherette 2019-2026',
+              compatibility: 'RAV4 (2019–2026)',
+              fitment: 'Elastic Sleeve Fit',
+              buttonLabel: 'Search Live Stock on Amazon ↗',
+              imageUrl: '/assets/gear/muslogy-armrest-cover.webp',
+              fallbackIcon: 'armchair',
+              models: ['rav4', 'rav4-hybrid', 'rav4-prime'],
+              activeModel: 'rav4',
+            }}
+            placement="guide_rav4_accessories"
+            showCheckbox={false}
+            className="w-full"
+          />
+
+          <GearCard
+            item={{
+              id: 'ticonn-faraday-pouch-rav4',
+              slug: 'rfid-faraday-key-fob-pouch',
+              title: 'TICONN RFID Faraday Key Fob Signal Blocker (2-Pack)',
+              brand: 'TICONN',
+              category: 'Tech & Security',
+              badge: 'Anti-Theft Essential',
+              priceEstCad: '$15 – $22 CAD',
+              description: 'Carbon-fiber textured dual-layer Faraday pouch that shields Toyota smart keys against residential relay theft attacks.',
+              whyBuy: 'Blocks 100% of wireless key fob communication to stop relay theft in Ontario, Quebec, and BC driveways.',
+              searchQuery: 'TICONN Faraday bag key fob signal protector pouch',
+              searchKeywordsCA: 'TICONN Faraday bag key fob signal protector pouch',
+              searchKeywordsUS: 'TICONN Faraday bag key fob signal protector pouch',
+              compatibility: 'Universal Toyota Smart Key',
+              fitment: 'All Toyota Key Fobs',
+              buttonLabel: 'Search Live Stock on Amazon ↗',
+              imageUrl: '/assets/gear/faraday-pouch.webp',
+              fallbackIcon: 'shield',
+              models: ['rav4', 'rav4-hybrid', 'rav4-prime', 'universal'],
+              activeModel: 'rav4',
+            }}
+            placement="guide_rav4_accessories"
+            showCheckbox={false}
+            className="w-full"
+          />
+
+          <GearCard
+            item={{
+              id: 'grizzl-e-rav4-prime-delivery',
+              slug: 'level-2-evse-charger',
+              title: 'Grizzl-E Classic 40A Level 2 Home EVSE Charger',
+              brand: 'Grizzl-E',
+              category: 'PHEV Charging',
+              badge: 'Canadian Built · -40°C',
+              priceEstCad: '$499 – $599 CAD',
+              description: 'Rugged NEMA 4X aluminum cast Level 2 charger engineered in Canada for extreme winter weather. Plugs into NEMA 14-50 240V outlets.',
+              whyBuy: 'Cuts RAV4 Prime charge time from 12+ hours to 2.5 hours. Built to endure freezing Canadian winters with flexible sub-zero rubber cabling.',
+              searchQuery: 'Grizzl-E Classic Level 2 EV Charger 40A NEMA 14-50 J1772',
+              searchKeywordsCA: 'Grizzl-E Classic Level 2 EV Charger 40A NEMA 14-50 J1772',
+              searchKeywordsUS: 'Grizzl-E Classic Level 2 EV Charger 40A NEMA 14-50 J1772',
+              compatibility: 'RAV4 Prime, Prius Prime, bZ4X (Universal J1772)',
+              fitment: 'NEMA 14-50 240V Plug',
+              buttonLabel: 'Search Live Stock on Amazon ↗',
+              fallbackIcon: 'zap',
+              models: ['rav4-prime', 'prius', 'universal'],
+              activeModel: 'rav4-prime',
+            }}
+            placement="guide_rav4_accessories"
+            showCheckbox={false}
+            className="w-full"
+          />
         </div>
-        <p className="leading-relaxed text-[11px] sm:text-xs">
-          <strong>FTC &amp; Ad Standards Canada Notice:</strong> toyotawaits.ca is an independent, enthusiast-run tracking platform and community resource. We participate in verified affiliate partner programs, including the Amazon Associates Program. If you purchase through curated gear links on this guide, we may earn an affiliate commission at zero additional cost to you. We only recommend products thoroughly field-tested and vetted by our Canadian RAV4 community members.
-        </p>
-      </div>
+      </section>
+
+      <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
+        Taking delivery of a new 5th-Gen Toyota RAV4, RAV4 Hybrid, or RAV4 Prime is the culmination of months on a Canadian allocation waitlist. These 10 community-tested accessories protect your vehicle from day one, fix factory cabin ergonomic oversights, prevent theft, and save you thousands over overpriced dealership add-on packages.
+      </p>
 
       {/* Cross-Link Callouts to Model Hub and Calculator */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -522,10 +704,10 @@ export default function Rav4MustHaveAccessoriesPage() {
               title: 'Custom-Fit Padded Center Console Armrest Cover',
               brand: 'Custom Fit',
               category: 'Comfort & Ergonomics',
-              badge: 'Highway Comfort',
+              badge: 'Highway & Pet Pick',
               priceEstCad: '$24 – $32 CAD',
-              description: 'Soft memory-foam padded leatherette cover that cushions driver elbow fatigue and shields OEM vinyl lid from stains and scratches.',
-              whyBuy: 'Adds ~0.5" memory foam cushioning, preserves factory stitching, and shields armrest lid from sweat and dog claws.',
+              description: 'Memory-foam padded leatherette cover that adds extra elbow cushioning on highway drives and grippy, no-scratch protection against dog paws and claws.',
+              whyBuy: 'Adds ~0.5" memory foam elbow cushioning on highway drives and shields the factory armrest from dog claws, pet paws, sweat, and everyday wear.',
               searchQuery: 'Toyota RAV4 center console armrest cover padded leatherette 2019-2026',
               searchKeywordsCA: 'Toyota RAV4 center console armrest cover padded leatherette 2019-2026',
               searchKeywordsUS: 'Toyota RAV4 center console armrest cover padded leatherette 2019-2026',
@@ -716,6 +898,107 @@ export default function Rav4MustHaveAccessoriesPage() {
         </div>
       </section>
 
+      {/* Items 8–10: Owner-Recommended Cabin & Delivery Add-Ons */}
+      <section className="space-y-4 pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
+          <div className="flex items-center gap-2">
+            <span className="flex h-7 px-2.5 items-center justify-center rounded-full bg-amber-500 text-zinc-950 font-black text-xs">
+              8–10
+            </span>
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+              Owner-Recommended Cabin &amp; Delivery Add-Ons
+            </h2>
+          </div>
+          <Badge variant="outline" className="text-[11px] border-amber-500/30 text-amber-600 dark:text-amber-300">
+            2026 Buyer Feedback
+          </Badge>
+        </div>
+
+        <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+          Beyond the core 7 upgrades above, 2026 RAV4 owners consistently highlight three inexpensive day-one add-ons that eliminate hard-plastic cabin rattles, keep front door pockets clutter-free, and shield the dash and multimedia touchscreen from harsh UV heat.
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <GearCard
+            item={{
+              id: 'rav4-interior-pocket-liners',
+              slug: 'rav4-interior-pocket-liners',
+              title: 'Custom-Fit RAV4 Interior Pocket, Cup Holder & Door Liners (Set)',
+              brand: 'Custom Fit',
+              category: 'Cabin Organization',
+              badge: 'Rattle-Free Cabin',
+              priceEstCad: '$22 – $34 CAD',
+              description: 'Custom-molded non-slip rubber liners for RAV4 door pockets, cup holders, and center console trays.',
+              whyBuy: 'Stops keys, coins, and bottles from rattling in the hard plastic door pockets, cup holders, and center console trays while making coffee spills easy to pull out and rinse.',
+              searchQuery: '2019 2026 Toyota RAV4 custom fit cup holder door pocket console liners',
+              searchKeywordsCA: '2019 2026 Toyota RAV4 custom fit cup holder door pocket console liners',
+              searchKeywordsUS: '2019 2026 Toyota RAV4 custom fit cup holder door pocket console liners',
+              compatibility: 'RAV4 (2019–2026 All Trims)',
+              fitment: '2019–2026 RAV4 Custom Fit',
+              buttonLabel: 'Search Live Stock on Amazon ↗',
+              fallbackIcon: 'layers',
+              models: ['rav4', 'rav4-hybrid', 'rav4-prime'],
+              activeModel: 'rav4',
+            }}
+            placement="guide_rav4_accessories"
+            showCheckbox={false}
+            className="w-full"
+          />
+
+          <GearCard
+            item={{
+              id: 'rav4-door-pocket-trash-bin',
+              slug: 'rav4-door-pocket-trash-bin',
+              title: 'Front Door-Pocket Mini Car Trash Bins (2-Pack)',
+              brand: 'Cabin Utility',
+              category: 'Cabin Organization',
+              badge: 'Clutter Control',
+              priceEstCad: '$16 – $24 CAD',
+              description: 'Slim spring-lid mini trash bins sized to drop cleanly into RAV4 front door bottle slots.',
+              whyBuy: 'Sized to drop cleanly into the RAV4’s front door bottle slots with a spring-loaded lid—keeps receipts, wrappers, and tissues contained without sacrificing cup holders or floor space.',
+              searchQuery: 'slim car door pocket mini trash can with lid 2 pack',
+              searchKeywordsCA: 'slim car door pocket mini trash can with lid 2 pack',
+              searchKeywordsUS: 'slim car door pocket mini trash can with lid 2 pack',
+              compatibility: 'RAV4 Front Door Bottle Slots',
+              fitment: 'Slim Door-Pocket Fit',
+              buttonLabel: 'Search Live Stock on Amazon ↗',
+              fallbackIcon: 'package',
+              models: ['rav4', 'rav4-hybrid', 'rav4-prime', 'universal'],
+              activeModel: 'rav4',
+            }}
+            placement="guide_rav4_accessories"
+            showCheckbox={false}
+            className="w-full"
+          />
+
+          <GearCard
+            item={{
+              id: 'rav4-custom-windshield-sunshade',
+              slug: 'rav4-custom-windshield-sunshade',
+              title: 'Custom-Fit RAV4 Windshield Sunshade',
+              brand: 'Custom Fit',
+              category: 'Interior Protection',
+              badge: 'UV & Screen Shield',
+              priceEstCad: '$35 – $55 CAD',
+              description: 'Precision-cut foldable reflective sunshade tailored to the RAV4 windshield and rearview sensor housing.',
+              whyBuy: 'Precision-cut to hug the RAV4 windshield and rearview sensor housing, blocking UV heat from baking the dash and large 10.5" / 12.3" infotainment touchscreen.',
+              searchQuery: 'Toyota RAV4 custom fit foldable windshield sun shade',
+              searchKeywordsCA: 'Toyota RAV4 custom fit foldable windshield sun shade',
+              searchKeywordsUS: 'Toyota RAV4 custom fit foldable windshield sun shade',
+              compatibility: 'RAV4 (2019–2026) w/ TSS Sensor',
+              fitment: 'Custom Windshield Cutout',
+              buttonLabel: 'Search Live Stock on Amazon ↗',
+              fallbackIcon: 'shield',
+              models: ['rav4', 'rav4-hybrid', 'rav4-prime'],
+              activeModel: 'rav4',
+            }}
+            placement="guide_rav4_accessories"
+            showCheckbox={false}
+            className="w-full"
+          />
+        </div>
+      </section>
+
       {/* Delivery Day Inspection Checklist */}
       <section className="space-y-4 pt-6">
         <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-6 sm:p-8 space-y-6 shadow-sm">
@@ -811,6 +1094,22 @@ export default function Rav4MustHaveAccessoriesPage() {
           ))}
         </div>
       </section>
+
+      {/* Full FTC & Canadian Ad Standards Affiliate Disclosure Banner */}
+      <div
+        role="region"
+        aria-label="Affiliate and Editorial Transparency Notice"
+        data-testid="bottom-affiliate-disclosure"
+        className="rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-500/5 p-4 sm:p-5 text-xs text-zinc-700 dark:text-zinc-300 space-y-2 shadow-xs"
+      >
+        <div className="flex items-center gap-2 text-amber-600 dark:text-amber-300 font-bold text-xs uppercase tracking-wider">
+          <ShieldCheck className="h-4 w-4 shrink-0" />
+          <span>Affiliate &amp; Community Transparency Disclosure</span>
+        </div>
+        <p className="leading-relaxed text-[11px] sm:text-xs">
+          <strong>FTC &amp; Ad Standards Canada Notice:</strong> toyotawaits.ca is an independent, enthusiast-run tracking platform and community resource. We participate in verified affiliate partner programs, including the Amazon Associates Program. If you purchase through curated gear links on this guide, we may earn an affiliate commission at zero additional cost to you. We only recommend products thoroughly field-tested and vetted by our Canadian RAV4 community members.
+        </p>
+      </div>
 
       {/* Legal & Editorial Disclaimer */}
       <GuideDisclaimer />

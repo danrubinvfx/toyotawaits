@@ -1,0 +1,78 @@
+import React from 'react';
+import { describe, it, expect } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import Rav4MustHaveAccessoriesPage from '@/app/guides/toyota-rav4-must-have-accessories/page';
+import BestToyotaAllWeatherFloorMatsPage from '@/app/guides/best-toyota-all-weather-floor-mats/page';
+import SiennaModsGuidePage from '@/app/guides/sienna-mods/page';
+import GrandHighlanderModsGuidePage from '@/app/guides/grand-highlander-mods/page';
+
+const COMPACT_CUE_REGEX =
+  /Curated owner picks · Qualifying Amazon & partner links support ToyotaWaits\./i;
+
+describe('Gear Guides Disclosure Placement & Above-the-Fold Gear Cards', () => {
+  it('renders top 7 RAV4 GearCards directly after H1 + 1-line cue and full disclosure at bottom', () => {
+    const { container } = render(<Rav4MustHaveAccessoriesPage />);
+
+    const h1 = screen.getByRole('heading', { level: 1 });
+    const cue = screen.getByText(COMPACT_CUE_REGEX);
+    const topGrid = screen.getByRole('region', {
+      name: /Top 7 RAV4 Delivery Day Essentials/i,
+    });
+    const bottomDisclosure = screen.getByTestId('bottom-affiliate-disclosure');
+
+    expect(cue).toBeInTheDocument();
+    expect(topGrid).toBeInTheDocument();
+    expect(bottomDisclosure).toHaveTextContent(/FTC & Ad Standards Canada Notice/i);
+
+    // Verify 7 GearCard items in the top grid
+    const topCards = topGrid.querySelectorAll('[data-testid^="checklist-item-"]');
+    expect(topCards.length).toBe(7);
+
+    // Verify DOM order: H1 -> compact cue -> top 7 grid -> bottom disclosure
+    const html = container.innerHTML;
+    expect(html.indexOf(h1.outerHTML)).toBeLessThan(html.indexOf(cue.outerHTML));
+    expect(html.indexOf(cue.outerHTML)).toBeLessThan(html.indexOf(topGrid.outerHTML));
+    expect(html.indexOf(topGrid.outerHTML)).toBeLessThan(html.indexOf(bottomDisclosure.outerHTML));
+  });
+
+  it('surfaces floor mat GearCards above the fold and puts full disclosure at bottom', () => {
+    const { container } = render(<BestToyotaAllWeatherFloorMatsPage />);
+
+    const cue = screen.getByText(COMPACT_CUE_REGEX);
+    const bottomDisclosure = screen.getByTestId('bottom-affiliate-disclosure');
+    const firstCard = screen.getByTestId('checklist-item-high-wall-floor-liners-rav4');
+
+    expect(cue).toBeInTheDocument();
+    expect(bottomDisclosure).toHaveTextContent(/FTC & Ad Standards Canada Notice/i);
+
+    const html = container.innerHTML;
+    expect(html.indexOf(cue.outerHTML)).toBeLessThan(html.indexOf(firstCard.outerHTML));
+    expect(html.indexOf(firstCard.outerHTML)).toBeLessThan(html.indexOf(bottomDisclosure.outerHTML));
+  });
+
+  it('renders compact 1-line cue at top and full disclosure at bottom on Sienna Mods guide', () => {
+    const { container } = render(<SiennaModsGuidePage />);
+
+    const cue = screen.getByText(COMPACT_CUE_REGEX);
+    const bottomDisclosure = screen.getByText(/Transparency & Disclosures \(Canadian Competition Act & FTC\)/i);
+
+    expect(cue).toBeInTheDocument();
+    expect(bottomDisclosure).toBeInTheDocument();
+
+    const html = container.innerHTML;
+    expect(html.indexOf(cue.outerHTML)).toBeLessThan(html.indexOf(bottomDisclosure.outerHTML));
+  });
+
+  it('renders compact 1-line cue at top and full disclosure at bottom on Grand Highlander Mods guide', () => {
+    const { container } = render(<GrandHighlanderModsGuidePage />);
+
+    const cue = screen.getByText(COMPACT_CUE_REGEX);
+    const bottomDisclosure = screen.getByText(/Transparency & Disclosures \(Canadian Competition Act & FTC\)/i);
+
+    expect(cue).toBeInTheDocument();
+    expect(bottomDisclosure).toBeInTheDocument();
+
+    const html = container.innerHTML;
+    expect(html.indexOf(cue.outerHTML)).toBeLessThan(html.indexOf(bottomDisclosure.outerHTML));
+  });
+});

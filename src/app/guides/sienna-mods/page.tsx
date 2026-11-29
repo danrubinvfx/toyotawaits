@@ -53,7 +53,7 @@ export default function SiennaModsGuidePage() {
   const currentMonthYear = currentDate.toLocaleString('en-US', { month: 'long', year: 'numeric' });
 
   return (
-    <div className="container mx-auto max-w-4xl px-4 sm:px-6 py-10 sm:py-16 space-y-12">
+    <div className="container mx-auto max-w-4xl px-4 sm:px-6 pt-4 pb-10 sm:pt-6 sm:pb-14 space-y-6">
       {/* Hero Header */}
       <GuideHero
         badgeText="Sienna Mod Playbook"
@@ -64,50 +64,9 @@ export default function SiennaModsGuidePage() {
         description="The 4th-generation Toyota Sienna hybrid is Canada's definitive road-trip machine, but Toyota left a few glaring gaps: a rear suspension that squats under heavy cargo, a cavernous center console bridge that swallows phones, and a single dim cargo bulb. Here is how Canadian owners dial it in before the cross-country trek."
       />
 
-      {/* Compliant Affiliate Transparency Notice */}
-      <div className="inline-flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 border-l-2 border-amber-500/60 pl-3 py-1">
-        <ShieldCheck className="h-3.5 w-3.5 text-amber-500 shrink-0" />
-        <span>
-          Curated enthusiast guide. As an Amazon Associate, toyotawaits.ca earns from qualifying purchases at no extra cost to you.
-        </span>
-      </div>
-
-      {/* Featured Hitch Guide Callout Banner */}
-      <div className="relative overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-zinc-50 dark:from-amber-950/40 dark:via-zinc-900/60 dark:to-zinc-950 p-6 sm:p-8 shadow-sm">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <Badge className="bg-amber-500 text-zinc-950 font-bold text-xs">
-              New Hitch Playbook
-            </Badge>
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
-              Planning Bike Racks or Towing?
-            </h2>
-            <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-              Waiting on your delivery? Read our 2021+ Toyota Sienna Trailer Hitch &amp; Kick-Sensor Guide to pick the right receiver and wiring before taking delivery.
-            </p>
-          </div>
-          <Button asChild className="bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold shrink-0 shadow-sm">
-            <Link href="/guides/toyota-sienna-trailer-hitch-guide" className="gap-2">
-              View Sienna Hitch Guide -&gt;
-            </Link>
-          </Button>
-        </div>
-      </div>
-
-      {/* Pre-Flight Checklist */}
-      <ToolChecklist
-        timeEst="1.5 Hours Total"
-        difficulty="Moderate (Hand Tools)"
-        warrantyFriendly={true}
-        tools={[
-          'Nylon interior trim removal pry tool',
-          'T20 Torx driver (for mirror shroud)',
-          'Floor jack & jack stands (for rear air springs)',
-          'Flathead screwdriver or panel clip remover',
-          'Bicycle tire pump or 12V portable tire inflator',
-          'Zip ties & silicone spray lubricant',
-        ]}
-      />
+      <p className="text-xs text-zinc-400">
+        Curated owner picks &middot; Qualifying Amazon &amp; partner links support ToyotaWaits.
+      </p>
 
       {/* Upgrades Section */}
       <section className="space-y-6">
@@ -211,6 +170,43 @@ export default function SiennaModsGuidePage() {
           affiliateSublabel="Dual Liftgate Light Pods (~$48 CAD)"
         />
       </section>
+
+      {/* Featured Hitch Guide Callout Banner */}
+      <div className="relative overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-zinc-50 dark:from-amber-950/40 dark:via-zinc-900/60 dark:to-zinc-950 p-6 sm:p-8 shadow-sm">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <Badge className="bg-amber-500 text-zinc-950 font-bold text-xs">
+              New Hitch Playbook
+            </Badge>
+            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
+              Planning Bike Racks or Towing?
+            </h2>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+              Waiting on your delivery? Read our 2021+ Toyota Sienna Trailer Hitch &amp; Kick-Sensor Guide to pick the right receiver and wiring before taking delivery.
+            </p>
+          </div>
+          <Button asChild className="bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold shrink-0 shadow-sm">
+            <Link href="/guides/toyota-sienna-trailer-hitch-guide" className="gap-2">
+              View Sienna Hitch Guide -&gt;
+            </Link>
+          </Button>
+        </div>
+      </div>
+
+      {/* Pre-Flight Checklist */}
+      <ToolChecklist
+        timeEst="1.5 Hours Total"
+        difficulty="Moderate (Hand Tools)"
+        warrantyFriendly={true}
+        tools={[
+          'Nylon interior trim removal pry tool',
+          'T20 Torx driver (for mirror shroud)',
+          'Floor jack & jack stands (for rear air springs)',
+          'Flathead screwdriver or panel clip remover',
+          'Bicycle tire pump or 12V portable tire inflator',
+          'Zip ties & silicone spray lubricant',
+        ]}
+      />
 
       {/* Disclaimers & Zero-PII Notice */}
       <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 text-xs text-zinc-500 space-y-2 bg-zinc-50 dark:bg-zinc-900/40">
