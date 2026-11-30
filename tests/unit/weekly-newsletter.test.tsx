@@ -9,6 +9,7 @@ import {
   NEWSLETTER_PILL_DISMISSED_KEY,
 } from '@/components/newsletter/NewsletterFloatingPill';
 import {
+  formatGearTitle,
   generateWeeklyPipelineBriefEmail,
   getWeeklyGearPicks,
 } from '@/emails/WeeklyPipelineBriefEmail';
@@ -299,6 +300,112 @@ describe('Weekly Pipeline Brief Newsletter', () => {
       expect(usEmail.html).toContain(
         'https://www.toyotawaits.com/api/newsletter/unsubscribe?token=unsub-us-456'
       );
+    });
+
+    it('strips duplicate leading brand prefixes and renders 56x56 absolute product thumbnails', () => {
+      expect(formatGearTitle('Muslogy Padded Console Cover', 'Muslogy')).toBe(
+        'Muslogy Padded Console Cover'
+      );
+      expect(formatGearTitle('Muslogy Muslogy Padded Console Cover')).toBe(
+        'Muslogy Padded Console Cover'
+      );
+
+      const picks = getWeeklyGearPicks('CA', new Date('2026-11-30T16:00:00Z'));
+      for (const pick of picks) {
+        expect(pick.title).not.toMatch(/\bMuslogy\s+Muslogy\b/i);
+      }
+
+      const email = generateWeeklyPipelineBriefEmail({
+        country: 'CA',
+        unsubscribeToken: 'unsub-thumb-1',
+        waitTimeMovers: [],
+        freshLotSightingsCount: 4,
+        deliveryPulse: [],
+        gearPicks: [
+          {
+            id: 'test-thumb',
+            rank: 1,
+            title: 'Muslogy Muslogy Console Cover',
+            description: 'Custom fit cover.',
+            imageUrl: '/images/gear/muslogy-cover.webp',
+            url: 'https://www.toyotawaits.ca/out/muslogy-rav4',
+          },
+        ],
+        currentDate: new Date('2026-11-30T16:00:00Z'),
+      });
+
+      expect(email.html).not.toContain('Muslogy Muslogy');
+      expect(email.html).toContain('Muslogy Console Cover');
+      expect(email.html).toContain('https://www.toyotawaits.ca/images/gear/muslogy-cover.webp');
+      expect(email.html).toContain('width="56" height="56"');
+    });
+
+    it('caps any single category (e.g. Audio & Electronics) to at most 2 items in Top 10 gear', () => {
+      const audioFloodClicks = {
+        'beatsonic-rav4-amp': 500,
+        'kicker-rav4-674-front-door': 450,
+        'kicker-rav4-350-dash': 400,
+        'kicker-rav4-674-rear-door': 350,
+      };
+      const picks = getWeeklyGearPicks('CA', new Date('2026-11-30T16:00:00Z'), audioFloodClicks);
+      expect(picks).toHaveLength(10);
+
+      const audioCount = picks.filter(
+        (p) => (p.category || '').toLowerCase() === 'audio & electronics'
+      ).length;
+      expect(audioCount).toBeLessThanOrEqual(2);
+    });
+
+    it('uses singular/plural report labels, renders 4 wait-time cards, lot breakdown, 3 pulse items, and 2027 news', () => {
+      const email = generateWeeklyPipelineBriefEmail({
+        country: 'CA',
+        unsubscribeToken: 'unsub-plural-1',
+        waitTimeMovers: [
+          { modelName: 'RAV4', modelSlug: 'rav4', medianWaitDays: 140, sampleCount: 1 },
+          { modelName: 'Sienna', modelSlug: 'sienna', medianWaitDays: 360, sampleCount: 2 },
+          { modelName: 'Grand Highlander', modelSlug: 'grand-highlander', medianWaitDays: 185, sampleCount: 4 },
+          { modelName: 'Corolla Cross', modelSlug: 'corolla-cross', medianWaitDays: 110, sampleCount: 3 },
+        ],
+        freshLotSightingsCount: 19,
+        freshLotSightingsBreakdown: [
+          { modelName: 'RAV4', count: 11 },
+          { modelName: 'Sienna', count: 5 },
+          { modelName: 'Grand Highlander', count: 3 },
+        ],
+        deliveryPulse: [
+          { modelName: 'RAV4', regionCode: 'ON', waitDays: 135 },
+          { modelName: 'Sienna', regionCode: 'BC', waitDays: 380 },
+          { modelName: 'Grand Highlander', regionCode: 'AB', waitDays: 190 },
+        ],
+        newsHeadlines: [
+          {
+            headline: '2027 RAV4 Hybrid Allocation & Pricing Outlook',
+            url: '/guides/rav4-2026-vs-2027',
+            category: 'MODEL_YEAR',
+          },
+          {
+            headline: 'Sienna Hybrid Plant Supply Update',
+            url: '/guides/sienna-2026-vs-2027',
+            category: 'SUPPLY',
+          },
+        ],
+        currentDate: new Date('2026-11-30T16:00:00Z'),
+      });
+
+      expect(email.html).toContain('1 report');
+      expect(email.html).not.toContain('1 reports');
+      expect(email.html).toContain('2 reports');
+      expect(email.text).toContain('(1 report)');
+      expect(email.text).toContain('(2 reports)');
+
+      expect(email.html).toContain('/wait-times/corolla-cross');
+      expect(email.html).toContain('RAV4: <span style="color: #fbbf24;">11</span>');
+      expect(email.html).toContain('Sienna: <span style="color: #fbbf24;">5</span>');
+      expect(email.html).toContain('Grand Highlander: <span style="color: #fbbf24;">3</span>');
+
+      expect(email.html).toContain('Latest 2027 Model-Year &amp; Supply Updates');
+      expect(email.html).toContain('https://www.toyotawaits.ca/guides/rav4-2026-vs-2027');
+      expect(email.html).toContain('Grand Highlander</strong> delivered in <strong>AB</strong>');
     });
   });
 });

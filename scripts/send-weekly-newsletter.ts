@@ -9,6 +9,8 @@ import {
   generateWeeklyPipelineBriefEmail,
   getWeeklyGearPicks,
   type CommunityDeliveryPulseItem,
+  type FreshLotModelBreakdown,
+  type NewsWireHeadline,
   type WaitTimeMover,
 } from '../src/emails/WeeklyPipelineBriefEmail';
 import { toCanonicalWaitTimeSlug } from '../src/lib/calculator-model-helpers';
@@ -88,35 +90,153 @@ async function fetchAccessoryPopularity30d(
   return counts;
 }
 
-async function fetchFreshLotSightingsCount(
+const CORE_BENCHMARK_MODELS: Array<{
+  slug: string;
+  name: string;
+  fallbackMedianDays: number;
+}> = [
+  { slug: 'rav4', name: 'RAV4', fallbackMedianDays: 145 },
+  { slug: 'sienna', name: 'Sienna', fallbackMedianDays: 365 },
+  { slug: 'grand-highlander', name: 'Grand Highlander', fallbackMedianDays: 180 },
+  { slug: 'corolla-cross', name: 'Corolla Cross', fallbackMedianDays: 120 },
+];
+
+function classifyHighDemandModel(rawModel?: string | null): string | null {
+  if (!rawModel) return null;
+  const clean = rawModel.toLowerCase();
+  if (clean.includes('grand highlander') || clean.includes('grand-highlander') || clean.includes('grand_highlander')) {
+    return 'Grand Highlander';
+  }
+  if (clean.includes('corolla cross') || clean.includes('corolla-cross') || clean.includes('corolla_cross')) {
+    return 'Corolla Cross';
+  }
+  if (clean.includes('sienna')) return 'Sienna';
+  if (clean.includes('rav4')) return 'RAV4';
+  return null;
+}
+
+export async function fetchFreshLotSightingsSummary(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   supabase: any,
   sevenDaysAgoIso: string
-): Promise<number> {
+): Promise<{ total: number; breakdown: FreshLotModelBreakdown[] }> {
+  let total = 0;
+
   // Primary: discovery_listings over past 7 days (unreserved/active)
-  const { count: discoveryCount, error: discoveryError } = await supabase
-    .from('discovery_listings')
-    .select('id', { count: 'exact', head: true })
-    .gte('created_at', sevenDaysAgoIso);
+  try {
+    const { count: discoveryCount, error: discoveryError } = await supabase
+      .from('discovery_listings')
+      .select('id', { count: 'exact', head: true })
+      .gte('created_at', sevenDaysAgoIso);
 
-  if (!discoveryError && typeof discoveryCount === 'number') {
-    return discoveryCount;
+    if (!discoveryError && typeof discoveryCount === 'number') {
+      total = discoveryCount;
+    } else {
+      const { count: dealerCount, error: dealerError } = await supabase
+        .from('dealer_listings')
+        .select('id', { count: 'exact', head: true })
+        .gte('created_at', sevenDaysAgoIso);
+
+      if (!dealerError && typeof dealerCount === 'number') {
+        total = dealerCount;
+      }
+    }
+  } catch {
+    total = 0;
   }
 
-  // Graceful fallback: dealer_listings over past 7 days
-  const { count: dealerCount, error: dealerError } = await supabase
-    .from('dealer_listings')
-    .select('id', { count: 'exact', head: true })
-    .gte('created_at', sevenDaysAgoIso);
+  // Model-level breakdown for high-demand hybrids/minivans
+  const countsByModel = new Map<string, number>();
+  try {
+    const query = supabase
+      .from('dealer_listings')
+      .select('id, vehicle:vehicles(model)')
+      .gte('created_at', sevenDaysAgoIso);
 
-  if (!dealerError && typeof dealerCount === 'number') {
-    return dealerCount;
+    const { data: listingRows, error: breakdownError } =
+      typeof query?.limit === 'function' ? await query.limit(1000) : await query;
+
+    if (!breakdownError && Array.isArray(listingRows)) {
+      for (const row of listingRows as Array<{
+        vehicle?: { model?: string | null } | Array<{ model?: string | null }> | null;
+        model?: string | null;
+      }>) {
+        const veh = Array.isArray(row.vehicle) ? row.vehicle[0] : row.vehicle;
+        const label = classifyHighDemandModel(veh?.model ?? row.model);
+        if (label) {
+          countsByModel.set(label, (countsByModel.get(label) || 0) + 1);
+        }
+      }
+    }
+  } catch {
+    // Graceful fallback if dealer_listings breakdown query is unavailable
   }
 
-  return 0;
+  const orderedModels = ['RAV4', 'Sienna', 'Grand Highlander', 'Corolla Cross'];
+  const breakdown: FreshLotModelBreakdown[] = orderedModels
+    .map((modelName) => ({ modelName, count: countsByModel.get(modelName) || 0 }))
+    .filter((entry) => entry.count > 0);
+
+  return { total, breakdown };
 }
 
-async function fetchDigestMetrics(
+export async function fetchLatestNewsHeadlines(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  supabase: any
+): Promise<NewsWireHeadline[]> {
+  try {
+    const query = supabase
+      .from('news_wire')
+      .select('id, created_at, url, headline, category');
+    const ordered = typeof query?.order === 'function' ? query.order('created_at', { ascending: false }) : query;
+    const { data, error } = typeof ordered?.limit === 'function' ? await ordered.limit(10) : await ordered;
+
+    if (error || !Array.isArray(data)) {
+      return [];
+    }
+
+    const filtered = (
+      data as Array<{ headline?: string | null; url?: string | null; category?: string | null }>
+    ).filter((item) => {
+      const headline = item?.headline?.trim();
+      if (!headline) return false;
+      const cat = String(item?.category || '').toLowerCase();
+      return cat !== 'delivery' && cat !== 'deliveries' && cat !== 'user_delivery';
+    });
+
+    const isPriority2027OrSupply = (item: { headline?: string | null; category?: string | null }) =>
+      /(2027|model[- ]year|supply|allocation)/i.test(`${item.headline || ''} ${item.category || ''}`);
+
+    const prioritized = [
+      ...filtered.filter(isPriority2027OrSupply),
+      ...filtered.filter((item) => !isPriority2027OrSupply(item)),
+    ];
+
+    return prioritized.slice(0, 3).map((item) => ({
+      headline: item.headline!.trim(),
+      url: item.url ?? null,
+      category: item.category ?? null,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+function buildDeliveryPulseItem(
+  r: SubmissionRow,
+  country: 'CA' | 'US'
+): CommunityDeliveryPulseItem {
+  const { name } = extractModelInfo(r);
+  const regionCode =
+    country === 'US' ? r.state || r.province || 'US' : r.province || r.state || 'CA';
+  return {
+    modelName: name,
+    regionCode,
+    waitDays: r.wait_days as number,
+  };
+}
+
+export async function fetchDigestMetrics(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   supabase: any,
   country: 'CA' | 'US',
@@ -125,7 +245,7 @@ async function fetchDigestMetrics(
   waitTimeMovers: WaitTimeMover[];
   deliveryPulse: CommunityDeliveryPulseItem[];
 }> {
-  // Fetch recent delivered submissions (last 7 days first, fallback to recent 30 days if sparse)
+  // Fetch recent delivered submissions (last 7 days)
   const { data: recentSubs } = await supabase
     .from('submissions')
     .select(
@@ -136,18 +256,47 @@ async function fetchDigestMetrics(
     .not('wait_days', 'is', null)
     .gte('created_at', sevenDaysAgoIso)
     .order('delivery_date', { ascending: false })
-    .limit(100);
+    .limit(200);
 
-  let rows: SubmissionRow[] = Array.isArray(recentSubs) ? recentSubs : [];
-
-  // Filter by country if country_code is populated
-  const countryFiltered = rows.filter((r) => !r.country_code || r.country_code === country);
-  if (countryFiltered.length > 0) {
-    rows = countryFiltered;
+  let recentRows: SubmissionRow[] = Array.isArray(recentSubs) ? recentSubs : [];
+  const recentCountryFiltered = recentRows.filter(
+    (r) => !r.country_code || r.country_code === country
+  );
+  if (recentCountryFiltered.length > 0) {
+    recentRows = recentCountryFiltered;
   }
 
-  if (rows.length === 0) {
-    const { data: fallbackSubs } = await supabase
+  // Group 7-day wait days by canonical model slug (up to 4)
+  const byModelRecent = new Map<string, { name: string; slug: string; waits: number[] }>();
+  for (const row of recentRows) {
+    if (typeof row.wait_days !== 'number' || row.wait_days < 0) continue;
+    const { name, slug } = extractModelInfo(row);
+    const existing = byModelRecent.get(slug) || { name, slug, waits: [] };
+    existing.waits.push(row.wait_days);
+    byModelRecent.set(slug, existing);
+  }
+
+  const waitTimeMovers: WaitTimeMover[] = Array.from(byModelRecent.values())
+    .sort((a, b) => b.waits.length - a.waits.length)
+    .slice(0, 4)
+    .map((m) => ({
+      modelName: m.name,
+      modelSlug: m.slug,
+      medianWaitDays: computeMedian(m.waits),
+      sampleCount: m.waits.length,
+    }));
+
+  // Initial Community Delivery Pulse from past 7 days (up to 3)
+  const validRecentDeliveries = recentRows.filter(
+    (r) => typeof r.wait_days === 'number' && r.wait_days >= 0
+  );
+  const deliveryPulse: CommunityDeliveryPulseItem[] = validRecentDeliveries
+    .slice(0, 3)
+    .map((r) => buildDeliveryPulseItem(r, country));
+
+  // Graceful all-time backfill when < 4 benchmark models OR < 3 recent deliveries
+  if (waitTimeMovers.length < 4 || deliveryPulse.length < 3) {
+    const { data: allTimeSubs } = await supabase
       .from('submissions')
       .select(
         'wait_days, province, state, country_code, delivery_date, created_at, vehicle_models(name, slug)'
@@ -156,51 +305,67 @@ async function fetchDigestMetrics(
       .eq('is_flagged', false)
       .not('wait_days', 'is', null)
       .order('delivery_date', { ascending: false })
-      .limit(30);
+      .limit(500);
 
-    const fallbackRows: SubmissionRow[] = Array.isArray(fallbackSubs) ? fallbackSubs : [];
-    const filteredFallback = fallbackRows.filter(
+    const rawAllTime: SubmissionRow[] = Array.isArray(allTimeSubs) ? allTimeSubs : [];
+    const filteredAllTime = rawAllTime.filter(
       (r) => !r.country_code || r.country_code === country
     );
-    rows = filteredFallback.length > 0 ? filteredFallback : fallbackRows;
+    const allTimeRows = filteredAllTime.length > 0 ? filteredAllTime : rawAllTime;
+
+    if (waitTimeMovers.length < 4) {
+      const byModelAllTime = new Map<string, { name: string; slug: string; waits: number[] }>();
+      for (const row of allTimeRows) {
+        if (typeof row.wait_days !== 'number' || row.wait_days < 0) continue;
+        const { name, slug } = extractModelInfo(row);
+        const existing = byModelAllTime.get(slug) || { name, slug, waits: [] };
+        existing.waits.push(row.wait_days);
+        byModelAllTime.set(slug, existing);
+      }
+
+      const existingSlugs = new Set(waitTimeMovers.map((m) => m.modelSlug));
+      for (const core of CORE_BENCHMARK_MODELS) {
+        if (waitTimeMovers.length >= 4) break;
+        if (existingSlugs.has(core.slug)) continue;
+        const live = byModelAllTime.get(core.slug);
+        if (live && live.waits.length > 0) {
+          waitTimeMovers.push({
+            modelName: core.name,
+            modelSlug: core.slug,
+            medianWaitDays: computeMedian(live.waits),
+            sampleCount: live.waits.length,
+          });
+        } else {
+          waitTimeMovers.push({
+            modelName: core.name,
+            modelSlug: core.slug,
+            medianWaitDays: core.fallbackMedianDays,
+            sampleCount: 0,
+          });
+        }
+        existingSlugs.add(core.slug);
+      }
+    }
+
+    if (deliveryPulse.length < 3) {
+      const seenPulseKeys = new Set(
+        validRecentDeliveries.slice(0, 3).map((r) => {
+          const item = buildDeliveryPulseItem(r, country);
+          return `${item.modelName}|${item.regionCode}|${item.waitDays}|${r.delivery_date || r.created_at}`;
+        })
+      );
+
+      for (const row of allTimeRows) {
+        if (deliveryPulse.length >= 3) break;
+        if (typeof row.wait_days !== 'number' || row.wait_days < 0) continue;
+        const item = buildDeliveryPulseItem(row, country);
+        const key = `${item.modelName}|${item.regionCode}|${item.waitDays}|${row.delivery_date || row.created_at}`;
+        if (seenPulseKeys.has(key)) continue;
+        seenPulseKeys.add(key);
+        deliveryPulse.push(item);
+      }
+    }
   }
-
-  // Group wait days by model for top 3 movers
-  const byModel = new Map<string, { name: string; slug: string; waits: number[] }>();
-  for (const row of rows) {
-    if (typeof row.wait_days !== 'number' || row.wait_days < 0) continue;
-    const { name, slug } = extractModelInfo(row);
-    const existing = byModel.get(slug) || { name, slug, waits: [] };
-    existing.waits.push(row.wait_days);
-    byModel.set(slug, existing);
-  }
-
-  const waitTimeMovers: WaitTimeMover[] = Array.from(byModel.values())
-    .sort((a, b) => b.waits.length - a.waits.length)
-    .slice(0, 3)
-    .map((m) => ({
-      modelName: m.name,
-      modelSlug: m.slug,
-      medianWaitDays: computeMedian(m.waits),
-      sampleCount: m.waits.length,
-    }));
-
-  // 1-2 recent verified deliveries (Zero-PII: model, province/state, days waited)
-  const deliveryPulse: CommunityDeliveryPulseItem[] = rows
-    .filter((r) => typeof r.wait_days === 'number' && r.wait_days >= 0)
-    .slice(0, 2)
-    .map((r) => {
-      const { name } = extractModelInfo(r);
-      const regionCode =
-        country === 'US'
-          ? r.state || r.province || 'US'
-          : r.province || r.state || 'CA';
-      return {
-        modelName: name,
-        regionCode,
-        waitDays: r.wait_days as number,
-      };
-    });
 
   return { waitTimeMovers, deliveryPulse };
 }
@@ -254,12 +419,13 @@ export async function main() {
     return;
   }
 
-  // 2. Aggregate 7-day metrics & 30-day accessory popularity once per market
-  const [freshLotSightingsCount, caMetrics, usMetrics, popularityCounts] = await Promise.all([
-    fetchFreshLotSightingsCount(supabase, sevenDaysAgoIso),
+  // 2. Aggregate 7-day metrics, news wire headlines, & 30-day accessory popularity once per market
+  const [freshLotSummary, caMetrics, usMetrics, popularityCounts, newsHeadlines] = await Promise.all([
+    fetchFreshLotSightingsSummary(supabase, sevenDaysAgoIso),
     fetchDigestMetrics(supabase, 'CA', sevenDaysAgoIso),
     fetchDigestMetrics(supabase, 'US', sevenDaysAgoIso),
     fetchAccessoryPopularity30d(supabase, now),
+    fetchLatestNewsHeadlines(supabase),
   ]);
 
   const topGearCA = getWeeklyGearPicks('CA', now, popularityCounts).slice(0, 10);
@@ -278,8 +444,10 @@ export async function main() {
       country,
       unsubscribeToken: sub.unsubscribe_token,
       waitTimeMovers: metrics.waitTimeMovers,
-      freshLotSightingsCount,
+      freshLotSightingsCount: freshLotSummary.total,
+      freshLotSightingsBreakdown: freshLotSummary.breakdown,
       deliveryPulse: metrics.deliveryPulse,
+      newsHeadlines,
       gearPicks: country === 'US' ? topGearUS : topGearCA,
       currentDate: now,
     });
@@ -327,7 +495,7 @@ export async function main() {
   }
 
   console.log(
-    `[Weekly Newsletter] Complete | sent=${sentCount} | failed=${failedCount} | freshLotSightings=${freshLotSightingsCount} | popularityKeys=${Object.keys(popularityCounts).length}`
+    `[Weekly Newsletter] Complete | sent=${sentCount} | failed=${failedCount} | freshLotSightings=${freshLotSummary.total} | newsHeadlines=${newsHeadlines.length} | popularityKeys=${Object.keys(popularityCounts).length}`
   );
 
   if (failedCount > 0) {

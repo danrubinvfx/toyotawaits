@@ -8,22 +8,19 @@ import { insertSubmission, updateSubmission, getCommunitySubmissions } from '@/l
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { ApiResponse } from '@/lib/types/contracts';
 import { CommunityRecord } from '@/lib/data/community-records';
-import { CANADIAN_VEHICLE_CATALOG } from '@/lib/data/vehicles';
 import { getModelConfig } from '@/lib/data/model-registry';
 import { isLiveSupabaseConfigured, createAdminClient } from '@/lib/supabase/server';
 import { submissionUpdateSchema } from '@/lib/validations/schemas';
+import {
+  resolveModelForSubmission,
+  sanitizeErrorTextForAlert,
+  toValidCatalogUuid,
+} from '@/lib/model-slug-resolution';
 
 export const dynamic = 'force-dynamic';
 
 const UUID_V4_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-
-function toValidCatalogUuid(value: string): string {
-  const clean = value.trim();
-  if (UUID_V4_REGEX.test(clean)) return clean;
-  const hash = crypto.createHash('sha256').update(clean).digest('hex');
-  return `${hash.slice(0, 8)}-${hash.slice(8, 12)}-4${hash.slice(13, 16)}-8${hash.slice(17, 20)}-${hash.slice(20, 32)}`;
-}
 
 const EDGE_CACHE_HEADERS = {
   'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=1800',
@@ -195,23 +192,45 @@ export async function POST(request: NextRequest) {
         body.stage = body.current_stage || body.currentStage;
       }
 
-      const incomingModelStr = String(body.modelSlug || body.modelId || body.model || '').toLowerCase().trim();
-      const catalogModel = CANADIAN_VEHICLE_CATALOG.find(
-        (m) =>
-          m.id.toLowerCase() === incomingModelStr ||
-          m.slug.toLowerCase() === incomingModelStr ||
-          m.name.toLowerCase() === incomingModelStr
-      );
+      const supabaseForModelLookup = isLiveSupabaseConfigured() ? createAdminClient() : null;
+      const modelResolution = await resolveModelForSubmission(supabaseForModelLookup, {
+        modelId: body.modelId,
+        modelSlug: body.modelSlug,
+        model: body.model,
+      });
 
+      if (!modelResolution.ok) {
+        return NextResponse.json<ApiResponse<null>>(
+          {
+            success: false,
+            error: {
+              code: 'VALIDATION_ERROR',
+              message: modelResolution.error,
+              details: { model: [modelResolution.error] },
+            },
+          },
+          { status: 400, headers: { 'Cache-Control': 'no-store' } }
+        );
+      }
+
+      body.modelId = modelResolution.modelId;
+      if (modelResolution.modelSlug) {
+        body.modelSlug = modelResolution.modelSlug;
+      }
+      if (modelResolution.modelName) {
+        body.model = modelResolution.modelName;
+      }
+      if (!body.make && modelResolution.modelSlug) {
+        body.make =
+          modelResolution.catalogModel?.make ||
+          (modelResolution.modelSlug.startsWith('lexus-') ? 'Lexus' : 'Toyota');
+      }
+      if (!body.powertrainSlug && !body.powertrain && modelResolution.inferredPowertrainSlug) {
+        body.powertrainSlug = modelResolution.inferredPowertrainSlug;
+      }
+
+      const catalogModel = modelResolution.catalogModel;
       if (catalogModel) {
-        if (!body.modelId || !UUID_V4_REGEX.test(body.modelId)) {
-          body.modelId = toValidCatalogUuid(catalogModel.id);
-        }
-        body.modelSlug = catalogModel.slug;
-        body.model = catalogModel.name;
-        if (!body.make) {
-          body.make = catalogModel.make || (catalogModel.slug.startsWith('lexus-') ? 'Lexus' : 'Toyota');
-        }
 
         // Powertrain normalization
         const incomingPtStr = String(body.powertrainSlug || body.powertrainId || body.powertrain || '').toLowerCase().trim();
@@ -551,11 +570,13 @@ export async function POST(request: NextRequest) {
     if (process.env.RESEND_API_KEY) {
       const fromAddress =
         process.env.RESEND_FROM_EMAIL || 'ToyotaWaits Alerts <hello@toyotawaits.ca>';
+      const safeMessage = sanitizeErrorTextForAlert(error?.message) || 'Unknown error';
+      const safeDetails = sanitizeErrorTextForAlert(error?.details) || 'N/A';
       const alertText = [
         'ToyotaWaits POST /api/submissions encountered a database/server failure:',
         `Code: ${error?.code || 'UNKNOWN'}`,
-        `Message: ${error?.message || 'Unknown error'}`,
-        `Details: ${error?.details || 'N/A'}`,
+        `Message: ${safeMessage}`,
+        `Details: ${safeDetails}`,
         `Model: ${sanitizedPayloadSummary.model || 'unknown'}`,
         `Province: ${sanitizedPayloadSummary.province || 'unknown'}`,
         `Stage: ${sanitizedPayloadSummary.stage || 'unknown'}`,
