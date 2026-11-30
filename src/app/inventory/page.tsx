@@ -2,9 +2,12 @@ import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { InventoryExplorer } from '@/components/discovery/InventoryExplorer';
+import { USAllocationLauncher } from '@/components/discovery/USAllocationLauncher';
 import { UsInventoryNotice } from '@/components/inventory/UsInventoryNotice';
 import { getRequestMarketMetadata } from '@/lib/seo/host-metadata';
-import { AlertTriangle, ArrowLeft, Lock } from 'lucide-react';
+import { getCommunitySubmissions } from '@/lib/db/submissions';
+import type { CommunityRecord } from '@/lib/data/community-records';
+import { AlertTriangle, ArrowLeft, Globe, Lock } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 export const { instant } = { instant: false };
@@ -27,9 +30,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const { isUS, baseUrl, alternatesLanguages } = await getRequestMarketMetadata('/inventory');
 
   if (isUS) {
-    const title = 'In-Stock & Incoming Toyota Allocations — Live Dealer Inventory Tracker | ToyotaWaits';
+    const title = 'Live Toyota Allocation & In-Transit Inventory Finder (US) | ToyotaWaits';
     const description =
-      'Search live incoming and on-lot Toyota hybrid, PHEV, and truck allocations before they sell.';
+      'Search live unreserved US Toyota allocations, in-transit VINs, and dealer markup reports by 5-digit ZIP code.';
     const canonical = `${baseUrl}/inventory`;
 
     return {
@@ -188,19 +191,16 @@ function parseVinsParam(
   return [];
 }
 
-export default function InventoryPage({
+export default async function InventoryPage({
   searchParams,
   initialListings,
   totalFleetCount,
   totalCount,
 }: InventoryPageProps = {}) {
-  const resolved = useSearchParamsRecord(searchParams);
-
-  // Extract preview query parameter and initial model filter from searchParams
-  const isPreviewParam =
-    resolved.preview === 'true' ||
-    (Array.isArray(resolved.preview) && resolved.preview.includes('true')) ||
-    parsePreviewParam(searchParams);
+  const [{ isUS }, resolved] = await Promise.all([
+    getRequestMarketMetadata('/inventory'),
+    searchParams ? Promise.resolve(searchParams) : Promise.resolve({} as SearchParamsRecord),
+  ]);
 
   const rawModel =
     typeof resolved.model === 'string'
@@ -210,6 +210,104 @@ export default function InventoryPage({
         : parseModelParam(searchParams);
 
   const initialModel = rawModel?.trim() || undefined;
+
+  const rawZip =
+    typeof resolved.zip === 'string'
+      ? resolved.zip
+      : Array.isArray(resolved.zip) && resolved.zip.length > 0
+        ? resolved.zip[0]
+        : undefined;
+  const initialZip = rawZip?.trim() || '';
+
+  if (isUS) {
+    let usSubmissions: CommunityRecord[] = [];
+    try {
+      usSubmissions = await getCommunitySubmissions('US', {
+        revalidate: 3600,
+        tags: ['submissions', 'benchmarks'],
+        limit: 25,
+      });
+    } catch {
+      usSubmissions = [];
+    }
+
+    return (
+      <main
+        data-testid="inventory-page-main"
+        className="min-h-screen bg-zinc-950 text-zinc-100 py-2 sm:py-5 px-2.5 sm:px-6 lg:px-8 pb-16 sm:pb-12 selection:bg-red-500 selection:text-white"
+      >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'WebPage',
+              name: 'Live Toyota Allocation & In-Transit Inventory Finder (US)',
+              url: 'https://www.toyotawaits.com/inventory',
+              description:
+                'Search live unreserved US Toyota allocations, in-transit VINs, and dealer markup reports by 5-digit ZIP code.',
+            }),
+          }}
+        />
+        <div className="max-w-7xl mx-auto space-y-4">
+          <header className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 border-b border-zinc-800/80 pb-2 sm:pb-3">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-3">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-white transition shrink-0"
+                aria-label="Back to wait-time tracker"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">Back to Tracker</span>
+                <span className="sm:hidden">Tracker</span>
+              </Link>
+
+              <span className="text-zinc-700 hidden sm:inline" aria-hidden="true">•</span>
+
+              <h1 className="text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-white leading-tight">
+                Live US Toyota Allocation Finder
+              </h1>
+
+              <span
+                data-testid="us-smartpath-badge"
+                className="inline-flex items-center gap-1 text-[10px] sm:text-xs text-blue-300 bg-blue-950/50 border border-blue-800/50 px-2 py-0.5 rounded-full"
+              >
+                <Globe className="h-3 w-3 shrink-0 text-blue-400" aria-hidden="true" />
+                <span>US SmartPath &amp; Visor</span>
+              </span>
+            </div>
+
+            <span className="inline-flex items-center gap-1 rounded-full border border-zinc-800 bg-zinc-900/80 px-2 py-0.5 text-[11px] sm:text-xs font-medium text-zinc-400">
+              United States (50 States)
+            </span>
+          </header>
+
+          <Suspense fallback={<InventoryLoadingSkeleton />}>
+            <USAllocationLauncher
+              initialModel={initialModel}
+              initialZip={initialZip}
+              usSubmissions={usSubmissions}
+            />
+          </Suspense>
+
+          <footer className="mt-8 pt-4 border-t border-zinc-800/80 text-[11px] text-zinc-500 space-y-1.5">
+            <p>
+              <strong>Epistemic Honesty Guarantee:</strong> ToyotaWaits.com is an independent community tracker. We do not sell vehicles, receive allocation kickbacks, or synthesize unconfirmed vehicle data.
+            </p>
+            <p>
+              Zero-PII US Automotive Analytics &bull; Inquiries: <a href="mailto:support@toyotawaits.com" className="underline hover:text-zinc-300">support@toyotawaits.com</a>
+            </p>
+          </footer>
+        </div>
+      </main>
+    );
+  }
+
+  // Extract preview query parameter and initial model filter from searchParams
+  const isPreviewParam =
+    resolved.preview === 'true' ||
+    (Array.isArray(resolved.preview) && resolved.preview.includes('true')) ||
+    parsePreviewParam(searchParams);
 
   const rawVins = resolved.vins || resolved.vin;
   const initialVins =

@@ -126,10 +126,10 @@ describe('Host-Aware Server Metadata (toyotawaits.com vs. toyotawaits.ca)', () =
     it('emits US metadata for /inventory without "Canada"', async () => {
       const meta = await generateInventoryMetadata();
       expect(meta.title).toBe(
-        'In-Stock & Incoming Toyota Allocations — Live Dealer Inventory Tracker | ToyotaWaits'
+        'Live Toyota Allocation & In-Transit Inventory Finder (US) | ToyotaWaits'
       );
       expect(meta.description).toBe(
-        'Search live incoming and on-lot Toyota hybrid, PHEV, and truck allocations before they sell.'
+        'Search live unreserved US Toyota allocations, in-transit VINs, and dealer markup reports by 5-digit ZIP code.'
       );
       expect(String(meta.title)).not.toContain('Canada');
       expect(meta.alternates?.canonical).toBe('https://www.toyotawaits.com/inventory');

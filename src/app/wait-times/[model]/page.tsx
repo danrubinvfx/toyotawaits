@@ -937,6 +937,29 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
           ctaVariant={ctaVariant}
         />
 
+        {isUS && (
+          <div
+            data-testid="us-estimator-inventory-bridge"
+            className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-sky-500/30 bg-sky-950/20 p-3.5 sm:p-4 text-xs"
+          >
+            <div className="flex flex-col gap-0.5">
+              <span className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-sky-400">
+                ⚡ Can&apos;t Wait?
+              </span>
+              <span className="text-neutral-300 text-xs sm:text-sm">
+                Search incoming US allocations &amp; dealer markups by ZIP
+              </span>
+            </div>
+            <Link
+              href={`/inventory?model=${encodeURIComponent(modelConfig.slug)}`}
+              data-testid="us-bridge-view-stock-link"
+              className="inline-flex shrink-0 items-center justify-center gap-1 rounded-lg bg-sky-500 px-3.5 py-2 font-bold text-zinc-950 shadow-sm transition hover:bg-sky-400"
+            >
+              View Live Stock ↗
+            </Link>
+          </div>
+        )}
+
         {/* Live 30-Day Popularity-Sorted Day-One Gear Shelf */}
         <DayOneGearShelf
           modelSlug={modelConfig.slug}

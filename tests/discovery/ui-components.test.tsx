@@ -1179,9 +1179,9 @@ describe('Sprint 5: Discovery UI Components & Search Integration', () => {
       expect(modelSelect.value).toBe('RAV4 Plug-in Hybrid');
     });
 
-    it('pre-filters inventory from URL searchParams in InventoryPage', () => {
+    it('pre-filters inventory from URL searchParams in InventoryPage', async () => {
       process.env.NEXT_PUBLIC_ENABLE_INVENTORY_DISCOVERY = 'true';
-      render(<InventoryPage searchParams={{ model: 'RAV4 Plug-in Hybrid' }} />);
+      render(await InventoryPage({ searchParams: { model: 'RAV4 Plug-in Hybrid' } }));
 
       expect(screen.getByTestId('listing-card-jp-surrey-rav4-01')).toBeInTheDocument();
       expect(screen.queryByTestId('listing-card-jp-sienna-ltd-02')).not.toBeInTheDocument();
@@ -1586,9 +1586,9 @@ describe('Sprint 5: Discovery UI Components & Search Integration', () => {
       process.env = { ...originalEnv };
     });
 
-    it('renders full inventory discovery interface when feature flag is enabled', () => {
+    it('renders full inventory discovery interface when feature flag is enabled', async () => {
       process.env.NEXT_PUBLIC_ENABLE_INVENTORY_DISCOVERY = 'true';
-      render(<InventoryPage />);
+      render(await InventoryPage());
 
       expect(screen.getByTestId('inventory-page-main')).toBeInTheDocument();
       expect(screen.getByRole('heading', { level: 1, name: /Toyota Public Inventory/i })).toBeInTheDocument();
@@ -1597,8 +1597,8 @@ describe('Sprint 5: Discovery UI Components & Search Integration', () => {
       expect(screen.getByText('BC & ON Fleet (30 Dealers)')).toBeInTheDocument();
     });
 
-    it('renders gated preview screen when feature flags and overrides are absent', () => {
-      render(<InventoryPage />);
+    it('renders gated preview screen when feature flags and overrides are absent', async () => {
+      render(await InventoryPage());
 
       expect(screen.getByTestId('inventory-disabled-screen')).toBeInTheDocument();
       expect(
@@ -1607,17 +1607,17 @@ describe('Sprint 5: Discovery UI Components & Search Integration', () => {
       expect(screen.getByText(/Return to Wait Time Tracker/i)).toBeInTheDocument();
     });
 
-    it('renders full inventory discovery interface when VERCEL_ENV === "preview"', () => {
+    it('renders full inventory discovery interface when VERCEL_ENV === "preview"', async () => {
       process.env.VERCEL_ENV = 'preview';
 
-      render(<InventoryPage />);
+      render(await InventoryPage());
 
       expect(screen.getByTestId('inventory-page-main')).toBeInTheDocument();
       expect(screen.getByRole('heading', { level: 1, name: /Toyota Public Inventory/i })).toBeInTheDocument();
     });
 
-    it('renders full inventory discovery interface when URL query parameter ?preview=true is present', () => {
-      render(<InventoryPage searchParams={{ preview: 'true' }} />);
+    it('renders full inventory discovery interface when URL query parameter ?preview=true is present', async () => {
+      render(await InventoryPage({ searchParams: { preview: 'true' } }));
 
       expect(screen.getByTestId('inventory-page-main')).toBeInTheDocument();
       expect(screen.getByRole('heading', { level: 1, name: /Toyota Public Inventory/i })).toBeInTheDocument();
