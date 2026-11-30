@@ -13,6 +13,7 @@ export interface DealerReportRecord {
   doc_fee_charged?: number | null;
   mandatory_addons?: number | null;
   mandatory_addons_cad?: number | null;
+  mandatory_addons_total?: number | null;
 }
 
 export interface DealerScorecardEntry {
@@ -69,7 +70,9 @@ export function aggregateDealerScorecards(records: DealerReportRecord[]): Dealer
 
     existing.total += 1;
 
-    const addons = Number(row.mandatory_addons ?? row.mandatory_addons_cad ?? 0);
+    const addons = Number(
+      row.mandatory_addons ?? row.mandatory_addons_cad ?? row.mandatory_addons_total ?? 0
+    );
     const isAtMsrp =
       row.at_msrp === true ||
       row.pricing === 'at_msrp' ||
@@ -136,6 +139,24 @@ export async function getDealerScorecards(market: 'CA' | 'US' = 'CA'): Promise<D
       }
     } catch {
       // Fall back to community submissions below
+    }
+
+    try {
+      const supabase = createServerClient({ revalidate: 3600, tags: ['submissions', 'benchmarks', 'dealer-fees'] });
+      const { data: feeReports } = await supabase
+        .from('dealer_fee_reports')
+        .select('dealer_name, province, doc_fee, mandatory_addons_total, at_msrp, market, verified')
+        .eq('market', market)
+        .eq('verified', true)
+        .limit(500);
+
+      if (Array.isArray(feeReports)) {
+        for (const r of feeReports) {
+          records.push(r as DealerReportRecord);
+        }
+      }
+    } catch {
+      // Gracefully ignore if dealer_fee_reports migration is not yet applied
     }
   }
 

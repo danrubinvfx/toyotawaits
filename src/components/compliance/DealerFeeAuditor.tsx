@@ -22,6 +22,8 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { buildAmazonAffiliateUrl } from '@/lib/gear/affiliate';
+import { DEALERS } from '@/config/dealers';
+import { trackUserEvent } from '@/lib/analytics';
 
 export type AuditorProvince = 'AB' | 'ON' | 'BC' | 'OTHER';
 
@@ -149,6 +151,43 @@ export function generateNegotiationScript(
   return lines.join('\n');
 }
 
+const CANADIAN_PROVINCE_OPTIONS = [
+  { value: 'AB', label: 'Alberta (AB)' },
+  { value: 'BC', label: 'British Columbia (BC)' },
+  { value: 'MB', label: 'Manitoba (MB)' },
+  { value: 'NB', label: 'New Brunswick (NB)' },
+  { value: 'NL', label: 'Newfoundland & Labrador (NL)' },
+  { value: 'NS', label: 'Nova Scotia (NS)' },
+  { value: 'NT', label: 'Northwest Territories (NT)' },
+  { value: 'NU', label: 'Nunavut (NU)' },
+  { value: 'ON', label: 'Ontario (ON)' },
+  { value: 'PE', label: 'Prince Edward Island (PE)' },
+  { value: 'QC', label: 'Quebec (QC)' },
+  { value: 'SK', label: 'Saskatchewan (SK)' },
+  { value: 'YT', label: 'Yukon (YT)' },
+  { value: 'OTHER', label: 'Other / Canada' },
+];
+
+const US_STATE_OPTIONS = [
+  { value: 'CA', label: 'California (CA)' },
+  { value: 'FL', label: 'Florida (FL)' },
+  { value: 'IL', label: 'Illinois (IL)' },
+  { value: 'NY', label: 'New York (NY)' },
+  { value: 'TX', label: 'Texas (TX)' },
+  { value: 'WA', label: 'Washington (WA)' },
+];
+
+const US_STATE_CODES = new Set(US_STATE_OPTIONS.map((s) => s.value));
+
+const DEALER_SUGGESTIONS = Array.from(
+  new Map(
+    Object.values(DEALERS).map((dealer) => [
+      dealer.name.toLowerCase(),
+      { name: dealer.name, province: dealer.province, city: dealer.city },
+    ])
+  ).values()
+).sort((a, b) => a.name.localeCompare(b.name));
+
 export function DealerFeeAuditor({
   className,
   showTitle = true,
@@ -161,6 +200,22 @@ export function DealerFeeAuditor({
   const [feeValues, setFeeValues] = useState<FeeInputValues>(DEFAULT_FEE_VALUES);
   const [activeToggles, setActiveToggles] = useState<ActiveFeeToggles>(DEFAULT_TOGGLES);
   const [copied, setCopied] = useState<boolean>(false);
+
+  // Anonymous dealer fee logging drawer state
+  const [logDrawerOpen, setLogDrawerOpen] = useState<boolean>(false);
+  const [logProvince, setLogProvince] = useState<string>('AB');
+  const [logProvinceTouched, setLogProvinceTouched] = useState<boolean>(false);
+  const [logDealerName, setLogDealerName] = useState<string>('');
+  const [isSubmittingLog, setIsSubmittingLog] = useState<boolean>(false);
+  const [logError, setLogError] = useState<string | null>(null);
+  const [loggedQuoteKey, setLoggedQuoteKey] = useState<string | null>(null);
+
+  const handleProvinceSelect = (nextProvince: AuditorProvince) => {
+    setProvince(nextProvince);
+    if (!logProvinceTouched) {
+      setLogProvince(nextProvince);
+    }
+  };
 
   const handleValueChange = (key: keyof FeeInputValues, rawVal: string) => {
     const num = Math.max(0, parseFloat(rawVal) || 0);
@@ -203,8 +258,98 @@ export function DealerFeeAuditor({
     }
 
     const totalSavings = Math.max(0, totalQuoted - compliantTarget);
-    return { totalQuoted, compliantTarget, totalSavings };
+    const quotedDocFee = activeToggles.docFee ? feeValues.docFee : 0;
+    const mandatoryAddOnsTotal =
+      (activeToggles.etching ? feeValues.etching : 0) +
+      (activeToggles.rustModule ? feeValues.rustModule : 0) +
+      (activeToggles.blockHeater ? feeValues.blockHeater : 0) +
+      (activeToggles.ecp ? feeValues.ecp : 0);
+
+    return {
+      totalQuoted,
+      compliantTarget,
+      totalSavings,
+      quotedDocFee,
+      mandatoryAddOnsTotal,
+    };
   }, [feeValues, activeToggles]);
+
+  const currentQuoteKey = `${province}:${calculations.quotedDocFee}:${calculations.mandatoryAddOnsTotal}:${calculations.totalSavings}`;
+  const isCurrentQuoteLogged = loggedQuoteKey === currentQuoteKey;
+
+  const summaryBadgeText = `$${calculations.quotedDocFee.toLocaleString()} Doc Fee · $${calculations.mandatoryAddOnsTotal.toLocaleString()} Add-ons · ${
+    calculations.totalSavings > 0
+      ? `+$${calculations.totalSavings.toLocaleString()} Markup`
+      : 'MSRP'
+  }`;
+
+  const handleToggleLogDrawer = () => {
+    setLogError(null);
+    if (!logDrawerOpen) {
+      if (!logDealerName && dealerName.trim()) {
+        setLogDealerName(dealerName.trim());
+      }
+      if (!logProvinceTouched) {
+        setLogProvince(province);
+      }
+    }
+    setLogDrawerOpen((prev) => !prev);
+  };
+
+  const handleSubmitFeeReport = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isSubmittingLog || isCurrentQuoteLogged) return;
+
+    const trimmedDealer = logDealerName.trim();
+    if (!trimmedDealer) {
+      setLogError('Please enter a dealership name.');
+      return;
+    }
+
+    setIsSubmittingLog(true);
+    setLogError(null);
+
+    try {
+      const market = US_STATE_CODES.has(logProvince) ? 'US' : 'CA';
+      const response = await fetch('/api/dealer-fees', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          province: logProvince,
+          dealerName: trimmedDealer,
+          docFee: calculations.quotedDocFee,
+          mandatoryAddOnsTotal: calculations.mandatoryAddOnsTotal,
+          markupAmount: calculations.totalSavings,
+          market,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data?.success) {
+        setLogError(
+          typeof data?.error === 'string' && data.error
+            ? data.error
+            : 'Unable to submit fee report right now.'
+        );
+        return;
+      }
+
+      trackUserEvent('dealer_fee_logged', {
+        province: logProvince,
+        docFee: calculations.quotedDocFee,
+        mandatoryAddOnsTotal: calculations.mandatoryAddOnsTotal,
+        markupAmount: calculations.totalSavings,
+        market,
+      });
+
+      setLoggedQuoteKey(currentQuoteKey);
+      setLogDrawerOpen(false);
+    } catch {
+      setLogError('Network error while submitting fee report. Please try again.');
+    } finally {
+      setIsSubmittingLog(false);
+    }
+  };
 
   // Generate negotiation script
   const scriptText = useMemo(() => {
@@ -258,7 +403,7 @@ export function DealerFeeAuditor({
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setProvince('AB')}
+              onClick={() => handleProvinceSelect('AB')}
               data-testid="province-btn-ab"
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 province === 'AB'
@@ -270,7 +415,7 @@ export function DealerFeeAuditor({
             </button>
             <button
               type="button"
-              onClick={() => setProvince('ON')}
+              onClick={() => handleProvinceSelect('ON')}
               data-testid="province-btn-on"
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 province === 'ON'
@@ -282,7 +427,7 @@ export function DealerFeeAuditor({
             </button>
             <button
               type="button"
-              onClick={() => setProvince('BC')}
+              onClick={() => handleProvinceSelect('BC')}
               data-testid="province-btn-bc"
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 province === 'BC'
@@ -294,7 +439,7 @@ export function DealerFeeAuditor({
             </button>
             <button
               type="button"
-              onClick={() => setProvince('OTHER')}
+              onClick={() => handleProvinceSelect('OTHER')}
               data-testid="province-btn-other"
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 province === 'OTHER'
@@ -612,40 +757,172 @@ export function DealerFeeAuditor({
       </div>
 
       {/* Summary Scorecard */}
-      <div className="p-4 sm:p-5 rounded-xl border border-emerald-500/30 bg-gradient-to-br from-emerald-950/20 via-zinc-950 to-zinc-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-          <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider block">
-            Auditor Summary Scorecard
-          </span>
-          <div className="flex items-baseline gap-2 mt-1">
-            <span className="text-2xl sm:text-3xl font-black text-white">
-              ${calculations.totalSavings.toLocaleString()} CAD
+      <div className="p-4 sm:p-5 rounded-xl border border-emerald-500/30 bg-gradient-to-br from-emerald-950/20 via-zinc-950 to-zinc-900 space-y-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider block">
+              Auditor Summary Scorecard
             </span>
-            <span className="text-xs text-zinc-400">potential savings to remove or counter-offer</span>
+            <div className="flex items-baseline gap-2 mt-1">
+              <span className="text-2xl sm:text-3xl font-black text-white">
+                ${calculations.totalSavings.toLocaleString()} CAD
+              </span>
+              <span className="text-xs text-zinc-400">potential savings to remove or counter-offer</span>
+            </div>
+            <p className="text-[11px] text-zinc-400 mt-1">
+              Quoted Total: ${calculations.totalQuoted.toLocaleString()} CAD • Target Fair Price: ${calculations.compliantTarget.toLocaleString()} CAD
+            </p>
           </div>
-          <p className="text-[11px] text-zinc-400 mt-1">
-            Quoted Total: ${calculations.totalQuoted.toLocaleString()} CAD • Target Fair Price: ${calculations.compliantTarget.toLocaleString()} CAD
-          </p>
+
+          <button
+            type="button"
+            onClick={handleCopy}
+            data-testid="copy-script-btn"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs sm:text-sm shadow-lg transition-all cursor-pointer shrink-0"
+          >
+            {copied ? (
+              <>
+                <Check className="h-4 w-4 stroke-[3] text-emerald-950" />
+                <span>Copied Negotiation Script!</span>
+              </>
+            ) : (
+              <>
+                <Copy className="h-4 w-4" />
+                <span>Copy Polite Dealer Desk Negotiation Script</span>
+              </>
+            )}
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={handleCopy}
-          data-testid="copy-script-btn"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs sm:text-sm shadow-lg transition-all cursor-pointer shrink-0"
-        >
-          {copied ? (
-            <>
-              <Check className="h-4 w-4 stroke-[3] text-emerald-950" />
-              <span>Copied Negotiation Script!</span>
-            </>
+        {/* Anonymous 1-Click Dealer Fee Logging Action */}
+        <div className="pt-3 border-t border-emerald-500/20">
+          {isCurrentQuoteLogged ? (
+            <div
+              data-testid="log-fees-confirmation"
+              className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300"
+            >
+              <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+              <span>Logged to Dealer Transparency Leaderboard.</span>
+            </div>
           ) : (
-            <>
-              <Copy className="h-4 w-4" />
-              <span>Copy Polite Dealer Desk Negotiation Script</span>
-            </>
+            <div className="space-y-3">
+              <button
+                type="button"
+                onClick={handleToggleLogDrawer}
+                data-testid="toggle-log-dealer-fees-btn"
+                aria-expanded={logDrawerOpen}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 hover:text-emerald-300 underline-offset-4 hover:underline transition-colors cursor-pointer"
+              >
+                <span>Anonymously Log This Dealer&apos;s Fees &rarr;</span>
+              </button>
+
+              {logDrawerOpen && (
+                <form
+                  onSubmit={handleSubmitFeeReport}
+                  data-testid="log-dealer-fees-form"
+                  className="p-3.5 rounded-xl border border-zinc-800 bg-zinc-950/90 space-y-3"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] font-semibold text-zinc-400">
+                      Zero PII collected. Only dealership fees &amp; region are recorded.
+                    </span>
+                    <span
+                      data-testid="log-fees-summary-badge"
+                      className="inline-flex items-center rounded-md border border-zinc-700 bg-zinc-900 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-emerald-300"
+                    >
+                      {summaryBadgeText}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="space-y-1">
+                      <label
+                        htmlFor="log-fees-province"
+                        className="text-[11px] font-bold text-zinc-300 block"
+                      >
+                        Province / State
+                      </label>
+                      <select
+                        id="log-fees-province"
+                        data-testid="log-fees-province-select"
+                        value={logProvince}
+                        onChange={(e) => {
+                          setLogProvince(e.target.value);
+                          setLogProvinceTouched(true);
+                        }}
+                        className="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none focus:border-emerald-400"
+                      >
+                        <optgroup label="Canada">
+                          {CANADIAN_PROVINCE_OPTIONS.map((opt) => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </option>
+                          ))}
+                        </optgroup>
+                        <optgroup label="United States">
+                          {US_STATE_OPTIONS.map((opt) => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </option>
+                          ))}
+                        </optgroup>
+                      </select>
+                    </div>
+
+                    <div className="space-y-1 sm:col-span-2">
+                      <label
+                        htmlFor="log-fees-dealer"
+                        className="text-[11px] font-bold text-zinc-300 block"
+                      >
+                        Dealership Name
+                      </label>
+                      <input
+                        id="log-fees-dealer"
+                        data-testid="log-fees-dealer-input"
+                        type="text"
+                        list="dealer-fee-suggestions"
+                        maxLength={80}
+                        value={logDealerName}
+                        onChange={(e) => setLogDealerName(e.target.value)}
+                        placeholder="Start typing or enter any Toyota dealership..."
+                        className="w-full px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-400"
+                      />
+                      <datalist id="dealer-fee-suggestions">
+                        {DEALER_SUGGESTIONS.map((dealer) => (
+                          <option
+                            key={dealer.name}
+                            value={dealer.name}
+                          >{`${dealer.city}, ${dealer.province}`}</option>
+                        ))}
+                      </datalist>
+                    </div>
+                  </div>
+
+                  {logError && (
+                    <p
+                      data-testid="log-fees-error"
+                      role="alert"
+                      className="text-xs font-medium text-rose-400"
+                    >
+                      {logError}
+                    </p>
+                  )}
+
+                  <div className="flex items-center justify-end gap-2">
+                    <button
+                      type="submit"
+                      disabled={isSubmittingLog}
+                      data-testid="submit-dealer-fees-btn"
+                      className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 disabled:cursor-not-allowed text-zinc-950 font-bold text-xs transition-all cursor-pointer"
+                    >
+                      {isSubmittingLog ? 'Submitting...' : 'Submit Anonymous Fee Report'}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
           )}
-        </button>
+        </div>
       </div>
 
       {/* Negotiation Script Preview */}
