@@ -1,5 +1,9 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
 import { createClient } from '@supabase/supabase-js';
+
+dotenv.config({ path: '.env.local' });
+dotenv.config({ path: '.env.production' });
+dotenv.config({ path: '.env' });
 import { Resend } from 'resend';
 import {
   generateWeeklyPipelineBriefEmail,
@@ -201,7 +205,7 @@ async function fetchDigestMetrics(
   return { waitTimeMovers, deliveryPulse };
 }
 
-async function main() {
+export async function main() {
   const isDryRun =
     process.argv.includes('--dry-run') || process.env.DRY_RUN === 'true';
 
@@ -286,7 +290,7 @@ async function main() {
     }
 
     try {
-      const { error: sendError } = await resend!.emails.send({
+      const { data: sendData, error: sendError } = await resend!.emails.send({
         from: fromEmail,
         to: [sub.email],
         subject: emailPayload.subject,
@@ -294,16 +298,23 @@ async function main() {
         text: emailPayload.text,
       });
 
-      if (sendError) {
+      if (sendError || !sendData?.id) {
         failedCount++;
-        console.error(`[Weekly Newsletter] Resend error for subscriber ${sub.id}: ${sendError.message}`);
+        const reason = sendError?.message || 'Resend returned no message ID';
+        console.error(`[Weekly Newsletter] Resend error for subscriber ${sub.id}: ${reason}`);
         continue;
       }
 
-      await supabase
+      const { error: updateError } = await supabase
         .from('newsletter_subscriptions')
         .update({ last_sent_at: now.toISOString() })
         .eq('id', sub.id);
+
+      if (updateError) {
+        console.warn(
+          `[Weekly Newsletter] Failed to update last_sent_at for subscriber ${sub.id}: ${updateError.message}`
+        );
+      }
 
       sentCount++;
     } catch (err) {
@@ -319,12 +330,19 @@ async function main() {
     `[Weekly Newsletter] Complete | sent=${sentCount} | failed=${failedCount} | freshLotSightings=${freshLotSightingsCount} | popularityKeys=${Object.keys(popularityCounts).length}`
   );
 
-  if (failedCount > 0 && sentCount === 0) {
+  if (failedCount > 0) {
     process.exit(1);
   }
 }
 
-main().catch((err) => {
-  console.error('[Weekly Newsletter] Fatal error:', err instanceof Error ? err.message : err);
-  process.exit(1);
-});
+const isDirectExecution =
+  typeof process !== 'undefined' &&
+  Array.isArray(process.argv) &&
+  process.argv[1]?.includes('send-weekly-newsletter');
+
+if (isDirectExecution) {
+  main().catch((err) => {
+    console.error('[Weekly Newsletter] Fatal error:', err instanceof Error ? err.message : err);
+    process.exit(1);
+  });
+}
