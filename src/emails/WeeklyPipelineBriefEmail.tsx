@@ -481,6 +481,9 @@ export function generateWeeklyPipelineBriefEmail(
       <p style="color: #71717a; font-size: 11px; line-height: 1.5; margin: 0 0 8px 0;">
         <strong>Disclosure:</strong> ${escapeHtml(AMAZON_ASSOCIATES_DISCLOSURE)}
       </p>
+      <p style="color: #71717a; font-size: 11px; line-height: 1.5; margin: 0 0 8px 0;">
+        Follow <a href="https://www.instagram.com/toyotawaits" target="_blank" rel="noopener noreferrer" style="color: #fbbf24; text-decoration: underline;">@toyotawaits</a> on Instagram for daily lot sightings &amp; delivery-day gear tips.
+      </p>
       <p style="color: #71717a; font-size: 11px; line-height: 1.5; margin: 0;">
         Sent by <strong>ToyotaWaits</strong> &lt;hello@toyotawaits.ca&gt; &bull; Burnaby, BC, Canada.<br />
         Independent automotive research tracker — not affiliated with Toyota Canada Inc., Toyota Motor Sales, U.S.A., Inc., or any dealership.<br />
@@ -559,6 +562,7 @@ export function generateWeeklyPipelineBriefEmail(
     '',
     '---',
     AMAZON_ASSOCIATES_DISCLOSURE,
+    'Follow @toyotawaits on Instagram for daily lot sightings & delivery-day gear tips. Instagram: https://www.instagram.com/toyotawaits',
     'Sent by ToyotaWaits <hello@toyotawaits.ca>, Burnaby, BC, Canada.',
     'Not affiliated with Toyota Canada Inc., Toyota Motor Sales, U.S.A., Inc., or any dealership.',
     `1-Click Unsubscribe: ${unsubscribeUrl}`,

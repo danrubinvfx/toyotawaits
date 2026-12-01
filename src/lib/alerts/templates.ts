@@ -954,6 +954,7 @@ ${vehiclesText}
 ${enrichment.textSection}
 
 --------------------------------------------------
+Follow @toyotawaits on Instagram for daily lot sightings & delivery-day gear tips. Instagram: https://www.instagram.com/toyotawaits
 Sender: ToyotaWaits Alerts <hello@toyotawaits.ca>, Burnaby, BC
 1-Click Unsubscribe: ${unsubscribeUrl}
 
@@ -1023,6 +1024,9 @@ ${AMAZON_ASSOCIATES_DISCLOSURE}
 
     <!-- Compliance Footer -->
     <div style="font-size: 11px; color: #71717a; line-height: 1.5;">
+      <p style="margin: 0 0 8px 0; color: #71717a; font-size: 11px; line-height: 1.5;">
+        Follow <a href="https://www.instagram.com/toyotawaits" target="_blank" rel="noopener noreferrer" style="color: #fbbf24; text-decoration: underline;">@toyotawaits</a> on Instagram for daily lot sightings &amp; delivery-day gear tips.
+      </p>
       <p style="margin: 0 0 8px 0; color: #a1a1aa;">
         Sender: <strong>ToyotaWaits Alerts</strong> &lt;hello@toyotawaits.ca&gt;, Burnaby, BC &bull; <a href="${unsubscribeUrl}" style="color: #fbbf24; text-decoration: underline;">1-Click Unsubscribe</a>
       </p>
