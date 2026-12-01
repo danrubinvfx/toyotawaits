@@ -3,6 +3,26 @@
 import React from 'react';
 import Link from 'next/link';
 import { Shield, Lock, Heart, Globe, Scale, Mail, HelpCircle } from 'lucide-react';
+
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 import { ModelDirectory } from '@/components/ModelDirectory';
 import { cn } from '@/lib/utils';
 import { StorefrontLink } from '@/components/gear/StorefrontLink';
@@ -383,6 +403,18 @@ export function Footer({ initialRegion = 'CA' }: FooterProps) {
                   Contact &amp; Feedback
                 </a>
               </li>
+              <li>
+                <a
+                  href="https://www.instagram.com/toyotawaits"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow ToyotaWaits on Instagram"
+                  className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors"
+                >
+                  <InstagramIcon className="h-3.5 w-3.5" />
+                  Instagram (@toyotawaits)
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -454,6 +486,17 @@ export function Footer({ initialRegion = 'CA' }: FooterProps) {
               className="text-slate-300 hover:text-white dark:text-zinc-300 transition-colors"
             >
               Contact &amp; Feedback
+            </a>
+            <span className="text-zinc-300 dark:text-zinc-700">•</span>
+            <a
+              href="https://www.instagram.com/toyotawaits"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow ToyotaWaits on Instagram"
+              className="inline-flex items-center gap-1.5 text-slate-400 hover:text-slate-200 transition-colors"
+            >
+              <InstagramIcon className="h-3.5 w-3.5" />
+              Instagram (@toyotawaits)
             </a>
           </div>
 

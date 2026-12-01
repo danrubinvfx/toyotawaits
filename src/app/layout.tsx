@@ -169,6 +169,7 @@ export const jsonLd = {
       url: 'https://www.toyotawaits.ca',
       description:
         'Crowd-sourced Toyota delivery wait-time tracker and public inventory discovery tool for Canada.',
+      sameAs: ['https://www.instagram.com/toyotawaits'],
     },
   ],
 };
@@ -204,6 +205,7 @@ function buildRootJsonLd(isUS: boolean) {
         url: 'https://www.toyotawaits.com',
         description:
           'Crowd-sourced Toyota delivery wait-time tracker and public inventory discovery tool for the United States.',
+        sameAs: ['https://www.instagram.com/toyotawaits'],
       },
     ],
   };

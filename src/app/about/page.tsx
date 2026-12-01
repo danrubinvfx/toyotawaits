@@ -2,6 +2,26 @@ import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Shield, HeartHandshake, ShoppingBag, Database, Scale } from 'lucide-react';
+
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 import { BackButton } from '@/components/common/back-button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
@@ -107,6 +127,20 @@ export default function AboutPage() {
             <Link href="/faq" className="text-zinc-700 dark:text-zinc-300 hover:text-amber-500 transition-colors">
               Wait Times &amp; Dealer Markup FAQ →
             </Link>
+          </li>
+          <li>
+            <a
+              href="https://www.instagram.com/toyotawaits"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow ToyotaWaits on Instagram"
+              className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 hover:text-amber-500 transition-colors"
+            >
+              <InstagramIcon className="h-4 w-4 shrink-0" />
+              <span>
+                Follow <strong className="font-semibold">@toyotawaits</strong> on Instagram for daily lot alerts, 2027 rollover updates, and delivery-day gear tips →
+              </span>
+            </a>
           </li>
         </ul>
         <p className="text-xs text-zinc-500 dark:text-zinc-400 pt-2 border-t border-zinc-200 dark:border-zinc-800">
