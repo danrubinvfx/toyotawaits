@@ -24,6 +24,15 @@ export interface ModelRegistryEntry {
     spread: string;
     status: 'High Demand' | 'Balanced' | 'Constrained';
   }>;
+  trims?: Array<{
+    trim: string;
+    powertrain: string;
+    estWait: string;
+    allocationShare: string;
+    keyUpgrades: string;
+    startingMsrpCad: string;
+    startingMsrpUsd?: string;
+  }>;
   allocationTips: string[];
   faqs: Array<{
     question: string;
@@ -54,6 +63,62 @@ export const MODEL_REGISTRY: Record<string, ModelRegistryEntry> = {
       { trim: 'Hybrid XLE / Woodland AWD', powertrain: 'Hybrid', spread: '5–8 months (150–240 days)', status: 'High Demand' },
       { trim: 'Hybrid XSE / Limited AWD', powertrain: 'Hybrid', spread: '6–9 months (180–270 days)', status: 'High Demand' },
       { trim: 'Plug-in Hybrid SE / XSE AWD', powertrain: 'Plug-in Hybrid', spread: '10–14 months (300–420 days)', status: 'Constrained' },
+    ],
+    trims: [
+      {
+        trim: 'LE AWD',
+        powertrain: 'Gas',
+        estWait: '2–4 mos',
+        allocationShare: '~20% share',
+        keyUpgrades: '17" alloys, 8" screen, TSS 3.0, heated front seats',
+        startingMsrpCad: '$35,950 CAD',
+        startingMsrpUsd: '$31,900 USD',
+      },
+      {
+        trim: 'XLE AWD',
+        powertrain: 'Gas',
+        estWait: '2–4 mos',
+        allocationShare: '~18% share',
+        keyUpgrades: 'Power moonroof, power liftgate, dual-zone climate, heated steering wheel',
+        startingMsrpCad: '$39,650 CAD',
+        startingMsrpUsd: '$33,400 USD',
+      },
+      {
+        trim: 'Hybrid LE / XLE AWD',
+        powertrain: 'Hybrid',
+        estWait: '5–8 mos',
+        allocationShare: '~22% share',
+        keyUpgrades: '219-hp Hybrid AWD-e, 6.0 L/100 km, smart key, 10.5" screen (XLE)',
+        startingMsrpCad: '$38,950 CAD',
+        startingMsrpUsd: '$34,900 USD',
+      },
+      {
+        trim: 'Hybrid Woodland AWD',
+        powertrain: 'Hybrid',
+        estWait: '6–9 mos',
+        allocationShare: '~6% share',
+        keyUpgrades: 'TRD-tuned suspension, bronze alloys, Falken Wildpeak A/T, roof crossbars, 120V rear outlet',
+        startingMsrpCad: '$44,950 CAD',
+        startingMsrpUsd: '$38,200 USD',
+      },
+      {
+        trim: 'Hybrid XSE / Limited AWD',
+        powertrain: 'Hybrid',
+        estWait: '6–9 mos',
+        allocationShare: '~14% share',
+        keyUpgrades: '12.3" digital cluster, SofTex/ventilated seats, JBL audio, panoramic roof (Tech/Limited)',
+        startingMsrpCad: '$47,850 CAD',
+        startingMsrpUsd: '$40,500 USD',
+      },
+      {
+        trim: 'Plug-in Hybrid (PHEV) SE / XSE AWD',
+        powertrain: 'Plug-in Hybrid',
+        estWait: '10–14 mos',
+        allocationShare: '~12% share',
+        keyUpgrades: '302–321 hp, 68 km EV range, NACS/J1772 charging, 6.6–11 kW onboard charger',
+        startingMsrpCad: '$53,150 CAD',
+        startingMsrpUsd: '$44,800 USD',
+      },
     ],
     allocationTips: [
       'Hybrid and Plug-in Hybrid production queues are constrained by high provincial ZEV rebate demand in BC and Quebec.',
@@ -141,6 +206,44 @@ export const MODEL_REGISTRY: Record<string, ModelRegistryEntry> = {
       { trim: 'Limited AWD (Gas Turbo)', powertrain: 'Gas', spread: '5–7 months (150–210 days)', status: 'Balanced' },
       { trim: 'XLE / Limited Hybrid AWD', powertrain: 'Hybrid', spread: '8–12 months (240–360 days)', status: 'High Demand' },
       { trim: 'Platinum Hybrid MAX AWD', powertrain: 'Hybrid MAX', spread: '10–13 months (300–400 days)', status: 'Constrained' },
+    ],
+    trims: [
+      {
+        trim: 'XLE',
+        powertrain: 'Gas Turbo & Hybrid AWD',
+        estWait: '5–8 mos (Gas) / 8–12 mos (Hybrid)',
+        allocationShare: '~40% share',
+        keyUpgrades: '7- or 8-passenger, 12.3" touchscreen, SofTex, power liftgate, heated steering wheel',
+        startingMsrpCad: '$53,180 CAD',
+        startingMsrpUsd: '$45,500 USD',
+      },
+      {
+        trim: 'Hybrid Woodland Edition (2027+)',
+        powertrain: 'Hybrid',
+        estWait: '9–13 mos',
+        allocationShare: '~10% share',
+        keyUpgrades: '+12 mm lift, Falken Wildpeak A/T tires, 18" matte black wheels, 1,500W inverter',
+        startingMsrpCad: '$58,900 CAD',
+        startingMsrpUsd: '$49,800 USD',
+      },
+      {
+        trim: 'Limited',
+        powertrain: 'Gas Turbo & Hybrid AWD',
+        estWait: '8–12 mos',
+        allocationShare: '~30% share',
+        keyUpgrades: '20" wheels, leather, ventilated front & heated 2nd-row seats, 12.3" digital gauge, JBL',
+        startingMsrpCad: '$61,450 CAD',
+        startingMsrpUsd: '$51,800 USD',
+      },
+      {
+        trim: 'Hybrid MAX Platinum AWD',
+        powertrain: 'Hybrid MAX',
+        estWait: '10–14 mos',
+        allocationShare: '~20% share',
+        keyUpgrades: '362-hp 2.4L Turbo Hybrid MAX, 5,000-lb towing, HUD, Panoramic View Monitor, digital mirror',
+        startingMsrpCad: '$68,750 CAD',
+        startingMsrpUsd: '$57,900 USD',
+      },
     ],
     allocationTips: [
       'The 2.4L Turbo Gas configuration has substantially shorter wait times than the 2.5L Hybrid or performance Hybrid MAX variants.',
@@ -348,6 +451,44 @@ export const MODEL_REGISTRY: Record<string, ModelRegistryEntry> = {
       { trim: 'XLE AWD (Gas)', powertrain: 'Gas', spread: '3–5 months (90–150 days)', status: 'Balanced' },
       { trim: 'SE AWD (Hybrid)', powertrain: 'Hybrid', spread: '6–9 months (180–270 days)', status: 'High Demand' },
       { trim: 'XSE AWD (Hybrid)', powertrain: 'Hybrid', spread: '7–10 months (210–300 days)', status: 'High Demand' },
+    ],
+    trims: [
+      {
+        trim: 'L / LE',
+        powertrain: 'Gas FWD & AWD',
+        estWait: '2–4 mos',
+        allocationShare: '~35% share',
+        keyUpgrades: '169-hp 2.0L Gas, 8" Toyota Multimedia, wireless CarPlay/Android Auto, heated seats (LE)',
+        startingMsrpCad: '$28,890 CAD',
+        startingMsrpUsd: '$25,500 USD',
+      },
+      {
+        trim: 'XLE AWD',
+        powertrain: 'Gas',
+        estWait: '3–5 mos',
+        allocationShare: '~15% share',
+        keyUpgrades: '18" alloys, SofTex seats, power moonroof, power liftgate, 10.5" screen, blind-spot monitor',
+        startingMsrpCad: '$36,990 CAD',
+        startingMsrpUsd: '$30,200 USD',
+      },
+      {
+        trim: 'Hybrid SE AWD',
+        powertrain: 'Hybrid',
+        estWait: '6–10 mos',
+        allocationShare: '~30% share',
+        keyUpgrades: '196-hp 5th-Gen Hybrid e-AWD, 5.6 L/100 km, sport-tuned suspension, paddle shifters',
+        startingMsrpCad: '$36,690 CAD',
+        startingMsrpUsd: '$31,415 USD',
+      },
+      {
+        trim: 'Hybrid XSE AWD',
+        powertrain: 'Hybrid',
+        estWait: '8–12 mos',
+        allocationShare: '~20% share',
+        keyUpgrades: '18" black alloys, SofTex heated front seats, power driver seat, ambient lighting, JBL option',
+        startingMsrpCad: '$39,550 CAD',
+        startingMsrpUsd: '$33,600 USD',
+      },
     ],
     allocationTips: [
       'The Corolla Cross Hybrid is assembled in limited batches compared to conventional gas trims, resulting in a marked delivery time split.',

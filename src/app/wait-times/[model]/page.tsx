@@ -1614,6 +1614,68 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
         </div>
       </section>
 
+      {/* Section 1B: Trim & Allocation Tier Breakdown Matrix */}
+      {modelConfig.trims && modelConfig.trims.length > 0 && modelConfig.slug !== 'sienna' && (
+        <section className="space-y-3" data-testid="trim-allocation-matrix">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+              Trim Level, Wait Time &amp; Key Upgrades
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-500">
+              Allocation share, estimated queue wait, key feature step-ups, and starting {isUS ? 'US' : 'Canadian'} MSRP by trim tier.
+            </p>
+          </div>
+          <Card className="border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-2xs">
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs sm:text-sm text-left border-collapse">
+                <thead className="bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 font-semibold uppercase tracking-wider text-[11px]">
+                  <tr>
+                    <th className="py-3 px-4">Trim &amp; Powertrain</th>
+                    <th className="py-3 px-4">Est. Wait</th>
+                    <th className="py-3 px-4">Allocation Share</th>
+                    <th className="py-3 px-4">Key Upgrades</th>
+                    <th className="py-3 px-4 text-right">Starting MSRP</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 bg-white dark:bg-zinc-950">
+                  {modelConfig.trims.map((row) => (
+                    <tr
+                      key={`${row.trim}-${row.powertrain}`}
+                      className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors"
+                    >
+                      <td className="py-3 px-4 align-top">
+                        <div className="font-bold text-zinc-900 dark:text-zinc-100">
+                          {row.trim}
+                        </div>
+                        <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                          {row.powertrain}
+                        </div>
+                      </td>
+                      <td className="py-3 px-4 align-top font-mono font-semibold text-red-600 dark:text-red-400 whitespace-nowrap">
+                        {row.estWait}
+                      </td>
+                      <td className="py-3 px-4 align-top text-zinc-700 dark:text-zinc-300 whitespace-nowrap">
+                        {row.allocationShare}
+                      </td>
+                      <td className="py-3 px-4 align-top text-zinc-700 dark:text-zinc-300 min-w-[220px]">
+                        {row.keyUpgrades}
+                      </td>
+                      <td className="py-3 px-4 align-top text-right font-mono font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
+                        {isUS ? row.startingMsrpUsd || row.startingMsrpCad : row.startingMsrpCad}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+          <p className="text-xs text-zinc-600 dark:text-zinc-400">
+            <strong className="text-zinc-900 dark:text-zinc-200">Buyer Tip:</strong>{' '}
+            Stepping down one trim tier (or accepting an incoming dealer build with flexible colour preferences) can shave 2–5 months off your queue wait time.
+          </p>
+        </section>
+      )}
+
       {/* 2026 vs 2027 RAV4 Guide Callout Banner */}
       {modelConfig.slug === 'rav4' && (
         <section aria-label="2026 vs 2027 RAV4 Guide Callout">

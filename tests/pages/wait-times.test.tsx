@@ -8,6 +8,7 @@ import ModelWaitTimePage, {
 } from '@/app/wait-times/[model]/page';
 import { MODEL_REGISTRY } from '@/lib/data/model-registry';
 import * as popularityData from '@/lib/data/accessories-popularity';
+import * as hostMetadata from '@/lib/seo/host-metadata';
 
 // Mock MarketContext for client components in testing environment
 vi.mock('@/context/MarketContext', () => ({
@@ -495,5 +496,84 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
       expect(link).toHaveAttribute('rel', 'sponsored noopener noreferrer');
     });
     ghRender.unmount();
+  });
+
+  it('renders Trim & Allocation Breakdown Matrix for RAV4, Corolla Cross, and Grand Highlander with localized MSRPs and without breaking other models', async () => {
+    // 1. Canadian market (default)
+    const rav4Jsx = await ModelWaitTimePage({
+      params: Promise.resolve({ model: 'rav4' }),
+    });
+    const rav4Render = render(rav4Jsx);
+    const rav4Matrix = rav4Render.getByTestId('trim-allocation-matrix');
+    expect(rav4Matrix).toBeInTheDocument();
+    expect(within(rav4Matrix).getByText('Trim Level, Wait Time & Key Upgrades')).toBeInTheDocument();
+    expect(within(rav4Matrix).getByText('LE AWD')).toBeInTheDocument();
+    expect(within(rav4Matrix).getByText('Plug-in Hybrid (PHEV) SE / XSE AWD')).toBeInTheDocument();
+    expect(within(rav4Matrix).getByText('$35,950 CAD')).toBeInTheDocument();
+    expect(within(rav4Matrix).getByText('$53,150 CAD')).toBeInTheDocument();
+    expect(within(rav4Matrix).getByText(/Stepping down one trim tier/i)).toBeInTheDocument();
+    rav4Render.unmount();
+
+    const ccJsx = await ModelWaitTimePage({
+      params: Promise.resolve({ model: 'corolla-cross' }),
+    });
+    const ccRender = render(ccJsx);
+    const ccMatrix = ccRender.getByTestId('trim-allocation-matrix');
+    expect(ccMatrix).toBeInTheDocument();
+    expect(within(ccMatrix).getByText('L / LE')).toBeInTheDocument();
+    expect(within(ccMatrix).getByText('Hybrid XSE AWD')).toBeInTheDocument();
+    expect(within(ccMatrix).getByText('$28,890 CAD')).toBeInTheDocument();
+    expect(within(ccMatrix).getByText('$39,550 CAD')).toBeInTheDocument();
+    ccRender.unmount();
+
+    const ghJsx = await ModelWaitTimePage({
+      params: Promise.resolve({ model: 'grand-highlander' }),
+    });
+    const ghRender = render(ghJsx);
+    const ghMatrix = ghRender.getByTestId('trim-allocation-matrix');
+    expect(ghMatrix).toBeInTheDocument();
+    expect(within(ghMatrix).getByText('Hybrid Woodland Edition (2027+)')).toBeInTheDocument();
+    expect(within(ghMatrix).getByText('Hybrid MAX Platinum AWD')).toBeInTheDocument();
+    expect(within(ghMatrix).getByText('$53,180 CAD')).toBeInTheDocument();
+    expect(within(ghMatrix).getByText('$68,750 CAD')).toBeInTheDocument();
+    ghRender.unmount();
+
+    // 2. US market localization
+    const hostSpy = vi.spyOn(hostMetadata, 'getRequestMarketMetadata').mockResolvedValue({
+      market: 'US',
+      isUS: true,
+      baseUrl: 'https://www.toyotawaits.com',
+      alternatesLanguages: {
+        'en-CA': 'https://www.toyotawaits.ca/wait-times/rav4',
+        'en-US': 'https://www.toyotawaits.com/wait-times/rav4',
+        'x-default': 'https://www.toyotawaits.ca/wait-times/rav4',
+      },
+    });
+
+    const rav4UsJsx = await ModelWaitTimePage({
+      params: Promise.resolve({ model: 'rav4' }),
+    });
+    const rav4UsRender = render(rav4UsJsx);
+    const rav4UsMatrix = rav4UsRender.getByTestId('trim-allocation-matrix');
+    expect(within(rav4UsMatrix).getByText('$31,900 USD')).toBeInTheDocument();
+    expect(within(rav4UsMatrix).getByText('$44,800 USD')).toBeInTheDocument();
+    expect(within(rav4UsMatrix).queryByText('$35,950 CAD')).not.toBeInTheDocument();
+    rav4UsRender.unmount();
+    hostSpy.mockRestore();
+
+    // 3. Other models (e.g. Sienna and Corolla) do not render the matrix
+    const siennaJsx = await ModelWaitTimePage({
+      params: Promise.resolve({ model: 'sienna' }),
+    });
+    const siennaRender = render(siennaJsx);
+    expect(siennaRender.queryByTestId('trim-allocation-matrix')).not.toBeInTheDocument();
+    siennaRender.unmount();
+
+    const corollaJsx = await ModelWaitTimePage({
+      params: Promise.resolve({ model: 'corolla' }),
+    });
+    const corollaRender = render(corollaJsx);
+    expect(corollaRender.queryByTestId('trim-allocation-matrix')).not.toBeInTheDocument();
+    corollaRender.unmount();
   });
 });
