@@ -20,6 +20,31 @@ interface SubscriberRow {
   email: string;
   country: 'CA' | 'US' | null;
   unsubscribe_token: string;
+  last_sent_at?: string | null;
+}
+
+const COOLDOWN_DAYS = 5;
+const COOLDOWN_MS = COOLDOWN_DAYS * 24 * 60 * 60 * 1000;
+
+export function filterEligibleSubscribers(
+  subscribers: SubscriberRow[],
+  now: Date
+): { eligible: SubscriberRow[]; skippedRecentCount: number } {
+  const eligible: SubscriberRow[] = [];
+  let skippedRecentCount = 0;
+
+  for (const sub of subscribers) {
+    if (sub.last_sent_at) {
+      const lastSentMs = Date.parse(sub.last_sent_at);
+      if (Number.isFinite(lastSentMs) && now.getTime() - lastSentMs < COOLDOWN_MS) {
+        skippedRecentCount++;
+        continue;
+      }
+    }
+    eligible.push(sub);
+  }
+
+  return { eligible, skippedRecentCount };
 }
 
 interface SubmissionRow {
@@ -400,7 +425,7 @@ export async function main() {
   // 1. Fetch verified, active subscribers
   const { data: subscribers, error: subError } = await supabase
     .from('newsletter_subscriptions')
-    .select('id, email, country, unsubscribe_token')
+    .select('id, email, country, unsubscribe_token, last_sent_at')
     .eq('is_verified', true)
     .eq('is_active', true);
 
@@ -409,13 +434,19 @@ export async function main() {
     process.exit(1);
   }
 
-  const activeSubscribers: SubscriberRow[] = Array.isArray(subscribers) ? subscribers : [];
+  const allActiveSubscribers: SubscriberRow[] = Array.isArray(subscribers) ? subscribers : [];
+  const { eligible: activeSubscribers, skippedRecentCount } = filterEligibleSubscribers(
+    allActiveSubscribers,
+    now
+  );
   console.log(
-    `[Weekly Newsletter] Mode=${isDryRun ? 'DRY_RUN' : 'LIVE'} | Verified active subscribers=${activeSubscribers.length}`
+    `[Weekly Newsletter] Mode=${isDryRun ? 'DRY_RUN' : 'LIVE'} | Verified active subscribers=${allActiveSubscribers.length} | eligible=${activeSubscribers.length} | skippedRecent=${skippedRecentCount}`
   );
 
   if (activeSubscribers.length === 0) {
-    console.log('[Weekly Newsletter] No verified active subscribers to notify. Exiting cleanly.');
+    console.log(
+      `[Weekly Newsletter] No eligible subscribers to notify (skippedRecent=${skippedRecentCount}). Exiting cleanly.`
+    );
     return;
   }
 
@@ -495,7 +526,7 @@ export async function main() {
   }
 
   console.log(
-    `[Weekly Newsletter] Complete | sent=${sentCount} | failed=${failedCount} | freshLotSightings=${freshLotSummary.total} | newsHeadlines=${newsHeadlines.length} | popularityKeys=${Object.keys(popularityCounts).length}`
+    `[Weekly Newsletter] Complete | sent=${sentCount} | failed=${failedCount} | skippedRecent=${skippedRecentCount} | freshLotSightings=${freshLotSummary.total} | newsHeadlines=${newsHeadlines.length} | popularityKeys=${Object.keys(popularityCounts).length}`
   );
 
   if (failedCount > 0) {

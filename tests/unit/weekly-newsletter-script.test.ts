@@ -69,6 +69,7 @@ import {
   fetchDigestMetrics,
   fetchFreshLotSightingsSummary,
   fetchLatestNewsHeadlines,
+  filterEligibleSubscribers,
   main,
 } from '../../scripts/send-weekly-newsletter';
 
@@ -125,7 +126,7 @@ describe('scripts/send-weekly-newsletter.ts', () => {
 
     await main();
 
-    expect(mockSubSelect).toHaveBeenCalledWith('id, email, country, unsubscribe_token');
+    expect(mockSubSelect).toHaveBeenCalledWith('id, email, country, unsubscribe_token, last_sent_at');
     expect(mockSubEqVerified).toHaveBeenCalledWith('is_verified', true);
     expect(mockSubEqActive).toHaveBeenCalledWith('is_active', true);
 
@@ -340,5 +341,136 @@ describe('scripts/send-weekly-newsletter.ts', () => {
     expect(headlines).toHaveLength(2);
     expect(headlines[0].headline).toContain('2027 RAV4');
     expect(headlines[0].url).toBe('/guides/rav4-2026-vs-2027');
+  });
+
+  it('filters out subscribers emailed within the last 5 days while keeping null and >= 5-day rows', () => {
+    const now = new Date('2026-12-01T16:00:00.000Z');
+    const subscribers = [
+      {
+        id: 'sub-null',
+        email: 'null@example.ca',
+        country: 'CA' as const,
+        unsubscribe_token: 'tok-null',
+        last_sent_at: null,
+      },
+      {
+        id: 'sub-recent',
+        email: 'recent@example.ca',
+        country: 'CA' as const,
+        unsubscribe_token: 'tok-recent',
+        last_sent_at: '2026-11-27T16:00:01.000Z', // 4 days ago (< 5 days)
+      },
+      {
+        id: 'sub-exact-5d',
+        email: 'exact5d@example.com',
+        country: 'US' as const,
+        unsubscribe_token: 'tok-5d',
+        last_sent_at: '2026-11-26T16:00:00.000Z', // exactly 5 days ago
+      },
+      {
+        id: 'sub-old',
+        email: 'old@example.com',
+        country: 'US' as const,
+        unsubscribe_token: 'tok-old',
+        last_sent_at: '2026-11-24T16:00:00.000Z', // 7 days ago
+      },
+    ];
+
+    const { eligible, skippedRecentCount } = filterEligibleSubscribers(subscribers, now);
+
+    expect(skippedRecentCount).toBe(1);
+    expect(eligible.map((s) => s.id)).toEqual(['sub-null', 'sub-exact-5d', 'sub-old']);
+  });
+
+  it('skips recent subscribers in main(), logs skippedRecent without PII, and respects DRY_RUN', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-01T16:00:00.000Z'));
+
+    try {
+      mockSubEqActive.mockResolvedValue({
+        data: [
+          {
+            id: 'sub-eligible-null',
+            email: 'eligible.null@example.ca',
+            country: 'CA',
+            unsubscribe_token: 'secret-token-null',
+            last_sent_at: null,
+          },
+          {
+            id: 'sub-skipped-recent',
+            email: 'skipped.recent@example.ca',
+            country: 'CA',
+            unsubscribe_token: 'secret-token-recent',
+            last_sent_at: '2026-11-29T16:00:00.000Z', // 2 days ago
+          },
+          {
+            id: 'sub-eligible-old',
+            email: 'eligible.old@example.com',
+            country: 'US',
+            unsubscribe_token: 'secret-token-old',
+            last_sent_at: '2026-11-24T16:00:00.000Z', // 7 days ago
+          },
+        ],
+        error: null,
+      });
+
+      mockEmailsSend.mockResolvedValue({ data: { id: 'msg-ok' }, error: null });
+      const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+
+      await main();
+
+      expect(mockEmailsSend).toHaveBeenCalledTimes(2);
+      expect(mockEmailsSend).toHaveBeenNthCalledWith(
+        1,
+        expect.objectContaining({ to: ['eligible.null@example.ca'] })
+      );
+      expect(mockEmailsSend).toHaveBeenNthCalledWith(
+        2,
+        expect.objectContaining({ to: ['eligible.old@example.com'] })
+      );
+      expect(mockUpdate).toHaveBeenCalledTimes(2);
+
+      const liveLogs = logSpy.mock.calls.flat().join(' ');
+      expect(liveLogs).toContain('Verified active subscribers=3 | eligible=2 | skippedRecent=1');
+      expect(liveLogs).toContain('sent=2 | failed=0 | skippedRecent=1');
+      expect(liveLogs).not.toContain('skipped.recent@example.ca');
+      expect(liveLogs).not.toContain('eligible.null@example.ca');
+      expect(liveLogs).not.toContain('secret-token-recent');
+
+      // Verify DRY_RUN=true simulates without sending or mutating last_sent_at
+      vi.clearAllMocks();
+      process.env.DRY_RUN = 'true';
+      mockSubEqActive.mockResolvedValue({
+        data: [
+          {
+            id: 'sub-eligible-null',
+            email: 'eligible.null@example.ca',
+            country: 'CA',
+            unsubscribe_token: 'secret-token-null',
+            last_sent_at: null,
+          },
+          {
+            id: 'sub-skipped-recent',
+            email: 'skipped.recent@example.ca',
+            country: 'CA',
+            unsubscribe_token: 'secret-token-recent',
+            last_sent_at: '2026-11-29T16:00:00.000Z',
+          },
+        ],
+        error: null,
+      });
+      const dryLogSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+
+      await main();
+
+      expect(mockEmailsSend).not.toHaveBeenCalled();
+      expect(mockUpdate).not.toHaveBeenCalled();
+      const dryLogs = dryLogSpy.mock.calls.flat().join(' ');
+      expect(dryLogs).toContain('Mode=DRY_RUN | Verified active subscribers=2 | eligible=1 | skippedRecent=1');
+      expect(dryLogs).toContain('sent=1 | failed=0 | skippedRecent=1');
+      expect(dryLogs).not.toContain('skipped.recent@example.ca');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
