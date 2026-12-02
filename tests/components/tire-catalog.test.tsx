@@ -40,12 +40,13 @@ describe('TireCatalog Component', () => {
 
     // Default vehicle title
     expect(
-      screen.getByRole('heading', { name: /Toyota RAV4 \(Hybrid, Prime & Gas\)/i })
+      screen.getByRole('heading', { name: /Toyota RAV4 \(Hybrid & PHEV\)/i })
     ).toBeInTheDocument();
 
     // Factory OEM sizes for RAV4
-    expect(screen.getByText(/225\/65R17 \(LE, XLE, Woodland\)/i)).toBeInTheDocument();
-    expect(screen.getByText(/225\/60R18 \(XSE, Prime SE\/XSE, Trail\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/225\/65R17 \(LE Hybrid — optimal winter downsizing spec\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/225\/60R18 \(XLE, XLE Premium, Limited, Woodland A\/T, PHEV SE\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/235\/50R20 \(XSE Hybrid, XSE PHEV, GR SPORT PHEV/i)).toBeInTheDocument();
 
     // Downsizing advisory
     expect(screen.getByText(/Winter Rim Downsizing Advisory/i)).toBeInTheDocument();

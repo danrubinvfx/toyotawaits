@@ -96,20 +96,20 @@ export const TIRE_VEHICLE_OPTIONS: Array<{
 export const TIRE_CATALOG_DATA: Record<string, ModelTireConfig> = {
   rav4: {
     modelId: 'rav4',
-    modelName: 'Toyota RAV4 (Hybrid, Prime & Gas)',
+    modelName: 'Toyota RAV4 (Hybrid & PHEV)',
     label: 'RAV4 (Hybrid / Prime)',
     badge: 'Canada #1 Selling SUV',
-    yearRange: '2019–2025 (Gen 5) & 2026+ (Gen 6)',
+    yearRange: '2019–2025 (Gen 5) & 2026–2027 (Gen 6)',
     boltPattern: '5x114.3',
     centerBore: '60.1 mm',
     recommendedLoadIndex: '102 (SL/XL)',
     factorySizes: [
       '5th Gen (2019–2025): 225/65R17 (LE, XLE, Woodland)',
-      '5th Gen (2019–2025): 225/60R18 (XSE, Prime SE/XSE, Trail)',
+      '5th Gen (2019–2025): 225/60R18 (XSE, Prime SE/XSE)',
       '5th Gen (2019–2025): 235/55R19 (Limited)',
-      '6th Gen (2026+): 225/65R17 (Core LE)',
-      '6th Gen (2026+): 225/60R18 (Core XLE, Woodland)',
-      '6th Gen (2026+): 235/50R20 (Sport XSE, GR SPORT)',
+      '6th Gen (2026–2027): 225/65R17 (LE Hybrid — optimal winter downsizing spec)',
+      '6th Gen (2026–2027): 225/60R18 (XLE, XLE Premium, Limited, Woodland A/T, PHEV SE)',
+      '6th Gen (2026–2027): 235/50R20 (XSE Hybrid, XSE PHEV, GR SPORT PHEV — recommend downsizing to 17"/18" for winter tires)',
     ],
     downsizingTip:
       'Downsizing 18" or 19" factory wheels to 17" rims (225/65R17) for winter saves ~$250–$400 per package and provides taller sidewalls to cushion against winter frost heaves and potholes. For 2026+ models with up to 20" wheels on Sport and GR SPORT trims, downsizing to 17" or 18" rims offers the same substantial sidewall protection and savings.',

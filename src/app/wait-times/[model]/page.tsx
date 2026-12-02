@@ -675,8 +675,8 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
                 </span>
                 <h2 className="text-base sm:text-lg font-bold text-zinc-950 dark:text-zinc-50 tracking-tight">
                   {isUS
-                    ? '2026 Toyota RAV4 US: Allocation Transit & Base Pricing'
-                    : '2026 Toyota RAV4 Canada: Estimated Wait Times & Base Pricing'}
+                    ? '2026–2027 Toyota RAV4 US: 100% Electrified Allocation & Base Pricing'
+                    : '2026–2027 Toyota RAV4 Canada: 100% Electrified Wait Times & Base Pricing'}
                 </h2>
               </div>
               <Badge variant="outline" className="text-xs font-semibold text-red-600 dark:text-red-400 border-red-200 dark:border-red-900">
@@ -687,50 +687,36 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
             {/* Explicit Featured Snippet Answer */}
             <p className="text-base sm:text-lg font-medium text-zinc-900 dark:text-zinc-100 leading-relaxed">
               {isUS
-                ? `In the United States, once allocated by TMNA or regional distributors, 2026 Toyota RAV4 transit from ${stats.factoryPlant} takes 30–90 days, with Additional Dealer Markup (ADM) ranging from $0 MSRP to +$3,000+ depending on trim.`
-                : `In Canada, the average wait time for a 2026 Toyota RAV4 Hybrid is currently ${stats.medianMonths} months, with fastest deliveries reported in Alberta and longer queues in BC and Ontario.`}
+                ? `The 2026–2027 Toyota RAV4 lineup is 100% electrified (Hybrid & PHEV only; gas-only discontinued after 2025). Once allocated by TMNA or regional distributors, transit from ${stats.factoryPlant} takes 30–90 days, with Additional Dealer Markup (ADM) ranging from $0 MSRP to +$3,000+ depending on trim.`
+                : `The 2026–2027 Toyota RAV4 lineup is 100% electrified (Hybrid & PHEV only; gas-only discontinued after 2025). In Canada, the average wait time for a RAV4 Hybrid is currently ${stats.medianMonths} months, with fastest deliveries reported in Alberta and longer queues in BC and Ontario.`}
             </p>
 
-            {/* Three-column visual grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-1">
-              {/* Column 1: Gas */}
-              <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-zinc-800 space-y-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  Gas (LE/XLE/Trail)
-                </span>
-                <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                  <span>{isUS ? 'MSRP ~$30,000 USD' : 'MSRP ~$35,950 CAD'}</span>
-                  <span className="text-zinc-400 mx-1.5 font-normal">|</span>
-                  <span className="text-zinc-600 dark:text-zinc-300 font-medium">
-                    {isUS ? 'Transit: 30–90 days' : 'Average Wait: ~2–4 months'}
-                  </span>
-                </div>
-              </div>
-
-              {/* Column 2: Hybrid */}
+            {/* Two-column visual grid (100% Electrified: Hybrid & PHEV) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
+              {/* Column 1: Hybrid */}
               <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900/80 border border-red-200/80 dark:border-red-900/40 space-y-1">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-red-600 dark:text-red-400">
-                  Hybrid (LE/XLE/Woodland/Limited)
+                  Hybrid (LE/XLE/Woodland/XSE/Limited)
                 </span>
                 <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                  <span>{isUS ? 'MSRP ~$32,850 USD' : 'MSRP ~$38,950 CAD'}</span>
+                  <span>{isUS ? 'MSRP ~$32,300 USD' : 'MSRP ~$37,500 CAD'}</span>
                   <span className="text-zinc-400 mx-1.5 font-normal">|</span>
                   <span className="text-zinc-600 dark:text-zinc-300 font-medium">
-                    {isUS ? 'ADM: $0 MSRP to +$2,000' : 'Average Wait: ~6–10 months'}
+                    {isUS ? 'ADM: $0 MSRP to +$2,000' : 'Average Wait: ~4–9 months'}
                   </span>
                 </div>
               </div>
 
-              {/* Column 3: Plug-in Hybrid */}
+              {/* Column 2: Plug-in Hybrid */}
               <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-zinc-800 space-y-1">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  Plug-in Hybrid (SE/XSE)
+                  Plug-in Hybrid (SE/XSE/GR SPORT)
                 </span>
                 <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                  <span>{isUS ? 'MSRP ~$44,815 USD' : 'MSRP ~$53,150 CAD'}</span>
+                  <span>{isUS ? 'MSRP ~$42,100 USD' : 'MSRP ~$48,750 CAD'}</span>
                   <span className="text-zinc-400 mx-1.5 font-normal">|</span>
                   <span className="text-zinc-600 dark:text-zinc-300 font-medium">
-                    {isUS ? 'ADM: $0 MSRP to +$3,000+' : 'Average Wait: ~12–18 months'}
+                    {isUS ? 'ADM: $0 MSRP to +$3,000+' : 'Average Wait: ~10–14 months'}
                   </span>
                 </div>
                 <div className="pt-1.5">
@@ -1021,6 +1007,8 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
             {isUS
               ? 'Timelines and ADM vary by powertrain variant, regional distributor, and dealership allocation velocity.'
+              : modelConfig.slug === 'rav4'
+              ? 'Timelines vary considerably by powertrain variant (Hybrid vs. Plug-in Hybrid) and provincial allocation policies.'
               : 'Timelines vary considerably by powertrain variant (Gas vs. Hybrid vs. Plug-in Hybrid) and provincial allocation policies.'}
           </p>
         </div>

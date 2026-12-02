@@ -364,13 +364,13 @@ describe('ToyotaWaits.ca Savings & Payback Calculator Engine', () => {
     it('verifies EPA ratings and US MSRP presets', () => {
       const rav4 = getVehiclePresetById('2026-toyota-rav4-hybrid');
       expect(rav4?.consumption.combinedMpg).toBe(40);
-      expect(rav4?.pricing?.msrpUsd).toBe(32500);
+      expect(rav4?.pricing?.msrpUsd).toBe(32300);
 
       const rav4Phev = getVehiclePresetById('2026-toyota-rav4-phev');
       expect(rav4Phev?.consumption.electricRangeMiles).toBe(42);
       expect(rav4Phev?.consumption.gasModeMpg).toBe(38);
       expect(rav4Phev?.consumption.kwhPer100Miles).toBe(36);
-      expect(rav4Phev?.pricing?.msrpUsd).toBe(44500);
+      expect(rav4Phev?.pricing?.msrpUsd).toBe(42100);
 
       const camry = getVehiclePresetById('2025-toyota-camry-hybrid');
       expect(camry?.consumption.combinedMpg).toBe(51);

@@ -75,7 +75,7 @@ const FAQ_ITEMS = [
   {
     question: 'What tire size fits a Toyota RAV4 Hybrid?',
     answer:
-      'A Toyota RAV4 Hybrid fits factory 225/65R17 on 17x7J ET35 wheels (LE, XLE, Woodland), 225/60R18 on Limited trims, or 235/55R19 on XSE, Prime, and TRD trims. For winter driving, downsizing to 225/65R17 on 17-inch rims (5x114.3 bolt pattern, 60.1mm center bore) is fully supported across all models—including the RAV4 Prime PHEV—and provides superior pothole cushion while saving $200–$350 CAD per set.',
+      'A 2026–2027 Toyota RAV4 Hybrid or PHEV fits factory 225/65R17 on 17x7J ET35 wheels (LE Hybrid), 225/60R18 (XLE, XLE Premium, Limited, Woodland A/T, PHEV SE), or 235/50R20 (XSE Hybrid, XSE PHEV, GR SPORT PHEV). For winter driving, downsizing to 225/65R17 on 17-inch rims (5x114.3 bolt pattern, 60.1mm center bore) or 18-inch rims is fully supported across all models—including the RAV4 PHEV—and provides superior pothole cushion while saving $200–$350 CAD per set.',
   },
   {
     question: 'Does the Toyota Sienna come with a spare tire for winter emergencies?',

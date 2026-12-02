@@ -86,10 +86,12 @@ describe('TiresPage Route', () => {
     ).toBeInTheDocument();
 
     // Check RAV4 trims
-    expect(screen.getByText(/LE \/ XLE \/ Woodland Edition/i)).toBeInTheDocument();
+    expect(screen.getByText('LE Hybrid')).toBeInTheDocument();
+    expect(screen.getByText(/XLE \/ XLE Premium \/ Limited \/ Woodland A\/T \/ PHEV SE/i)).toBeInTheDocument();
+    expect(screen.getByText(/XSE Hybrid \/ XSE PHEV \/ GR SPORT PHEV/i)).toBeInTheDocument();
     expect(screen.getAllByText('225/65R17').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('225/60R18').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('235/55R19').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('235/50R20').length).toBeGreaterThanOrEqual(1);
 
     // Check Sienna trims & note
     expect(screen.getByText('Sienna AWD / FWD')).toBeInTheDocument();

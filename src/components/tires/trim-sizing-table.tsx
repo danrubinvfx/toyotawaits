@@ -23,34 +23,34 @@ export interface TrimSizingSpec {
 export const TRIM_SIZING_DATA: TrimSizingSpec[] = [
   {
     id: 'rav4-oem-sizes',
-    generation: '5th / 6th Gen (2019–2026+)',
-    model: 'RAV4 (Gas, Hybrid & Prime PHEV)',
+    generation: '6th Gen (2026–2027 Electrified)',
+    model: 'RAV4 (Hybrid & PHEV)',
     badge: 'Canada #1 Selling SUV',
     trims: [
       {
-        trimName: 'LE / XLE / Woodland Edition',
+        trimName: 'LE Hybrid',
         tireSize: '225/65R17',
         wheelSpec: '17x7J ET35 (5x114.3, 60.1mm bore)',
-        recommendedWinterDownsize: 'Direct Factory Fit (Optimal 17" sidewall)',
+        recommendedWinterDownsize: 'Direct Factory Fit (Optimal 17" winter downsizing spec)',
         searchQuery: '225 65R17 winter tires 3PMSF',
       },
       {
-        trimName: 'Limited',
+        trimName: 'XLE / XLE Premium / Limited / Woodland A/T / PHEV SE',
         tireSize: '225/60R18',
         wheelSpec: '18x7J ET35 (5x114.3, 60.1mm bore)',
         recommendedWinterDownsize: 'Downsize to 225/65R17 on 17" wheels for pothole cushion',
         searchQuery: '225 60R18 winter tires 3PMSF',
       },
       {
-        trimName: 'XSE / Prime / TRD Off-Road',
-        tireSize: '235/55R19',
-        wheelSpec: '19x7.5J ET40 (5x114.3, 60.1mm bore)',
-        recommendedWinterDownsize: 'Downsize to 225/65R17 (Clears Prime dual-piston calipers)',
-        searchQuery: '235 55R19 winter tires 3PMSF',
+        trimName: 'XSE Hybrid / XSE PHEV / GR SPORT PHEV',
+        tireSize: '235/50R20',
+        wheelSpec: '20x7.5J ET40 (5x114.3, 60.1mm bore)',
+        recommendedWinterDownsize: 'Recommend downsizing to 17" (225/65R17) or 18" (225/60R18) for winter tires',
+        searchQuery: '235 50R20 winter tires 3PMSF',
       },
     ],
     notes:
-      'All 5th/6th Gen RAV4 trims—including RAV4 Prime PHEV with larger front brake rotors—safely clear 17x7J ET35 wheels. Downsizing to 17" saves $200–$350 CAD per set of winter rubber.',
+      'All 2026–2027 RAV4 Hybrid & PHEV trims—including XSE and GR SPORT PHEV—safely clear 17" (225/65R17) or 18" (225/60R18) winter wheels. Downsizing saves $200–$350 CAD per set of winter rubber.',
   },
   {
     id: 'sienna-oem-sizes',

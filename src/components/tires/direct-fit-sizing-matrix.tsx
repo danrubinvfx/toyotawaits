@@ -17,19 +17,19 @@ export interface SizingMatrixRow {
 export const CANADIAN_WINTER_SIZING_MATRIX: SizingMatrixRow[] = [
   {
     model: 'Toyota RAV4',
-    badge: 'LE / XLE',
-    trim: 'LE, XLE (Gas & Hybrid)',
+    badge: 'LE Hybrid (17")',
+    trim: 'LE Hybrid (Optimal Winter Downsizing Spec)',
     factoryOemSize: '225/65R17',
     recommendedWinterDownsize: '225/65R17',
     boltPatternAndBore: '5x114.3, 60.1mm bore',
     offset: '+35 to +45',
     notes:
-      'Direct factory 17" fitment. Maximum sidewall pothole compliance and lowest replacement tire cost.',
+      'Direct factory 17" fitment and optimal winter downsizing spec. Maximum sidewall pothole compliance and lowest replacement tire cost.',
   },
   {
     model: 'Toyota RAV4',
-    badge: 'Trail / Woodland',
-    trim: 'Trail, Woodland Edition, Adventure',
+    badge: 'XLE / Woodland / PHEV SE (18")',
+    trim: 'XLE, XLE Premium, Limited, Woodland A/T, PHEV SE',
     factoryOemSize: '225/60R18',
     recommendedWinterDownsize: '225/65R17',
     boltPatternAndBore: '5x114.3, 60.1mm bore',
@@ -39,14 +39,14 @@ export const CANADIAN_WINTER_SIZING_MATRIX: SizingMatrixRow[] = [
   },
   {
     model: 'Toyota RAV4',
-    badge: 'Limited / PHEV',
-    trim: 'Limited, XSE, RAV4 Prime PHEV',
-    factoryOemSize: '235/55R19',
-    recommendedWinterDownsize: '225/65R17',
+    badge: 'XSE / GR SPORT (20")',
+    trim: 'XSE Hybrid, XSE PHEV, GR SPORT PHEV',
+    factoryOemSize: '235/50R20',
+    recommendedWinterDownsize: '225/65R17 (17") or 225/60R18 (18")',
     boltPatternAndBore: '5x114.3, 60.1mm bore',
     offset: '+35 to +45',
     notes:
-      '17-inch wheels safely clear RAV4 Prime dual-piston calipers while saving $200–$350 CAD per set compared to 19" rubber.',
+      'Recommend downsizing to 17" or 18" for winter tires. Safely clears PHEV/XSE calipers while saving $200–$350 CAD per set compared to 20" rubber.',
   },
   {
     model: 'Toyota Sienna AWD',

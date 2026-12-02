@@ -74,7 +74,7 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
       'Toyota RAV4 Wait Times Canada (2026–2027 Delivery Tracker) | ToyotaWaits'
     );
     expect(metadata.description).toBe(
-      'Real Canadian wait times and MSRP breakdown for the 2026 Toyota RAV4 Gas, Hybrid, and Plug-in Hybrid. Crowdsourced dealer delivery reports for BC, Ontario, and Alberta.'
+      'Real Canadian wait times and MSRP breakdown for the 100% electrified 2026–2027 Toyota RAV4 Hybrid and Plug-in Hybrid (gas-only discontinued after 2025). Crowdsourced dealer delivery reports for BC, Ontario, and Alberta.'
     );
     expect(metadata.alternates?.canonical).toBe('https://www.toyotawaits.ca/wait-times/rav4');
 
@@ -313,25 +313,24 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     });
     const rav4Render = render(rav4Jsx);
     expect(rav4Render.getByRole('heading', { level: 1, name: `Toyota RAV4 Wait Times Canada (Updated ${currentMonthYear})` })).toBeInTheDocument();
-    expect(rav4Render.getAllByText('Gas').length).toBeGreaterThan(0);
+    expect(rav4Render.queryByText('Gas')).not.toBeInTheDocument();
+    expect(rav4Render.getAllByText('Hybrid').length).toBeGreaterThan(0);
     expect(rav4Render.getAllByText('Plug-in Hybrid').length).toBeGreaterThan(0);
     // RAV4 has calculator banner linking to /calculator/rav4-hybrid
     expect(rav4Render.getByTestId('calculator-teaser-banner')).toBeInTheDocument();
     expect(
       rav4Render.getByRole('link', { name: /Calculate Payback & Savings →/i })
     ).toHaveAttribute('href', '/calculator/rav4-hybrid');
-    expect(rav4Render.getByRole('heading', { level: 2, name: '2026 Toyota RAV4 Canada: Estimated Wait Times & Base Pricing' })).toBeInTheDocument();
+    expect(rav4Render.getByRole('heading', { level: 2, name: '2026–2027 Toyota RAV4 Canada: 100% Electrified Wait Times & Base Pricing' })).toBeInTheDocument();
     expect(rav4Render.getByTestId('rav4-summary-card')).toBeInTheDocument();
-    expect(rav4Render.getByText('Gas (LE/XLE/Trail)')).toBeInTheDocument();
-    expect(rav4Render.getByText(/MSRP ~\$35,950 CAD/)).toBeInTheDocument();
-    expect(rav4Render.getByText(/Average Wait: ~2–4 months/)).toBeInTheDocument();
-    expect(rav4Render.getByText('Hybrid (LE/XLE/Woodland/Limited)')).toBeInTheDocument();
-    expect(rav4Render.getByText(/MSRP ~\$38,950 CAD/)).toBeInTheDocument();
-    expect(rav4Render.getByText(/Average Wait: ~6–10 months/)).toBeInTheDocument();
-    expect(rav4Render.getByText('Plug-in Hybrid (SE/XSE)')).toBeInTheDocument();
-    expect(rav4Render.getByText(/MSRP ~\$53,150 CAD/)).toBeInTheDocument();
-    expect(rav4Render.getByText(/Average Wait: ~12–18 months/)).toBeInTheDocument();
-    expect(rav4Render.getByText(/In Canada, the average wait time for a 2026 Toyota RAV4 Hybrid is currently .* months, with fastest deliveries reported in Alberta and longer queues in BC and Ontario\./i)).toBeInTheDocument();
+    expect(rav4Render.queryByText('Gas (LE/XLE/Trail)')).not.toBeInTheDocument();
+    expect(rav4Render.getByText('Hybrid (LE/XLE/Woodland/XSE/Limited)')).toBeInTheDocument();
+    expect(rav4Render.getByText(/MSRP ~\$37,500 CAD/)).toBeInTheDocument();
+    expect(rav4Render.getByText(/Average Wait: ~4–9 months/)).toBeInTheDocument();
+    expect(rav4Render.getByText('Plug-in Hybrid (SE/XSE/GR SPORT)')).toBeInTheDocument();
+    expect(rav4Render.getByText(/MSRP ~\$48,750 CAD/)).toBeInTheDocument();
+    expect(rav4Render.getByText(/Average Wait: ~10–14 months/)).toBeInTheDocument();
+    expect(rav4Render.getByText(/100% electrified.*In Canada, the average wait time for a RAV4 Hybrid is currently .* months, with fastest deliveries reported in Alberta and longer queues in BC and Ontario\./i)).toBeInTheDocument();
     rav4Render.unmount();
 
     // 2. Tacoma
@@ -507,10 +506,19 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     const rav4Matrix = rav4Render.getByTestId('trim-allocation-matrix');
     expect(rav4Matrix).toBeInTheDocument();
     expect(within(rav4Matrix).getByText('Trim Level, Wait Time & Key Upgrades')).toBeInTheDocument();
-    expect(within(rav4Matrix).getByText('LE AWD')).toBeInTheDocument();
-    expect(within(rav4Matrix).getByText('Plug-in Hybrid (PHEV) SE / XSE AWD')).toBeInTheDocument();
-    expect(within(rav4Matrix).getByText('$35,950 CAD')).toBeInTheDocument();
-    expect(within(rav4Matrix).getByText('$53,150 CAD')).toBeInTheDocument();
+    expect(within(rav4Matrix).queryByText('LE AWD')).not.toBeInTheDocument();
+    expect(within(rav4Matrix).getByText('Hybrid LE AWD (US: LE FWD/AWD)')).toBeInTheDocument();
+    expect(within(rav4Matrix).getByText('Hybrid XLE / XLE Premium AWD (US: SE / XLE Premium)')).toBeInTheDocument();
+    expect(within(rav4Matrix).getByText('Hybrid Woodland AWD (US: HEV & PHEV)')).toBeInTheDocument();
+    expect(within(rav4Matrix).getByText('Hybrid XSE / Limited AWD')).toBeInTheDocument();
+    expect(within(rav4Matrix).getByText('Plug-in Hybrid (PHEV) SE AWD')).toBeInTheDocument();
+    expect(within(rav4Matrix).getByText('Plug-in Hybrid (PHEV) XSE / GR SPORT AWD')).toBeInTheDocument();
+    expect(within(rav4Matrix).getByText('$37,500 CAD')).toBeInTheDocument();
+    expect(within(rav4Matrix).getByText('$41,500 CAD')).toBeInTheDocument();
+    expect(within(rav4Matrix).getByText('$45,950 CAD')).toBeInTheDocument();
+    expect(within(rav4Matrix).getByText('$48,850 CAD')).toBeInTheDocument();
+    expect(within(rav4Matrix).getByText('$48,750 CAD')).toBeInTheDocument();
+    expect(within(rav4Matrix).getByText('$56,400 CAD')).toBeInTheDocument();
     expect(within(rav4Matrix).getByText(/Stepping down one trim tier/i)).toBeInTheDocument();
     rav4Render.unmount();
 
@@ -555,8 +563,13 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     });
     const rav4UsRender = render(rav4UsJsx);
     const rav4UsMatrix = rav4UsRender.getByTestId('trim-allocation-matrix');
-    expect(within(rav4UsMatrix).getByText('$31,900 USD')).toBeInTheDocument();
-    expect(within(rav4UsMatrix).getByText('$44,800 USD')).toBeInTheDocument();
+    expect(within(rav4UsMatrix).getByText('$32,300 USD')).toBeInTheDocument();
+    expect(within(rav4UsMatrix).getByText('$36,500 USD')).toBeInTheDocument();
+    expect(within(rav4UsMatrix).getByText('$40,655 USD')).toBeInTheDocument();
+    expect(within(rav4UsMatrix).getByText('$41,900 USD')).toBeInTheDocument();
+    expect(within(rav4UsMatrix).getByText('$42,100 USD')).toBeInTheDocument();
+    expect(within(rav4UsMatrix).getByText('$47,800 USD')).toBeInTheDocument();
+    expect(within(rav4UsMatrix).queryByText('$37,500 CAD')).not.toBeInTheDocument();
     expect(within(rav4UsMatrix).queryByText('$35,950 CAD')).not.toBeInTheDocument();
     rav4UsRender.unmount();
     hostSpy.mockRestore();

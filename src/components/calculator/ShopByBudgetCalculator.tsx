@@ -66,17 +66,6 @@ export const CANADIAN_TOYOTA_BUDGET_MODELS: BudgetToyotaModel[] = [
     waitSlug: 'corolla-cross',
   },
   {
-    id: 'rav4-gas',
-    name: 'Toyota RAV4',
-    trim: 'LE AWD',
-    powertrain: 'Gas',
-    msrpCad: 33150,
-    combinedL100km: 7.9,
-    waitDays: 90,
-    waitDisplay: 'P50 Wait: ~90 days (2–4 mos)',
-    waitSlug: 'rav4',
-  },
-  {
     id: 'camry-hybrid',
     name: 'Toyota Camry Hybrid',
     trim: 'SE FWD',
