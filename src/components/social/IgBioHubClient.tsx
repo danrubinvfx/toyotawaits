@@ -27,6 +27,7 @@ import {
   sortAccessoriesByPopularity,
   type AccessoryItem,
 } from '@/data/accessories';
+import { getGearMarketConfig, type GearMarketConfig } from '@/data/gear/catalog';
 import type { PopularityWeights } from '@/lib/data/accessories-popularity';
 import { buildAmazonAffiliateUrl, injectActiveModelIntoQuery } from '@/lib/gear/affiliate';
 import { cn } from '@/lib/utils';
@@ -47,6 +48,16 @@ export interface IgModelConfig {
   gearHref: string;
   inventoryModelQuery: string;
 }
+
+const REEL_FEATURED_GEAR_SLUGS = [
+  'rfid-faraday-key-fob-pouch',
+  'fitcamx-rav4',
+  'high-wall-floor-liners-rav4',
+  'spigen-toyota-screen-protector',
+  'center-console-organizer-tray',
+  'noco-12v-battery-maintainer',
+  'torque-wrench-lug-socket',
+] as const;
 
 const UNIVERSAL_TOOLS = [
   {
@@ -148,6 +159,14 @@ export function IgBioHubClient({
   const trendingGear = useMemo(
     () => getTopTrendingGear(popularityWeights, selectedModel),
     [popularityWeights, selectedModel]
+  );
+
+  const reelGear = useMemo(
+    () =>
+      REEL_FEATURED_GEAR_SLUGS.map((slug) => getGearMarketConfig(slug, selectedModel?.slug)).filter(
+        (item): item is GearMarketConfig => Boolean(item)
+      ),
+    [selectedModel?.slug]
   );
 
   const handleSelectModel = (slug: string) => {
@@ -491,6 +510,68 @@ export function IgBioHubClient({
                     <p className="text-xs text-zinc-400 truncate mt-0.5">
                       {item.description}
                     </p>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-500 group-hover:text-amber-400 transition-colors" />
+                </a>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Zone C2 — Featured in Latest Reel (All 7 Essentials) */}
+        <section aria-labelledby="reel-gear-heading" className="flex flex-col gap-2">
+          <div className="flex items-center justify-between px-0.5">
+            <h2
+              id="reel-gear-heading"
+              className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+              <span>Featured in Latest Reel</span>
+            </h2>
+            <span className="text-[10px] font-medium text-zinc-500">
+              {isUs ? 'Amazon.com' : 'Amazon.ca'}
+            </span>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            {reelGear.map((item) => {
+              const query =
+                (isUs ? item.searchKeywordsUS : item.searchKeywordsCA) ||
+                item.searchQuery ||
+                item.amazonFallbackQuery ||
+                item.title;
+              const affiliateHref = buildAmazonAffiliateUrl({
+                asin: item.asin,
+                asin_ca: item.asin_ca,
+                asin_us: item.asin_us,
+                query: injectActiveModelIntoQuery(query, selectedModel?.slug, item.slug),
+                market: activeMarket,
+              });
+
+              return (
+                <a
+                  key={item.slug}
+                  href={affiliateHref}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer nofollow"
+                  className="group flex items-center justify-between gap-3 min-h-[54px] rounded-xl border border-zinc-800 bg-zinc-900/75 px-3.5 py-2.5 hover:border-amber-500/50 hover:bg-zinc-900 active:scale-[0.99] transition-all"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="text-sm font-bold text-zinc-100 group-hover:text-amber-300 transition-colors truncate">
+                        {item.title}
+                      </span>
+                      {item.badge && (
+                        <span className="inline-flex items-center rounded-full bg-zinc-800 border border-zinc-700 px-2 py-0.5 text-[10px] font-semibold text-zinc-300">
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
+                    {item.description && (
+                      <p className="text-xs text-zinc-400 truncate mt-0.5">
+                        {item.description}
+                      </p>
+                    )}
                   </div>
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-500 group-hover:text-amber-400 transition-colors" />
                 </a>
