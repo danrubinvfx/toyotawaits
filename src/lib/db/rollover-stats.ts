@@ -58,7 +58,7 @@ export async function getRolloverPriceProtectionStats(
   }
 
   try {
-    const supabase = createServerClient({ revalidate: 300, tags: ['submissions', 'rollover-stats'] });
+    const supabase = createServerClient({ revalidate: 3600, tags: ['submissions', 'rollover-stats'] });
     const result = await withTimeout(
       supabase
         .from('submissions')

@@ -339,7 +339,7 @@ export async function getInventoryTickerItems(limit = 5): Promise<TickerItem[]> 
   const effectiveLimit = Math.max(1, Math.min(limit, 10));
 
   try {
-    const supabase = createServerClient({ revalidate: 1800, tags: ['inventory', 'ticker'] });
+    const supabase = createServerClient({ revalidate: 3600, tags: ['inventory', 'ticker'] });
     const { data: listingsData, error } = await supabase
       .from('dealer_listings')
       .select(`
@@ -420,7 +420,7 @@ export async function getDeliveryTickerItems(
   const effectiveLimit = Math.max(1, Math.min(limit, 10));
 
   try {
-    const supabase = createServerClient({ revalidate: 1800, tags: ['submissions', 'ticker'] });
+    const supabase = createServerClient({ revalidate: 3600, tags: ['submissions', 'ticker'] });
     let query = supabase
       .from('submissions')
       .select(`

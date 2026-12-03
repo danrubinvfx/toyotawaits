@@ -11,7 +11,7 @@ describe('GET /api/submissions/recent Endpoint', () => {
 
     // Verify Deliverable 1 Cache-Control Header
     const cacheControl = response.headers.get('Cache-Control');
-    expect(cacheControl).toBe('public, s-maxage=60, stale-while-revalidate=120');
+    expect(cacheControl).toBe('public, s-maxage=600, stale-while-revalidate=3600');
 
     const data = await response.json();
     expect(data.success).toBe(true);

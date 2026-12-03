@@ -23,9 +23,9 @@ const UUID_V4_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 const EDGE_CACHE_HEADERS = {
-  'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=1800',
-  'CDN-Cache-Control': 'public, s-maxage=300, stale-while-revalidate=1800',
-  'Vercel-CDN-Cache-Control': 'public, s-maxage=300, stale-while-revalidate=1800',
+  'Cache-Control': 'public, s-maxage=1800, stale-while-revalidate=86400',
+  'CDN-Cache-Control': 'public, s-maxage=1800, stale-while-revalidate=86400',
+  'Vercel-CDN-Cache-Control': 'public, s-maxage=1800, stale-while-revalidate=86400',
 };
 
 export async function GET(request?: NextRequest) {

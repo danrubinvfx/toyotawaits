@@ -8,7 +8,7 @@ import { getAllModelConfigs, getModelConfig } from '@/lib/data/model-registry';
 import { getRequestMarketMetadata } from '@/lib/seo/host-metadata';
 import { withTimeout } from '@/lib/utils/timeout';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const dynamic = 'force-dynamic';
 export const { instant } = { instant: false };
 
@@ -385,7 +385,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Query Supabase for distinct active models
   if (isLiveSupabaseConfigured()) {
     try {
-      const supabase = createServerClient({ revalidate: 3600, tags: ['submissions', 'benchmarks'] });
+      const supabase = createServerClient({ revalidate: 86400, tags: ['submissions', 'benchmarks'] });
       const modelsResult = await withTimeout(
         supabase
           .from('vehicle_models')

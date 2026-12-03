@@ -25,7 +25,7 @@ import {
   type ChecklistItem,
 } from '@/components/camping/CampingChecklistModal';
 
-export const revalidate = 3600;
+export const revalidate = 604800;
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.toyotawaits.ca'),

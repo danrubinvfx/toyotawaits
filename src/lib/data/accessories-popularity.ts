@@ -13,7 +13,7 @@ import { createServerClient, isLiveSupabaseConfigured } from '@/lib/supabase/ser
 import { withTimeout } from '@/lib/utils/timeout';
 
 export const POPULARITY_WINDOW_DAYS = 30;
-export const POPULARITY_CACHE_SECONDS = 3600;
+export const POPULARITY_CACHE_SECONDS = 86400;
 export const POPULARITY_CACHE_TAG = 'accessory-popularity';
 
 export type PopularityWeights = Record<string, number>;

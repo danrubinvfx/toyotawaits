@@ -29,7 +29,7 @@ import {
 } from 'lucide-react';
 import { Hero } from '@/components/Hero';
 
-export const revalidate = 1800; // Cache on edge for 30 minutes
+export const revalidate = 14400; // Cache on edge for 4 hours (tag-revalidated on submission)
 
 export function getHomeMetadata(host?: string): Metadata {
   const cleanHost = (host || '').toLowerCase();

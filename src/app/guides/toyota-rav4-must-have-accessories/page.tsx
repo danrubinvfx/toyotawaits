@@ -853,6 +853,65 @@ export default function Rav4MustHaveAccessoriesPage() {
             />
           </div>
         </div>
+
+        {/* Wheel & Alloy Protection: Advanced Wheel Locks */}
+        <div className="pt-2 space-y-4">
+          <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+            Beyond keyless relay theft, RAV4 trims equipped with 18&quot; and 20&quot; factory alloy wheels are frequent targets for overnight wheel theft. Standard dealership-installed wheel locks rely on common, widely available master key patterns that thieves defeat in seconds with a hammered-on extractor socket. Upgrading to conical <strong>Advanced Wheel Locks</strong> with a free-spinning outer collar prevents grip tools and forced sockets from biting into the lug nut.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+            <div className="md:col-span-2 space-y-3">
+              <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/40 p-4 text-xs space-y-2">
+                <h3 className="font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider text-[11px]">
+                  Why Free-Spinning Conical Locks Outperform Dealer Wheel Locks:
+                </h3>
+                <ul className="space-y-1.5 text-zinc-600 dark:text-zinc-400 list-disc list-inside">
+                  <li>
+                    <strong>Free-Spinning Outer Collar:</strong> If a thief hammers an extractor socket or locks vise-grips onto the lug, the outer sleeve spins harmlessly without turning the stud.
+                  </li>
+                  <li>
+                    <strong>Conical Tapered Profile:</strong> Steep conical geometry prevents standard lug wrenches and universal removal sockets from seating squarely.
+                  </li>
+                  <li>
+                    <strong>No Common Dealer Key Patterns:</strong> Standard OEM/dealer locks use a small set of predictable spline patterns that can be bypassed with off-the-shelf master sets.
+                  </li>
+                  <li>
+                    <strong>RAV4 Fitment (M12x1.5):</strong> Verify your wheel seat style (factory Toyota mag/washer vs. aftermarket conical) and thread pitch (M12x1.5) before torquing to spec.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="w-full">
+              <GearCard
+                item={{
+                  id: 'advanced-wheel-locks-rav4',
+                  slug: 'advanced-wheel-locks',
+                  title: 'Advanced Wheel Locks (Free-Spinning Collar Lug Locks)',
+                  brand: 'Advanced Wheel Locks',
+                  category: 'Security & Protection',
+                  badge: 'Wheel Theft Defense',
+                  priceEstCad: '$95 – $140 CAD',
+                  description: 'Conical, free-spinning collar wheel locks engineered to defeat extractor sockets and hammer-on removal tools on 18" & 20" RAV4 alloys.',
+                  whyBuy: 'Outperforms standard dealership wheel locks that rely on common key patterns—free-spinning collars rotate harmlessly under forced removal.',
+                  searchQuery: 'Advanced Wheel Locks free spinning lug nuts Toyota M12x1.5',
+                  searchKeywordsCA: 'Advanced Wheel Locks free spinning lug nuts Toyota M12x1.5',
+                  searchKeywordsUS: 'Advanced Wheel Locks free spinning lug nuts Toyota M12x1.5',
+                  compatibility: 'RAV4 (18" & 20" Alloy Wheels, M12x1.5)',
+                  fitment: 'M12x1.5 Conical Seat',
+                  buttonLabel: 'Search Live Stock on Amazon ↗',
+                  fallbackIcon: 'lock',
+                  models: ['rav4', 'rav4-hybrid', 'rav4-prime'],
+                  activeModel: 'rav4',
+                }}
+                placement="guide_rav4_accessories"
+                showCheckbox={false}
+                className="w-full"
+              />
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Item 7: Level 2 EVSE Home Charger for PHEV Prime */}

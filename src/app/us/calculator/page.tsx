@@ -8,7 +8,7 @@ import { NewsTickerItem } from '@/lib/types/contracts';
 import { ShieldCheck, Fuel, Zap, HelpCircle } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 
-export const revalidate = 3600; // 1 hour ISR
+export const revalidate = 86400; // 24 hour ISR
 
 const US_CALCULATOR_NEWS_ITEMS: NewsTickerItem[] = [
   {

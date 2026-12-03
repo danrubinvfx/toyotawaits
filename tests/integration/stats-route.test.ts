@@ -8,13 +8,13 @@ describe('GET /api/stats', () => {
 
     const cacheHeader = response.headers.get('Cache-Control');
     expect(cacheHeader).toContain('public');
-    expect(cacheHeader).toContain('s-maxage=300');
-    expect(cacheHeader).toContain('stale-while-revalidate=3600');
+    expect(cacheHeader).toContain('s-maxage=3600');
+    expect(cacheHeader).toContain('stale-while-revalidate=86400');
     expect(response.headers.get('CDN-Cache-Control')).toBe(
-      'public, s-maxage=300, stale-while-revalidate=3600'
+      'public, s-maxage=3600, stale-while-revalidate=86400'
     );
     expect(response.headers.get('Vercel-CDN-Cache-Control')).toBe(
-      'public, s-maxage=300, stale-while-revalidate=3600'
+      'public, s-maxage=3600, stale-while-revalidate=86400'
     );
 
     const json = await response.json();

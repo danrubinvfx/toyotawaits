@@ -40,6 +40,12 @@ export const ONTARIO_ANTI_THEFT_DETERRENTS: AntiTheftDeterrentItem[] = [
     note: 'Primary visual deterrent for driveway parking.',
     query: 'steering wheel lock anti-theft heavy duty',
   },
+  {
+    id: 'advanced-wheel-locks',
+    label: 'Advanced Wheel Locks',
+    note: 'Free-spinning conical collars defeat extractor sockets unlike dealer locks.',
+    query: 'Advanced Wheel Locks free spinning lug nuts Toyota M12x1.5',
+  },
 ];
 
 export function isOntarioHighTheftModel(model?: string | null): boolean {
@@ -93,7 +99,7 @@ export function OntarioAntiTheftCard({
 
       <div
         data-testid="ontario-anti-theft-grid"
-        className="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1"
       >
         {ONTARIO_ANTI_THEFT_DETERRENTS.map((item) => {
           const hasAsin = Boolean(item.asin);

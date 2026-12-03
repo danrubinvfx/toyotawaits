@@ -948,13 +948,13 @@ describe('GET /api/submissions', () => {
     const response = await GET();
 
     expect(response.headers.get('Cache-Control')).toBe(
-      'public, s-maxage=300, stale-while-revalidate=1800'
+      'public, s-maxage=1800, stale-while-revalidate=86400'
     );
     expect(response.headers.get('CDN-Cache-Control')).toBe(
-      'public, s-maxage=300, stale-while-revalidate=1800'
+      'public, s-maxage=1800, stale-while-revalidate=86400'
     );
     expect(response.headers.get('Vercel-CDN-Cache-Control')).toBe(
-      'public, s-maxage=300, stale-while-revalidate=1800'
+      'public, s-maxage=1800, stale-while-revalidate=86400'
     );
 
     const json = await response.json();

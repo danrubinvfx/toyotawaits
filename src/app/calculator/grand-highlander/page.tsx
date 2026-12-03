@@ -9,7 +9,7 @@ import { Calculator, ShieldCheck, Fuel, Zap, HelpCircle } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { getRequestMarketMetadata } from '@/lib/seo/host-metadata';
 
-export const revalidate = 3600; // Cache on edge for 1 hour
+export const revalidate = 86400; // Cache on edge for 24 hours
 
 export async function generateMetadata(): Promise<Metadata> {
   const { isUS, baseUrl, alternatesLanguages } = await getRequestMarketMetadata('/calculator/grand-highlander');

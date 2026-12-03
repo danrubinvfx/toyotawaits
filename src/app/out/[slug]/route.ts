@@ -61,6 +61,10 @@ export const OUT_PROXY_URLS: Record<string, string> = {
     'Faraday pouch for car keys signal blocker 2-pack',
     'CA'
   ),
+  'advanced-wheel-locks': buildAmazonAffiliateUrl(
+    'Advanced Wheel Locks free spinning lug nuts Toyota M12x1.5',
+    'CA'
+  ),
   'portable-tire-inflator': buildAmazonAffiliateUrl(
     'portable cordless tire inflator 150 PSI auto shut off',
     'CA'

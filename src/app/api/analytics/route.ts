@@ -5,6 +5,12 @@ import { INITIAL_COMMUNITY_RECORDS } from '@/lib/data/community-records';
 
 export const dynamic = 'force-dynamic';
 
+const EDGE_CACHE_HEADERS = {
+  'Cache-Control': 'public, s-maxage=1800, stale-while-revalidate=86400',
+  'CDN-Cache-Control': 'public, s-maxage=1800, stale-while-revalidate=86400',
+  'Vercel-CDN-Cache-Control': 'public, s-maxage=1800, stale-while-revalidate=86400',
+};
+
 export async function GET() {
   try {
     // If live Supabase connection is active
@@ -14,7 +20,7 @@ export async function GET() {
       !process.env.NEXT_PUBLIC_SUPABASE_URL.includes('mock-')
     ) {
       try {
-        const supabase = createServerClient();
+        const supabase = createServerClient({ revalidate: 3600, tags: ['submissions', 'stats'] });
         const { data, error } = await supabase
           .from('submissions')
           .select(`
@@ -42,17 +48,20 @@ export async function GET() {
             };
           }
 
-          return NextResponse.json({
-            success: true,
-            data: {
-              totalTracked,
-              delivered,
-              pending,
-              activeTrackedModels: [...ACTIVE_TRACKED_MODELS],
-              modelBreakdown,
-              excludedModels: ['tacoma', 'corolla-cross'],
+          return NextResponse.json(
+            {
+              success: true,
+              data: {
+                totalTracked,
+                delivered,
+                pending,
+                activeTrackedModels: [...ACTIVE_TRACKED_MODELS],
+                modelBreakdown,
+                excludedModels: ['tacoma', 'corolla-cross'],
+              },
             },
-          });
+            { status: 200, headers: EDGE_CACHE_HEADERS }
+          );
         }
       } catch (err) {
         console.warn('Analytics Supabase fallback to in-memory public records:', err);
@@ -79,17 +88,20 @@ export async function GET() {
       };
     }
 
-    return NextResponse.json({
-      success: true,
-      data: {
-        totalTracked: activeRecords.length,
-        delivered,
-        pending,
-        activeTrackedModels: [...ACTIVE_TRACKED_MODELS],
-        modelBreakdown,
-        excludedModels: ['tacoma', 'corolla-cross'],
+    return NextResponse.json(
+      {
+        success: true,
+        data: {
+          totalTracked: activeRecords.length,
+          delivered,
+          pending,
+          activeTrackedModels: [...ACTIVE_TRACKED_MODELS],
+          modelBreakdown,
+          excludedModels: ['tacoma', 'corolla-cross'],
+        },
       },
-    });
+      { status: 200, headers: EDGE_CACHE_HEADERS }
+    );
   } catch (error: any) {
     if (error?.digest?.startsWith('NEXT_')) {
       throw error;

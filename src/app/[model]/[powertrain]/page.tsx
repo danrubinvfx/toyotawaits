@@ -22,7 +22,7 @@ interface RouteProps {
   }>;
 }
 
-export const revalidate = 3600; // Cache on edge for 1 hour
+export const revalidate = 86400; // Cache on edge for 24 hours
 
 export async function generateStaticParams() {
   const params: Array<{ model: string; powertrain: string }> = [];

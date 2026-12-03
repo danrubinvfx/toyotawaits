@@ -6,9 +6,9 @@ import { ModelWaitBenchmark } from '@/lib/db/stats';
 export const dynamic = 'force-dynamic';
 
 const EDGE_CACHE_HEADERS = {
-  'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600',
-  'CDN-Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600',
-  'Vercel-CDN-Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600',
+  'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+  'CDN-Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+  'Vercel-CDN-Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
 };
 
 export async function GET() {

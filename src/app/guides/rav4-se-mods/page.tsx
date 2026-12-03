@@ -23,7 +23,7 @@ import {
   Zap,
 } from 'lucide-react';
 
-export const revalidate = 60;
+export const revalidate = 604800;
 
 export function generateMetadata(): Metadata {
   const currentDate = new Date();

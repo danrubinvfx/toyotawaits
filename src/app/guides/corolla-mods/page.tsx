@@ -26,7 +26,7 @@ import {
   Music,
 } from 'lucide-react';
 
-export const revalidate = 60;
+export const revalidate = 604800;
 
 export const metadata: Metadata = {
   title: 'Must-Have Toyota Corolla & Corolla Cross Mods & Accessories (2020–2026) | ToyotaWaits.ca',

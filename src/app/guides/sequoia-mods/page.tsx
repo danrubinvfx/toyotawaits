@@ -25,7 +25,7 @@ import {
   Compass,
 } from 'lucide-react';
 
-export const revalidate = 3600;
+export const revalidate = 604800;
 
 export const metadata: Metadata = {
   title: 'Must-Have Toyota Sequoia (XK80) Mods & Practical Upgrades (2023–2026) | ToyotaWaits.ca',

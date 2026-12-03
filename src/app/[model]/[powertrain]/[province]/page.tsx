@@ -35,7 +35,7 @@ interface RouteProps {
   }>;
 }
 
-export const revalidate = 3600; // Cache on edge for 1 hour
+export const revalidate = 86400; // Cache on edge for 24 hours
 
 // Generate static params for common deep-link target paths (Reddit top targets)
 export async function generateStaticParams() {

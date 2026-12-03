@@ -50,7 +50,7 @@ describe('GET /api/ticker Endpoint (4-Stream Interleaved Feed)', () => {
     expect(response.status).toBe(200);
 
     const cacheControl = response.headers.get('Cache-Control');
-    expect(cacheControl).toBe('public, s-maxage=300, stale-while-revalidate=1800');
+    expect(cacheControl).toBe('public, s-maxage=1800, stale-while-revalidate=86400');
 
     const data = await response.json();
     expect(data.success).toBe(true);
