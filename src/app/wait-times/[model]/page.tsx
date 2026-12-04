@@ -117,7 +117,7 @@ async function fetchModelSubmissions(modelConfig: ModelRegistryEntry): Promise<{
 
   if (isLiveSupabaseConfigured()) {
     try {
-      const supabase = createServerClient({ revalidate: 3600, tags: ['submissions', 'benchmarks'] });
+      const supabase = createServerClient({ revalidate: 14400, tags: ['submissions', 'benchmarks'] });
       const { data, error } = await withTimeout(
         supabase
           .from('wait_times')
@@ -140,7 +140,7 @@ async function fetchModelSubmissions(modelConfig: ModelRegistryEntry): Promise<{
   if (records.length === 0) {
     try {
       const allSubmissions = await withTimeout(
-        getCommunitySubmissions('CA', { revalidate: 3600, tags: ['submissions', 'benchmarks'], limit: 50 }),
+        getCommunitySubmissions('CA', { revalidate: 14400, tags: ['submissions', 'benchmarks'], limit: 50 }),
         3500
       );
       const filtered = allSubmissions.filter((s) => {

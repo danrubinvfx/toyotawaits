@@ -42,7 +42,7 @@ export async function GET(request?: Request) {
     }
   }
 
-  const nowMs = Date.now();
+  const INVENTORY_CUTOFF_BUCKET_MS = 15 * 60 * 1000; const nowMs = Math.floor(Date.now() / INVENTORY_CUTOFF_BUCKET_MS) * INVENTORY_CUTOFF_BUCKET_MS;
   const cutoffTime = nowMs - 48 * 3600 * 1000;
 
   const applyQueryFilters = <
@@ -184,7 +184,7 @@ export async function GET(request?: Request) {
   }
 
   try {
-    const supabase = createServerClient({ revalidate: 300, tags: ['inventory'] });
+    const supabase = createServerClient({ revalidate: 1800, tags: ['inventory'] });
     const cutoffIso = new Date(cutoffTime).toISOString();
 
     const selectClause = isSummary

@@ -251,7 +251,7 @@ export async function getTrimTransparencyMetrics(
 
   if (isLiveSupabaseConfigured()) {
     try {
-      const supabase = createServerClient({ revalidate: 3600, tags: ['submissions', 'benchmarks'] });
+      const supabase = createServerClient({ revalidate: 14400, tags: ['submissions', 'benchmarks'] });
 
       const { data: subRows } = await withTimeout(
         supabase
@@ -301,7 +301,7 @@ export async function getTrimTransparencyMetrics(
   if (submissions.length === 0) {
     try {
       const community = await getCommunitySubmissions(market, {
-        revalidate: 3600,
+        revalidate: 14400,
         tags: ['submissions', 'benchmarks'],
         limit: 100,
       });

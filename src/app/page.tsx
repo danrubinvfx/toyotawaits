@@ -145,7 +145,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const submissions = await getCommunitySubmissions('CA', { revalidate: 3600, tags: ['submissions', 'benchmarks'], limit: 50 }).catch(() => []);
+  const submissions = await getCommunitySubmissions('CA', { revalidate: 14400, tags: ['submissions', 'benchmarks'], limit: 50 }).catch(() => []);
   const tickerItems = await getTickerItems(16, 'CA').catch(() => []);
 
   return (

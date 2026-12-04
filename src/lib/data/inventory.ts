@@ -43,8 +43,8 @@ export async function fetchMatchingInventoryCount({
     return 0;
   }
 
-  const cleanModel = modelName.trim();
-  const cleanRegion = (province || region || '').trim();
+  const cleanModel = modelName.trim().toLowerCase();
+  const cleanRegion = (province || region || '').trim().toLowerCase();
 
   try {
     const baseUrl = getOrigin();

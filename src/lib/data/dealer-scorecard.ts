@@ -124,7 +124,7 @@ export async function getDealerScorecards(market: 'CA' | 'US' = 'CA'): Promise<D
 
   if (isLiveSupabaseConfigured()) {
     try {
-      const supabase = createServerClient({ revalidate: 3600, tags: ['submissions', 'benchmarks'] });
+      const supabase = createServerClient({ revalidate: 14400, tags: ['submissions', 'benchmarks'] });
       const { data } = await supabase
         .from('submissions')
         .select('dealership_name, province, state, pricing, doc_fee, mandatory_addons, mandatory_addons_cad, country')
@@ -142,7 +142,7 @@ export async function getDealerScorecards(market: 'CA' | 'US' = 'CA'): Promise<D
     }
 
     try {
-      const supabase = createServerClient({ revalidate: 3600, tags: ['submissions', 'benchmarks', 'dealer-fees'] });
+      const supabase = createServerClient({ revalidate: 14400, tags: ['submissions', 'benchmarks', 'dealer-fees'] });
       const { data: feeReports } = await supabase
         .from('dealer_fee_reports')
         .select('dealer_name, province, doc_fee, mandatory_addons_total, at_msrp, market, verified')
@@ -163,7 +163,7 @@ export async function getDealerScorecards(market: 'CA' | 'US' = 'CA'): Promise<D
   if (records.length === 0) {
     try {
       const community = await getCommunitySubmissions(market, {
-        revalidate: 3600,
+        revalidate: 14400,
         tags: ['submissions', 'benchmarks'],
         limit: 200,
       });
