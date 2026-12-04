@@ -1,6 +1,13 @@
 import React from 'react';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
+
+const mockHeaders = vi.fn();
+
+vi.mock('next/headers', () => ({
+  headers: () => mockHeaders(),
+}));
+
 import GrandHighlander2026Vs2027GuidePage, {
   generateMetadata,
   dynamic,
@@ -9,6 +16,11 @@ import GrandHighlander2026Vs2027GuidePage, {
 import { MarketProvider } from '@/context/MarketContext';
 
 describe('2026 vs. 2027 Toyota Grand Highlander Guide Page', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockHeaders.mockRejectedValue(new Error('No active request headers'));
+  });
+
   it('has valid Next.js route segment exports', async () => {
     expect(dynamic).toBe('force-dynamic');
     expect(instant).toBe(false);
@@ -17,10 +29,10 @@ describe('2026 vs. 2027 Toyota Grand Highlander Guide Page', () => {
   it('has valid SEO metadata matching specification requirements', async () => {
     const meta = await generateMetadata();
     expect(meta.title).toBe(
-      '2026 vs 2027 Toyota Grand Highlander Canada: New Woodland Edition, Prices & Wait Times | ToyotaWaits'
+      '2026 vs. 2027 Toyota Grand Highlander Canada: Woodland Edition, Trims & Wait Times | ToyotaWaits'
     );
     expect(meta.description).toBe(
-      'Official 2027 Toyota Grand Highlander updates: new lifted Hybrid Woodland Edition, standard XLE heated wheel, blacked-out MAX Platinum, and queue rollover guide.'
+      'Compare the 2026 and 2027 Grand Highlander in Canada: new Hybrid Woodland Edition, +12mm lift, 1,500W inverter, blacked-out MAX Platinum, and Indiana factory queue rollovers.'
     );
     expect(meta.alternates?.canonical).toBe(
       'https://www.toyotawaits.ca/guides/toyota-grand-highlander-2026-vs-2027'
@@ -30,6 +42,35 @@ describe('2026 vs. 2027 Toyota Grand Highlander Guide Page', () => {
       'en-US': 'https://www.toyotawaits.com/guides/toyota-grand-highlander-2026-vs-2027',
       'x-default': 'https://www.toyotawaits.ca/guides/toyota-grand-highlander-2026-vs-2027',
     });
+  });
+
+  it('emits distinct US metadata, canonical, hreflang alternates, and US allocation link in verdict box when US host is active', async () => {
+    mockHeaders.mockResolvedValue(new Headers({ 'x-forwarded-host': 'www.toyotawaits.com' }));
+
+    const usMeta = await generateMetadata();
+    expect(usMeta.title).toBe(
+      '2026 vs. 2027 Toyota Grand Highlander: Woodland Edition, Trims & US Wait Times | ToyotaWaits'
+    );
+    expect(usMeta.description).toBe(
+      'Compare the 2026 and 2027 Toyota Grand Highlander in the US: new Hybrid Woodland Edition (+12mm lift, 1500W outlet), blacked-out MAX Platinum, standard XLE heated wheel, and live dealer allocation waits.'
+    );
+    expect(usMeta.alternates?.canonical).toBe(
+      'https://www.toyotawaits.com/guides/toyota-grand-highlander-2026-vs-2027'
+    );
+    expect(usMeta.alternates?.languages).toEqual({
+      'en-CA': 'https://www.toyotawaits.ca/guides/toyota-grand-highlander-2026-vs-2027',
+      'en-US': 'https://www.toyotawaits.com/guides/toyota-grand-highlander-2026-vs-2027',
+      'x-default': 'https://www.toyotawaits.ca/guides/toyota-grand-highlander-2026-vs-2027',
+    });
+
+    render(
+      <MarketProvider initialMarket="US">
+        {await GrandHighlander2026Vs2027GuidePage()}
+      </MarketProvider>
+    );
+
+    const usAllocationLink = screen.getByRole('link', { name: /Check US Allocations by ZIP/i });
+    expect(usAllocationLink).toHaveAttribute('href', '/inventory?model=grand-highlander');
   });
 
   it('renders JSON-LD FAQPage schema with required questions', async () => {
@@ -57,7 +98,7 @@ describe('2026 vs. 2027 Toyota Grand Highlander Guide Page', () => {
       'Will my 2026 Grand Highlander allocation automatically roll into a 2027?'
     );
     expect(json.mainEntity[1].acceptedAnswer.text).toBe(
-      'Yes. Due to 8–14 month Canadian delivery queues, allocations clearing the Indiana plant during the winter switchover transition to 2027 VINs without losing queue position.'
+      'Unallocated 2026 Toyota Grand Highlander orders roll over to 2027 VINs without losing queue position due to 8–14 month Canadian delivery queues at the Indiana plant.'
     );
   });
 

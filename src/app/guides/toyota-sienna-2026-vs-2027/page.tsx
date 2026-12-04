@@ -59,7 +59,7 @@ const faqData = [
   {
     question: 'Are there mechanical differences between the 2026 and 2027 Toyota Sienna?',
     answer:
-      'Yes. Announced on November 20, 2026, the 2027 Sienna upgrades to Toyota’s 6th-generation Toyota Hybrid System (THS 6) with silicon-carbide motors and a transaxle-integrated inverter. Output rises from 245 hp to 251 hp (176 lb-ft), 0–100 km/h improves from 8.1s to 7.7s FWD / 7.8s AWD, and fuel economy improves to 6.4 L/100 km combined (6.0 city / 6.8 hwy). It also adds a revised steering column/gearbox, Vehicle Braking Posture Control, a -1.6 dB dash silencer, Toyota Safety Sense 4.0 (TSS 4.0), built-in Drive Recorder dashcam, and standard 12.3-inch dual displays.',
+      'Announced on November 20, 2026, the 2027 Toyota Sienna upgrades to Toyota’s 6th-generation Toyota Hybrid System (THS 6) with silicon-carbide motors and a transaxle-integrated inverter. Output rises from 245 hp to 251 hp (176 lb-ft), 0–100 km/h improves from 8.1s to 7.7s FWD / 7.8s AWD, and fuel economy improves to 6.4 L/100 km combined (6.0 city / 6.8 hwy). It also adds a revised steering column/gearbox, Vehicle Braking Posture Control, a -1.6 dB dash silencer, Toyota Safety Sense 4.0 (TSS 4.0), built-in Drive Recorder dashcam, and standard 12.3-inch dual displays.',
   },
   {
     question: 'How much did the 2027 Toyota Sienna price increase in Canada, and which trims changed?',

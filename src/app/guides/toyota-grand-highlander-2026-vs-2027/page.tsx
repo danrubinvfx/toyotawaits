@@ -42,13 +42,13 @@ export const { instant } = { instant: false };
 export async function generateMetadata(): Promise<Metadata> {
   return buildGuideMetadata({
     slug: 'toyota-grand-highlander-2026-vs-2027',
-    caTitle: '2026 vs 2027 Toyota Grand Highlander Canada: New Woodland Edition, Prices & Wait Times | ToyotaWaits',
+    caTitle: '2026 vs. 2027 Toyota Grand Highlander Canada: Woodland Edition, Trims & Wait Times | ToyotaWaits',
     caDescription:
-      'Official 2027 Toyota Grand Highlander updates: new lifted Hybrid Woodland Edition, standard XLE heated wheel, blacked-out MAX Platinum, and queue rollover guide.',
-    usTitle: '2026 vs 2027 Toyota Grand Highlander: New Hybrid Woodland Trim & Order Rollovers | ToyotaWaits',
+      'Compare the 2026 and 2027 Grand Highlander in Canada: new Hybrid Woodland Edition, +12mm lift, 1,500W inverter, blacked-out MAX Platinum, and Indiana factory queue rollovers.',
+    usTitle: '2026 vs. 2027 Toyota Grand Highlander: Woodland Edition, Trims & US Wait Times | ToyotaWaits',
     usDescription:
-      'Official 2027 Toyota Grand Highlander updates: new lifted Hybrid Woodland Edition, standard XLE heated wheel, blacked-out MAX Platinum, and queue rollover guide.',
-    caTwitterTitle: '2026 vs 2027 Toyota Grand Highlander Canada: New Woodland Edition, Prices & Wait Times',
+      'Compare the 2026 and 2027 Toyota Grand Highlander in the US: new Hybrid Woodland Edition (+12mm lift, 1500W outlet), blacked-out MAX Platinum, standard XLE heated wheel, and live dealer allocation waits.',
+    caTwitterTitle: '2026 vs. 2027 Toyota Grand Highlander Canada: Woodland Edition, Trims & Wait Times',
   });
 }
 
@@ -61,7 +61,7 @@ const faqData = [
   {
     question: 'Will my 2026 Grand Highlander allocation automatically roll into a 2027?',
     answer:
-      'Yes. Due to 8–14 month Canadian delivery queues, allocations clearing the Indiana plant during the winter switchover transition to 2027 VINs without losing queue position.',
+      'Unallocated 2026 Toyota Grand Highlander orders roll over to 2027 VINs without losing queue position due to 8–14 month Canadian delivery queues at the Indiana plant.',
   },
   {
     question: 'Should I pass on a 2026 Grand Highlander to wait for a 2027?',
@@ -140,10 +140,10 @@ export default async function GrandHighlander2026Vs2027GuidePage() {
       >
         <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold text-xs uppercase tracking-wider">
           <ShieldCheck className="h-4 w-4 shrink-0" />
-          <span>Independent Canadian Buyer Intelligence</span>
+          <span>{isUS ? 'Independent US Buyer Intelligence' : 'Independent Canadian Buyer Intelligence'}</span>
         </div>
         <p className="leading-relaxed text-[11px] sm:text-xs">
-          <strong>Editorial Notice:</strong> ToyotaWaits is an independent crowdsourced delivery and allocation tracker. All trim equipment matrices, factory rollover policies, and mechanical comparisons reflect official Toyota announcements, Canadian dealership ordering guides, and verified Princeton, Indiana (TMMI) assembly transitions.
+          <strong>Editorial Notice:</strong> ToyotaWaits is an independent crowdsourced delivery and allocation tracker. All trim equipment matrices, factory rollover policies, and mechanical comparisons reflect official Toyota announcements, {isUS ? 'US dealership ordering guides' : 'Canadian dealership ordering guides'}, and verified Princeton, Indiana (TMMI) assembly transitions.
         </p>
       </div>
 
@@ -154,10 +154,14 @@ export default async function GrandHighlander2026Vs2027GuidePage() {
         </h2>
         <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-6 space-y-4">
           <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-            If your Canadian dealership calls with an incoming <strong>2026 Grand Highlander allocation</strong>, <strong>accept the build slot immediately</strong>—unless you are specifically holding out for the off-road styling and lifted suspension of the new <strong>Woodland Edition</strong>.
+            {isUS
+              ? <>If your US dealership calls with an incoming <strong>2026 Grand Highlander allocation</strong> at MSRP, <strong>accept the build slot immediately</strong>—unless you are specifically holding out for the off-road styling and lifted suspension of the new <strong>Woodland Edition</strong>.</>
+              : <>If your Canadian dealership calls with an incoming <strong>2026 Grand Highlander allocation</strong>, <strong>accept the build slot immediately</strong>—unless you are specifically holding out for the off-road styling and lifted suspension of the new <strong>Woodland Edition</strong>.</>}
           </p>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Standard hybrid and gas powertrains are mechanically carried over. For XLE, Limited, and Hybrid MAX buyers, declining a 2026 allocation forfeits your spot in an <strong>8 to 14 month delivery queue</strong> and leaves you vulnerable to an estimated <strong>$600 to $1,200 CAD annual inflationary MSRP increase</strong> for modest cosmetic updates.
+            {isUS
+              ? <>Standard hybrid and gas powertrains are mechanically carried over. For XLE, Limited, and Hybrid MAX buyers, declining a 2026 allocation forfeits your spot in a <strong>3 to 9+ month dealer allocation queue</strong> and leaves you vulnerable to an estimated <strong>$500 to $1,000 USD annual inflationary MSRP increase</strong> for modest cosmetic updates.</>
+              : <>Standard hybrid and gas powertrains are mechanically carried over. For XLE, Limited, and Hybrid MAX buyers, declining a 2026 allocation forfeits your spot in an <strong>8 to 14 month delivery queue</strong> and leaves you vulnerable to an estimated <strong>$600 to $1,200 CAD annual inflationary MSRP increase</strong> for modest cosmetic updates.</>}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
             <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
@@ -167,15 +171,32 @@ export default async function GrandHighlander2026Vs2027GuidePage() {
             </div>
             <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
               <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Queue Penalty If Passed</span>
-              <p className="text-sm font-bold text-red-600 dark:text-red-400 mt-1">+8 to +14 Months</p>
+              <p className="text-sm font-bold text-red-600 dark:text-red-400 mt-1">
+                {isUS ? '+3 to +9 Months' : '+8 to +14 Months'}
+              </p>
               <p className="text-xs text-zinc-500 mt-0.5">Deposit resets to end of dealer queue</p>
             </div>
             <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
               <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Estimated MSRP Jump</span>
-              <p className="text-sm font-bold text-amber-600 dark:text-amber-400 mt-1">+$600 – $1,200 CAD</p>
+              <p className="text-sm font-bold text-amber-600 dark:text-amber-400 mt-1">
+                {isUS ? '+$500 – $1,000 USD' : '+$600 – $1,200 CAD'}
+              </p>
               <p className="text-xs text-zinc-500 mt-0.5">Standard year-over-year factory adjustment</p>
             </div>
           </div>
+          {isUS && (
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 dark:border-zinc-800">
+              <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                Check live US dealer allocations &amp; transit inventory by ZIP code before passing on a 2026 build slot.
+              </p>
+              <Button asChild size="sm" className="bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold shrink-0">
+                <Link href="/inventory?model=grand-highlander" className="flex items-center gap-1.5">
+                  <span>Check US Allocations by ZIP</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </Button>
+            </div>
+          )}
         </div>
       </section>
 

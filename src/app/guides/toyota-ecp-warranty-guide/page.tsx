@@ -241,11 +241,11 @@ const faqs = [
   },
   {
     q: 'Can I cancel an ECP policy for a refund if I sell or trade in my Toyota early?',
-    a: 'Yes. If you cancel within the first 30 days of purchase and have made no claims, you receive a 100% full refund from Toyota Canada. After 30 days, Toyota calculates a prorated refund based on the remaining months or kilometers (whichever has elapsed more), minus an administrative processing fee. If you finance the warranty into your vehicle loan, any refund credit will be sent directly to your lienholder to reduce your principal balance.',
+    a: 'Canceling Toyota Extra Care Protection within the first 30 days of purchase with no claims entitles you to a 100% full refund from Toyota Canada. After 30 days, Toyota calculates a prorated refund based on the remaining months or kilometers (whichever has elapsed more), minus an administrative processing fee. If you finance the warranty into your vehicle loan, any refund credit will be sent directly to your lienholder to reduce your principal balance.',
   },
   {
     q: 'Can I transfer my ECP extended warranty to a private buyer when selling?',
-    a: 'Yes. Toyota Extra Care Protection is fully transferable to the subsequent private owner for a nominal $50 CAD administrative fee processed through any Canadian Toyota dealership. This provides a major selling point on Autotrader or Kijiji, proving verified maintenance history and transferable factory-backed coverage.',
+    a: 'Toyota Extra Care Protection is fully transferable to the subsequent private owner for a nominal $50 CAD administrative fee processed through any Canadian Toyota dealership. This provides a major selling point on Autotrader or Kijiji, proving verified maintenance history and transferable factory-backed coverage.',
   },
   {
     q: 'Does Toyota ECP cover the infamous "Cablegate" high-voltage corrosion issue?',

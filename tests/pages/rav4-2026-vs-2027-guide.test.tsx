@@ -1,6 +1,13 @@
 import React from 'react';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
+
+const mockHeaders = vi.fn();
+
+vi.mock('next/headers', () => ({
+  headers: () => mockHeaders(),
+}));
+
 import Rav42026Vs2027GuidePage, {
   generateMetadata,
   dynamic,
@@ -9,6 +16,11 @@ import { MarketProvider } from '@/context/MarketContext';
 import { WSJCalloutBanner } from '@/components/news/WSJCalloutBanner';
 
 describe('2026 vs. 2027 Toyota RAV4 Guide Page', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockHeaders.mockRejectedValue(new Error('No active request headers'));
+  });
+
   it('has valid Next.js dynamic route configuration', async () => {
     expect(dynamic).toBe('force-dynamic');
   });
@@ -16,7 +28,7 @@ describe('2026 vs. 2027 Toyota RAV4 Guide Page', () => {
   it('has valid SEO metadata matching specification requirements', async () => {
     const meta = await generateMetadata();
     expect(meta.title).toBe(
-      '2026 vs 2027 Toyota RAV4 Canada: NACS Port, 321-HP PHEV & $500 iZEV Drop | ToyotaWaits'
+      '2026 vs 2027 Toyota RAV4 Canada: NACS Port, 321-HP PHEV & $2,500 EVAP Rebate | ToyotaWaits'
     );
     expect(meta.description).toBe(
       'Compare 2026 vs 2027 Toyota RAV4: native NACS Tesla port, 11 kW AC charger, 321 hp PHEV, 9.1" Woodland lift, TSS 4.0 dashcam, and allocation rollover rules.'
@@ -56,7 +68,7 @@ describe('2026 vs. 2027 Toyota RAV4 Guide Page', () => {
       'Should I accept a 2026 RAV4 allocation or hold out for a 2027?'
     );
     expect(json.mainEntity[1].acceptedAnswer.text).toBe(
-      'Hybrid (HEV) buyers should take a 2026 build immediately to dodge annual MSRP inflation. Plug-in Hybrid (PHEV) buyers wanting native NACS Tesla Supercharging may prefer waiting for 2027, though taking delivery in 2026 locks in an extra $500 in Canadian federal iZEV rebates ($2,500 vs $2,000).'
+      'Hybrid (HEV) buyers should take a 2026 build immediately to dodge annual MSRP inflation. Plug-in Hybrid (PHEV) buyers wanting native NACS Tesla Supercharging may prefer waiting for 2027, as Transport Canada extended the full $2,500 CAD federal EVAP rebate through 2027 (deferring the planned step-down to 2028) for eligible trims under the $50,000 transaction cap.'
     );
   });
 
@@ -120,7 +132,7 @@ describe('2026 vs. 2027 Toyota RAV4 Guide Page', () => {
     );
 
     expect(screen.getByText(/Nagakusa, Takaoka & TMMK Plant Changeovers/i)).toBeInTheDocument();
-    expect(screen.getByText(/Provincial & Federal Incentive Phase-Downs/i)).toBeInTheDocument();
+    expect(screen.getByText(/Provincial & Federal EVAP Rebates/i)).toBeInTheDocument();
   });
 
   it('renders Delivery Day Gear shelf with 4 cards and localized Amazon links', async () => {
@@ -171,6 +183,30 @@ describe('2026 vs. 2027 Toyota RAV4 Guide Page', () => {
     const evseLink = screen.getByRole('link', { name: /View EVSE on Amazon ↗/i });
     expect(evseLink.getAttribute('href')).toContain('tag=toyotawaits07-20');
     expect(evseLink.getAttribute('href')).toContain('amazon.com');
+  });
+
+  it('renders Dec 3 EVAP $2,500 extension callout on CA host and suppresses it on US host', async () => {
+    render(
+      <MarketProvider initialMarket="CA">
+        {await Rav42026Vs2027GuidePage()}
+      </MarketProvider>
+    );
+
+    const caCallout = screen.getByTestId('evap-extension-callout');
+    expect(caCallout).toBeInTheDocument();
+    expect(caCallout).toHaveTextContent(
+      'Dec 3 Update: Full $2,500 PHEV / $5,000 BEV Federal EVAP Rebate Extended Through 2027'
+    );
+    expect(caCallout).toHaveTextContent(/Transport Canada extended the 2026 EVAP rates through 2027/i);
+
+    // Switch to US host
+    mockHeaders.mockResolvedValue(new Headers({ 'x-forwarded-host': 'www.toyotawaits.com' }));
+    const { container } = render(
+      <MarketProvider initialMarket="US">
+        {await Rav42026Vs2027GuidePage()}
+      </MarketProvider>
+    );
+    expect(container.querySelector('[data-testid="evap-extension-callout"]')).toBeNull();
   });
 });
 

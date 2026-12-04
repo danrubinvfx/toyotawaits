@@ -66,12 +66,12 @@ const phevFaqData = [
   {
     question: 'Can I precondition the cabin using wall power so it doesn’t deplete my pure EV range?',
     answer:
-      'Yes. Both the NX 450h+ and RX 450h+ support remote climate preconditioning via the Lexus App. When plugged into a 240V Level 2 charger, the heat pump draws power directly from the grid (shore power) to defrost glass and warm the cabin to 21°C before departure, preserving 100% of your 56–61 km electric driving range.',
+      'Both the Lexus NX 450h+ and RX 450h+ support remote climate preconditioning via the Lexus App. When plugged into a 240V Level 2 charger, the heat pump draws power directly from the grid (shore power) to defrost glass and warm the cabin to 21°C before departure, preserving 100% of your 56–61 km electric driving range.',
   },
   {
     question: 'Do Canadian provinces offer rebates for installing a home EV charger?',
     answer:
-      'Yes. Depending on your province, EVSE installation rebates exist. In Quebec, the Roulez vert program provides up to $600 towards Level 2 home charger acquisition and electrician installation. In BC, BC Hydro and CleanBC programs offer up to $350 for single-family residential EVSE installations.',
+      'Provincial EVSE installation rebates are available for Lexus PHEV owners depending on your province. In Quebec, the Roulez vert program provides up to $600 towards Level 2 home charger acquisition and electrician installation. In BC, BC Hydro and CleanBC programs offer up to $350 for single-family residential EVSE installations.',
   },
 ];
 

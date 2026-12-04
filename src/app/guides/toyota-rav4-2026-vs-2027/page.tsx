@@ -46,7 +46,7 @@ export const { instant } = { instant: false };
 export async function generateMetadata(): Promise<Metadata> {
   return buildGuideMetadata({
     slug: 'toyota-rav4-2026-vs-2027',
-    caTitle: '2026 vs 2027 Toyota RAV4 Canada: NACS Port, 321-HP PHEV & $500 iZEV Drop | ToyotaWaits',
+    caTitle: '2026 vs 2027 Toyota RAV4 Canada: NACS Port, 321-HP PHEV & $2,500 EVAP Rebate | ToyotaWaits',
     caDescription:
       'Compare 2026 vs 2027 Toyota RAV4: native NACS Tesla port, 11 kW AC charger, 321 hp PHEV, 9.1" Woodland lift, TSS 4.0 dashcam, and allocation rollover rules.',
     usTitle: '2026 vs 2027 Toyota RAV4: Native NACS Charging, 321-HP PHEV & Wait Times | ToyotaWaits',
@@ -66,12 +66,12 @@ const faqData = [
   {
     question: 'Should I accept a 2026 RAV4 allocation or hold out for a 2027?',
     answer:
-      'Hybrid (HEV) buyers should take a 2026 build immediately to dodge annual MSRP inflation. Plug-in Hybrid (PHEV) buyers wanting native NACS Tesla Supercharging may prefer waiting for 2027, though taking delivery in 2026 locks in an extra $500 in Canadian federal iZEV rebates ($2,500 vs $2,000).',
+      'Hybrid (HEV) buyers should take a 2026 build immediately to dodge annual MSRP inflation. Plug-in Hybrid (PHEV) buyers wanting native NACS Tesla Supercharging may prefer waiting for 2027, as Transport Canada extended the full $2,500 CAD federal EVAP rebate through 2027 (deferring the planned step-down to 2028) for eligible trims under the $50,000 transaction cap.',
   },
   {
     question: 'Will my 2026 RAV4 allocation roll over into a 2027 model year?',
     answer:
-      'Yes. In Toyota\'s bi-weekly dealer allocation system, build slots clearing Japanese or North American plants between November and January will transition to 2027 VINs under allocation rollover rules without losing queue position.',
+      'In Toyota\'s bi-weekly dealer allocation system, 2026 RAV4 build slots clearing Japanese or North American plants between November and January will transition to 2027 VINs under allocation rollover rules without losing queue position.',
   },
 ];
 
@@ -135,11 +135,28 @@ export default async function Rav42026Vs2027GuidePage() {
         <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
           {isUS
             ? 'Should US buyers accept an incoming 2026 allocation or roll over into a 2027 VIN? Here is the complete breakdown of official 2027 RAV4 announcements: native NACS Tesla charging, Level 3 DC fast charging, 11 kW AC charger, 321 hp PHEV, 9.1-inch Woodland lift, TSS 4.0 factory dashcam, and USD MSRP / ADM guidance.'
-            : 'Should Canadian and US buyers accept an incoming 2026 allocation or roll over into a 2027 VIN? Here is the complete engineering breakdown of official 2027 RAV4 announcements: native NACS Tesla charging, Level 3 DC fast charging, 11 kW AC charger, 321 hp PHEV, 9.1-inch Woodland lift, TSS 4.0 factory dashcam, and the $500 iZEV rebate change.'}
+            : 'Should Canadian and US buyers accept an incoming 2026 allocation or roll over into a 2027 VIN? Here is the complete engineering breakdown of official 2027 RAV4 announcements: native NACS Tesla charging, Level 3 DC fast charging, 11 kW AC charger, 321 hp PHEV, 9.1-inch Woodland lift, TSS 4.0 factory dashcam, and the extended $2,500 CAD federal EVAP rebate through 2027.'}
         </p>
       </div>
 
       {isUS && <UsGuideMarketBrief {...usConfig} />}
+
+      {!isUS && (
+        <div
+          role="region"
+          data-testid="evap-extension-callout"
+          aria-label="Transport Canada EVAP Rebate Extension Update"
+          className="rounded-2xl border-2 border-emerald-500/40 bg-emerald-500/10 dark:bg-emerald-950/30 p-4 sm:p-5 text-xs text-zinc-700 dark:text-zinc-300 space-y-1.5 shadow-xs"
+        >
+          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-xs sm:text-sm">
+            <Sparkles className="h-4 w-4 shrink-0" />
+            <span>Dec 3 Update: Full $2,500 PHEV / $5,000 BEV Federal EVAP Rebate Extended Through 2027</span>
+          </div>
+          <p className="leading-relaxed text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
+            Transport Canada extended the 2026 EVAP rates through 2027 (deferring the planned Jan 1 step-down to 2028), meaning 2026–2027 RAV4 Plug-in Hybrid (SE/eligible trims under the $50,000 transaction cap) and Prius Plug-in Hybrid buyers still qualify for up to $2,500 CAD at point of sale upon delivery.
+          </p>
+        </div>
+      )}
 
       {/* Transparency Disclosure */}
       <div
@@ -266,16 +283,16 @@ export default async function Rav42026Vs2027GuidePage() {
                 </tr>
                 <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
                   <td className="py-3.5 px-4 font-bold text-zinc-900 dark:text-zinc-100">
-                    Federal iZEV Rebate (Canada)
+                    Federal EVAP Rebate (Canada)
                   </td>
                   <td className="py-3.5 px-4 text-emerald-600 dark:text-emerald-400 font-semibold">
                     $2,500 CAD (Full)
                   </td>
-                  <td className="py-3.5 px-4 text-zinc-700 dark:text-zinc-300">
-                    $2,000 CAD (Phase-down)
+                  <td className="py-3.5 px-4 text-emerald-600 dark:text-emerald-400 font-semibold">
+                    $2,500 CAD (Extended Through 2027)
                   </td>
                   <td className="py-3.5 px-4 text-zinc-600 dark:text-zinc-400 text-xs">
-                    Taking delivery in 2026 locks in an extra $500 in statutory clean vehicle rebates.
+                    Transport Canada deferred the planned Jan 1 step-down to 2028; eligible trims under $50,000 still receive $2,500 CAD.
                   </td>
                 </tr>
               </tbody>
@@ -496,15 +513,15 @@ export default async function Rav42026Vs2027GuidePage() {
           <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-6 space-y-3 shadow-xs">
             <div className="flex items-center gap-2 text-zinc-900 dark:text-zinc-100 font-bold text-base">
               <DollarSign className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
-              <span>Provincial &amp; Federal Incentive Phase-Downs ($500 iZEV Change)</span>
+              <span>Provincial &amp; Federal EVAP Rebates (Extended Through 2027)</span>
             </div>
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
               Incentive eligibility is strictly tied to vehicle registration and delivery date, not deposit date:
             </p>
             <ul className="text-xs text-zinc-700 dark:text-zinc-300 space-y-2">
               <li className="flex items-start gap-1.5">
-                <AlertCircle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-                <span><strong>Federal iZEV ($500 Phase-Down):</strong> 2026 registered PHEV deliveries receive $2,500 CAD in federal rebates, adjusting down to $2,000 CAD for 2027 calendar year registrations.</span>
+                <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+                <span><strong>Federal EVAP ($2,500 Extended Through 2027):</strong> Transport Canada deferred the planned Jan 1 step-down to 2028, so 2026 and 2027 registered PHEV deliveries under the $50,000 cap continue to receive up to $2,500 CAD ($5,000 BEV) at point of sale.</span>
               </li>
               <li className="flex items-start gap-1.5">
                 <AlertCircle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />

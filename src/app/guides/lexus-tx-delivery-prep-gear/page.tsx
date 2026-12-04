@@ -67,12 +67,12 @@ const txFaqData = [
   {
     question: 'Can the 14-inch screen protector be installed without creating air bubbles?',
     answer:
-      'Yes. High-quality tempered glass protectors (such as Spigen GlasTR) include an alignment frame or auto-alignment hinge tabs. Performing installation in a closed cabin after running the heater on low or wiping down surfaces with the included microfiber lint-cloth ensures a bubble-free, anti-glare finish.',
+      'High-quality tempered glass screen protectors (such as Spigen GlasTR) include an alignment frame or auto-alignment hinge tabs for the Lexus TX. Performing installation in a closed cabin after running the heater on low or wiping down surfaces with the included microfiber lint-cloth ensures a bubble-free, anti-glare finish.',
   },
   {
     question: 'Does the Lexus TX cargo area need a split-folding seatback protector?',
     answer:
-      'Yes. Because the 50/50 power third row is frequently folded flat to expand cargo capacity from 572 liters to over 1,600 liters, full-coverage TPE cargo trays with velcro seatback protectors ensure the carpeted rear seat backs are shielded against hockey bags, strollers, and wet gear.',
+      'Full-coverage TPE cargo trays with velcro seatback protectors are recommended for the Lexus TX because the 50/50 power third row is frequently folded flat to expand cargo capacity from 572 liters to over 1,600 liters, shielding the carpeted rear seat backs against hockey bags, strollers, and wet gear.',
   },
 ];
 

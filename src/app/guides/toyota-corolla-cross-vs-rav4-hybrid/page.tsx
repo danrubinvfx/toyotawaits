@@ -68,7 +68,7 @@ const corollaCrossVsRav4FaqData = [
   {
     question: 'Is the Corolla Cross Hybrid significantly smaller than the RAV4 Hybrid?',
     answer:
-      'Yes. The Corolla Cross is roughly 6 inches shorter (175.6" vs. 180.9") and offers 21.5 cu. ft. of rear cargo space compared to 37.5 cu. ft. in the RAV4. Rear legroom is noticeably tighter (32.0" vs. 37.8"), making the RAV4 much more accommodating for rear-facing child seats.',
+      'The Toyota Corolla Cross is roughly 6 inches shorter (175.6" vs. 180.9") and offers 21.5 cu. ft. of rear cargo space compared to 37.5 cu. ft. in the RAV4. Rear legroom is noticeably tighter (32.0" vs. 37.8"), making the RAV4 much more accommodating for rear-facing child seats.',
   },
   {
     question: 'How do Canadian wait times compare between the Corolla Cross Hybrid and RAV4 Hybrid?',

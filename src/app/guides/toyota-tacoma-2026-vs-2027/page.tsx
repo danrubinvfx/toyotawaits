@@ -58,7 +58,7 @@ const faqData = [
   {
     question: 'Will my 2026 Toyota Tacoma order roll over into a 2027 model year?',
     answer:
-      'Yes. Unallocated 2026 Tacoma orders—especially i-FORCE MAX hybrids, Trailhunter, and TRD Pro—roll over to 2027 VINs while keeping your dealership waitlist priority.',
+      'Unallocated 2026 Toyota Tacoma orders—especially i-FORCE MAX hybrids, Trailhunter, and TRD Pro—roll over to 2027 VINs while keeping your dealership waitlist priority.',
   },
   {
     question: 'Should I take an incoming 2026 Tacoma allocation or wait for a 2027?',

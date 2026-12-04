@@ -62,7 +62,7 @@ const txVsRxFaqData = [
   {
     question: 'Is the Lexus TX harder to park and drive than the Lexus RX?',
     answer:
-      'Yes. The Lexus TX is 203.1 inches long with a 38.0 ft turning circle, making it nearly 11 inches longer than the 192.5-inch RX (38.8 ft turning circle). Drivers prioritizing tight garage parking or urban agility will find the 2-row RX significantly easier to maneuver.',
+      'The Lexus TX is 203.1 inches long with a 38.0 ft turning circle, making it nearly 11 inches longer than the 192.5-inch RX (38.8 ft turning circle). Drivers prioritizing tight garage parking or urban agility will find the 2-row RX significantly easier to maneuver.',
   },
   {
     question: 'Which is better for a family of four with adult/college-age kids: Lexus TX or RX?',

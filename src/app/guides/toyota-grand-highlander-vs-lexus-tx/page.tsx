@@ -64,7 +64,7 @@ const ghVsTxFaqData = [
   {
     question: 'Are the Toyota Grand Highlander and Lexus TX built on the same platform?',
     answer:
-      "Yes. Both vehicles are assembled on Toyota's TNGA-K 3-row architecture at Toyota Motor Manufacturing Indiana (TMMI). They share identical wheelbase dimensions (116.1 in) and basic unibody structure, but differ in acoustic glass, suspension valving, interior materials, and powertrain tuning.",
+      "Both the Toyota Grand Highlander and Lexus TX are assembled on Toyota's TNGA-K 3-row architecture at Toyota Motor Manufacturing Indiana (TMMI). They share identical wheelbase dimensions (116.1 in) and basic unibody structure, but differ in acoustic glass, suspension valving, interior materials, and powertrain tuning.",
   },
   {
     question: 'Is it faster to get a Lexus TX than a Toyota Grand Highlander in Canada?',
@@ -74,7 +74,7 @@ const ghVsTxFaqData = [
   {
     question: 'Does the Lexus TX trigger the Canadian Federal Luxury Tax?',
     answer:
-      'Yes, on high-spec trims. The TX 500h Executive and TX 550h+ PHEV exceed the $100,000 CAD retail price threshold, incurring the 20% tax on the amount over $100k (or 10% of total vehicle value). Grand Highlander trims remain entirely exempt under this threshold.',
+      'High-spec Lexus TX 500h Executive and TX 550h+ PHEV trims exceed the $100,000 CAD retail price threshold, incurring the 20% tax on the amount over $100k (or 10% of total vehicle value). Grand Highlander trims remain entirely exempt under this threshold.',
   },
 ];
 

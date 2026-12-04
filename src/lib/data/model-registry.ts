@@ -183,7 +183,7 @@ export const MODEL_REGISTRY: Record<string, ModelRegistryEntry> = {
       },
       {
         question: 'Is every Toyota Sienna sold in Canada a hybrid?',
-        answer: 'Yes, all current generation Toyota Sienna models sold in Canada come standard with an ultra-efficient Hybrid powertrain, available in either FWD or Electronic On-Demand AWD.',
+        answer: 'All current generation Toyota Sienna models sold in Canada come standard with an ultra-efficient Hybrid powertrain, available in either FWD or Electronic On-Demand AWD.',
       },
       {
         question: 'How does dealer allocation work for the Sienna in Canada?',
@@ -297,7 +297,7 @@ export const MODEL_REGISTRY: Record<string, ModelRegistryEntry> = {
       },
       {
         question: 'Is the Highlander easier to get than the Grand Highlander?',
-        answer: 'Yes, the standard Highlander typically has shorter wait times by 2 to 4 months compared to equivalent Grand Highlander hybrid trims.',
+        answer: 'The standard Toyota Highlander typically has shorter wait times by 2 to 4 months compared to equivalent Grand Highlander hybrid trims.',
       },
     ],
   },
@@ -394,7 +394,7 @@ export const MODEL_REGISTRY: Record<string, ModelRegistryEntry> = {
       },
       {
         question: 'Can I find a Toyota Tundra in stock on dealer lots in Canada?',
-        answer: 'Yes, standard SR5 and Limited trims frequently have direct lot availability, especially in Ontario and Alberta.',
+        answer: 'Standard Toyota Tundra SR5 and Limited trims frequently have direct lot availability, especially in Ontario and Alberta.',
       },
     ],
   },
@@ -542,7 +542,7 @@ export const MODEL_REGISTRY: Record<string, ModelRegistryEntry> = {
       },
       {
         question: 'Is the Toyota Camry available with AWD in Canada?',
-        answer: 'Yes, almost all Canadian Camry trims are delivered with Electronic On-Demand AWD, perfectly suited for Canadian winters.',
+        answer: 'Almost all Canadian Toyota Camry trims are delivered with Electronic On-Demand AWD, perfectly suited for Canadian winters.',
       },
     ],
   },
@@ -574,7 +574,7 @@ export const MODEL_REGISTRY: Record<string, ModelRegistryEntry> = {
       },
       {
         question: 'Does the Canadian Land Cruiser come with a hybrid engine?',
-        answer: 'Yes, all Land Cruisers sold in Canada feature the turbocharged 2.4L i-FORCE MAX hybrid powertrain paired with an 8-speed automatic transmission.',
+        answer: 'All Toyota Land Cruisers sold in Canada feature the turbocharged 2.4L i-FORCE MAX hybrid powertrain paired with an 8-speed automatic transmission.',
       },
     ],
   },
@@ -753,7 +753,7 @@ export const MODEL_REGISTRY: Record<string, ModelRegistryEntry> = {
       },
       {
         question: 'Is the Lexus TX built on the Grand Highlander platform?',
-        answer: 'Yes, the Lexus TX shares the TNGA-K platform with the Toyota Grand Highlander, offering authentic three-row adult seating with Lexus Mark Levinson audio and refined sound insulation.',
+        answer: 'The Lexus TX shares the TNGA-K platform with the Toyota Grand Highlander, offering authentic three-row adult seating with Lexus Mark Levinson audio and refined sound insulation.',
       },
     ],
   },
@@ -793,7 +793,7 @@ export const MODEL_REGISTRY: Record<string, ModelRegistryEntry> = {
       },
       {
         question: 'Is the Lexus NX manufactured in Canada?',
-        answer: 'Yes, both the Lexus NX 250/350 and NX 350h/450h+ are assembled at Toyota Motor Manufacturing Canada (TMMC) in Cambridge, Ontario.',
+        answer: 'Both the Lexus NX 250/350 and NX 350h/450h+ are assembled at Toyota Motor Manufacturing Canada (TMMC) in Cambridge, Ontario.',
       },
     ],
   },

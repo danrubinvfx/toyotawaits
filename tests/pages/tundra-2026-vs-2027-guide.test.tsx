@@ -57,7 +57,7 @@ describe('2026 vs. 2027 Toyota Tundra Guide Page & Model Hub', () => {
       'Will my 2026 Toyota Tundra allocation roll over into a 2027 model year?'
     );
     expect(faqPage.mainEntity[1].acceptedAnswer.text).toBe(
-      'Yes. Because Toyota Motor Manufacturing Texas (TMMTX) in San Antonio transitions assembly plates in fall 2026, unallocated 2026 Tundra orders—especially i-FORCE MAX hybrids, TRD Pro, and long-bed trims—automatically roll into 2027 VINs without losing dealership queue priority.'
+      'Unallocated 2026 Toyota Tundra orders—especially i-FORCE MAX hybrids, TRD Pro, and long-bed trims—automatically roll into 2027 VINs without losing dealership queue priority as Toyota Motor Manufacturing Texas (TMMTX) in San Antonio transitions assembly plates in fall 2026.'
     );
 
     expect(faqPage.mainEntity[2].name).toBe(

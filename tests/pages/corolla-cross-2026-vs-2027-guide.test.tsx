@@ -54,7 +54,7 @@ describe('2026 vs. 2027 Toyota Corolla Cross Guide Page', () => {
       'Will my 2026 Corolla Cross Hybrid deposit roll over into a 2027?'
     );
     expect(faqPage.mainEntity[1].acceptedAnswer.text).toBe(
-      'Yes. Because Canadian Corolla Cross Hybrid waitlists run 6 to 12+ months from the Huntsville, Alabama (MTM) plant, unallocated 2026 orders automatically roll into 2027 VINs without resetting your dealership queue position.'
+      'Unallocated 2026 Canadian Toyota Corolla Cross Hybrid orders automatically roll into 2027 VINs without resetting your dealership queue position because waitlists run 6 to 12+ months from the Huntsville, Alabama (MTM) plant.'
     );
 
     expect(faqPage.mainEntity[2].name).toBe(

@@ -111,7 +111,7 @@ const floorMatFaqData = [
   {
     question: 'Can all-weather floor mats block the hybrid battery cooling vent in my Toyota?',
     answer:
-      'Yes, if using generic universal rubber mats. In the Toyota RAV4, Sienna, Grand Highlander, and Corolla Cross, the high-voltage traction battery cooling fan draws air through a slotted intake grille located beneath the rear seat bench. Universal floor mats can bunch up and cover this vent, causing battery overheating, reduced hybrid efficiency, and DTC trouble codes. Precision custom-fit liners (such as TuxMat) are engineered with laser-cut perimeter clearance around this vent.',
+      'Generic universal rubber mats can block the rear-seat intake vent. In the Toyota RAV4, Sienna, Grand Highlander, and Corolla Cross, the high-voltage traction battery cooling fan draws air through a slotted intake grille located beneath the rear seat bench. Universal floor mats can bunch up and cover this vent, causing battery overheating, reduced hybrid efficiency, and DTC trouble codes. Precision custom-fit liners (such as TuxMat) are engineered with laser-cut perimeter clearance around this vent.',
   },
   {
     question: 'How do 3-row liners work with the Toyota Sienna Super Long Slide second-row tracks?',

@@ -68,7 +68,7 @@ const DELIVERY_FAQ_ITEMS = [
   {
     question: 'Can my dealer track the train carrying my Toyota?',
     answer:
-      'Yes. Dealership Sales Managers and inventory controllers have access to Toyota’s internal Dealer Daily logistics portal. The system provides real-time tracking with the exact CN or CPKC railcar number, current railway interchange checkpoint, and projected ETA arrival window for dealership compound delivery (Status G).',
+      'Toyota dealership Sales Managers and inventory controllers have access to Toyota’s internal Dealer Daily logistics portal. The system provides real-time tracking with the exact CN or CPKC railcar number, current railway interchange checkpoint, and projected ETA arrival window for dealership compound delivery (Status G).',
   },
   {
     question: 'When do I get a VIN for my Toyota order in Canada?',

@@ -58,7 +58,7 @@ const faqData = [
   {
     question: 'Will my 2026 Toyota 4Runner allocation roll over into a 2027 model year?',
     answer:
-      'Yes. Because all North American 6th-gen 4Runners are built at Toyota’s Tahara Plant in Japan, unallocated 2026 orders—especially i-FORCE MAX, Trailhunter, and TRD Pro trims—automatically roll over to 2027 VINs while preserving your dealer waitlist priority.',
+      'All North American 6th-gen Toyota 4Runner unallocated 2026 orders—especially i-FORCE MAX, Trailhunter, and TRD Pro trims—automatically roll over to 2027 VINs while preserving your dealer waitlist priority because they are built at Toyota’s Tahara Plant in Japan.',
   },
   {
     question: 'Should I take an incoming 2026 4Runner allocation or wait for a 2027?',

@@ -70,7 +70,7 @@ const rav4VsSiennaFaqData = [
   {
     question: 'Can I transfer my Canadian Toyota RAV4 deposit to a Sienna?',
     answer:
-      'Yes, at most Canadian dealerships. Because Toyota utilizes a bi-weekly dealer allocation model rather than direct factory ordering, sales managers can typically roll your active deposit to their incoming Sienna allocation queue without financial penalty.',
+      'Most Canadian Toyota dealerships allow you to transfer an active RAV4 deposit to an incoming Sienna allocation queue without financial penalty, because Toyota utilizes a bi-weekly dealer allocation model rather than direct factory ordering.',
   },
   {
     question: 'How does cargo volume compare between the RAV4 and Sienna with seats up?',

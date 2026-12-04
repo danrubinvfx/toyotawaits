@@ -50,7 +50,7 @@ const FAQ_ITEMS = [
   {
     question: 'Can you downsize 18-inch or 19-inch wheels to 17-inch for winter tires on a Toyota RAV4?',
     answer:
-      'Yes. Downsizing from factory 18-inch (225/60R18) or 19-inch (235/55R19) wheels to 17-inch wheels with 225/65R17 tires is fully supported and recommended for winter driving on all 5th-Gen and 6th-Gen Toyota RAV4 models, including the RAV4 Prime PHEV. 17-inch rims with a 5x114.3 bolt pattern, 60.1mm center bore, and +35 to +45 offset safely clear the front and rear brake calipers. A 17-inch setup provides a taller sidewall to absorb frost heaves and hidden potholes, cuts through deep snow and slush more effectively, and saves $200 to $350 CAD per set compared to 18-inch or 19-inch winter tires.',
+      'Downsizing Toyota RAV4 wheels from factory 18-inch (225/60R18) or 19-inch (235/55R19) wheels to 17-inch wheels with 225/65R17 tires is fully supported and recommended for winter driving on all 5th-Gen and 6th-Gen Toyota RAV4 models, including the RAV4 Prime PHEV. 17-inch rims with a 5x114.3 bolt pattern, 60.1mm center bore, and +35 to +45 offset safely clear the front and rear brake calipers. A 17-inch setup provides a taller sidewall to absorb frost heaves and hidden potholes, cuts through deep snow and slush more effectively, and saves $200 to $350 CAD per set compared to 18-inch or 19-inch winter tires.',
   },
   {
     question: 'What are the legal winter tire requirements in BC and Quebec?',
@@ -60,12 +60,12 @@ const FAQ_ITEMS = [
   {
     question: 'Do insurance companies in Ontario give discounts for winter tires?',
     answer:
-      'Yes. In Ontario, all auto insurance companies are legally mandated by the Financial Services Regulatory Authority of Ontario (FSRA) to offer an annual discount of 2% to 5% on your auto insurance premium if you install four certified winter tires (bearing the 3PMSF Three-Peak Mountain Snowflake symbol). Most insurers require winter tires to be installed between November or December and April, and may request purchase or installation receipts as proof of compliance.',
+      'In Ontario, all auto insurance companies are legally mandated by the Financial Services Regulatory Authority of Ontario (FSRA) to offer an annual discount of 2% to 5% on your auto insurance premium if you install four certified winter tires (bearing the 3PMSF Three-Peak Mountain Snowflake symbol). Most insurers require winter tires to be installed between November or December and April, and may request purchase or installation receipts as proof of compliance.',
   },
   {
     question: 'Will 225/65R17 or 235/65R17 tires fit on a Toyota Sienna AWD?',
     answer:
-      'Yes. Both 225/65R17 and 235/65R17 tires mounted on 17x7J or 17x7.5J wheels (5x114.3 bolt pattern, 60.1mm hub bore, +35 to +45 offset) are a proven direct-fit winter package for the 4th-Gen (2021–2026+) Toyota Sienna AWD and FWD. The 17-inch wheel diameter clears all front brake calipers and rear e-AWD electric motor hardware while delivering taller sidewall protection and a narrower contact patch that bites through Canadian winter slush.',
+      'Both 225/65R17 and 235/65R17 winter tires mounted on 17x7J or 17x7.5J wheels (5x114.3 bolt pattern, 60.1mm hub bore, +35 to +45 offset) are a proven direct-fit winter package for the 4th-Gen (2021–2026+) Toyota Sienna AWD and FWD. The 17-inch wheel diameter clears all front brake calipers and rear e-AWD electric motor hardware while delivering taller sidewall protection and a narrower contact patch that bites through Canadian winter slush.',
   },
   {
     question: 'What bolt pattern does the Toyota Grand Highlander use for winter wheels?',

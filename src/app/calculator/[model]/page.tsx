@@ -371,6 +371,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function DynamicModelCalculatorPage({ params }: PageProps) {
   const { model } = await params;
   const info = resolveModelInfo(model);
+  const { isUS } = await getRequestMarketMetadata(`/calculator/${model}`);
+  const clean = model.toLowerCase().trim();
+  const isEvapEligibleModel =
+    clean === 'rav4' ||
+    clean === 'rav4-hybrid' ||
+    clean === 'rav4-phev' ||
+    clean === 'prius' ||
+    clean === 'prius-hybrid';
 
   return (
     <main className="min-h-screen pt-4 sm:pt-6 pb-20 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50">
@@ -392,6 +400,24 @@ export default async function DynamicModelCalculatorPage({ params }: PageProps) 
             </p>
           </div>
         </div>
+
+        {/* Breaking Dec 3, 2026 Transport Canada EVAP Extension Callout (CA only) */}
+        {!isUS && isEvapEligibleModel && (
+          <div
+            role="region"
+            data-testid="evap-extension-callout"
+            aria-label="Transport Canada EVAP Rebate Extension Update"
+            className="rounded-2xl border-2 border-emerald-500/40 bg-emerald-500/10 dark:bg-emerald-950/30 p-4 sm:p-5 text-xs text-zinc-700 dark:text-zinc-300 space-y-1.5 shadow-xs"
+          >
+            <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-xs sm:text-sm">
+              <Zap className="h-4 w-4 shrink-0" />
+              <span>Dec 3 Update: Full $2,500 PHEV / $5,000 BEV Federal EVAP Rebate Extended Through 2027</span>
+            </div>
+            <p className="leading-relaxed text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
+              Transport Canada extended the 2026 EVAP rates through 2027 (deferring the planned Jan 1 step-down to 2028), meaning 2026–2027 RAV4 Plug-in Hybrid (SE/eligible trims under the $50,000 transaction cap) and Prius Plug-in Hybrid buyers still qualify for up to $2,500 CAD at point of sale upon delivery.
+            </p>
+          </div>
+        )}
 
         {/* News Wire Announcement Ticker */}
         <CalculatorNewsWire activeModel={model} />
