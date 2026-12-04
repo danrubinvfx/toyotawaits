@@ -24,7 +24,6 @@ import {
 import {
   normalizeDrivetrain,
   normalizeModelName,
-  normalizeTrimLabel,
 } from '../normalize';
 
 /**

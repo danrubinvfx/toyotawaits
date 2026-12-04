@@ -7,7 +7,7 @@ import {
   RotateCcw,
   CheckCircle2,
   ListChecks,
-  Filter,
+
   Check,
   Sparkles,
 } from 'lucide-react';

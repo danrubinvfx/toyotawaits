@@ -18,18 +18,65 @@ import {
   EmailProvider,
 } from '../types';
 
+export interface OutboxQueryResult<T = Record<string, unknown>> {
+  data: T | null;
+  error: { message?: string } | null;
+}
+
+export interface OutboxRowRecord {
+  id: string;
+  delivery_key?: string;
+  deliveryKey?: string;
+  idempotency_key?: string;
+  idempotencyKey?: string;
+  recipient: string;
+  channel: AlertOutboxItem['channel'];
+  payload: AlertOutboxItem['payload'];
+  status: AlertOutboxStatus;
+  claim_token?: string | null;
+  claimToken?: string | null;
+  claim_expires_at?: string | null;
+  claimExpiresAt?: string | null;
+  attempts?: number;
+  max_attempts?: number;
+  maxAttempts?: number;
+  last_error?: string | null;
+  lastError?: string | null;
+  delivered_at?: string | null;
+  deliveredAt?: string | null;
+  created_at?: string;
+  createdAt?: string;
+  updated_at?: string;
+  updatedAt?: string;
+}
+
+export interface OutboxTableQuery {
+  select: (columns?: string) => OutboxTableQuery & PromiseLike<OutboxQueryResult<OutboxRowRecord[]>>;
+  update: (values: Record<string, unknown>) => OutboxTableQuery;
+  eq: (column: string, value: unknown) => OutboxTableQuery & PromiseLike<OutboxQueryResult<OutboxRowRecord[]>>;
+  maybeSingle: () => Promise<OutboxQueryResult<OutboxRowRecord>>;
+}
+
+export interface OutboxDbClient {
+  from: (table: string) => unknown;
+}
+
+function outboxTable(db: OutboxDbClient): OutboxTableQuery {
+  return db.from('alert_outbox') as OutboxTableQuery;
+}
+
 export interface ClaimOutboxBatchParams {
   workerId: string;
   batchSize?: number;
   leaseDurationMs?: number;
-  db: any; // SupabaseClient or mock client
+  db: OutboxDbClient;
   now?: Date;
 }
 
 export interface ProcessClaimedBatchParams {
   claimedRows: AlertOutboxItem[];
   emailProvider: EmailProvider;
-  db?: any;
+  db?: OutboxDbClient;
   suppressionChecker?: (recipient: string) => Promise<boolean> | boolean;
   freshnessThresholdMs?: number;
   now?: Date;
@@ -67,15 +114,13 @@ export async function claimOutboxBatch({
 
   // 1. Fetch candidates from alert_outbox
   // A row is eligible if status == 'pending', OR status == 'claimed' with an expired lease
-  const { data: allCandidates, error: fetchError } = await db
-    .from('alert_outbox')
-    .select('*');
+  const { data: allCandidates, error: fetchError } = await outboxTable(db).select('*');
 
   if (fetchError) {
     throw new Error(`Failed to query alert_outbox candidates: ${fetchError.message}`);
   }
 
-  const eligibleCandidates = (allCandidates || []).filter((row: any) => {
+  const eligibleCandidates = (allCandidates || []).filter((row) => {
     if (row.status === 'pending') return true;
     if (row.status === 'claimed') {
       const expires = row.claim_expires_at || row.claimExpiresAt;
@@ -91,8 +136,7 @@ export async function claimOutboxBatch({
     const candidateId = candidate.id;
     const currentAttempts = (candidate.attempts ?? 0) + 1;
 
-    const { data: updated, error: updateError } = await db
-      .from('alert_outbox')
+    const { data: updated, error: updateError } = await outboxTable(db)
       .update({
         status: 'claimed',
         claim_token: workerId,
@@ -110,20 +154,20 @@ export async function claimOutboxBatch({
     if (!updateError && updated) {
       claimedRows.push({
         id: updated.id,
-        deliveryKey: updated.delivery_key || updated.deliveryKey,
-        idempotencyKey: updated.idempotency_key || updated.idempotencyKey,
+        deliveryKey: updated.delivery_key || updated.deliveryKey || '',
+        idempotencyKey: updated.idempotency_key || updated.idempotencyKey || '',
         recipient: updated.recipient,
         channel: updated.channel,
         payload: updated.payload,
         status: updated.status,
-        claimToken: updated.claim_token || updated.claimToken,
-        claimExpiresAt: updated.claim_expires_at || updated.claimExpiresAt,
-        attempts: updated.attempts,
+        claimToken: updated.claim_token ?? updated.claimToken ?? undefined,
+        claimExpiresAt: updated.claim_expires_at ?? updated.claimExpiresAt ?? undefined,
+        attempts: updated.attempts ?? 0,
         maxAttempts: updated.max_attempts || updated.maxAttempts || 5,
-        lastError: updated.last_error || updated.lastError,
-        deliveredAt: updated.delivered_at || updated.deliveredAt,
-        createdAt: updated.created_at || updated.createdAt,
-        updatedAt: updated.updated_at || updated.updatedAt,
+        lastError: updated.last_error ?? updated.lastError ?? undefined,
+        deliveredAt: updated.delivered_at ?? updated.deliveredAt ?? undefined,
+        createdAt: updated.created_at || updated.createdAt || currentTimeIso,
+        updatedAt: updated.updated_at || updated.updatedAt || currentTimeIso,
       });
     }
   }
@@ -138,13 +182,12 @@ export async function releaseExpiredLeases({
   db,
   now = new Date(),
 }: {
-  db: any;
+  db: OutboxDbClient;
   now?: Date;
 }): Promise<number> {
   const currentTimeIso = now.toISOString();
 
-  const { data: candidates, error: fetchError } = await db
-    .from('alert_outbox')
+  const { data: candidates, error: fetchError } = await outboxTable(db)
     .select('*')
     .eq('status', 'claimed');
 
@@ -157,8 +200,7 @@ export async function releaseExpiredLeases({
   for (const row of candidates || []) {
     const expires = row.claim_expires_at || row.claimExpiresAt;
     if (expires && new Date(expires).getTime() <= now.getTime()) {
-      const { error: releaseError } = await db
-        .from('alert_outbox')
+      const { error: releaseError } = await outboxTable(db)
         .update({
           status: 'pending',
           claim_token: null,
@@ -312,8 +354,7 @@ export async function processClaimedBatch({
         // Successful dispatch
         const providerMessageId = sendResponse.messageId || `msg-${crypto.randomUUID()}`;
         if (db) {
-          await db
-            .from('alert_outbox')
+          await outboxTable(db)
             .update({
               status: 'sent',
               delivered_at: currentTimeIso,
@@ -352,12 +393,13 @@ export async function processClaimedBatch({
           resultSummary
         );
       }
-    } catch (sendError: any) {
+    } catch (sendError: unknown) {
       // Unhandled transport / network exception
+      const errorMessage = sendError instanceof Error ? sendError.message : 'Unknown network error';
       await handleDispatchFailure(
         db,
         row,
-        sendError.message || 'Unknown network error',
+        errorMessage,
         currentTimeIso,
         resultSummary
       );
@@ -371,14 +413,13 @@ export async function processClaimedBatch({
  * Marks an outbox row as suppressed.
  */
 async function markRowSuppressed(
-  db: any,
+  db: OutboxDbClient | undefined,
   rowId: string,
   reason: string,
   currentTimeIso: string
 ) {
   if (!db) return;
-  await db
-    .from('alert_outbox')
+  await outboxTable(db)
     .update({
       status: 'suppressed',
       claim_token: null,
@@ -397,7 +438,7 @@ async function markRowSuppressed(
  * Handles transient failures vs dead-letter terminal failures.
  */
 async function handleDispatchFailure(
-  db: any,
+  db: OutboxDbClient | undefined,
   row: AlertOutboxItem,
   reason: string,
   currentTimeIso: string,
@@ -407,8 +448,7 @@ async function handleDispatchFailure(
   const newStatus: AlertOutboxStatus = isTerminalFailure ? 'failed' : 'pending';
 
   if (db) {
-    await db
-      .from('alert_outbox')
+    await outboxTable(db)
       .update({
         status: newStatus,
         claim_token: null,

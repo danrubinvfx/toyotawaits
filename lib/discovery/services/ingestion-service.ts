@@ -20,13 +20,15 @@ import {
 } from '../types';
 import { evaluateListingLifecycle } from './lifecycle-service';
 
+export type IngestionDbClient = ReturnType<typeof createServerClient> | { from: (table: string) => unknown };
+
 export interface IngestDealerListingsParams {
   dealerId: string;
   sourceId: string;
   parsedListings: ParsedVehicleListing[];
   sweepTimestamp?: string;
-  supabaseClient?: any;
-  db?: any;
+  supabaseClient?: IngestionDbClient;
+  db?: IngestionDbClient;
 }
 
 export interface NewlyInsertedVinRecord {
@@ -87,7 +89,7 @@ export async function ingestDealerListings(
     db,
   } = params;
 
-  const supabase = supabaseClient || db || createServerClient();
+  const supabase = (supabaseClient || db || createServerClient()) as ReturnType<typeof createServerClient>;
 
   const summary: IngestionSummary = {
     totalProcessed: 0,
