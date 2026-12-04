@@ -182,6 +182,7 @@ function TickerWireInner({ initialData = [] }: TickerWireProps) {
 
   useEffect(() => {
     const fetchTicker = async () => {
+      if (typeof document !== 'undefined' && document.hidden) return;
       try {
         const res = await fetch('/api/ticker');
         if (res.ok) {
@@ -201,7 +202,7 @@ function TickerWireInner({ initialData = [] }: TickerWireProps) {
       }
     };
 
-    const interval = setInterval(fetchTicker, 60000);
+    const interval = setInterval(fetchTicker, 300000);
     return () => clearInterval(interval);
   }, []);
 

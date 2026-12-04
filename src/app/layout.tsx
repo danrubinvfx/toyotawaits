@@ -249,7 +249,9 @@ export default async function RootLayout({
             {children}
           </main>
           <Footer initialRegion={initialMarket} />
-          <NewsletterFloatingPill />
+          <Suspense fallback={null}>
+            <NewsletterFloatingPill />
+          </Suspense>
           <Suspense fallback={null}>
             <MobileBottomDock />
           </Suspense>
