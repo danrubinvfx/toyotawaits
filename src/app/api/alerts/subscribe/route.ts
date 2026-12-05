@@ -213,7 +213,9 @@ export async function POST(request: NextRequest | Request) {
       });
 
       if (upsertQuery && typeof upsertQuery.select === 'function') {
-        const selected = upsertQuery.select('*');
+        const selected = upsertQuery.select(
+          'id, email, model, powertrain, trim, region, is_active, is_verified, verification_token, expires_at, created_at'
+        );
         if (selected && typeof selected.single === 'function') {
           const { data, error } = await selected.single();
           resultData = data;
@@ -235,7 +237,9 @@ export async function POST(request: NextRequest | Request) {
     } else if (typeof tableRef.insert === 'function') {
       const insertQuery = tableRef.insert(upsertPayload);
       if (insertQuery && typeof insertQuery.select === 'function') {
-        const selected = insertQuery.select('*');
+        const selected = insertQuery.select(
+          'id, email, model, powertrain, trim, region, is_active, is_verified, verification_token, expires_at, created_at'
+        );
         if (selected && typeof selected.single === 'function') {
           const { data, error } = await selected.single();
           resultData = data;

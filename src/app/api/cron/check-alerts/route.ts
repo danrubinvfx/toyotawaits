@@ -190,7 +190,13 @@ export async function handleCheckAlerts(request: Request) {
       const { data: listings, error: queryError } = await supabase
         .from('dealer_listings')
         .select(`
-          *,
+          id,
+          source_listing_id,
+          current_status,
+          lifecycle_status,
+          vdp_url,
+          listing_url,
+          last_observed_at,
           vehicle:vehicles (model, trim, powertrain, model_year, vin, provisional_id),
           dealer:dealers (name, city)
         `)

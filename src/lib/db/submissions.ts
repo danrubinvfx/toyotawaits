@@ -1358,7 +1358,7 @@ export async function updateSubmission(data: SubmissionUpdateData): Promise<any 
         .update(updatePayload)
         .eq('id', data.id)
         .eq('edit_key_hash', data.editKeyHash)
-        .select()
+        .select('id, status, current_stage, stage, wait_days, updated_at')
         .single();
 
       if (error) {

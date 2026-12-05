@@ -214,7 +214,7 @@ export async function getNotificationByToken(token: string): Promise<Notificatio
       const supabase = createServerClient();
       const { data, error } = await supabase
         .from('notification_requests')
-        .select('*')
+        .select('id, email, model, trim, province, created_at, is_active, unsubscribe_token')
         .eq('unsubscribe_token', token)
         .maybeSingle();
 

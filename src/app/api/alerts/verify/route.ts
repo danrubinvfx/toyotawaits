@@ -36,7 +36,7 @@ export async function GET(request: NextRequest | Request) {
     // Match active record by verification_token
     const { data: matched, error: selectError } = await supabase
       .from('inventory_alert_subscriptions')
-      .select('*')
+      .select('id, expires_at')
       .eq('verification_token', rawToken)
       .eq('is_active', true)
       .maybeSingle();

@@ -253,25 +253,46 @@ export async function getTrimTransparencyMetrics(
     try {
       const supabase = createServerClient({ revalidate: 14400, tags: ['submissions', 'benchmarks'] });
 
-      const { data: subRows } = await withTimeout(
-        supabase
-          .from('submissions')
-          .select('trim_name, pricing, doc_fee, mandatory_addons, mandatory_addons_cad, adm_markup, dealer_markup_adm, country')
-          .eq('country', market)
-          .limit(250),
+      let subQuery = supabase
+        .from('submissions')
+        .select(`
+          pricing,
+          doc_fee,
+          mandatory_addons,
+          mandatory_addons_cad,
+          adm_markup,
+          dealer_markup_adm,
+          vehicle_models!inner(slug),
+          vehicle_trims(name)
+        `)
+        .eq('vehicle_models.slug', modelSlug.toLowerCase())
+        .or('is_flagged.eq.false,is_flagged.is.null');
+
+      if (market === 'US') {
+        subQuery = subQuery.eq('country_code', 'US');
+      } else {
+        subQuery = subQuery.or('country_code.eq.CA,country_code.is.null');
+      }
+
+      const { data: subRows, error: subError } = await withTimeout(
+        subQuery.limit(250),
         3500
       );
 
-      if (Array.isArray(subRows)) {
+      if (!subError && Array.isArray(subRows)) {
         for (const r of subRows) {
+          const row = r as Record<string, any>;
+          const trimRel = Array.isArray(row.vehicle_trims)
+            ? row.vehicle_trims[0]
+            : row.vehicle_trims;
           submissions.push({
-            trim: (r as any).trim_name ?? null,
-            pricing: (r as any).pricing ?? null,
-            doc_fee: (r as any).doc_fee ?? null,
-            mandatory_addons: (r as any).mandatory_addons ?? null,
-            mandatory_addons_cad: (r as any).mandatory_addons_cad ?? null,
-            adm_markup: (r as any).adm_markup ?? null,
-            dealer_markup_adm: (r as any).dealer_markup_adm ?? null,
+            trim: trimRel?.name ?? null,
+            pricing: row.pricing ?? null,
+            doc_fee: row.doc_fee ?? null,
+            mandatory_addons: row.mandatory_addons ?? null,
+            mandatory_addons_cad: row.mandatory_addons_cad ?? null,
+            adm_markup: row.adm_markup ?? null,
+            dealer_markup_adm: row.dealer_markup_adm ?? null,
           });
         }
       }
