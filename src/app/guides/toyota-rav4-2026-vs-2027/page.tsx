@@ -407,13 +407,24 @@ export default async function Rav42026Vs2027GuidePage() {
             </div>
           </Card>
 
-          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4 text-xs text-zinc-700 dark:text-zinc-300 space-y-1">
+          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4 text-xs text-zinc-700 dark:text-zinc-300 space-y-2.5">
             <p className="font-bold text-zinc-900 dark:text-zinc-100">
               Standard 2027 Canadian Hardware Updates Confirmed Dec 3:
             </p>
             <p>
-              Driver-side NACS charging port + 11-kW onboard charger across all PHEV grades, standard TPMS and rear camera washer across all models, and 20-inch alloy wheels on Limited.
+              Driver-side NACS charging port + 11-kW onboard charger across all PHEV grades, standard TPMS and rear camera washer across all models, and 20-inch alloy wheels on Limited. 2027 RAV4 Hybrid (HEV) grades deliver <strong>229 net combined hp</strong> (5th-gen hybrid) vs. <strong>321 hp</strong> on 2027 PHEV grades.
             </p>
+            <div
+              data-testid="evap-transaction-cap-guidance"
+              className="rounded-lg border border-amber-500/40 bg-amber-500/10 dark:bg-amber-950/30 p-3 text-xs text-zinc-800 dark:text-zinc-200 space-y-1"
+            >
+              <p className="font-bold text-amber-800 dark:text-amber-300">
+                Important $50,000 EVAP Transaction-Cap Guidance (RAV4 PHEV SE):
+              </p>
+              <p>
+                While the 2027 RAV4 PHEV SE lists at a starting MSRP of <strong>$49,555 CAD</strong> (under $50,000), its <strong>$53,213 CAD</strong> estimated price incl. freight/PDI/fees crosses Transport Canada&apos;s $50,000 pre-tax transaction-value threshold. Confirm pre-tax transaction cap eligibility or dealer fee adjustments in the finance office to secure the <strong>$2,500 CAD</strong> federal EVAP rebate (extended through 2027).
+              </p>
+            </div>
           </div>
         </section>
       )}

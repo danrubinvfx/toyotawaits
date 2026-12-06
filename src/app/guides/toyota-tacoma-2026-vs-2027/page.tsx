@@ -42,18 +42,18 @@ export async function generateMetadata(): Promise<Metadata> {
     slug: 'toyota-tacoma-2026-vs-2027',
     caTitle: '2026 vs. 2027 Toyota Tacoma Canada: Unbundled Options, Pricing & Wait Times | ToyotaWaits',
     caDescription:
-      'Compare the 2026 and 2027 Toyota Tacoma & i-FORCE MAX (Nov 28, 2026 update). Carryover 278/326-hp powertrains, +$180 USD on Limited/TRD Pro, and unbundled option packages.',
-    usTitle: '2026 vs. 2027 Toyota Tacoma United States: Unbundled Options, +$180 Pricing & Wait Times | ToyotaWaits',
+      'Compare the 2026 and 2027 Toyota Tacoma & i-FORCE MAX (Nov 27–28, 2026 update). Carryover 278/326-hp powertrains, Honeycomb TRD Pro paint, unbundled options, and US MSRP +$820 / +$480 adjustments (Canadian maintenance terms unchanged).',
+    usTitle: '2026 vs. 2027 Toyota Tacoma United States: $32,725 MSRP, Unbundled Options & ToyotaCare | ToyotaWaits',
     usDescription:
-      'Compare the 2026 and 2027 Toyota Tacoma in the United States (Nov 28, 2026 update). Carryover 2.4L i-FORCE (278 hp) and i-FORCE MAX (326 hp), +$180 USD on Limited/TRD Pro, and unbundled option packages.',
+      'Compare the 2026 and 2027 Toyota Tacoma in the United States (Nov 27–28, 2026 update). Starting at $32,725 USD MSRP ($34,470 delivered) up to $64,930 TRD Pro, +$820 Double Cab / +$480 adjustments, Honeycomb paint, and 1-year/10,000-mile ToyotaCare.',
   });
 }
 
 const faqData = [
   {
-    question: 'What changed on the 2027 Toyota Tacoma in the November 28, 2026 official update?',
+    question: 'What changed on the 2027 Toyota Tacoma in the November 27–28, 2026 official update?',
     answer:
-      'Per Toyota’s November 28, 2026 release, the 2027 Tacoma carries over its 2.4L i-FORCE (278 hp) and i-FORCE MAX (326 hp) powertrains with minor price increases (+$180 USD on Limited, Limited i-FORCE MAX, and TRD Pro) and newly unbundled/restructured option packages so buyers can add individual features without large mandatory bundles.',
+      'Per Toyota’s November 27–28, 2026 release, the 2027 Tacoma carries over its 2.4L i-FORCE (278 hp) and i-FORCE MAX (326 hp) powertrains, adds Honeycomb paint on TRD Pro, and unbundles option packages. US MSRP adjusts +$820 on SR5, TRD Sport, and TRD Off-Road Double Cabs and +$480 on other grades (starting at $32,725 USD MSRP / $34,470 incl. $1,745 destination up to $64,930 TRD Pro). In the US, ToyotaCare complimentary maintenance drops from 2 years / 25,000 miles to 1 year / 10,000 miles, while Canadian maintenance terms remain unchanged.',
   },
   {
     question: 'Will my 2026 Toyota Tacoma order roll over into a 2027 model year?',
@@ -63,7 +63,7 @@ const faqData = [
   {
     question: 'Should I take an incoming 2026 Tacoma allocation or wait for a 2027?',
     answer:
-      'Take an incoming 2026 allocation if it already matches your preferred options and is offered at MSRP (saving $180 USD on Limited/TRD Pro). Wait for a 2027 build if you want to take advantage of unbundled option packages to add specific standalone features without paying for an expensive mandatory package.',
+      'Take an incoming 2026 allocation if it matches your preferred options at MSRP—saving $480–$820 USD and retaining 2-year / 25,000-mile ToyotaCare in the US. Wait for a 2027 build if you want Honeycomb TRD Pro paint or unbundled option packages without large mandatory bundles.',
   },
 ];
 
@@ -204,7 +204,7 @@ export default async function Tacoma2026Vs2027GuidePage() {
             4th-Gen Tacoma (i-FORCE &amp; i-FORCE MAX)
           </Badge>
           <Badge variant="secondary" className="text-xs">
-            Nov 28, 2026 Official Update
+            Nov 27–28, 2026 Official Update
           </Badge>
         </div>
 
@@ -215,7 +215,7 @@ export default async function Tacoma2026Vs2027GuidePage() {
         </h1>
 
         <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
-          Official November 28, 2026 update: Carryover 2.4L i-FORCE (278 hp) and i-FORCE MAX (326 hp) lineup with minor price increases (+$180 USD on Limited, Limited i-FORCE MAX, and TRD Pro) and unbundled/restructured option packages so buyers can add individual features without large mandatory packages.
+          Official November 27–28, 2026 update: Carryover 2.4L i-FORCE (278 hp) and i-FORCE MAX (326 hp) lineup, Honeycomb TRD Pro paint, unbundled option packages, and US MSRP adjustments (+$820 on SR5, TRD Sport, and TRD Off-Road Double Cabs; +$480 on other grades; starting at $32,725 USD MSRP / $34,470 incl. $1,745 destination up to $64,930 TRD Pro). US ToyotaCare complimentary maintenance drops from 2 years / 25,000 miles to 1 year / 10,000 miles (Canadian maintenance terms remain unchanged).
         </p>
       </div>
 
@@ -288,10 +288,16 @@ export default async function Tacoma2026Vs2027GuidePage() {
                   </td>
                 </tr>
                 <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
-                  <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">Limited, Limited MAX &amp; TRD Pro</td>
+                  <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">US MSRP &amp; TRD Pro Paint</td>
                   <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">2026 Base MSRP</td>
-                  <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">2027 Base MSRP</td>
-                  <td className="py-3 px-4 font-bold text-amber-600 dark:text-amber-400">+$180 USD</td>
+                  <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$32,725 USD MSRP ($34,470 incl. $1,745 dest.) up to $64,930 TRD Pro; Honeycomb TRD Pro paint</td>
+                  <td className="py-3 px-4 font-bold text-amber-600 dark:text-amber-400">+$820 USD (SR5/TRD Sport/Off-Road Double Cabs) · +$480 USD (other grades)</td>
+                </tr>
+                <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                  <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">Complimentary Maintenance</td>
+                  <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">US ToyotaCare: 2 years / 25,000 miles</td>
+                  <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">US ToyotaCare: 1 year / 10,000 miles</td>
+                  <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs font-semibold">US reduced; Canadian maintenance terms remain unchanged</td>
                 </tr>
                 <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
                   <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">Assembly Plants</td>
@@ -321,7 +327,7 @@ export default async function Tacoma2026Vs2027GuidePage() {
             <Badge className="bg-emerald-600 text-white text-xs font-bold">Take Incoming 2026 Allocation If...</Badge>
             <ul className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 space-y-2 list-disc pl-4">
               <li>An incoming 2026 SR5, TRD Sport, or TRD Off-Road already has your exact desired equipment at MSRP.</li>
-              <li>You are buying Limited, Limited i-FORCE MAX, or TRD Pro and want to save $180 USD.</li>
+              <li>An incoming 2026 SR5, TRD Sport, or TRD Off-Road Double Cab saves $820 USD (or $480 USD on other grades) and keeps 2-year / 25,000-mile US ToyotaCare.</li>
               <li>Powertrains (278 hp / 326 hp) are 100% identical between 2026 and 2027.</li>
             </ul>
           </Card>
@@ -388,7 +394,7 @@ export default async function Tacoma2026Vs2027GuidePage() {
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Button asChild className="bg-red-600 hover:bg-red-700 text-white font-black text-sm px-6 py-6 shadow-md cursor-pointer">
-                <Link href="/inventory?model=Tacoma" className="gap-2">
+                <Link href="/inventory?model=tacoma" className="gap-2">
                   <span>Explore Live Toyota Tacoma Inventory ↗</span>
                 </Link>
               </Button>

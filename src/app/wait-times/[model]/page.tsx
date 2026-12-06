@@ -764,6 +764,24 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
           </Link>
         )}
 
+        {/* Dec 2, 2026: 2027 Corolla 60th Anniversary Special Edition Callout (CA only) */}
+        {modelConfig.slug === 'corolla' && !isUS && (
+          <div
+            role="region"
+            data-testid="corolla-2027-60th-anniversary-callout"
+            aria-label="2027 Corolla Hybrid AWD 60th Anniversary Special Edition"
+            className="rounded-2xl border-2 border-red-500/30 bg-red-500/10 dark:bg-red-950/25 p-4 sm:p-5 text-xs text-zinc-700 dark:text-zinc-300 space-y-1.5 shadow-xs"
+          >
+            <div className="flex items-center gap-2 text-red-700 dark:text-red-400 font-bold text-xs sm:text-sm">
+              <Sparkles className="h-4 w-4 shrink-0" />
+              <span>Dec 2 Update: 2027 Corolla Hybrid AWD 60th Anniversary Special Edition (250 Units in Canada)</span>
+            </div>
+            <p className="leading-relaxed text-xs sm:text-sm text-zinc-700 dark:text-zinc-300">
+              Arriving early 2027 at a starting MSRP of <strong>$33,940 CAD</strong> (<strong>$37,428 est.</strong> incl. freight/fees), the SE Hybrid AWD-based 60th Anniversary Edition adds exclusive 18&quot; black-finished machined alloys, Supersonic Red or Classic White paint, a 10.5&quot; screen, 12.3&quot; digital gauge cluster, and custom badging, sills, and mats. Carryover 2027 Gas (2.0L 169 hp) and Hybrid (1.8L 138 hp) trims also add a new Ink black color.
+            </p>
+          </div>
+        )}
+
         {/* Position Zero Featured Snippet Answer Box */}
         <div
           data-testid="featured-snippet-box"
@@ -2005,7 +2023,7 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
                   Allocated a 2026 or Waiting for a 2027 Toyota Tacoma?
                 </h2>
                 <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                  Nov 28 update: 2027 Tacoma unbundles option packages for easier standalone feature selection and adds +$180 USD on Limited and TRD Pro. Compare 2026 vs. 2027 before deciding.
+                  Nov 27–28 update: 2027 Tacoma adds Honeycomb TRD Pro paint, unbundles option packages, and adjusts US MSRP (+$820 on SR5/TRD Sport/Off-Road Double Cabs; +$480 on other grades). Compare 2026 vs. 2027 before deciding.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3 shrink-0">

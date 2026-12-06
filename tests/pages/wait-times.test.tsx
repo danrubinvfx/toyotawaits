@@ -591,4 +591,38 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     expect(corollaRender.queryByTestId('trim-allocation-matrix')).not.toBeInTheDocument();
     corollaRender.unmount();
   });
+
+  it('renders 2027 Corolla 60th Anniversary Special Edition callout on /wait-times/corolla when isUS === false and hides it when isUS === true', async () => {
+    const corollaCaJsx = await ModelWaitTimePage({
+      params: Promise.resolve({ model: 'corolla' }),
+    });
+    const corollaCaRender = render(corollaCaJsx);
+    const callout = corollaCaRender.getByTestId('corolla-2027-60th-anniversary-callout');
+    expect(callout).toBeInTheDocument();
+    expect(callout).toHaveTextContent('250 Units in Canada');
+    expect(callout).toHaveTextContent('$33,940 CAD');
+    expect(callout).toHaveTextContent('$37,428 est.');
+    expect(callout).toHaveTextContent('18" black-finished machined alloys');
+    expect(callout).toHaveTextContent('2.0L 169 hp');
+    expect(callout).toHaveTextContent('1.8L 138 hp');
+    corollaCaRender.unmount();
+
+    const hostSpy = vi.spyOn(hostMetadata, 'getRequestMarketMetadata').mockResolvedValue({
+      market: 'US',
+      isUS: true,
+      baseUrl: 'https://www.toyotawaits.com',
+      alternatesLanguages: {
+        'en-CA': 'https://www.toyotawaits.ca/wait-times/corolla',
+        'en-US': 'https://www.toyotawaits.com/wait-times/corolla',
+        'x-default': 'https://www.toyotawaits.ca/wait-times/corolla',
+      },
+    });
+    const corollaUsJsx = await ModelWaitTimePage({
+      params: Promise.resolve({ model: 'corolla' }),
+    });
+    const corollaUsRender = render(corollaUsJsx);
+    expect(corollaUsRender.queryByTestId('corolla-2027-60th-anniversary-callout')).not.toBeInTheDocument();
+    corollaUsRender.unmount();
+    hostSpy.mockRestore();
+  });
 });

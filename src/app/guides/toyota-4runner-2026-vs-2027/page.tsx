@@ -215,7 +215,7 @@ export default async function FourRunner2026Vs2027GuidePage() {
         </h1>
 
         <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
-          Official November 26, 2026 update: Base SR5 rises +$1,220 USD ($43,490 MSRP / $45,085 delivered) with newly standard heated 8-way power front seats, TRD Sport and TRD Off-Road rise +$870 USD with standard power front seats, and both 2.4L i-FORCE (278 hp) and i-FORCE MAX (326 hp) powertrains carry over from Tahara, Japan.
+          Official November 26, 2026 update: Base SR5 rises +$1,220 USD ($43,490 MSRP / $45,085 delivered) with newly standard heated 8-way power front seats, TRD Sport and TRD Off-Road rise +$870 USD with standard power front seats, Limited/TRD Pro/Trailhunter rise +$190 USD, and TRD Pro adds Hot Honey paint—while both 2.4L i-FORCE (278 hp) and i-FORCE MAX (326 hp) powertrains carry over from Tahara, Japan.{!isUS && ' Canadian 2027 pricing is rolling out across dealer catalogs.'}
         </p>
       </div>
 
@@ -290,9 +290,17 @@ export default async function FourRunner2026Vs2027GuidePage() {
                 <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
                   <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">TRD Sport &amp; TRD Off-Road</td>
                   <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">2026 MSRP (manual seats standard)</td>
-                  <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">Standard power front seats included</td>
+                  <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">Standard 8-way power front seats included</td>
                   <td className="py-3 px-4 font-bold text-amber-600 dark:text-amber-400">
                     +$870 USD (+Standard power front seats)
+                  </td>
+                </tr>
+                <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                  <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">Limited, TRD Pro &amp; Trailhunter</td>
+                  <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">2026 MSRP &amp; color palette</td>
+                  <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">Hot Honey paint added on TRD Pro{!isUS && ' · Canadian 2027 pricing rolling out'}</td>
+                  <td className="py-3 px-4 font-bold text-amber-600 dark:text-amber-400">
+                    +$190 USD (+Hot Honey TRD Pro paint)
                   </td>
                 </tr>
                 <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
@@ -390,7 +398,7 @@ export default async function FourRunner2026Vs2027GuidePage() {
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Button asChild className="bg-red-600 hover:bg-red-700 text-white font-black text-sm px-6 py-6 shadow-md cursor-pointer">
-                <Link href="/inventory?model=4Runner" className="gap-2">
+                <Link href="/inventory?model=4runner" className="gap-2">
                   <span>Explore Live Toyota 4Runner Inventory ↗</span>
                 </Link>
               </Button>

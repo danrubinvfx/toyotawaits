@@ -64,7 +64,7 @@ describe('Consolidated Preemptive 2027 Update', () => {
         generateMetadata: generateFourRunnerMetadata,
         dynamic: fourRunnerDynamic,
         instant: fourRunnerInstant,
-        expectedText: /\$43,490/,
+        expectedText: /Hot Honey/i,
       },
       {
         name: 'Tacoma',
@@ -73,7 +73,7 @@ describe('Consolidated Preemptive 2027 Update', () => {
         generateMetadata: generateTacomaMetadata,
         dynamic: tacomaDynamic,
         instant: tacomaInstant,
-        expectedText: /\+\$180 USD/,
+        expectedText: /\+\$820 USD/,
       },
       {
         name: 'Camry',

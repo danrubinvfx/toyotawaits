@@ -294,6 +294,16 @@ export function Footer({ initialRegion = 'CA' }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href={`${baseUrl}/guides/toyota-4runner-2026-vs-2027`} className="hover:text-amber-500 transition-colors">
+                  2026 vs. 2027 4Runner Guide
+                </Link>
+              </li>
+              <li>
+                <Link href={`${baseUrl}/guides/toyota-tacoma-2026-vs-2027`} className="hover:text-amber-500 transition-colors">
+                  2026 vs. 2027 Tacoma Guide
+                </Link>
+              </li>
+              <li>
                 <Link href={`${baseUrl}/guides/grand-highlander-mods`} className="hover:text-amber-500 transition-colors">
                   Toyota Grand Highlander Utility Mods
                 </Link>

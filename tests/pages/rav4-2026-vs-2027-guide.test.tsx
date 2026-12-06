@@ -228,6 +228,13 @@ describe('2026 vs. 2027 Toyota RAV4 Guide Page', () => {
     expect(pricingSection).toHaveTextContent('$2,500 CAD federal EVAP rebate');
     expect(pricingSection).toHaveTextContent(/driver-side NACS charging port \+ 11-kW onboard charger/i);
     expect(pricingSection).toHaveTextContent('20-inch alloy wheels on Limited');
+    expect(pricingSection).toHaveTextContent('229 net combined hp');
+
+    const capGuidance = screen.getByTestId('evap-transaction-cap-guidance');
+    expect(capGuidance).toHaveTextContent('$49,555 CAD');
+    expect(capGuidance).toHaveTextContent('$53,213 CAD');
+    expect(capGuidance).toHaveTextContent('$50,000 pre-tax transaction-value threshold');
+    expect(capGuidance).toHaveTextContent('$2,500 CAD');
   });
 });
 
