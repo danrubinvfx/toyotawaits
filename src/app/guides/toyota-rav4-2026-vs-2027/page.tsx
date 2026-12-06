@@ -301,6 +301,123 @@ export default async function Rav42026Vs2027GuidePage() {
         </Card>
       </section>
 
+      {/* 1B. Official Dec 3, 2026 Canadian 2027 RAV4 Pricing & Arrival Table */}
+      {!isUS && (
+        <section
+          className="space-y-4"
+          aria-label="Official Dec 3, 2026 Canadian 2027 RAV4 Pricing"
+          data-testid="rav4-2027-canadian-pricing-table"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
+                Official Dec 3, 2026 Canadian 2027 RAV4 Pricing &amp; Arrival Timeline
+              </h2>
+              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+                2027 RAV4 Hybrids arrive at Canadian dealers end of December 2026; 2027 RAV4 PHEVs land early 2027.
+              </p>
+            </div>
+            <Badge className="bg-emerald-600 text-white text-xs font-bold w-fit">
+              Dec 3, 2026 Toyota Canada Release
+            </Badge>
+          </div>
+
+          <Card className="border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-xs">
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs sm:text-sm text-left border-collapse">
+                <thead className="bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 font-semibold uppercase tracking-wider text-[11px]">
+                  <tr>
+                    <th className="py-3 px-4">2027 Canadian Trim</th>
+                    <th className="py-3 px-4">Starting MSRP (CAD)</th>
+                    <th className="py-3 px-4">Est. Vehicle Price (incl. freight/fees)</th>
+                    <th className="py-3 px-4">Arrival &amp; Key Highlights</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 bg-white dark:bg-zinc-950">
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">RAV4 LE Hybrid</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$38,880 CAD</td>
+                    <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$42,538 est.</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">End of Dec 2026 · Standard TPMS &amp; rear camera washer</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">RAV4 XLE Hybrid</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$42,685 CAD</td>
+                    <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$46,343 est.</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">End of Dec 2026</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">RAV4 XLE Premium Hybrid</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$45,184 CAD</td>
+                    <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$48,842 est.</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">End of Dec 2026</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">RAV4 Woodland Hybrid</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$49,865 CAD</td>
+                    <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$53,523 est.</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">End of Dec 2026 · 9.1&quot; ground clearance</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">RAV4 XSE Hybrid</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$51,515 CAD</td>
+                    <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$55,173 est.</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">End of Dec 2026</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">RAV4 XSE Technology Package Hybrid</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$53,065 CAD</td>
+                    <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$56,723 est.</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">End of Dec 2026</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">RAV4 Limited Hybrid</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$53,985 CAD</td>
+                    <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$57,643 est.</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">End of Dec 2026 · 20-inch alloy wheels</td>
+                  </tr>
+                  <tr className="bg-emerald-500/5 hover:bg-emerald-500/10 transition-colors">
+                    <td className="py-3 px-4 font-bold text-emerald-700 dark:text-emerald-400">RAV4 PHEV SE</td>
+                    <td className="py-3 px-4 font-bold text-emerald-700 dark:text-emerald-400">$49,555 CAD</td>
+                    <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$53,213 est.</td>
+                    <td className="py-3 px-4 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">
+                      Early 2027 · $445 under $50,000 EVAP transaction-value cap — qualifies for $2,500 CAD federal EVAP rebate (extended through 2027)
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">RAV4 PHEV XSE</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$57,030 CAD</td>
+                    <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$60,688 est.</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">Early 2027 · Driver-side NACS port + 11-kW onboard charger</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">RAV4 PHEV GR SPORT</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$58,295 CAD</td>
+                    <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$61,953 est.</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">Early 2027 · Driver-side NACS port + 11-kW onboard charger</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">RAV4 PHEV XSE Technology Package</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$59,400 CAD</td>
+                    <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$63,058 est.</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">Early 2027 · Driver-side NACS port + 11-kW onboard charger</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </Card>
+
+          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4 text-xs text-zinc-700 dark:text-zinc-300 space-y-1">
+            <p className="font-bold text-zinc-900 dark:text-zinc-100">
+              Standard 2027 Canadian Hardware Updates Confirmed Dec 3:
+            </p>
+            <p>
+              Driver-side NACS charging port + 11-kW onboard charger across all PHEV grades, standard TPMS and rear camera washer across all models, and 20-inch alloy wheels on Limited.
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* 2. "The Verdict" Decision Matrix */}
       <section className="space-y-6" aria-label="The Verdict Decision Matrix">
         <div>

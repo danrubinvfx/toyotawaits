@@ -59,17 +59,17 @@ const faqData = [
   {
     question: 'Are there mechanical differences between the 2026 and 2027 Toyota Sienna?',
     answer:
-      'Announced on November 20, 2026, the 2027 Toyota Sienna upgrades to Toyota’s 6th-generation Toyota Hybrid System (THS 6) with silicon-carbide motors and a transaxle-integrated inverter. Output rises from 245 hp to 251 hp (176 lb-ft), 0–100 km/h improves from 8.1s to 7.7s FWD / 7.8s AWD, and fuel economy improves to 6.4 L/100 km combined (6.0 city / 6.8 hwy). It also adds a revised steering column/gearbox, Vehicle Braking Posture Control, a -1.6 dB dash silencer, Toyota Safety Sense 4.0 (TSS 4.0), built-in Drive Recorder dashcam, and standard 12.3-inch dual displays.',
+      'Announced on November 20, 2026, the 2027 Toyota Sienna upgrades to Toyota’s 6th-generation Toyota Hybrid System (THS 6) with a new Lithium-Ion battery, silicon-carbide motors, and a transaxle-integrated inverter. Output rises from 245 hp to 251 hp (176 lb-ft), 0–60 mph drops to 7.5s FWD / 7.6s AWD (7.7s / 7.8s 0–100 km/h), and fuel economy improves to 6.4 L/100 km combined (6.0 city / 6.8 highway; 39/35/37 mpg US; -0.4 L/100 km improvement on AWD). It also adds revised Electronic Power Steering (EPS) and braking components with Vehicle Braking Posture Control, a high-density dash silencer (-1.6 dB cabin noise), Toyota Safety Sense 4.0 (TSS 4.0), built-in Drive Recorder dashcam, and standard 12.3-inch dual displays.',
   },
   {
     question: 'How much did the 2027 Toyota Sienna price increase in Canada, and which trims changed?',
     answer:
-      'For early 2027 arrival in Canada, Toyota trimmed the lineup to 7 grades (dropping Limited AWD and XSE Tech AWD). The base LE FWD starts at $54,000 CAD (+$3,580 over 2026’s $50,420), scaling to $73,000 CAD for Platinum AWD ($76,658 with freight, PDI, and fees). Unbuilt late-2026 allocations automatically roll to 2027 VINs without losing dealer queue priority.',
+      'For early 2027 arrival in Canada, Toyota consolidated the lineup to 7 grades (discontinuing Limited AWD and XSE Tech AWD). The base LE FWD starts at $54,000 CAD (+$3,580 over 2026’s $50,420), scaling to $73,000 CAD for Platinum AWD ($76,658 with freight, PDI, and fees). Unbuilt late-2026 allocations automatically roll to 2027 VINs without losing dealer queue priority.',
   },
   {
     question: 'What is the difference between the Sienna XSE and LE suspension, and what is new for 2027?',
     answer:
-      'The XSE features exclusive sport-tuned dampers and thicker anti-sway bars for flatter cornering, whereas LE, XLE, and Platinum use standard soft-ride comfort tuning. For 2027, the LE adds a rear liftgate kick sensor (without tow hitch) and upgrades from an 8-inch screen and 7-inch MID to standard 12.3-inch dual displays (touchscreen + digital gauge cluster), while XSE AWD and Platinum AWD gain a 12.9-inch rear entertainment touchscreen and new Storm Cloud paint replaces Cypress.',
+      'The XSE features exclusive sport-tuned dampers and thicker anti-sway bars for flatter cornering, whereas LE, XLE, and Platinum use standard soft-ride comfort tuning. For 2027, the LE adds a hands-free rear liftgate kick sensor (without tow hitch) and upgrades from an 8-inch screen and 7-inch MID to standard 12.3-inch dual displays (touchscreen + digital gauge cluster), while XSE gains ventilated front seats, seat memory, Panoramic View Monitor, and a 10" Head-Up Display, XSE AWD and Platinum AWD gain a 12.9-inch rear entertainment touchscreen, and Storm Cloud paint is added.',
   },
 ];
 
@@ -77,7 +77,7 @@ const usFaqData = [
   {
     question: 'What changed on the 2027 Toyota Sienna vs. 2026?',
     answer:
-      'Announced on November 20, 2026, the 2027 Toyota Sienna upgrades to Toyota’s 6th-gen hybrid system (251 hp / 176 lb-ft, up from 245 hp) with silicon-carbide motors, a transaxle-integrated inverter, and 37 mpg US combined. It also adds standard Toyota Safety Sense 4.0 (TSS 4.0), a built-in Drive Recorder dashcam, standard dual 12.3-inch screens (replacing the 8-inch touchscreen and 7-inch MID), Vehicle Braking Posture Control, a -1.6 dB dash silencer, and Storm Cloud paint.',
+      'Announced on November 20, 2026, the 2027 Toyota Sienna upgrades to Toyota’s 6th-gen hybrid system (251 hp / 176 lb-ft, up from 245 hp) with a new Lithium-Ion battery, silicon-carbide motors, 39/35/37 mpg US (city/hwy/combined), and faster 0–60 mph (7.5s FWD / 7.6s AWD). It also adds standard Toyota Safety Sense 4.0 (TSS 4.0), built-in Drive Recorder dashcam, standard dual 12.3-inch screens (replacing the 8-inch touchscreen and 7-inch MID on LE/XLE), revised Electronic Power Steering with Vehicle Braking Posture Control, a -1.6 dB dash silencer, Storm Cloud paint, and an upgraded XSE (while discontinuing the Limited grade).',
   },
   {
     question: 'How long does Princeton, Indiana (TMMI) Sienna allocation transit take in the US?',
@@ -187,10 +187,10 @@ export default async function Sienna2026Vs2027GuidePage() {
         </h2>
         <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-6 space-y-4">
           <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-            Officially announced on <strong>November 20, 2026</strong> (arriving early 2027), the <strong>2027 Toyota Sienna</strong> replaces carryover expectations with Toyota’s <strong>6th-gen Toyota Hybrid System (251 hp / 176 lb-ft)</strong> using silicon-carbide motors and a transaxle-integrated inverter.{' '}
+            Officially announced on <strong>November 20, 2026</strong> (arriving early 2027), the <strong>2027 Toyota Sienna</strong> replaces carryover expectations with Toyota’s <strong>6th-gen Toyota Hybrid System (251 hp / 176 lb-ft)</strong> featuring a new Lithium-Ion battery, silicon-carbide motors, and a transaxle-integrated inverter.{' '}
             {isUS
-              ? 'Acceleration improves to 7.7s FWD / 7.8s AWD (0–62 mph) while combined fuel economy improves to 37 mpg US combined. Every 2027 trim adds standard Toyota Safety Sense 4.0 (TSS 4.0), built-in Drive Recorder dashcam, standard 12.3" touchscreen + 12.3" digital gauge cluster, Vehicle Braking Posture Control, a -1.6 dB dash silencer, and Storm Cloud paint (replacing Cypress).'
-              : '0–100 km/h improves from 8.1s to 7.7s FWD / 7.8s AWD, and fuel economy improves to 6.4 L/100 km combined (6.0 city / 6.8 hwy). Every 2027 trim adds standard Toyota Safety Sense 4.0 (TSS 4.0), built-in Drive Recorder dashcam, standard 12.3" touchscreen + 12.3" digital gauge cluster, Vehicle Braking Posture Control, and a -1.6 dB dash silencer. In Canada, the 7-grade lineup starts at $54,000 CAD (+$3,580 over 2026’s $50,420) and scales to $73,000 CAD for Platinum AWD ($76,658 with freight/PDI/fees).'}
+              ? 'Acceleration improves to 7.5s FWD / 7.6s AWD (0–60 mph) while fuel economy reaches 39 city / 35 highway / 37 combined mpg US. Taking an incoming 2026 allocation locks in $39,185+ USD base pricing sooner, whereas rolling into a 2027 unlocks the 251-hp 6th-gen hybrid, standard Toyota Safety Sense 4.0 (TSS 4.0) + Drive Recorder dashcam, standard dual 12.3" displays, revised Electronic Power Steering with Vehicle Braking Posture Control, a -1.6 dB high-density dash silencer, and Storm Cloud paint.'
+              : '0–100 km/h improves to 7.7s FWD / 7.8s AWD (0–60 mph in 7.5s / 7.6s), and fuel economy improves to 6.0 city / 6.8 highway / 6.4 combined L/100 km (-0.4 L/100 km improvement on AWD). Taking an incoming 2026 allocation saves ~$2,800–$3,580 CAD on base trims, whereas rolling into a 2027 unlocks the 251-hp 6th-gen hybrid, TSS 4.0 + Drive Recorder dashcam, and standard dual 12.3" displays. In Canada, the consolidated 7-grade lineup starts at $54,000 CAD (+$3,580 over 2026’s $50,420) and scales to $73,000 CAD for Platinum AWD ($76,658 est. incl. freight/PDI/fees).'}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
             <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
@@ -198,8 +198,8 @@ export default async function Sienna2026Vs2027GuidePage() {
               <p className="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-1">251 hp / 176 lb-ft</p>
               <p className="text-xs text-zinc-500 mt-0.5">
                 {isUS
-                  ? '37 mpg combined · 7.7s FWD / 7.8s AWD'
-                  : '6.4 L/100 km combined · 7.7s FWD / 7.8s AWD'}
+                  ? '39/35/37 mpg US · 0–60 in 7.5s FWD / 7.6s AWD'
+                  : '6.0/6.8/6.4 L/100 km (-0.4 AWD) · 0–60 in 7.5s/7.6s'}
               </p>
             </div>
             <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
@@ -209,14 +209,14 @@ export default async function Sienna2026Vs2027GuidePage() {
             </div>
             <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
               <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-                {isUS ? '2027 Arrival & Paint' : '2027 Canadian MSRP'}
+                {isUS ? '2027 US Base MSRP' : '2027 Canadian MSRP'}
               </span>
               <p className="text-sm font-bold text-amber-600 dark:text-amber-400 mt-1">
-                {isUS ? 'Early 2027 · Storm Cloud' : '$54,000 CAD (+$3,580)'}
+                {isUS ? '$42,900 USD LE FWD' : '$54,000 CAD (+$3,580)'}
               </p>
               <p className="text-xs text-zinc-500 mt-0.5">
                 {isUS
-                  ? 'Storm Cloud replaces Cypress; 7.7s–7.8s'
+                  ? 'Early 2027 arrival · Storm Cloud paint added'
                   : '7 grades (up to $73,000 Platinum AWD)'}
               </p>
             </div>
@@ -253,23 +253,23 @@ export default async function Sienna2026Vs2027GuidePage() {
                   <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">6th-Gen Toyota Hybrid System (251 hp / 176 lb-ft)</td>
                   <td className="py-3 px-4">
                     <span className="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400 text-xs">
-                      <CheckCircle2 className="h-3.5 w-3.5" /> Silicon-carbide motors &amp; transaxle-integrated inverter
+                      <CheckCircle2 className="h-3.5 w-3.5" /> New Lithium-Ion battery, silicon-carbide motors &amp; transaxle-integrated inverter
                     </span>
                   </td>
                 </tr>
                 <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
-                  <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">0–100 km/h &amp; Fuel Economy</td>
+                  <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">0–60 mph &amp; Fuel Economy</td>
                   <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">
-                    {isUS ? '8.1s (0–62 mph) · 36 mpg combined' : '8.1s · 6.6 L/100 km combined'}
+                    {isUS ? '8.1s (0–62 mph) · 36 mpg combined' : '8.1s (0–100 km/h) · 6.6 L/100 km combined'}
                   </td>
                   <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">
                     {isUS
-                      ? '7.7s FWD / 7.8s AWD · 37 mpg combined'
-                      : '7.7s FWD / 7.8s AWD · 6.4 L/100 km combined (6.0 city / 6.8 hwy)'}
+                      ? '7.5s FWD / 7.6s AWD (0–60 mph) · 39/35/37 mpg US (city/hwy/combined)'
+                      : '7.5s FWD / 7.6s AWD (0–60 mph; 7.7s/7.8s 0–100 km/h) · 6.0 city / 6.8 hwy / 6.4 combined L/100 km (39/35/37 mpg US; -0.4 L/100 km AWD)'}
                   </td>
                   <td className="py-3 px-4">
                     <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
-                      Faster acceleration &amp; lower fuel burn
+                      Faster acceleration &amp; -0.4 L/100 km AWD fuel burn improvement
                     </span>
                   </td>
                 </tr>
@@ -279,7 +279,7 @@ export default async function Sienna2026Vs2027GuidePage() {
                   <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">Revised steering column/gearbox, Vehicle Braking Posture Control &amp; -1.6 dB dash silencer</td>
                   <td className="py-3 px-4">
                     <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
-                      Quieter cabin &amp; refined ride control
+                      Revised Electronic Power Steering &amp; braking components + high-density dash silencer (-1.6 dB cabin noise)
                     </span>
                   </td>
                 </tr>
@@ -385,6 +385,138 @@ export default async function Sienna2026Vs2027GuidePage() {
         </Card>
       </section>
 
+      {/* 2B. Official 2027 Sienna Pricing Table (Host-Aware) */}
+      <section className="space-y-4" aria-label="Official 2027 Toyota Sienna Pricing" data-testid="sienna-2027-pricing-table">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
+              {isUS ? 'Official 2027 Toyota Sienna US Pricing' : 'Official 2027 Toyota Sienna Canadian Pricing'}
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+              {isUS
+                ? 'Official 2027 US base MSRP (excluding $1,595 destination). Limited grade discontinued in lineup consolidation.'
+                : 'Early 2027 arrival at Canadian dealers. Starting MSRP and estimated vehicle price including freight, PDI, and fees (Limited grade discontinued).'}
+            </p>
+          </div>
+          <Badge variant="outline" className="border-amber-500/40 text-amber-600 dark:text-amber-400 text-xs font-semibold w-fit">
+            {isUS ? 'USD MSRP (Excl. $1,595 Dest.)' : 'Early 2027 Canadian Arrival'}
+          </Badge>
+        </div>
+
+        <Card className="border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-xs">
+          <div className="overflow-x-auto">
+            {isUS ? (
+              <table className="w-full text-xs sm:text-sm text-left border-collapse">
+                <thead className="bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 font-semibold uppercase tracking-wider text-[11px]">
+                  <tr>
+                    <th className="py-3 px-4">2027 US Trim Grade</th>
+                    <th className="py-3 px-4">Base MSRP (USD)</th>
+                    <th className="py-3 px-4">Key 2027 Highlights</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 bg-white dark:bg-zinc-950">
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">LE FWD</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$42,900</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">251-hp 6th-gen hybrid, TSS 4.0, Drive Recorder, dual 12.3&quot; screens, liftgate kick sensor</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">LE AWD</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$44,900</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">Electronic On-Demand AWD with -0.4 L/100 km efficiency gain</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">XLE FWD</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$47,700</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">SofTex seating, moonroof, standard 12.3&quot; digital gauge cluster</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">XLE AWD</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$49,700</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">7-passenger AWD family sweet spot</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">Woodland AWD</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$53,000</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">Increased ground clearance, tow hitch &amp; 1,500W inverter</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">XSE FWD</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$54,300</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">Sport suspension + newly standard ventilated/memory seats, Panoramic View Monitor &amp; 10&quot; HUD</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">XSE AWD</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$55,200</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">Sport-tuned AWD flagship (absorbs discontinued Limited features)</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">Platinum AWD</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$59,900</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">FridgeBox, built-in vacuum, 10&quot; HUD &amp; Storm Cloud paint option</td>
+                  </tr>
+                </tbody>
+              </table>
+            ) : (
+              <table className="w-full text-xs sm:text-sm text-left border-collapse">
+                <thead className="bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 font-semibold uppercase tracking-wider text-[11px]">
+                  <tr>
+                    <th className="py-3 px-4">2027 Canadian Trim Grade</th>
+                    <th className="py-3 px-4">Starting MSRP (CAD)</th>
+                    <th className="py-3 px-4">Est. Price (incl. freight/PDI/fees)</th>
+                    <th className="py-3 px-4">2027 Packaging Notes</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 bg-white dark:bg-zinc-950">
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">LE 8-Passenger FWD</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$54,000 CAD</td>
+                    <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$57,658 est.</td>
+                    <td className="py-3 px-4 text-amber-600 dark:text-amber-400 text-xs font-medium">+$3,580 vs 2026; adds TSS 4.0, Drive Recorder, dual 12.3&quot; screens &amp; kick sensor</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">LE AWD 8-Passenger</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$56,500 CAD</td>
+                    <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$60,158 est.</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">251-hp 6th-gen hybrid AWD (-0.4 L/100 km fuel burn improvement)</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">XLE 8-Passenger FWD</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$57,625 CAD</td>
+                    <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$61,283 est.</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">SofTex seats, power moonroof, standard 12.3&quot; digital gauge cluster</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">XLE AWD 7-Passenger</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$60,265 CAD</td>
+                    <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$63,923 est.</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">2nd-row captain&apos;s chairs + Electronic On-Demand AWD</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">XSE 7-Passenger FWD</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$61,700 CAD</td>
+                    <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$65,358 est.</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">Sport suspension + newly standard ventilated/memory seats, Panoramic View Monitor &amp; 10&quot; HUD</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">XSE AWD 7-Passenger</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$64,915 CAD</td>
+                    <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$68,573 est.</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">Upgraded 12.9&quot; rear-seat entertainment screen + 10&quot; HUD</td>
+                  </tr>
+                  <tr className="hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors">
+                    <td className="py-3 px-4 font-bold text-zinc-900 dark:text-zinc-100">Platinum AWD 7-Passenger</td>
+                    <td className="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">$73,000 CAD</td>
+                    <td className="py-3 px-4 text-zinc-700 dark:text-zinc-300">$76,658 est.</td>
+                    <td className="py-3 px-4 text-zinc-600 dark:text-zinc-400 text-xs">Flagship luxury, FridgeBox, vacuum, 12.9&quot; rear screen &amp; Storm Cloud paint</td>
+                  </tr>
+                </tbody>
+              </table>
+            )}
+          </div>
+        </Card>
+      </section>
+
       {/* 3. Complete Trim Level Matrix */}
       <section className="space-y-4">
         <div>
@@ -439,8 +571,8 @@ export default async function Sienna2026Vs2027GuidePage() {
               <p>
                 <strong>2027 Tech &amp; Comfort Upgrades:</strong>{' '}
                 {isUS
-                  ? 'Ventilated & memory front seats, Head-Up Display (HUD), and Panoramic View Monitor'
-                  : 'Ventilated & memory front seats, Head-Up Display (HUD), Panoramic View Monitor, and 12.9" rear screen on XSE AWD in Canada'}
+                  ? 'Ventilated & memory front seats, Head-Up Display (HUD), Panoramic View Monitor (10" HUD)'
+                  : 'Ventilated & memory front seats, Head-Up Display (HUD), Panoramic View Monitor (10" HUD), and 12.9" rear screen on XSE AWD in Canada'}
               </p>
               <p><strong>Interior &amp; Styling:</strong> 18&quot; dark alloys, dark honeycomb grille, and two-tone Sport SofTex captain&apos;s chairs</p>
             </div>
@@ -450,13 +582,13 @@ export default async function Sienna2026Vs2027GuidePage() {
           <Card className="border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-5 space-y-3">
             <div className="flex items-center justify-between">
               <span className="font-extrabold text-lg text-zinc-900 dark:text-zinc-100">Limited (7-Passenger)</span>
-              <Badge variant="outline" className="border-zinc-300 dark:border-zinc-700 text-xs">Luxury Tourer</Badge>
+              <Badge variant="outline" className="border-amber-500/40 text-amber-600 dark:text-amber-400 text-xs">Discontinued for 2027</Badge>
             </div>
             <div className="text-xs space-y-2 text-zinc-600 dark:text-zinc-400">
-              <p><strong>Drivetrain:</strong> Standard Electronic AWD (AWD-e) with 251-hp THS 6 for 2027</p>
-              <p><strong>Suspension &amp; Glass:</strong> Comfort suspension + acoustic laminated front side glass (-1.6 dB dash silencer for 2027)</p>
-              <p><strong>Seating &amp; Upholstery:</strong> Genuine perforated leather, heated &amp; ventilated front seats, 2nd-row captain ottomans</p>
-              <p><strong>Audio &amp; Safety:</strong> 12-speaker JBL audio; 2027 adds TSS 4.0, Drive Recorder &amp; 12.3&quot; digital cluster</p>
+              <p><strong>2027 Status:</strong> Discontinued in Canada/US lineup consolidation (available on 2026 allocations only); key features move to the upgraded 2027 XSE.</p>
+              <p><strong>2026 Drivetrain:</strong> Standard Electronic AWD (AWD-e) with 245-hp 4th-gen hybrid</p>
+              <p><strong>Suspension &amp; Glass:</strong> Comfort suspension + acoustic laminated front side glass</p>
+              <p><strong>Seating &amp; Audio:</strong> Genuine perforated leather, ventilated front seats, 2nd-row captain ottomans &amp; 12-speaker JBL audio</p>
             </div>
           </Card>
 

@@ -245,5 +245,28 @@ describe('2026 vs. 2027 Toyota Sienna Guide Page', () => {
     expect(screen.getByText(/Complete US Trim Level Matrix/i)).toBeInTheDocument();
     expect(screen.getByText(/How US Sienna Allocation Queue Rollovers Work/i)).toBeInTheDocument();
     expect(screen.queryByText(/Canadian buyers/i)).not.toBeInTheDocument();
+
+    // US pricing table ($42,900 LE FWD) shown and Canadian pricing ($54,000) hidden
+    const usPricingSection = screen.getByTestId('sienna-2027-pricing-table');
+    expect(usPricingSection).toHaveTextContent('$42,900');
+    expect(usPricingSection).toHaveTextContent('$59,900');
+    expect(usPricingSection).not.toHaveTextContent('$54,000 CAD');
+  });
+
+  it('renders 251 hp, TSS 4.0, Lithium-Ion battery, and CAD ($54,000) pricing when isUS === false', async () => {
+    render(
+      <MarketProvider initialMarket="CA">
+        {await Sienna2026Vs2027GuidePage()}
+      </MarketProvider>
+    );
+
+    const caPricingSection = screen.getByTestId('sienna-2027-pricing-table');
+    expect(caPricingSection).toHaveTextContent('$54,000 CAD');
+    expect(caPricingSection).toHaveTextContent('$57,658 est.');
+    expect(caPricingSection).toHaveTextContent('$73,000 CAD');
+    expect(caPricingSection).not.toHaveTextContent('$42,900');
+    expect(screen.getAllByText(/Lithium-Ion battery/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/251 hp/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/TSS 4\.0/i).length).toBeGreaterThanOrEqual(1);
   });
 });

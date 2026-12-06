@@ -207,6 +207,27 @@ describe('2026 vs. 2027 Toyota RAV4 Guide Page', () => {
       </MarketProvider>
     );
     expect(container.querySelector('[data-testid="evap-extension-callout"]')).toBeNull();
+    expect(container.querySelector('[data-testid="rav4-2027-canadian-pricing-table"]')).toBeNull();
+  });
+
+  it('renders Dec 3 Canadian 2027 RAV4 pricing table ($38,880 LE Hybrid, $49,555 PHEV SE EVAP) when isUS === false', async () => {
+    render(
+      <MarketProvider initialMarket="CA">
+        {await Rav42026Vs2027GuidePage()}
+      </MarketProvider>
+    );
+
+    const pricingSection = screen.getByTestId('rav4-2027-canadian-pricing-table');
+    expect(pricingSection).toBeInTheDocument();
+    expect(pricingSection).toHaveTextContent('RAV4 LE Hybrid');
+    expect(pricingSection).toHaveTextContent('$38,880 CAD');
+    expect(pricingSection).toHaveTextContent('$42,538 est.');
+    expect(pricingSection).toHaveTextContent('RAV4 PHEV SE');
+    expect(pricingSection).toHaveTextContent('$49,555 CAD');
+    expect(pricingSection).toHaveTextContent('$445 under $50,000 EVAP transaction-value cap');
+    expect(pricingSection).toHaveTextContent('$2,500 CAD federal EVAP rebate');
+    expect(pricingSection).toHaveTextContent(/driver-side NACS charging port \+ 11-kW onboard charger/i);
+    expect(pricingSection).toHaveTextContent('20-inch alloy wheels on Limited');
   });
 });
 
