@@ -6,7 +6,6 @@ import { AnalyticsWrapper } from '@/components/analytics/AnalyticsWrapper';
 import './globals.css';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
-import { WSJCalloutBanner } from '@/components/news/WSJCalloutBanner';
 import { MarketProvider } from '@/context/MarketContext';
 import { MobileBottomDock } from '@/components/layout/MobileBottomDock';
 import { NewsletterFloatingPill } from '@/components/newsletter/NewsletterFloatingPill';
@@ -243,7 +242,6 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(activeJsonLd) }}
         />
         <MarketProvider initialMarket={initialMarket}>
-          <WSJCalloutBanner />
           <Header initialRegion={initialMarket} />
           <main className="flex-1 pb-16 md:pb-0">
             {children}

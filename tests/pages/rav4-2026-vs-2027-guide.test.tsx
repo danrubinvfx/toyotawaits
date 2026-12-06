@@ -13,7 +13,6 @@ import Rav42026Vs2027GuidePage, {
   dynamic,
 } from '@/app/guides/toyota-rav4-2026-vs-2027/page';
 import { MarketProvider } from '@/context/MarketContext';
-import { WSJCalloutBanner } from '@/components/news/WSJCalloutBanner';
 
 describe('2026 vs. 2027 Toyota RAV4 Guide Page', () => {
   beforeEach(() => {
@@ -235,27 +234,5 @@ describe('2026 vs. 2027 Toyota RAV4 Guide Page', () => {
     expect(capGuidance).toHaveTextContent('$53,213 CAD');
     expect(capGuidance).toHaveTextContent('$50,000 pre-tax transaction-value threshold');
     expect(capGuidance).toHaveTextContent('$2,500 CAD');
-  });
-});
-
-describe('WSJCalloutBanner', () => {
-  it('renders official 2027 announcement alert linking to the guide', async () => {
-    render(
-      <MarketProvider initialMarket="CA">
-        <WSJCalloutBanner forceShow={true} />
-      </MarketProvider>
-    );
-
-    expect(screen.getByTestId('wsj-callout-banner')).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        /Official Update: Toyota announces 2027 RAV4 with native NACS port, 321-hp PHEV, and 9\.1" Woodland lift\. See how 2026 build slots roll over →/i
-      )
-    ).toBeInTheDocument();
-
-    const link = screen.getByRole('link', {
-      name: /Official Update: Toyota announces 2027 RAV4 with native NACS port, 321-hp PHEV, and 9\.1" Woodland lift\. See how 2026 build slots roll over →/i,
-    });
-    expect(link).toHaveAttribute('href', '/guides/toyota-rav4-2026-vs-2027');
   });
 });
