@@ -216,14 +216,16 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     expect(screen.getByText(/Recent Verified Submissions & Delivery Log/i)).toBeInTheDocument();
     expect(screen.getByText(/Frequently Asked Questions: Toyota Sienna Wait Times/i)).toBeInTheDocument();
 
-    // Verify Sienna Hitch Guide Banner
-    expect(screen.getByText('Planning Bike Racks or Towing?')).toBeInTheDocument();
+    // Verify Sienna Delivery Prep & Hitch Guide Banner
+    expect(screen.getAllByText('Prepping for Delivery Day?').length).toBeGreaterThanOrEqual(1);
     expect(
       screen.getByText(
-        /Waiting on your delivery\? Read our 2021\+ Toyota Sienna Trailer Hitch & Kick-Sensor Guide/i
+        /Waiting on your Sienna allocation\? Review the 7 community-vetted day-one accessories/i
       )
     ).toBeInTheDocument();
-    const hitchLink = screen.getByRole('link', { name: /View Sienna Hitch Guide ->/i });
+    const deliveryGearLink = screen.getByRole('link', { name: /View Sienna Delivery Gear Guide →/i });
+    expect(deliveryGearLink).toHaveAttribute('href', '/guides/toyota-sienna-must-have-accessories');
+    const hitchLink = screen.getByRole('link', { name: /Sienna Hitch & Kick-Sensor Guide →/i });
     expect(hitchLink).toHaveAttribute('href', '/guides/toyota-sienna-trailer-hitch-guide');
 
     // Verify 2026 vs 2027 Sienna Guide Callout Banner

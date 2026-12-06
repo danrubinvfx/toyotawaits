@@ -69,6 +69,26 @@ export default function SiennaModsGuidePage() {
         Curated owner picks &middot; Qualifying Amazon &amp; partner links support ToyotaWaits.
       </p>
 
+      {/* Everyday Cabin & Delivery Gear Cross-Link Banner */}
+      <div
+        data-testid="sienna-accessories-callout-banner"
+        className="rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-zinc-900/60 to-zinc-950 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm"
+      >
+        <div className="space-y-1.5 max-w-2xl">
+          <h2 className="text-lg sm:text-xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
+            Just Looking for Day-One Family &amp; Cabin Gear?
+          </h2>
+          <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+            Check out our curated Must-Have Toyota Sienna Accessories guide for 3-row floor liners, console bridge organizers, screen protectors, and dashcams—while keeping this page focused on hitches, suspension, and wiring upgrades.
+          </p>
+        </div>
+        <Button asChild className="bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold shrink-0 shadow-sm">
+          <Link href="/guides/toyota-sienna-must-have-accessories" className="gap-2">
+            View Must-Have Sienna Accessories &rarr;
+          </Link>
+        </Button>
+      </div>
+
       {/* Upgrades Section */}
       <section className="space-y-6">
         {/* Muslogy 2% Off Direct Partner Gear Shelf */}

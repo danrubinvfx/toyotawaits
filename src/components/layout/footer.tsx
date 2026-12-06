@@ -309,6 +309,11 @@ export function Footer({ initialRegion = 'CA' }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href={`${baseUrl}/guides/toyota-sienna-must-have-accessories`} className="hover:text-amber-500 transition-colors">
+                  Sienna Must-Have Accessories
+                </Link>
+              </li>
+              <li>
                 <Link href={`${baseUrl}/guides/best-toyota-all-weather-floor-mats`} className="hover:text-amber-500 transition-colors">
                   Best All-Weather Floor Mats Shootout
                 </Link>

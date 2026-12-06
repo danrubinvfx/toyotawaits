@@ -120,6 +120,16 @@ const POPULAR_GUIDES = [
     icon: Sparkles,
   },
   {
+    slug: 'toyota-sienna-must-have-accessories',
+    title: 'Top 7 Must-Have Toyota Sienna Accessories (2021–2027)',
+    description:
+      'Community-vetted delivery day gear for 2021–2027 Sienna Hybrid owners: 3-row Super-Long Slide liners, bridge organizers, dashcams, and kid-proof cabin gear.',
+    badge: 'Delivery Day Gear',
+    tags: ['Accessories', 'Gear'],
+    href: '/guides/toyota-sienna-must-have-accessories',
+    icon: Sparkles,
+  },
+  {
     slug: 'best-toyota-all-weather-floor-mats',
     title: 'Best All-Weather Floor Mats: TuxMat vs. WeatherTech',
     description:
