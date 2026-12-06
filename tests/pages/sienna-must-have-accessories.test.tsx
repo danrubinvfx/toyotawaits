@@ -38,7 +38,7 @@ describe('Toyota Sienna Must-Have Accessories Guide (/guides/toyota-sienna-must-
     );
 
     expect(faqSchema).toBeDefined();
-    expect(faqSchema.mainEntity).toHaveLength(3);
+    expect(faqSchema.mainEntity).toHaveLength(4);
     expect(faqSchema.mainEntity[0].name).toBe(
       'Do 2021–2026 Toyota Sienna accessories fit the 2027 Sienna?'
     );
@@ -48,25 +48,32 @@ describe('Toyota Sienna Must-Have Accessories Guide (/guides/toyota-sienna-must-
     expect(faqSchema.mainEntity[2].name).toBe(
       'Do I need an aftermarket dashcam on a 2027 Toyota Sienna?'
     );
+    expect(faqSchema.mainEntity[3].name).toBe(
+      'How do I stop items from falling under the Toyota Sienna center console?'
+    );
   });
 
-  it('renders 7 curated Sienna GearCards with fitment notes and compliant affiliate link attributes', () => {
+  it('renders 12 curated Sienna GearItemCards with quick-jump grid, fitment notes, and compliant affiliate link attributes', () => {
     const { container } = render(<SiennaMustHaveAccessoriesPage />);
+
+    const quickJump = screen.getByTestId('quick-jump-grid');
+    expect(quickJump.querySelectorAll('a[href^="#item-"]').length).toBe(12);
 
     const topGrid = screen.getByRole('region', {
       name: /Top 7 Sienna Delivery Day Essentials/i,
     });
     const cards = topGrid.querySelectorAll('[data-testid^="checklist-item-"]');
-    expect(cards.length).toBe(7);
+    expect(cards.length).toBe(12);
 
     // Key fitment notes
     expect(screen.getAllByText(/Super-Long Slide/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/12\.3"/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/TSS 4\.0/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/HUD/i).length).toBeGreaterThanOrEqual(1);
 
     // Verify outbound Amazon affiliate links have tag=toyotawaits-20 and required target/rel
     const amazonLinks = Array.from(topGrid.querySelectorAll('a[href*="amazon."]'));
-    expect(amazonLinks.length).toBeGreaterThanOrEqual(6);
+    expect(amazonLinks.length).toBeGreaterThanOrEqual(11);
     for (const link of amazonLinks) {
       expect(link.getAttribute('href')).toContain('tag=toyotawaits-20');
       expect(link).toHaveAttribute('target', '_blank');
