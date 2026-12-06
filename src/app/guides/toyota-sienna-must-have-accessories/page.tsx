@@ -5,7 +5,7 @@ import { BackButton } from '@/components/common/back-button';
 import { ShareButton } from '@/components/ui/ShareButton';
 import { GuideDisclaimer } from '@/components/common/GuideDisclaimer';
 import { Badge } from '@/components/ui/badge';
-import { GearCard } from '@/components/gear/GearCard';
+import { GearItemCard, QuickJumpGrid, type QuickJumpItem } from '@/components/guides/GearItemCard';
 import { SeasonalDealBanner } from '@/components/monetization/SeasonalDealBanner';
 import {
   Car,
@@ -97,6 +97,16 @@ const structuredArticleSchema = {
   mainEntityOfPage: 'https://www.toyotawaits.ca/guides/toyota-sienna-must-have-accessories',
 };
 
+const quickJumpItems: QuickJumpItem[] = [
+  { rank: 1, label: 'Floor Liners', icon: 'floor-mat' },
+  { rank: 2, label: 'Bridge Tray', icon: 'console-tray' },
+  { rank: 3, label: 'Screen Glass', icon: 'screen-glass' },
+  { rank: 4, label: 'Kick Mats', icon: 'kick-mat' },
+  { rank: 5, label: '4K Dashcam', icon: 'dashcam' },
+  { rank: 6, label: 'Bumper Guard', icon: 'bumper-guard' },
+  { rank: 7, label: 'Faraday Pouch', icon: 'faraday-pouch' },
+];
+
 export default function SiennaMustHaveAccessoriesPage() {
   return (
     <div className="container mx-auto max-w-4xl px-4 sm:px-6 pt-4 pb-10 sm:pt-6 sm:pb-14 space-y-8">
@@ -141,105 +151,68 @@ export default function SiennaMustHaveAccessoriesPage() {
         <p className="text-xs text-zinc-400">
           Curated owner picks &middot; Qualifying Amazon &amp; partner links support ToyotaWaits.
         </p>
+
+        <QuickJumpGrid items={quickJumpItems} title="Quick-Jump Sienna Delivery Gear" />
       </div>
 
-      {/* Top 7 Sienna GearCard Grid (Above the Fold) */}
-      <section aria-label="Top 7 Sienna Delivery Day Essentials" className="space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <GearCard
-            item={{
-              id: 'tuxmat-sienna-delivery',
-              slug: 'high-wall-floor-liners-sienna',
-              title: 'TuxMat / 3D High-Wall 3-Row All-Weather Floor Liners (Sienna)',
-              brand: 'TuxMat',
-              category: 'Floor Protection',
-              badge: 'Hero Pick · 3-Row Coverage',
-              priceEstCad: '$330 – $420 CAD',
-              description:
-                'Laser-measured high-wall 3-row liners engineered for the 2nd-row Super-Long Slide tracks and deep sunken rear cargo well without blocking hybrid battery cooling vents.',
-              whyBuy:
-                'Contours cleanly around the 2nd-row Super-Long Slide rails and shields the deep rear cargo well from melted winter slush, road salt, and spilled snacks.',
-              asin: 'B0CFV5R8QM',
-              asin_ca: 'B0CFV5R8QM',
-              asin_us: 'B0CFV5R8QM',
-              searchQuery: 'TuxMat Toyota Sienna 2021-2027 all weather floor mats',
-              searchKeywordsCA: 'TuxMat Toyota Sienna 2021-2027 all weather floor mats',
-              searchKeywordsUS: 'TuxMat Toyota Sienna 2021-2027 all weather floor mats',
-              compatibility: 'Sienna 7-Pass & 8-Pass (2021–2027)',
-              fitment: 'Super-Long Slide Track Fit',
-              buttonLabel: 'Check TuxMat on Amazon ↗',
-              imageUrl: '/assets/gear/tuxmat-floor-liners.webp',
-              fallbackIcon: 'layers',
-              models: ['sienna', 'sienna-hybrid'],
-              activeModel: 'sienna',
-            }}
-            placement="guide_sienna_accessories"
-            showCheckbox={false}
-            className="w-full"
-          />
+      {/* Top 7 Sienna GearItemCard List (High-Contrast Mobile Scannability) */}
+      <section aria-label="Top 7 Sienna Delivery Day Essentials" className="space-y-6">
+        <GearItemCard
+          rank={1}
+          slug="high-wall-floor-liners-sienna"
+          badgeText="Day-One Essential"
+          title="TuxMat / 3D High-Wall 3-Row All-Weather Floor Liners"
+          fitmentPill="Fits 2021–2027"
+          priceEst="$330 – $420 CAD"
+          bestFor="Protecting 3-row carpets and deep sunken cargo well from winter salt brine."
+          bullets={[
+            'Fitment Note: Contours cleanly around 2nd-row Super-Long Slide tracks without blocking hybrid battery intake vents.',
+            'Why It’s Worth It: Full-height sidewall coverage catches melted slush and kid spills that factory rubber mats miss.',
+          ]}
+          imageUrl="/assets/gear/tuxmat-floor-liners.webp"
+          illustration="floor-mat"
+          asin="B0CFV5R8QM"
+          searchQuery="TuxMat Toyota Sienna 2021-2027 all weather floor mats"
+          ctaLabel="View TuxMat on Amazon ↗"
+        />
 
-          <GearCard
-            item={{
-              id: 'muslogy-sienna-delivery',
-              slug: 'muslogy-sienna',
-              title: 'Muslogy Center Console Sliding Organizer & Lower Bridge Box',
-              brand: 'Muslogy',
-              category: 'Cabin Organization',
-              destinationType: 'direct_partner',
-              discountCode: 'TOYOTAWAITS',
-              discountText: '2% off',
-              badge: 'Partner Deal · 2% Off (TOYOTAWAITS)',
-              destinationUrl: '/out/muslogy-sienna',
-              priceEstCad: '$28 – $45 CAD',
-              description:
-                'Dual-tier armrest organizer and lower bridge tray that tames the Sienna’s cavernous floating center console so phones, sunglasses, and coins stay put.',
-              whyBuy:
-                'Official Muslogy partner fitment for 2021–2027 Sienna bridge consoles—use code TOYOTAWAITS at checkout for 2% off.',
-              searchQuery: 'Muslogy Toyota Sienna center console bridge organizer',
-              searchKeywordsCA: 'Muslogy Toyota Sienna center console bridge organizer',
-              searchKeywordsUS: 'Muslogy Toyota Sienna center console bridge organizer',
-              compatibility: 'Sienna Bridge Console (2021–2027)',
-              fitment: 'Drop-In Bridge & Armrest Fit',
-              buttonLabel: 'Get 2% Off on Muslogy ↗',
-              imageUrl: '/assets/gear/muslogy-sienna-organizer.webp',
-              fallbackIcon: 'layout-grid',
-              models: ['sienna', 'sienna-hybrid'],
-              activeModel: 'sienna',
-            }}
-            placement="guide_sienna_accessories"
-            showCheckbox={false}
-            className="w-full"
-          />
+        <GearItemCard
+          rank={2}
+          slug="muslogy-sienna"
+          badgeText="Partner Deal · 2% Off (TOYOTAWAITS)"
+          title="Muslogy Center Console Sliding Organizer & Lower Bridge Box"
+          fitmentPill="Fits 2021–2027"
+          priceEst="$28 – $45 CAD"
+          bestFor="Taming the Sienna’s floating bridge console so phones and keys stay put."
+          bullets={[
+            'Fitment Note: Custom-molded for 2021–2027 Sienna dual-tier armrest and open lower bridge cavity.',
+            'Why It’s Worth It: Official Muslogy partner deal—use code TOYOTAWAITS at checkout for 2% off.',
+          ]}
+          imageUrl="/assets/gear/muslogy-sienna-organizer.webp"
+          illustration="console-tray"
+          searchQuery="Muslogy Toyota Sienna center console bridge organizer"
+          destinationUrl="/out/muslogy-sienna"
+          isPartnerDeal={true}
+          ctaLabel="Get 2% Off on Muslogy ↗"
+        />
 
-          <GearCard
-            item={{
-              id: 'spigen-screen-protector-sienna',
-              slug: 'screen-protector-sienna',
-              title: 'Spigen 9H Tempered Glass Infotainment Screen Protector (Sienna)',
-              brand: 'Spigen',
-              category: 'Interior Protection',
-              badge: 'Anti-Glare 9H',
-              priceEstCad: '$24 – $35 CAD',
-              description:
-                'Oleophobic 9H tempered glass shield for Toyota multimedia touchscreens. Verify size: 2021–2024 LE/XLE use 8" screens, while 2025+ & 2027 trims standardize on 12.3" displays.',
-              whyBuy:
-                'Stops fingernail scratches, kid smudges, and harsh highway sun glare on the wide center display.',
-              searchQuery: 'Spigen tempered glass screen protector Toyota Sienna 12.3',
-              searchKeywordsCA: 'Spigen tempered glass screen protector Toyota Sienna 12.3',
-              searchKeywordsUS: 'Spigen tempered glass screen protector Toyota Sienna 12.3',
-              compatibility: '8" (2021–2026) vs. 12.3" (2025+/2027 Standard)',
-              fitment: 'Verify 8" vs. 12.3" Display',
-              buttonLabel: 'Search Live Stock on Amazon ↗',
-              imageUrl: '/assets/gear/spigen-screen-protector.webp',
-              fallbackIcon: 'layout-grid',
-              models: ['sienna', 'sienna-hybrid'],
-              activeModel: 'sienna',
-            }}
-            placement="guide_sienna_accessories"
-            showCheckbox={false}
-            className="w-full"
-          />
-        </div>
+        <GearItemCard
+          rank={3}
+          slug="screen-protector-sienna"
+          badgeText="Display Defense"
+          title="Spigen 9H Tempered Glass Infotainment Screen Protector"
+          fitmentPill="Fits 2021–2027"
+          priceEst="$24 – $35 CAD"
+          bestFor="Eliminating fingerprints, sun glare, and scratches on the center touchscreen."
+          bullets={[
+            'Fitment Note: Verify your trim screen size—2021–2026 lower trims use 8" displays, while 2025+ & 2027 trims standardize on 12.3".',
+            'Why It’s Worth It: Oleophobic 9H glass preserves crisp touch response and cuts harsh highway glare.',
+          ]}
+          imageUrl="/assets/gear/spigen-screen-protector.webp"
+          illustration="screen-glass"
+          searchQuery="Spigen tempered glass screen protector Toyota Sienna 12.3"
+          ctaLabel="View on Amazon ↗"
+        />
 
         {/* High-Contrast Sienna Wait-Time & 2026 vs 2027 Cross-Link Banner */}
         <div
@@ -270,127 +243,77 @@ export default function SiennaMustHaveAccessoriesPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <GearCard
-            item={{
-              id: 'sienna-seat-back-kick-mats',
-              slug: 'sienna-seat-back-kick-mats',
-              title: 'Seat-Back Kick Mats & Rear Organizer Protectors (2-Pack)',
-              brand: 'Family Cabin Gear',
-              category: 'Kid-Proof Cabin',
-              badge: '2nd-Row Essential',
-              priceEstCad: '$25 – $38 CAD',
-              description:
-                'Wipe-clean waterproof kick mats with tablet/snack pockets that shield front seatbacks from muddy winter boots and 2nd-row captain’s chair passengers.',
-              whyBuy:
-                'Saves soft-touch front seatbacks from salt scuffs, cleats, and stroller wheels on day-one family road trips.',
-              searchQuery: 'car seat back protector kick mat organizer Toyota Sienna',
-              searchKeywordsCA: 'car seat back protector kick mat organizer Toyota Sienna',
-              searchKeywordsUS: 'car seat back protector kick mat organizer Toyota Sienna',
-              compatibility: 'Sienna 7-Pass & 8-Pass (2021–2027)',
-              fitment: 'Universal Front Seatback Fit',
-              buttonLabel: 'Search Live Stock on Amazon ↗',
-              fallbackIcon: 'armchair',
-              models: ['sienna', 'sienna-hybrid'],
-              activeModel: 'sienna',
-            }}
-            placement="guide_sienna_accessories"
-            showCheckbox={false}
-            className="w-full"
-          />
+        <GearItemCard
+          rank={4}
+          slug="sienna-seat-back-kick-mats"
+          badgeText="Kid-Proof Cabin"
+          title="Seat-Back Kick Mats & Rear Organizer Protectors (2-Pack)"
+          fitmentPill="Fits 2021–2027"
+          priceEst="$25 – $38 CAD"
+          bestFor="Shielding front seatbacks from muddy boots and 2nd-row captain’s chair passengers."
+          bullets={[
+            'Fitment Note: Universal adjustable straps fit 7-passenger and 8-passenger Sienna front seats cleanly.',
+            'Why It’s Worth It: Wipe-clean waterproof barrier with built-in tablet and snack pockets for family road trips.',
+          ]}
+          illustration="kick-mat"
+          searchQuery="car seat back protector kick mat organizer Toyota Sienna"
+          ctaLabel="View on Amazon ↗"
+        />
 
-          <GearCard
-            item={{
-              id: 'fitcamx-sienna-delivery',
-              slug: 'fitcamx-sienna',
-              title: 'FitcamX 4K OEM-Integrated Mirror-Tap Dashcam (Sienna)',
-              brand: 'FitcamX',
-              category: 'Tech & Security',
-              badge: 'OEM Mirror Tap',
-              priceEstCad: '$210 – $280 CAD',
-              description:
-                'Snaps into the Sienna rearview mirror shroud with zero exposed wires. Note: 2027 TSS 4.0 trims add a factory Drive Recorder, while 2021–2026 trims need aftermarket 4K capture.',
-              whyBuy:
-                'Plug-and-play Y-splitter mirror power tap preserves factory warranty and delivers crisp 4K loop recording.',
-              asin: 'B09GFNZK3C',
-              asin_ca: 'B09GFNZK3C',
-              asin_us: 'B09GFNZK3C',
-              searchQuery: 'Fitcamx 4K dash cam Toyota Sienna OEM',
-              searchKeywordsCA: 'Fitcamx 4K dash cam Toyota Sienna OEM',
-              searchKeywordsUS: 'Fitcamx 4K dash cam Toyota Sienna OEM',
-              compatibility: '2021–2026 Sienna (2027 TSS 4.0 includes Drive Recorder)',
-              fitment: 'OEM Mirror Shroud Tap',
-              buttonLabel: 'Check FitcamX on Amazon ↗',
-              imageUrl: '/assets/gear/fitcamx-rav4.webp',
-              fallbackIcon: 'camera',
-              models: ['sienna', 'sienna-hybrid'],
-              activeModel: 'sienna',
-            }}
-            placement="guide_sienna_accessories"
-            showCheckbox={false}
-            className="w-full"
-          />
+        <GearItemCard
+          rank={5}
+          slug="fitcamx-sienna"
+          badgeText="OEM Mirror Tap"
+          title="FitcamX 4K OEM-Integrated Mirror-Tap Dashcam"
+          fitmentPill="Fits 2021–2026 (See 2027 Note)"
+          priceEst="$210 – $280 CAD"
+          bestFor="Stealth 4K loop recording with zero dangling windshield wires."
+          bullets={[
+            'Fitment Note: 2027 Sienna trims with TSS 4.0 include a built-in Drive Recorder; 2021–2026 trims benefit most from FitcamX.',
+            'Why It’s Worth It: Plug-and-play mirror shroud Y-splitter preserves factory warranty and avoids A-pillar airbag interference.',
+          ]}
+          imageUrl="/assets/gear/fitcamx-rav4.webp"
+          illustration="dashcam"
+          asin="B09GFNZK3C"
+          searchQuery="Fitcamx 4K dash cam Toyota Sienna OEM"
+          ctaLabel="View FitcamX on Amazon ↗"
+        />
 
-          <GearCard
-            item={{
-              id: 'sienna-rear-bumper-guard',
-              slug: 'sienna-rear-bumper-guard',
-              title: 'Rear Bumper Guard & Sill Scuff Plate Protector (Sienna)',
-              brand: 'Cargo Protection',
-              category: 'Exterior & Cargo',
-              badge: 'Stroller & Dog Shield',
-              priceEstCad: '$35 – $65 CAD',
-              description:
-                'Textured TPE or brushed-metal rear bumper lip guard that shields the Sienna’s low load-in sill from strollers, coolers, hockey bags, and dog claws.',
-              whyBuy:
-                'Prevents deep paint gouges along the painted rear bumper step before your first Costco run or family camping trip.',
-              searchQuery: 'Toyota Sienna 2021-2027 rear bumper protector scuff plate',
-              searchKeywordsCA: 'Toyota Sienna 2021-2027 rear bumper protector scuff plate',
-              searchKeywordsUS: 'Toyota Sienna 2021-2027 rear bumper protector scuff plate',
-              compatibility: 'Sienna All Trims (2021–2027)',
-              fitment: '3M Adhesive Sill Fit',
-              buttonLabel: 'Search Live Stock on Amazon ↗',
-              fallbackIcon: 'shield',
-              models: ['sienna', 'sienna-hybrid'],
-              activeModel: 'sienna',
-            }}
-            placement="guide_sienna_accessories"
-            showCheckbox={false}
-            className="w-full"
-          />
+        <GearItemCard
+          rank={6}
+          slug="sienna-rear-bumper-guard"
+          badgeText="Cargo Protection"
+          title="Rear Bumper Guard & Sill Scuff Plate Protector"
+          fitmentPill="Fits 2021–2027"
+          priceEst="$35 – $65 CAD"
+          bestFor="Preventing paint gouges on the low load-in sill from strollers, coolers, and dog claws."
+          bullets={[
+            'Fitment Note: Contoured for the 4th-gen Sienna rear bumper step (2021–2027) with pre-applied 3M automotive tape.',
+            'Why It’s Worth It: Textured non-slip surface protects clear-coat paint before your first heavy cargo haul.',
+          ]}
+          illustration="bumper-guard"
+          searchQuery="Toyota Sienna 2021-2027 rear bumper protector scuff plate"
+          ctaLabel="View on Amazon ↗"
+        />
 
-          <GearCard
-            item={{
-              id: 'ticonn-faraday-pouch-sienna',
-              slug: 'rfid-faraday-key-fob-pouch',
-              title: 'TICONN RFID Faraday Key Fob Signal-Blocker Pouch (2-Pack)',
-              brand: 'TICONN',
-              category: 'Tech & Security',
-              badge: 'Anti-Theft Essential',
-              priceEstCad: '$15 – $22 CAD',
-              description:
-                'Dual-layer carbon-fiber Faraday pouch that blocks smart key wireless signals to prevent driveway relay theft attacks across Ontario, Quebec, and BC.',
-              whyBuy:
-                'Blocks 100% of RFID/keyless-entry signals when stored at home—essential overnight protection for high-demand Toyota hybrids.',
-              asin: 'B07MDF5TX9',
-              asin_ca: 'B07MDF5TX9',
-              asin_us: 'B07MDF5TX9',
-              searchQuery: 'TICONN RFID Faraday key fob pouch',
-              searchKeywordsCA: 'TICONN RFID Faraday key fob pouch',
-              searchKeywordsUS: 'TICONN RFID Faraday key fob pouch',
-              compatibility: 'All Toyota Smart Key Fobs (2021–2027)',
-              fitment: 'Universal Smart Key Fit',
-              buttonLabel: 'Check TICONN on Amazon ↗',
-              imageUrl: '/assets/gear/faraday-pouch.webp',
-              fallbackIcon: 'shield',
-              models: ['sienna', 'sienna-hybrid'],
-              activeModel: 'sienna',
-            }}
-            placement="guide_sienna_accessories"
-            showCheckbox={false}
-            className="w-full"
-          />
-        </div>
+        <GearItemCard
+          rank={7}
+          slug="rfid-faraday-key-fob-pouch"
+          badgeText="Anti-Theft Essential"
+          title="TICONN RFID Faraday Key Fob Signal-Blocker Pouch (2-Pack)"
+          fitmentPill="Fits 2021–2027"
+          priceEst="$15 – $22 CAD"
+          bestFor="Blocking driveway relay-attack key fob cloning overnight."
+          bullets={[
+            'Fitment Note: Fits all 2021–2027 Toyota Sienna smart key fobs (2-pack covers both primary and spare keys).',
+            'Why It’s Worth It: Dual-layer carbon-fiber Faraday shielding blocks 100% of wireless signals at home.',
+          ]}
+          imageUrl="/assets/gear/faraday-pouch.webp"
+          illustration="faraday-pouch"
+          asin="B07MDF5TX9"
+          searchQuery="TICONN RFID Faraday key fob pouch"
+          ctaLabel="View TICONN on Amazon ↗"
+        />
       </section>
 
       {/* Delivery Day Inspection Checklist */}

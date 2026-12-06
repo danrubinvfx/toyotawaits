@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { GuideHero } from '@/components/guides/guide-hero';
 import { ToolChecklist } from '@/components/guides/tool-checklist';
-import { ModComparisonCard } from '@/components/guides/mod-comparison-card';
+import { GearItemCard, QuickJumpGrid, type QuickJumpItem } from '@/components/guides/GearItemCard';
 import { GearCard } from '@/components/gear/GearCard';
 import { GuideDisclaimer } from '@/components/common/GuideDisclaimer';
 import { Button } from '@/components/ui/button';
@@ -11,11 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import {
   Car,
   Clock,
-  Layers,
   ShieldCheck,
-  Video,
-  Lightbulb,
-  Sliders,
 } from 'lucide-react';
 
 export const revalidate = 604800;
@@ -68,6 +64,16 @@ export default function SiennaModsGuidePage() {
       <p className="text-xs text-zinc-400">
         Curated owner picks &middot; Qualifying Amazon &amp; partner links support ToyotaWaits.
       </p>
+
+      <QuickJumpGrid
+        title="Quick-Jump Sienna Mechanical & Cabin Mods"
+        items={[
+          { rank: 1, label: 'Bridge Tray', icon: 'console-tray' },
+          { rank: 2, label: 'Air Lift 1000', icon: 'air-spring' },
+          { rank: 3, label: '4K Dashcam', icon: 'dashcam' },
+          { rank: 4, label: 'Liftgate LEDs', icon: 'led-pods' },
+        ] satisfies QuickJumpItem[]}
+      />
 
       {/* Everyday Cabin & Delivery Gear Cross-Link Banner */}
       <div
@@ -147,103 +153,78 @@ export default function SiennaModsGuidePage() {
         </div>
 
         {/* Mod 1: Center Console Bridge */}
-        <ModComparisonCard
-          stepNumber={1}
+        <GearItemCard
+          rank={1}
+          slug="sienna-console-bridge-tray"
+          badgeText="Interior Utility · 5-min Install"
           title="Center Console Bridge & Under-Bridge Organizers"
-          categoryBadge="Interior Utility"
-          icon={Layers}
+          fitmentPill="Fits 2021–2027"
           priceEst="~$35 CAD"
-          installEffort="5-min Install"
-          integration="OEM Factory Look"
-          fitmentBadge="Verified 2021–2026 Sienna"
-          whyThisPick="Toyota's 'flying bridge' console leaves a massive open carpeted hollow. This laser-formed ABS tray friction-locks cleanly into the floor contours with zero tape or screws, keeping water bottles, charging cables, and sunglasses from rolling under the pedals during hard braking."
-          proTip="Slide both front captain's chairs back completely before inserting the lower bridge tray. The textured rubber mats pop out in seconds for easy soap-and-water washing when kids spill snacks."
-          factoryIssue="Toyota's 'bridge console' design creates a huge open floor cavity beneath the shifter. Without dividers, backpacks, drink bottles, and charging cords slide around and wedge themselves behind the gas pedal."
-          solution="Dual-tier molded ABS organizer trays with textured anti-slip rubber inserts. The top tray holds phones and sunglasses directly under the shifter, while the lower tray compartmentalizes wipes, tablets, and road snacks."
-          steps={[
-            'Slide front driver and passenger seats back for clearance.',
-            'Drop the lower bridge tray into the base carpeting—it friction-locks into the floor contours with zero tape.',
-            'Insert the upper console armrest tray to create dual storage levels inside the main armrest box.',
-            'Wipe clean in seconds whenever juice boxes spill.',
+          bestFor="Keeping water bottles, phones, and cords from rolling under the pedals."
+          bullets={[
+            'Fitment Note: Friction-locks into 2021–2027 Sienna bridge console contours with zero tape or drilling.',
+            'Why It’s Worth It: Dual-tier molded ABS trays with removable rubber liners wipe clean in seconds.',
           ]}
-          affiliateSlug="sienna-console-bridge-tray"
-          ctaLabel="Check Fitment on Amazon.ca ↗"
-          affiliateSublabel="Custom 4th-Gen Fitment (~$35 CAD)"
+          imageUrl="/assets/gear/console-tray-organizer.webp"
+          illustration="console-tray"
+          searchQuery="Toyota Sienna 2021-2027 center console bridge organizer tray"
+          ctaLabel="View on Amazon ↗"
         />
 
         {/* Mod 2: Air Lift 1000 */}
-        <ModComparisonCard
-          stepNumber={2}
+        <GearItemCard
+          rank={2}
+          slug="sienna-air-lift-1000"
+          badgeText="Suspension & Towing · 1-hr Install"
           title="Air Lift 1000 In-Coil Air Helper Springs (#60858)"
-          categoryBadge="Suspension & Towing"
-          icon={Sliders}
+          fitmentPill="Fits 2021–2027"
           priceEst="~$165 CAD"
-          installEffort="1-hr Install"
-          integration="In-Coil Direct Insert"
-          fitmentBadge="Verified 2021–2026 Sienna"
-          whyThisPick="Eliminates the dangerous rear sag and headlight misalignment that happens when loading 7 passengers, hitch bike racks, and cargo carriers. Polyurethane air cylinders support up to 1,000 lbs of leveling capacity without altering unloaded ride comfort."
-          proTip="Soak the red polyurethane cylinders in hot water for 5 minutes prior to installation to make them pliable. Flatten and zip-tie them tight in hot dog style so they slide easily between the rear spring coils."
-          factoryIssue="The Sienna's soft multi-link rear suspension rides like a cloud empty, but squats severely when loaded with 7 passengers, hitch-mounted 4-bike racks, and rooftop cargo boxes. This causes bottoming out over Canadian frost heaves and misaligns LED headlight aim into oncoming traffic."
-          solution="Durable polyurethane air cylinders that slip directly inside the factory rear coil springs. Inflated between 5–35 PSI via standard Schrader valves, they level the vehicle, eliminate sag, and stabilize heavy crosswinds."
-          steps={[
-            'Jack up the rear suspension by the center jack point and secure with jack stands to let rear springs droop.',
-            'Squish the deflated red Air Lift cylinders into hot water to soften, then squeeze them between the coil spring windings.',
-            'Route the included black air lines through the spring perches to the rear bumper or tow hitch bracket.',
-            'Install Schrader valves and inflate to 15–20 PSI for heavy road-trip loads (5 PSI when driving unloaded).',
+          bestFor="Eliminating rear suspension squat with 7 passengers, bike racks, or hitch loads."
+          bullets={[
+            'Fitment Note: Fits inside 4th-gen Sienna multi-link rear coil springs; supports up to 1,000 lbs of leveling capacity.',
+            'Why It’s Worth It: Prevents bottoming out over frost heaves and keeps LED headlights aimed properly when loaded.',
           ]}
-          affiliateSlug="sienna-air-lift-1000"
-          ctaLabel="Check Fitment on Amazon.ca ↗"
-          affiliateSublabel="Sienna In-Coil Helper Kit (~$165 CAD)"
+          illustration="air-spring"
+          searchQuery="Air Lift 60858 1000 Toyota Sienna air spring kit"
+          ctaLabel="View Air Lift 1000 on Amazon ↗"
         />
 
         {/* Mod 3: FitcamX OEM Dashcam */}
-        <ModComparisonCard
-          stepNumber={3}
+        <GearItemCard
+          rank={3}
+          slug="sienna-fitcamx-dashcam"
+          badgeText="Safety & Electronics · 15-min Install"
           title="FitcamX Integrated OEM-Style 4K Dashcam"
-          categoryBadge="Safety & Electronics"
-          icon={Video}
+          fitmentPill="Fits 2021–2026 (2027 TSS 4.0 Note)"
           priceEst="~$210 CAD"
-          installEffort="15-min Install"
-          integration="OEM Mirror Shroud Tap"
-          fitmentBadge="Verified 2021–2026 Sienna"
-          whyThisPick="Replaces the factory TSS rearview mirror shell with a discrete 4K Sony-sensor camera. It taps into the mirror harness with a plug-and-play Y-splitter, meaning zero dangling cords down the windshield and zero fuse-box cables blocking the A-pillar side curtain airbags."
-          proTip="Gently squeeze the sides of the factory mirror shroud with a nylon trim tool rather than pulling downward to prevent snapping the factory plastic retaining clips."
-          factoryIssue="Standard suction-cup dashcams clutter the massive Sienna windshield and require running long wires down the A-pillar, potentially interfering with side curtain airbag deployment."
-          solution="Custom ABS plastic housing that completely replaces the factory TSS (Toyota Safety Sense) rearview mirror cover. It draws power from an included plug-and-play pass-through Y-harness tapped directly behind the auto-dimming mirror."
-          steps={[
-            'Pry off the factory two-piece plastic clamshell behind the rearview mirror using a nylon trim tool.',
-            'Unplug the factory rain-sensor or auto-dimming mirror harness connector.',
-            'Insert the FitcamX plug-and-play Y-splitter harness between the factory plug and mirror socket.',
-            'Snap the FitcamX camera housing into the factory mirror base clips and insert the high-endurance MicroSD card.',
+          bestFor="Factory-look 4K recording via plug-and-play mirror shroud tap."
+          bullets={[
+            'Fitment Note: Taps into the 2021–2026 TSS rearview mirror harness; 2027 TSS 4.0 trims add a factory Drive Recorder.',
+            'Why It’s Worth It: Zero dangling windshield wires and zero A-pillar airbag interference.',
           ]}
-          affiliateSlug="sienna-fitcamx-dashcam"
-          ctaLabel="Check Fitment on Amazon.ca ↗"
-          affiliateSublabel="Plug & Play Mirror Tap (~$210 CAD)"
+          imageUrl="/assets/gear/fitcamx-rav4.webp"
+          illustration="dashcam"
+          asin="B09GFNZK3C"
+          searchQuery="Fitcamx 4K dash cam Toyota Sienna OEM"
+          ctaLabel="View FitcamX on Amazon ↗"
         />
 
         {/* Mod 4: Powerty Hatch LEDs */}
-        <ModComparisonCard
-          stepNumber={4}
+        <GearItemCard
+          rank={4}
+          slug="sienna-hatch-led-lights"
+          badgeText="Lighting Upgrade · 25-min Install"
           title="Powerty Dual Rear Liftgate Cargo LED Flood Lights"
-          categoryBadge="Lighting Upgrade"
-          icon={Lightbulb}
+          fitmentPill="Fits 2021–2027"
           priceEst="~$48 CAD"
-          installEffort="25-min Install"
-          integration="Direct Trunk Tap"
-          fitmentBadge="Verified 2021–2026 Sienna"
-          whyThisPick="The factory trunk light is a single dim incandescent bulb low on the left panel that gets blocked as soon as you load one stroller. These dual LED modules pop into the factory tailgate knockout panels and connect inline with zero wire splicing."
-          proTip="Use a rigid zip-tie as a fish tape to pull the thin jumper harness through the factory rubber wire loom boot between the liftgate and rear ceiling."
-          factoryIssue="The factory trunk light is a single, dim incandescent bulb mounted low on the left trim panel. The second you load one hockey bag or stroller, the light is blocked, leaving the entire cargo floor in pitch darkness."
-          solution="Dual ultra-bright LED strip lenses that replace the plastic access knockouts on the inside of the rear hatch. When the power liftgate opens, the lamps shine downward from above, flooding the trunk and ground with bright daylight white LED light."
-          steps={[
-            'Pop out the two rectangular service access panels on the underside of the open rear tailgate.',
-            'Fish the plug-and-play wiring harness through the factory liftgate rubber grommet down to the original trunk light socket.',
-            'Plug in the inline bulb adapter tap—no splicing, soldering, or wire cutting required.',
-            'Snap the LED light pods flush into the tailgate access holes and test with the hatch button.',
+          bestFor="Flooding the dark cargo floor and driveway with overhead daylight LEDs."
+          bullets={[
+            'Fitment Note: Snaps into factory rectangular tailgate knockout panels and taps inline into the trunk light socket.',
+            'Why It’s Worth It: Replaces the dim side-mounted factory bulb that gets blocked by a single stroller or hockey bag.',
           ]}
-          affiliateSlug="sienna-hatch-led-lights"
-          ctaLabel="Check Fitment on Amazon.ca ↗"
-          affiliateSublabel="Dual Liftgate Light Pods (~$48 CAD)"
+          illustration="led-pods"
+          searchQuery="Powerty LED trunk cargo light Toyota Sienna liftgate"
+          ctaLabel="View on Amazon ↗"
         />
       </section>
 
