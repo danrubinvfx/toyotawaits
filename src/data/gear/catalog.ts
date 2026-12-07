@@ -802,6 +802,21 @@ export const GEAR_MARKET_CATALOG: Record<string, GearMarketConfig> = {
     badge: 'Direct Fit',
     isDeliveryDayEssential: true,
   },
+  'fitcamx-highlander': {
+    slug: 'fitcamx-highlander',
+    title: 'Integrated Dash Cam',
+    description: 'Stealth OEM mirror-tap recording.',
+    modelSlug: 'highlander',
+    models: ['highlander', 'highlander-hybrid', 'highlander-hev'],
+    searchQuery: 'Fitcamx 4K dash cam Toyota Highlander 2020-2026',
+    searchKeywordsCA: 'Fitcamx 4K dash cam Toyota Highlander 2020-2026',
+    searchKeywordsUS: 'Fitcamx 4K dash cam Toyota Highlander 2020-2026',
+    category: 'Tech & Security',
+    compatibility: 'Toyota Highlander XU70 TSS 2.5+ / 3.0 (2020-2027)',
+    whyBuy: 'Custom molded mirror housing integrating 4K recording under the TSS rearview mirror shroud with zero wire splicing.',
+    badge: 'Direct Fit',
+    isDeliveryDayEssential: true,
+  },
   'fitcamx-grand-highlander': {
     slug: 'fitcamx-grand-highlander',
     title: 'Integrated Dash Cam',
@@ -839,6 +854,21 @@ export const GEAR_MARKET_CATALOG: Record<string, GearMarketConfig> = {
   // ==========================================
   // Screen Protectors (Separated & Model-Specific)
   // ==========================================
+  'screen-protector-highlander': {
+    slug: 'screen-protector-highlander',
+    title: 'Screen Protector',
+    description: 'Stops fingerprints and glare.',
+    modelSlug: 'highlander',
+    models: ['highlander', 'highlander-hybrid', 'highlander-hev'],
+    searchQuery: 'Spigen tempered glass screen protector Toyota Highlander 12.3',
+    searchKeywordsCA: 'Spigen tempered glass screen protector Toyota Highlander 12.3',
+    searchKeywordsUS: 'Spigen tempered glass screen protector Toyota Highlander 12.3',
+    category: 'Display Care',
+    compatibility: 'Toyota Highlander XU70 12.3-inch / 8-inch Touchscreen (2020-2027)',
+    whyBuy: '9H tempered glass prevents fingerprint oil buildup and micro-scratches on the central multimedia display.',
+    badge: 'Direct Fit',
+    isDeliveryDayEssential: true,
+  },
   'screen-protector-grand-highlander': {
     slug: 'screen-protector-grand-highlander',
     title: 'Screen Protector',
@@ -934,6 +964,21 @@ export const GEAR_MARKET_CATALOG: Record<string, GearMarketConfig> = {
     category: 'Interior Organization',
     compatibility: 'Sienna Gen 4 LE, XLE, XSE, Limited, Platinum (2021-2026)',
     whyBuy: 'Tames the deep center bridge cubby and upper armrest cavity with non-slip rubber inserts.',
+    badge: 'Direct Fit',
+    isDeliveryDayEssential: true,
+  },
+  'console-tray-highlander': {
+    slug: 'console-tray-highlander',
+    title: 'Console Organizer',
+    description: 'Dual-tier armrest storage divider.',
+    modelSlug: 'highlander',
+    models: ['highlander', 'highlander-hybrid', 'highlander-hev'],
+    searchQuery: 'Toyota Highlander 2020-2027 center console organizer tray',
+    searchKeywordsCA: 'Toyota Highlander 2020-2027 center console organizer tray',
+    searchKeywordsUS: 'Toyota Highlander 2020-2027 center console organizer tray',
+    category: 'Interior Organization',
+    compatibility: 'Toyota Highlander XU70 L, LE, XLE, Limited, Platinum (2020-2027)',
+    whyBuy: 'Drop-in two-tier organizer tailored for the standard Highlander XU70 roll-top center console bin.',
     badge: 'Direct Fit',
     isDeliveryDayEssential: true,
   },
@@ -2688,6 +2733,13 @@ export function getGearMarketConfig(
           searchKeywordsUS: 'Toyota Sienna 2021-2025 all weather floor mats liners 7 8 passenger',
         };
       }
+      if (cleanModel === 'highlander' || cleanModel === 'highlander-hybrid' || cleanModel === 'highlander-hev') {
+        return {
+          ...config,
+          searchKeywordsCA: 'TuxMat Toyota Highlander 2020-2027 all weather floor mats',
+          searchKeywordsUS: 'TuxMat Toyota Highlander 2020-2027 all weather floor mats',
+        };
+      }
       if (cleanModel === 'grand-highlander') {
         return {
           ...config,
@@ -2758,11 +2810,19 @@ export function getCuratedGearShelf(
   const cleanModel = activeModel?.toLowerCase().trim();
   const baseSlugs = CURATED_SHELF_SLUGS[context] || CURATED_SHELF_SLUGS['delivery-prep'];
 
+  const isHighlander =
+    cleanModel === 'highlander' ||
+    cleanModel === 'highlander-hybrid' ||
+    cleanModel === 'highlander-hev';
+
   const resolvedSlugs = baseSlugs.map((slug) => {
     if (cleanModel === 'sienna' && slug === 'muslogy-rav4') return 'muslogy-sienna';
     if (cleanModel === 'grand-highlander' && slug === 'muslogy-rav4') return 'muslogy-grand-highlander';
+    if (isHighlander && slug === 'muslogy-rav4') return 'console-tray-highlander';
     if (cleanModel === 'sienna' && slug === 'fitcamx-rav4') return 'fitcamx-sienna';
     if (cleanModel === 'grand-highlander' && slug === 'fitcamx-rav4') return 'fitcamx-grand-highlander';
+    if (isHighlander && slug === 'fitcamx-rav4') return 'fitcamx-highlander';
+    if (isHighlander && slug === 'spigen-toyota-screen-protector') return 'screen-protector-highlander';
     return slug;
   });
 

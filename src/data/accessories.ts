@@ -697,6 +697,8 @@ export function getAccessoriesForModel(
         ? 'Toyota Sienna all weather floor mats 2021-2026'
         : normalized?.toLowerCase() === 'grand highlander'
         ? 'Toyota Grand Highlander all weather floor mats liners'
+        : normalized?.toLowerCase() === 'highlander'
+        ? 'TuxMat Toyota Highlander 2020-2027 all weather floor mats'
         : normalized?.toLowerCase() === 'rav4'
         ? 'TuxMat Toyota RAV4 custom all weather floor mats'
         : normalized?.toLowerCase().includes('corolla')
@@ -710,6 +712,8 @@ export function getAccessoriesForModel(
     if (item.id === '4k-front-rear-dash-cam') {
       const q = normalized?.toLowerCase().includes('corolla')
         ? 'Fitcamx dash cam Toyota Corolla Hatchback 2020-2026 OEM 4K'
+        : normalized?.toLowerCase() === 'highlander'
+        ? 'Fitcamx 4K dash cam Toyota Highlander 2020-2026'
         : normalized?.toLowerCase().includes('rav4')
         ? 'Fitcamx dash cam Toyota RAV4 OEM 4K'
         : `Fitcamx dash cam Toyota ${normalized || 'OEM'} 4K`;
@@ -719,14 +723,19 @@ export function getAccessoriesForModel(
       };
     }
     if (item.id === 'infotainment-screen-protector') {
+      const q = normalized?.toLowerCase() === 'highlander'
+        ? 'Spigen tempered glass screen protector Toyota Highlander 12.3'
+        : `Toyota ${normalized || 'universal'} screen protector tempered glass 9H`;
       return {
         ...item,
-        url: buildAmazonCaSearchUrl(`Toyota ${normalized || 'universal'} screen protector tempered glass 9H`),
+        url: buildAmazonCaSearchUrl(q),
       };
     }
     if (item.id === 'center-console-organizer-tray') {
       const q = normalized?.toLowerCase().includes('corolla')
         ? 'Toyota Corolla Hatchback center console organizer tray 2020-2026'
+        : normalized?.toLowerCase() === 'highlander'
+        ? 'Toyota Highlander 2020-2027 center console organizer tray'
         : normalized?.toLowerCase().includes('rav4')
         ? 'Toyota RAV4 center console organizer tray 2019-2026'
         : `Toyota ${normalized || 'universal'} center console organizer tray`;

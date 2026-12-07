@@ -130,6 +130,16 @@ const POPULAR_GUIDES = [
     icon: Sparkles,
   },
   {
+    slug: 'toyota-highlander-must-have-accessories',
+    title: 'Top 7 Must-Have Toyota Highlander Accessories (2020–2027)',
+    description:
+      'Community-vetted delivery day gear for 2020–2027 standard Highlander (XU70) Gas & Hybrid owners: 3-row floor liners, TSS dashcams, screen protectors, and console trays.',
+    badge: 'Delivery Day Gear',
+    tags: ['Accessories', 'Gear'],
+    href: '/guides/toyota-highlander-must-have-accessories',
+    icon: Sparkles,
+  },
+  {
     slug: 'best-toyota-all-weather-floor-mats',
     title: 'Best All-Weather Floor Mats: TuxMat vs. WeatherTech',
     description:
