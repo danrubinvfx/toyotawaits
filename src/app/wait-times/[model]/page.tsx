@@ -41,7 +41,12 @@ import {
 } from '@/lib/data/model-registry';
 import { getRequestMarketMetadata } from '@/lib/seo/host-metadata';
 import { getPopularAccessoryWeights } from '@/lib/data/accessories-popularity';
-import { clampWaitDays } from '@/lib/estimator';
+import {
+  computeModelStats,
+  formatWaitMonthsLabel,
+  formatWaitMonthsShort,
+  type RawSubmissionRecord,
+} from '@/lib/wait-time-stats';
 import { withTimeout } from '@/lib/utils/timeout';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -91,21 +96,6 @@ export function getCalculatorBridgeHref(modelSlug: string): string {
     return '/calculator/grand-highlander';
   }
   return `/calculator?model=${clean}`;
-}
-
-interface RawSubmissionRecord {
-  id: string;
-  created_at?: string;
-  order_date?: string;
-  delivery_date?: string | null;
-  wait_days?: number | null;
-  province?: string;
-  city?: string;
-  model?: string;
-  powertrain?: string;
-  trim?: string;
-  pricing?: string;
-  status?: string;
 }
 
 async function fetchModelSubmissions(modelConfig: ModelRegistryEntry): Promise<{
@@ -175,184 +165,6 @@ async function fetchModelSubmissions(modelConfig: ModelRegistryEntry): Promise<{
   return {
     submissions: records,
     latestSubmissionDate: latestDate || currentDate,
-  };
-}
-
-function computeModelStats(modelConfig: ModelRegistryEntry, records: RawSubmissionRecord[]) {
-  const delivered = records.filter(
-    (r) => r.status === 'delivered' && r.wait_days != null && Number(r.wait_days) > 0
-  );
-  const pending = records.filter((r) => r.status === 'pending');
-
-  const nowMs = Date.now();
-  const cutoff180dMs = nowMs - 180 * 24 * 60 * 60 * 1000;
-  const recentDeliveries180d = delivered.filter((r) => {
-    let deliveryMs = Number.NaN;
-    if (r.delivery_date) {
-      deliveryMs = Date.parse(r.delivery_date);
-    } else if (r.order_date && r.wait_days != null) {
-      const orderMs = Date.parse(r.order_date);
-      if (!Number.isNaN(orderMs)) {
-        deliveryMs = orderMs + Number(r.wait_days) * 24 * 60 * 60 * 1000;
-      }
-    } else if (r.created_at) {
-      deliveryMs = Date.parse(r.created_at);
-    }
-    return !Number.isNaN(deliveryMs) && deliveryMs >= cutoff180dMs && deliveryMs <= nowMs + 24 * 60 * 60 * 1000;
-  }).length;
-
-  const waitDaysArr = delivered.map((r) => Number(r.wait_days)).sort((a, b) => a - b);
-
-  let rawMedian: number;
-  let rawP25: number;
-  let rawP75: number;
-
-  if (waitDaysArr.length >= 3) {
-    const p25Idx = Math.floor(waitDaysArr.length * 0.25);
-    const medIdx = Math.floor(waitDaysArr.length * 0.5);
-    const p75Idx = Math.floor(waitDaysArr.length * 0.75);
-    rawP25 = waitDaysArr[p25Idx];
-    rawMedian = waitDaysArr[medIdx];
-    rawP75 = waitDaysArr[p75Idx];
-  } else if (waitDaysArr.length > 0) {
-    rawMedian = waitDaysArr[Math.floor(waitDaysArr.length / 2)];
-    rawP25 = Math.round(rawMedian * 0.8);
-    rawP75 = Math.round(rawMedian * 1.25);
-  } else {
-    rawMedian = modelConfig.baseMedian;
-    rawP25 = modelConfig.baseP25;
-    rawP75 = modelConfig.baseP75;
-  }
-
-  // Hard clamp compounded multipliers under ~400–420 days
-  const medianDays = clampWaitDays(rawMedian, 420);
-  const p25Days = clampWaitDays(rawP25, 420);
-  const p75Days = clampWaitDays(rawP75, 420);
-  const iqrDays = Math.max(15, p75Days - p25Days);
-  const medianMonths = (medianDays / 30.4).toFixed(1);
-  const minWaitMonths = (p25Days / 30.4).toFixed(1);
-  const maxWaitMonths = (p75Days / 30.4).toFixed(1);
-
-  // Compute target delivery projection strictly capped before 2028
-  const today = new Date();
-  const projectedTargetMs = today.getTime() + medianDays * 24 * 60 * 60 * 1000;
-  const projectedTargetDate = new Date(projectedTargetMs);
-  if (projectedTargetDate.getFullYear() >= 2028) {
-    projectedTargetDate.setFullYear(2027);
-    projectedTargetDate.setMonth(11);
-    projectedTargetDate.setDate(31);
-  }
-  const projectedDeliveryText = projectedTargetDate.toLocaleDateString('en-CA', {
-    month: 'short',
-    year: 'numeric',
-  });
-
-  // Provincial spreads: BC (1.15), AB (1.00), ON (1.05), QC (1.15)
-  const provincialSpreads = [
-    {
-      code: 'BC',
-      name: 'British Columbia',
-      multiplier: 1.15,
-      days: clampWaitDays(medianDays * 1.15, 420),
-      months: (clampWaitDays(medianDays * 1.15, 420) / 30.4).toFixed(1),
-      policyNote: 'High CleanBC ZEV rebate demand compounds waitlists on electrified allocations.',
-    },
-    {
-      code: 'AB',
-      name: 'Alberta',
-      multiplier: 1.00,
-      days: clampWaitDays(medianDays * 1.00, 420),
-      months: (clampWaitDays(medianDays * 1.00, 420) / 30.4).toFixed(1),
-      policyNote: 'Standard non-subsidized retail allocation; often fastest turnaround on gas and hybrid models.',
-    },
-    {
-      code: 'ON',
-      name: 'Ontario',
-      multiplier: 1.05,
-      days: clampWaitDays(medianDays * 1.05, 420),
-      months: (clampWaitDays(medianDays * 1.05, 420) / 30.4).toFixed(1),
-      policyNote: 'Largest allocation volume in Canada; steady dealership pipeline throughout the GTA.',
-    },
-    {
-      code: 'QC',
-      name: 'Quebec',
-      multiplier: 1.15,
-      days: clampWaitDays(medianDays * 1.15, 420),
-      months: (clampWaitDays(medianDays * 1.15, 420) / 30.4).toFixed(1),
-      policyNote: 'Heavy order backlogs due to provincial Roulez vert incentive and strong consumer EV demand.',
-    },
-  ];
-
-  // Fast summary grid: Powertrain | National Median | BC Lead Time | Ontario Lead Time
-  const powertrainGrid = modelConfig.powertrains.map((ptName) => {
-    let ptMultiplier = 1.0;
-    const lower = ptName.toLowerCase();
-    if (lower.includes('plug-in')) {
-      ptMultiplier = 1.45;
-    } else if (lower.includes('hybrid max')) {
-      ptMultiplier = 1.25;
-    } else if (lower.includes('i-force max')) {
-      ptMultiplier = 1.15;
-    } else if (lower.includes('hybrid')) {
-      ptMultiplier = 1.10;
-    } else if (lower.includes('gas') || lower.includes('i-force')) {
-      ptMultiplier = 0.75;
-    }
-
-    const ptMedian = clampWaitDays(medianDays * ptMultiplier, 420);
-    const ptBc = clampWaitDays(ptMedian * 1.15, 420);
-    const ptOn = clampWaitDays(ptMedian * 1.05, 420);
-
-    return {
-      powertrain: ptName,
-      nationalMedian: `${ptMedian} days (~${(ptMedian / 30.4).toFixed(1)} mo)`,
-      bcLeadTime: `${ptBc} days (~${(ptBc / 30.4).toFixed(1)} mo)`,
-      onLeadTime: `${ptOn} days (~${(ptOn / 30.4).toFixed(1)} mo)`,
-    };
-  });
-
-  const sortedProvinces = [...provincialSpreads].sort((a, b) => a.days - b.days);
-  const fastestProvince = sortedProvinces[0];
-  const slowestProvince = sortedProvinces[sortedProvinces.length - 1];
-
-  const backlogStatus =
-    medianDays >= 210 ? 'High Allocation Backlog' : 'Moderate Allocation Backlog';
-  const factoryPlantMap: Record<string, string> = {
-    rav4: 'Cambridge & Woodstock, Ontario (TMMC) / Japan',
-    sienna: 'Princeton, Indiana (TMMI)',
-    'grand-highlander': 'Princeton, Indiana (TMMI)',
-    highlander: 'Princeton, Indiana (TMMI)',
-    'lexus-tx': 'Princeton, Indiana (TMMI)',
-    'corolla-cross': 'Huntsville, Alabama (MTM)',
-    camry: 'Georgetown, Kentucky (TMMK)',
-    tacoma: 'Guanajuato / Baja California, Mexico',
-    tundra: 'San Antonio, Texas (TMMTX)',
-    sequoia: 'San Antonio, Texas (TMMTX)',
-    'lexus-nx': 'Cambridge, Ontario (TMMC)',
-    'lexus-rx': 'Cambridge, Ontario (TMMC)',
-  };
-  const factoryPlant =
-    factoryPlantMap[modelConfig.slug] || 'Toyota City / Tahara, Japan';
-
-  return {
-    sampleSize: records.length,
-    deliveredCount: delivered.length,
-    recentDeliveries180d,
-    pendingCount: pending.length,
-    medianDays,
-    medianMonths,
-    p25Days,
-    p75Days,
-    iqrDays,
-    minWaitMonths,
-    maxWaitMonths,
-    projectedDeliveryText,
-    provincialSpreads,
-    fastestProvince,
-    slowestProvince,
-    powertrainGrid,
-    backlogStatus,
-    factoryPlant,
   };
 }
 
@@ -523,15 +335,15 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
   const caCoreFaqs = [
     {
       question: `What is the average wait time for a Toyota ${modelConfig.shortName} in Canada?`,
-      answer: `The Canadian national median wait time for a ${modelConfig.name} is approximately ${stats.medianMonths} months (${stats.medianDays} days), with typical delivery times ranging from ${stats.minWaitMonths} to ${stats.maxWaitMonths} months (${stats.p25Days} to ${stats.p75Days} days) depending on powertrain and trim level.`,
+      answer: `The Canadian national median wait time for a ${modelConfig.name} is approximately ${formatWaitMonthsLabel(stats.medianDays)} (${stats.medianDays} days), with typical delivery times ranging from ${stats.minWaitMonths} to ${stats.maxWaitMonths} months (${stats.p25Days} to ${stats.p75Days} days) depending on powertrain and trim level.`,
     },
     {
       question: `Which Canadian province has the shortest wait time for the ${modelConfig.shortName}?`,
-      answer: `${stats.fastestProvince.name} (${stats.fastestProvince.code}) generally reports the shortest wait times for the ${modelConfig.name} in Canada at approximately ${stats.fastestProvince.months} months (~${stats.fastestProvince.days} days), while provinces with heavy EV/ZEV rebate programs like ${stats.slowestProvince.name} (${stats.slowestProvince.code}) experience the longest delivery queues (~${stats.slowestProvince.days} days).`,
+      answer: `${stats.fastestProvince.name} (${stats.fastestProvince.code}) generally reports the shortest wait times for the ${modelConfig.name} in Canada at approximately ${formatWaitMonthsLabel(stats.fastestProvince.days)} (~${stats.fastestProvince.days} days), while provinces with heavy EV/ZEV rebate programs like ${stats.slowestProvince.name} (${stats.slowestProvince.code}) experience the longest delivery queues (~${stats.slowestProvince.days} days).`,
     },
     {
       question: `How long is the wait time for a ${modelConfig.name} in Canada?`,
-      answer: `As of ${currentMonthYear}, the estimated median delivery wait time for a new ${modelConfig.name} in Canada is ${stats.medianMonths} months (${stats.medianDays} days) across all trims.`,
+      answer: `As of ${currentMonthYear}, the estimated median delivery wait time for a new ${modelConfig.name} in Canada is ${formatWaitMonthsLabel(stats.medianDays)} (${stats.medianDays} days) across all trims.`,
     },
   ];
 
@@ -828,7 +640,7 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
             <p className="text-base sm:text-lg font-medium text-zinc-900 dark:text-zinc-100 leading-relaxed">
               The Canadian national median wait time for a <strong>{modelConfig.name}</strong> is{' '}
               <strong className="text-red-600 dark:text-red-400">
-                {stats.medianMonths} months ({stats.medianDays} days)
+                {formatWaitMonthsLabel(stats.medianDays)} ({stats.medianDays} days)
               </strong>
               , with typical buyer deliveries falling between {stats.minWaitMonths} and {stats.maxWaitMonths} months ({stats.p25Days}–{stats.p75Days} days).
             </p>
@@ -848,7 +660,7 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
                   </>
                 ) : (
                   <>
-                    {stats.medianMonths} mos <span className="text-sm font-normal text-zinc-500">({stats.medianDays} days)</span>
+                    {formatWaitMonthsShort(stats.medianDays)} <span className="text-sm font-normal text-zinc-500">({stats.medianDays} days)</span>
                   </>
                 )}
               </div>
@@ -1000,7 +812,7 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
           <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
             {isUS
               ? `As of ${currentMonthYear}, the ${modelConfig.name} starts at $${resolvedUsdMsrp.toLocaleString('en-US')} USD MSRP (+$${resolvedUsdDest.toLocaleString('en-US')} destination), with allocated factory-to-dealer transit taking 30–90 days and ADM ranging from $0 MSRP to +$3,000+.`
-              : `As of ${currentMonthYear}, the estimated median delivery wait time for a new ${modelConfig.name} in Canada is ${stats.medianMonths} months across all trims.`}
+              : `As of ${currentMonthYear}, the estimated median delivery wait time for a new ${modelConfig.name} in Canada is ${formatWaitMonthsLabel(stats.medianDays)} across all trims.`}
           </p>
           <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200">
             <li className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 py-2">
@@ -1010,7 +822,7 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
                 </>
               ) : (
                 <>
-                  <strong>Median Wait:</strong> {stats.medianMonths} months
+                  <strong>Median Wait:</strong> {formatWaitMonthsLabel(stats.medianDays)}
                 </>
               )}
             </li>
