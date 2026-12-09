@@ -701,8 +701,10 @@ export function getAccessoriesForModel(
         ? 'TuxMat Toyota Highlander 2020-2027 all weather floor mats'
         : normalized?.toLowerCase() === 'rav4'
         ? 'TuxMat Toyota RAV4 custom all weather floor mats'
+        : normalized?.toLowerCase() === 'corolla cross'
+        ? 'TuxMat Toyota Corolla Cross all weather floor mats'
         : normalized?.toLowerCase().includes('corolla')
-        ? 'Toyota Corolla Hatchback custom all weather floor mats liners'
+        ? 'TuxMat Toyota Corolla all weather floor mats'
         : `Toyota ${normalized || 'universal'} all weather floor mats liners TPE`;
       return {
         ...item,
@@ -710,8 +712,10 @@ export function getAccessoriesForModel(
       };
     }
     if (item.id === '4k-front-rear-dash-cam') {
-      const q = normalized?.toLowerCase().includes('corolla')
-        ? 'Fitcamx dash cam Toyota Corolla Hatchback 2020-2026 OEM 4K'
+      const q = normalized?.toLowerCase() === 'corolla cross'
+        ? 'Fitcamx 4K dash cam Toyota Corolla Cross'
+        : normalized?.toLowerCase().includes('corolla')
+        ? 'Fitcamx 4K dash cam Toyota Corolla'
         : normalized?.toLowerCase() === 'highlander'
         ? 'Fitcamx 4K dash cam Toyota Highlander 2020-2026'
         : normalized?.toLowerCase().includes('rav4')
@@ -725,6 +729,10 @@ export function getAccessoriesForModel(
     if (item.id === 'infotainment-screen-protector') {
       const q = normalized?.toLowerCase() === 'highlander'
         ? 'Spigen tempered glass screen protector Toyota Highlander 12.3'
+        : normalized?.toLowerCase() === 'corolla cross'
+        ? 'Spigen tempered glass screen protector Toyota Corolla Cross 8 inch 10.5'
+        : normalized?.toLowerCase().includes('corolla')
+        ? 'Spigen tempered glass screen protector Toyota Corolla 8 inch 10.5'
         : `Toyota ${normalized || 'universal'} screen protector tempered glass 9H`;
       return {
         ...item,
@@ -732,8 +740,10 @@ export function getAccessoriesForModel(
       };
     }
     if (item.id === 'center-console-organizer-tray') {
-      const q = normalized?.toLowerCase().includes('corolla')
-        ? 'Toyota Corolla Hatchback center console organizer tray 2020-2026'
+      const q = normalized?.toLowerCase() === 'corolla cross'
+        ? 'Toyota Corolla Cross center console organizer tray'
+        : normalized?.toLowerCase().includes('corolla')
+        ? 'Toyota Corolla center console organizer tray'
         : normalized?.toLowerCase() === 'highlander'
         ? 'Toyota Highlander 2020-2027 center console organizer tray'
         : normalized?.toLowerCase().includes('rav4')

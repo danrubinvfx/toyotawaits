@@ -140,6 +140,16 @@ const POPULAR_GUIDES = [
     icon: Sparkles,
   },
   {
+    slug: 'toyota-corolla-must-have-accessories',
+    title: 'Top 8 Must-Have Toyota Corolla & Corolla Cross Accessories (2019–2027)',
+    description:
+      'Community-vetted delivery day gear for 2019–2027 Corolla Sedan, Hatchback, Hybrid & Corolla Cross owners: TuxMat liners, TSS dashcams, screen protectors, and console trays.',
+    badge: 'Delivery Day Gear',
+    tags: ['Accessories', 'Gear'],
+    href: '/guides/toyota-corolla-must-have-accessories',
+    icon: Sparkles,
+  },
+  {
     slug: 'best-toyota-all-weather-floor-mats',
     title: 'Best All-Weather Floor Mats: TuxMat vs. WeatherTech',
     description:

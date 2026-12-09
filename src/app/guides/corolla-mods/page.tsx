@@ -94,6 +94,28 @@ export default function CorollaModsGuidePage() {
             Curated enthusiast guide. As an Amazon Associate, toyotawaits.ca earns from qualifying purchases at no extra cost to you.
           </span>
         </div>
+
+        {/* Cross-Link Callout to Everyday Delivery-Day Accessories Guide */}
+        <div
+          data-testid="corolla-accessories-crosslink-banner"
+          className="rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <div className="space-y-1 max-w-2xl">
+            <h2 className="text-base sm:text-lg font-black text-zinc-900 dark:text-zinc-50">
+              Just Looking for Day-One Cabin &amp; Delivery Essentials?
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+              Check out our curated Must-Have Toyota Corolla &amp; Corolla Cross Accessories guide for
+              all-weather floor liners, screen protectors, console trays, and plug-and-play
+              dashcams—while keeping this page focused on suspension, handling, and audio upgrades.
+            </p>
+          </div>
+          <Button asChild className="bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold shrink-0">
+            <Link href="/guides/toyota-corolla-must-have-accessories">
+              View Must-Have Corolla Accessories &rarr;
+            </Link>
+          </Button>
+        </div>
       </div>
 
       {/* Pre-Flight Tool Checklist */}

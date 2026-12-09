@@ -2814,15 +2814,28 @@ export function getCuratedGearShelf(
     cleanModel === 'highlander' ||
     cleanModel === 'highlander-hybrid' ||
     cleanModel === 'highlander-hev';
+  const isCorollaCross = cleanModel === 'corolla-cross';
+  const isCorolla =
+    cleanModel === 'corolla' ||
+    cleanModel === 'corolla-hybrid' ||
+    cleanModel === 'corolla-hatchback';
 
   const resolvedSlugs = baseSlugs.map((slug) => {
     if (cleanModel === 'sienna' && slug === 'muslogy-rav4') return 'muslogy-sienna';
     if (cleanModel === 'grand-highlander' && slug === 'muslogy-rav4') return 'muslogy-grand-highlander';
     if (isHighlander && slug === 'muslogy-rav4') return 'console-tray-highlander';
+    if (isCorollaCross && slug === 'muslogy-rav4') return 'corolla-cross-console-organizer';
+    if (isCorolla && slug === 'muslogy-rav4') return 'console-tray-corolla-hatchback';
+
     if (cleanModel === 'sienna' && slug === 'fitcamx-rav4') return 'fitcamx-sienna';
     if (cleanModel === 'grand-highlander' && slug === 'fitcamx-rav4') return 'fitcamx-grand-highlander';
     if (isHighlander && slug === 'fitcamx-rav4') return 'fitcamx-highlander';
+    if (isCorollaCross && slug === 'fitcamx-rav4') return 'fitcamx-corolla-cross';
+    if (isCorolla && slug === 'fitcamx-rav4') return 'fitcamx-corolla';
+
     if (isHighlander && slug === 'spigen-toyota-screen-protector') return 'screen-protector-highlander';
+    if (isCorollaCross && slug === 'spigen-toyota-screen-protector') return 'screen-protector-corolla-cross';
+    if (isCorolla && slug === 'spigen-toyota-screen-protector') return 'corolla-screen-protector';
     return slug;
   });
 

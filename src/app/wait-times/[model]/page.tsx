@@ -1436,6 +1436,72 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
         </section>
       )}
 
+      {/* Corolla Delivery Gear Callout Banner */}
+      {(model === 'corolla' || modelConfig.slug === 'corolla') && (
+        <section>
+          <div
+            data-testid="corolla-delivery-prep-teaser"
+            className="relative overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-zinc-50 dark:from-amber-950/40 dark:via-zinc-900/60 dark:to-zinc-950 p-6 shadow-sm"
+          >
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="space-y-2 max-w-2xl">
+                <Badge className="bg-amber-500 text-zinc-950 font-bold text-xs">
+                  Corolla Delivery Prep
+                </Badge>
+                <h2 className="text-xl sm:text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
+                  Prepping for Delivery Day?
+                </h2>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                  Waiting on your Corolla Sedan or Hatchback? Review the 8 community-vetted day-one
+                  accessories (floor liners, screen protectors, console trays, and TSS dashcams)
+                  before pickup.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row md:flex-col lg:flex-row items-start sm:items-center gap-3 shrink-0">
+                <Button asChild className="bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold shadow-sm">
+                  <Link href="/guides/toyota-corolla-must-have-accessories" className="gap-2">
+                    View Corolla Delivery Gear Guide &rarr;
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Corolla Cross Delivery Gear Callout Banner */}
+      {(model === 'corolla-cross' || modelConfig.slug === 'corolla-cross') && (
+        <section>
+          <div
+            data-testid="corolla-cross-delivery-prep-teaser"
+            className="relative overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-zinc-50 dark:from-amber-950/40 dark:via-zinc-900/60 dark:to-zinc-950 p-6 shadow-sm"
+          >
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="space-y-2 max-w-2xl">
+                <Badge className="bg-amber-500 text-zinc-950 font-bold text-xs">
+                  Corolla Cross Delivery Prep
+                </Badge>
+                <h2 className="text-xl sm:text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
+                  Prepping for Delivery Day?
+                </h2>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                  Waiting on your Corolla Cross allocation? Review the 8 community-vetted day-one
+                  accessories (high-wall liners, cargo backrest mats, screen protectors, and
+                  dashcams) before pickup.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row md:flex-col lg:flex-row items-start sm:items-center gap-3 shrink-0">
+                <Button asChild className="bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold shadow-sm">
+                  <Link href="/guides/toyota-corolla-must-have-accessories" className="gap-2">
+                    View Corolla Cross Delivery Gear Guide &rarr;
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Section 1: Trim and Powertrain Delivery Spreads */}
       <section className="space-y-4">
         <div>
