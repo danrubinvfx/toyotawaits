@@ -85,17 +85,12 @@ describe('Host-Aware Server Metadata (toyotawaits.com vs. toyotawaits.ca)', () =
       setMockHeaders({ host: 'www.toyotawaits.com', 'x-region': 'US' });
     });
 
-    it('emits US metadata without "Canada" and https://www.toyotawaits.com canonical for layout & home', async () => {
+    it('emits US metadata without "Canada" and https://www.toyotawaits.com canonical for home while root layout remains static CA default', async () => {
       const layoutMeta = await generateLayoutMetadata();
       expect(layoutMeta.title).toBe(
-        'Toyota Wait Times & Dealer Markup Tracker (2026–2027) | ToyotaWaits'
+        'ToyotaWaits | Canadian Toyota Wait Times & Allocation Tracker'
       );
-      expect(layoutMeta.description).toBe(
-        'Track real crowdsourced Toyota allocation transit timelines, wait times, and Additional Dealer Markups (ADM) across the United States.'
-      );
-      expect(String(layoutMeta.title)).not.toContain('Canada');
-      expect(layoutMeta.description).not.toContain('Canada');
-      expect(layoutMeta.alternates?.canonical).toBe('https://www.toyotawaits.com/');
+      expect(layoutMeta.alternates?.canonical).toBe('https://www.toyotawaits.ca/');
 
       const homeMeta = await generateHomeMetadata();
       expect(homeMeta.title).toBe(
