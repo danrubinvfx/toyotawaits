@@ -127,8 +127,8 @@ export async function getDealerScorecards(market: 'CA' | 'US' = 'CA'): Promise<D
       const supabase = createServerClient({ revalidate: 14400, tags: ['submissions', 'benchmarks'] });
       const { data } = await supabase
         .from('submissions')
-        .select('dealership_name, province, state, pricing, doc_fee, mandatory_addons, mandatory_addons_cad, country')
-        .eq('country', market)
+        .select('dealership_name, province, state, pricing, mandatory_addons_cad, country_code')
+        .eq('country_code', market)
         .not('dealership_name', 'is', null)
         .limit(500);
 

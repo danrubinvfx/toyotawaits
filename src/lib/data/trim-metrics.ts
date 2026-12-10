@@ -257,8 +257,6 @@ export async function getTrimTransparencyMetrics(
         .from('submissions')
         .select(`
           pricing,
-          doc_fee,
-          mandatory_addons,
           mandatory_addons_cad,
           adm_markup,
           dealer_markup_adm,
@@ -288,8 +286,8 @@ export async function getTrimTransparencyMetrics(
           submissions.push({
             trim: trimRel?.name ?? null,
             pricing: row.pricing ?? null,
-            doc_fee: row.doc_fee ?? null,
-            mandatory_addons: row.mandatory_addons ?? null,
+            doc_fee: null,
+            mandatory_addons: null,
             mandatory_addons_cad: row.mandatory_addons_cad ?? null,
             adm_markup: row.adm_markup ?? null,
             dealer_markup_adm: row.dealer_markup_adm ?? null,

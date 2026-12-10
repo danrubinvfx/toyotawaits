@@ -947,9 +947,7 @@ export async function insertSubmission(data: SubmissionCreateData): Promise<any>
         stage_updated_at: new Date().toISOString(),
         pricing: data.pricing,
         mandatory_addons_cad: data.mandatoryAddonsCad || (forcedAddonsAmount ? Number(forcedAddonsAmount) : 0),
-        mandatory_addons: forcedAddonsAmount != null ? Number(forcedAddonsAmount) : null,
         dealer_markup: dealerMarkup != null ? Number(dealerMarkup) : null,
-        doc_fee: docFee != null ? Number(docFee) : null,
         trade_in_required: data.tradeInRequired,
         notes: data.notes,
         edit_key_hash: data.editKeyHash,
@@ -975,8 +973,6 @@ export async function insertSubmission(data: SubmissionCreateData): Promise<any>
         delete fallbackRow.adm_markup;
         delete fallbackRow.pricing_type;
         delete fallbackRow.dealer_markup;
-        delete fallbackRow.doc_fee;
-        delete fallbackRow.mandatory_addons;
         delete fallbackRow.rollover_price_status;
         const retryCol = await supabase
           .from('submissions')
@@ -1026,9 +1022,7 @@ export async function insertSubmission(data: SubmissionCreateData): Promise<any>
             stage_updated_at: new Date().toISOString(),
             pricing: data.pricing,
             mandatory_addons_cad: data.mandatoryAddonsCad || (forcedAddonsAmount ? Number(forcedAddonsAmount) : 0),
-        mandatory_addons: forcedAddonsAmount != null ? Number(forcedAddonsAmount) : null,
         dealer_markup: dealerMarkup != null ? Number(dealerMarkup) : null,
-        doc_fee: docFee != null ? Number(docFee) : null,
             trade_in_required: data.tradeInRequired,
             notes: data.notes,
             edit_key_hash: data.editKeyHash,
@@ -1076,9 +1070,7 @@ export async function insertSubmission(data: SubmissionCreateData): Promise<any>
             stage_updated_at: new Date().toISOString(),
             pricing: data.pricing,
             mandatory_addons_cad: data.mandatoryAddonsCad || (forcedAddonsAmount ? Number(forcedAddonsAmount) : 0),
-        mandatory_addons: forcedAddonsAmount != null ? Number(forcedAddonsAmount) : null,
         dealer_markup: dealerMarkup != null ? Number(dealerMarkup) : null,
-        doc_fee: docFee != null ? Number(docFee) : null,
             trade_in_required: data.tradeInRequired,
             notes: data.notes,
             edit_key_hash: data.editKeyHash,
