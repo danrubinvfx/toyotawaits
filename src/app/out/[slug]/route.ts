@@ -4,6 +4,7 @@ import { getAffiliateRedirect } from '@/lib/db/affiliates';
 import { createServerClient } from '@/lib/supabase/server';
 import { buildAmazonDeepLinks, buildAmazonAffiliateUrl } from '@/lib/gear/affiliate';
 import {
+  getInsuranceAffiliateUrl,
   getTradeInAffiliateUrl,
   getTireRetailerAffiliateUrl,
   getDirectBrandPartnerUrl,
@@ -119,13 +120,23 @@ export async function GET(
     // Detect market context from URL param, cookie, or hostname
     const marketParam = searchParams.get('market')?.toUpperCase();
     const cookieMarket = request.cookies.get('toyotawaits_market')?.value?.toUpperCase();
-    const host = request.headers.get('host') || '';
-    const isUS = marketParam === 'US' || cookieMarket === 'US' || host.includes('toyotawaits.com');
+    const host = (
+      request.headers.get('x-forwarded-host') ||
+      request.headers.get('host') ||
+      ''
+    ).toLowerCase();
+    const isUS =
+      marketParam === 'US' ||
+      cookieMarket === 'US' ||
+      request.headers.get('x-region') === 'US' ||
+      host.includes('toyotawaits.com');
     const market: 'CA' | 'US' = isUS ? 'US' : 'CA';
 
     // 2. Query target redirect URL (including centralized CPA, tire, and direct brand partners)
     let destinationUrl: string | null = null;
-    if (validatedSlug === 'trade-in-quote') {
+    if (validatedSlug === 'insurance') {
+      destinationUrl = getInsuranceAffiliateUrl(isUS ? 'US' : 'ON');
+    } else if (validatedSlug === 'trade-in-quote') {
       destinationUrl = getTradeInAffiliateUrl(market);
     } else if (validatedSlug === 'tire-retailer-ca') {
       destinationUrl = getTireRetailerAffiliateUrl('CA');
@@ -182,6 +193,12 @@ export async function GET(
         const validPlacements = ['inventory_feed', 'submission_modal', 'donation_toast', 'guide_rav4_mods', 'while_you_wait', 'guide_ecp_warranty', 'guide_warranty'];
         const effectivePlacement = (placementParam && validPlacements.includes(placementParam)) ? placementParam : 'while_you_wait';
         const modelContext = searchParams.get('model') || null;
+
+        console.info('[out] affiliate_click', {
+          slug: validatedSlug,
+          market,
+          placement: effectivePlacement,
+        });
 
         const supabase = createServerClient();
         supabase

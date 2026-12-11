@@ -8,17 +8,29 @@
 export const ONTARIO_INSURANCE_FALLBACK_URL =
   'https://www.ratehub.ca/insurance/best-car-insurance-quote?utm_source=toyotawaits&utm_medium=referral&utm_campaign=ontario_delivery';
 
+export const US_INSURANCE_FALLBACK_URL = 'https://sovrn.co/1f06ea2';
+
 export const INSURANCE_AFFILIATE_URLS: Record<string, string> = {
   ON:
     process.env.NEXT_PUBLIC_ONTARIO_INSURANCE_AFFILIATE_URL ||
     ONTARIO_INSURANCE_FALLBACK_URL,
+  US:
+    process.env.NEXT_PUBLIC_US_INSURANCE_AFFILIATE_URL ||
+    US_INSURANCE_FALLBACK_URL,
 };
 
 /**
- * Resolves the centralized insurance affiliate quote URL for a given Canadian province.
+ * Resolves the centralized insurance affiliate quote URL for a given Canadian province or US market.
  */
-export function getInsuranceAffiliateUrl(region: 'ON' | 'BC' | string = 'ON'): string {
+export function getInsuranceAffiliateUrl(region: 'ON' | 'BC' | 'US' | string = 'ON'): string {
   const normalized = region.trim().toUpperCase();
+  if (normalized === 'US' || normalized === 'USA') {
+    return (
+      process.env.NEXT_PUBLIC_US_INSURANCE_AFFILIATE_URL ||
+      INSURANCE_AFFILIATE_URLS.US ||
+      US_INSURANCE_FALLBACK_URL
+    );
+  }
   if (normalized === 'ON' || normalized === 'ONTARIO') {
     return (
       process.env.NEXT_PUBLIC_ONTARIO_INSURANCE_AFFILIATE_URL ||
