@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { GET } from '@/app/api/inventory/route';
+import { GET, normalizeInventorySearchParams } from '@/app/api/inventory/route';
 import * as serverSupabase from '@/lib/supabase/server';
 
 describe('GET /api/inventory Endpoint', () => {
@@ -83,6 +83,7 @@ describe('GET /api/inventory Endpoint', () => {
     expect(json.listings[0].sellingPrice).toBe(48995);
     expect(json.listings[0].hasUnverifiedFees).toBe(false);
   });
+
   it('uncaps inventory beyond 1,000 rows by requesting exact count from Supabase', async () => {
     vi.spyOn(serverSupabase, 'isLiveSupabaseConfigured').mockReturnValue(true);
 
@@ -120,7 +121,7 @@ describe('GET /api/inventory Endpoint', () => {
     expect(mockEq).toHaveBeenCalledWith('lifecycle_status', 'active');
   });
 
-  it('returns totalCount when summary=true is requested', async () => {
+  it('returns totalCount when summary=true is requested with zero nested joins and edge cache headers', async () => {
     vi.spyOn(serverSupabase, 'isLiveSupabaseConfigured').mockReturnValue(true);
 
     const mockOrder = vi.fn().mockResolvedValue({
@@ -148,5 +149,34 @@ describe('GET /api/inventory Endpoint', () => {
     expect(json.success).toBe(true);
     expect(json.totalCount).toBe(1642);
     expect(json.listings).toBeUndefined();
+    expect(mockSelect).toHaveBeenCalledWith('id', { count: 'exact', head: true });
+    expect(serverSupabase.createServerClient).toHaveBeenCalledWith({
+      revalidate: 1800,
+      tags: ['inventory'],
+    });
+    expect(response.headers.get('Cache-Control')).toBe(
+      'public, s-maxage=1800, stale-while-revalidate=86400'
+    );
+    expect(response.headers.get('CDN-Cache-Control')).toBe(
+      'public, s-maxage=1800, stale-while-revalidate=86400'
+    );
+    expect(response.headers.get('Vercel-CDN-Cache-Control')).toBe(
+      'public, s-maxage=1800, stale-while-revalidate=86400'
+    );
+  });
+
+  it('whitelists, canonicalizes, and sorts query params while dropping tracking params', () => {
+    const req = new Request(
+      'http://localhost:3000/api/inventory?utm_source=google&fbclid=abc&_rsc=123&cb=9999&trim=%20XSE%20%20AWD%20&model=%20RAV4%20%20Hybrid&region=%20BC%20&summary=TRUE'
+    );
+    const normalized = normalizeInventorySearchParams(req);
+
+    expect(normalized.model).toBe('rav4 hybrid');
+    expect(normalized.trim).toBe('xse awd');
+    expect(normalized.region).toBe('bc');
+    expect(normalized.summary).toBe(true);
+    expect(normalized.canonicalQuery).toBe(
+      'model=rav4+hybrid&region=bc&summary=true&trim=xse+awd'
+    );
   });
 });

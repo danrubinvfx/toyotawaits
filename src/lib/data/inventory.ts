@@ -43,17 +43,19 @@ export async function fetchMatchingInventoryCount({
     return 0;
   }
 
-  const cleanModel = modelName.trim().toLowerCase();
-  const cleanRegion = (province || region || '').trim().toLowerCase();
+  const cleanModel = modelName.trim().replace(/\s+/g, ' ').toLowerCase();
+  const cleanRegion = (province || region || '').trim().replace(/\s+/g, ' ').toLowerCase();
 
   try {
     const baseUrl = getOrigin();
     const url = new URL('/api/inventory', baseUrl);
-    url.searchParams.set('model', cleanModel);
+    const params: Array<[string, string]> = [['model', cleanModel]];
     if (cleanRegion) {
-      url.searchParams.set('region', cleanRegion);
+      params.push(['region', cleanRegion]);
     }
-    url.searchParams.set('summary', 'true');
+    params.push(['summary', 'true']);
+    params.sort(([a], [b]) => a.localeCompare(b));
+    params.forEach(([k, v]) => url.searchParams.set(k, v));
 
     const res = await fetch(url.toString());
     if (res.ok) {
