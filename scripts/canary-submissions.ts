@@ -25,6 +25,52 @@ function loadEnvFromDisk() {
   }
 }
 
+const FETCH_TIMEOUT_MS = 20000;
+const MAX_RETRY_ATTEMPTS = 2;
+const RETRY_BACKOFF_MS = 2000;
+
+function isTimeoutOrAbortError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const name = (err as { name?: unknown }).name;
+  return name === 'TimeoutError' || name === 'AbortError';
+}
+
+function formatErrorDiagnostics(step: string, startTime: number, err: unknown) {
+  const e = err as { name?: string; message?: string; cause?: unknown } | undefined;
+  return {
+    step,
+    elapsedMs: Date.now() - startTime,
+    name: e?.name ?? 'UnknownError',
+    message: e?.message ?? String(err),
+    cause: e?.cause ?? null,
+  };
+}
+
+async function withTimeoutRetry<T>(
+  step: string,
+  startTime: number,
+  fn: () => Promise<T>
+): Promise<T> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= MAX_RETRY_ATTEMPTS; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastError = err;
+      if (attempt < MAX_RETRY_ATTEMPTS && isTimeoutOrAbortError(err)) {
+        console.warn(
+          `[Canary] ${step} attempt ${attempt}/${MAX_RETRY_ATTEMPTS} timed out/aborted; retrying in ${RETRY_BACKOFF_MS}ms...`,
+          formatErrorDiagnostics(step, startTime, err)
+        );
+        await new Promise((resolve) => setTimeout(resolve, RETRY_BACKOFF_MS));
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastError;
+}
+
 export interface CanaryOptions {
   baseUrl?: string;
   cronSecret?: string;
@@ -41,6 +87,9 @@ export async function runSubmissionCanary(options: CanaryOptions = {}): Promise<
   if (process.env.VITEST !== 'true') {
     loadEnvFromDisk();
   }
+
+  const startTime = Date.now();
+  let currentStep = 'init';
 
   const baseUrl = (
     options.baseUrl ||
@@ -64,74 +113,107 @@ export async function runSubmissionCanary(options: CanaryOptions = {}): Promise<
     headers['x-canary-secret'] = cronSecret;
   }
 
-  const response = await fetchFn(endpoint, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({
-      model: 'rav4',
-      powertrain: 'hev',
-      trim: 'XLE',
-      province: 'BC',
-      orderDate: '2026-11-01',
-      status: 'pending',
-      dealershipName: '__CANARY_HEALTH_CHECK__',
-      turnstileToken: 'mock-valid-turnstile-token',
-    }),
-    signal: AbortSignal.timeout(8000),
-  });
+  let insertedId: string | undefined;
 
-  const rawText = await response.text();
-  let parsed: any = null;
   try {
-    parsed = JSON.parse(rawText);
-  } catch {
-    parsed = null;
-  }
-
-  if (response.status !== 200 && response.status !== 201) {
-    throw new Error(
-      `Canary POST failed with HTTP ${response.status}: ${rawText.slice(0, 500)}`
+    currentStep = 'post_submission';
+    const response = await withTimeoutRetry(currentStep, startTime, () =>
+      fetchFn(endpoint, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          model: 'rav4',
+          powertrain: 'hev',
+          trim: 'XLE',
+          province: 'BC',
+          orderDate: '2026-11-01',
+          status: 'pending',
+          dealershipName: '__CANARY_HEALTH_CHECK__',
+          turnstileToken: 'mock-valid-turnstile-token',
+        }),
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      })
     );
-  }
 
-  const insertedId: string | undefined =
-    parsed?.data?.id || parsed?.data?.submissionId || parsed?.id;
-  if (!insertedId || typeof insertedId !== 'string') {
-    throw new Error(
-      `Canary POST returned HTTP ${response.status} without valid submission id: ${rawText.slice(0, 500)}`
+    currentStep = 'read_response';
+    const rawText = await withTimeoutRetry(currentStep, startTime, () =>
+      response.text()
     );
-  }
-
-  // Immediately delete the canary row from Supabase submissions
-  if (supabaseUrl && supabaseServiceKey && !supabaseServiceKey.includes('placeholder')) {
-    const supabase = createClient(supabaseUrl, supabaseServiceKey, {
-      auth: { persistSession: false, autoRefreshToken: false },
-      global: {
-        fetch: (url, init) =>
-          fetchFn(url, { ...init, signal: AbortSignal.timeout(8000) }),
-      },
-    });
-
-    const { error: deleteByIdErr } = await supabase
-      .from('submissions')
-      .delete()
-      .eq('id', insertedId);
-
-    if (deleteByIdErr) {
-      console.warn('[Canary] Delete by id warning:', deleteByIdErr.message);
+    let parsed: any = null;
+    try {
+      parsed = JSON.parse(rawText);
+    } catch {
+      parsed = null;
     }
 
-    const { error: deleteByDealerErr } = await supabase
-      .from('submissions')
-      .delete()
-      .eq('dealership_name', '__CANARY_HEALTH_CHECK__');
+    currentStep = 'validate_response';
+    if (response.status !== 200 && response.status !== 201) {
+      throw new Error(
+        `Canary POST failed with HTTP ${response.status}: ${rawText.slice(0, 500)}`
+      );
+    }
 
-    if (deleteByDealerErr && !deleteByDealerErr.message?.includes('dealership_name')) {
-      console.warn('[Canary] Delete by dealership_name warning:', deleteByDealerErr.message);
+    insertedId = parsed?.data?.id || parsed?.data?.submissionId || parsed?.id;
+    if (!insertedId || typeof insertedId !== 'string') {
+      throw new Error(
+        `Canary POST returned HTTP ${response.status} without valid submission id: ${rawText.slice(0, 500)}`
+      );
+    }
+
+    return { success: true, id: insertedId };
+  } catch (err: any) {
+    const diagnostics = formatErrorDiagnostics(currentStep, startTime, err);
+    if (err && typeof err === 'object') {
+      err.canaryDiagnostics = diagnostics;
+    }
+    console.error('[Canary] Verification error:', JSON.stringify(diagnostics));
+    throw err;
+  } finally {
+    // Always purge synthetic canary records from Supabase even if assertions or subsequent steps fail
+    if (supabaseUrl && supabaseServiceKey && !supabaseServiceKey.includes('placeholder')) {
+      try {
+        const supabase = createClient(supabaseUrl, supabaseServiceKey, {
+          auth: { persistSession: false, autoRefreshToken: false },
+          global: {
+            fetch: (url, init) =>
+              fetchFn(url, { ...init, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) }),
+          },
+        });
+
+        if (insertedId) {
+          const { error: deleteByIdErr } = await withTimeoutRetry(
+            'cleanup_by_id',
+            startTime,
+            async () =>
+              await supabase.from('submissions').delete().eq('id', insertedId!)
+          );
+
+          if (deleteByIdErr) {
+            console.warn('[Canary] Delete by id warning:', deleteByIdErr.message);
+          }
+        }
+
+        const { error: deleteByDealerErr } = await withTimeoutRetry(
+          'cleanup_by_dealership_name',
+          startTime,
+          async () =>
+            await supabase
+              .from('submissions')
+              .delete()
+              .eq('dealership_name', '__CANARY_HEALTH_CHECK__')
+        );
+
+        if (deleteByDealerErr && !deleteByDealerErr.message?.includes('dealership_name')) {
+          console.warn('[Canary] Delete by dealership_name warning:', deleteByDealerErr.message);
+        }
+      } catch (cleanupErr) {
+        console.error(
+          '[Canary] Cleanup error:',
+          JSON.stringify(formatErrorDiagnostics('cleanup_supabase', startTime, cleanupErr))
+        );
+      }
     }
   }
-
-  return { success: true, id: insertedId };
 }
 
 const isMainModule =
@@ -140,13 +222,23 @@ const isMainModule =
   process.argv.some((arg) => arg.includes('canary-submissions'));
 
 if (isMainModule && process.env.VITEST !== 'true') {
+  const cliStartTime = Date.now();
   runSubmissionCanary()
-    .then(() => {
-      console.log('CANARY PASS: submission insert + cleanup verified');
+    .then((res) => {
+      console.log(
+        `CANARY PASS: submission insert + cleanup verified (id=${res.id}, elapsedMs=${Date.now() - cliStartTime})`
+      );
       setTimeout(() => process.exit(0), 50);
     })
     .catch((err: any) => {
-      console.error('CANARY FAIL:', err?.message || err);
+      const diagnostics = err?.canaryDiagnostics || {
+        step: 'unknown',
+        elapsedMs: Date.now() - cliStartTime,
+        name: err?.name ?? 'UnknownError',
+        message: err?.message ?? String(err),
+        cause: err?.cause ?? null,
+      };
+      console.error('CANARY FAIL:', JSON.stringify(diagnostics, null, 2));
       setTimeout(() => process.exit(1), 50);
     });
 }

@@ -596,7 +596,7 @@ export async function POST(request: NextRequest) {
             subject: '[ALERT] ToyotaWaits POST /api/submissions 500 Error',
             text: alertText,
           }),
-          signal: AbortSignal.timeout(8000),
+          signal: AbortSignal.timeout(5000),
         })
       ).catch((alertErr) => {
         console.warn('[POST /api/submissions] Alert email dispatch failed:', alertErr);
