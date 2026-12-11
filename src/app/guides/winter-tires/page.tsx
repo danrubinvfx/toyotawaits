@@ -5,16 +5,34 @@ import { GuideDisclaimer } from '@/components/common/GuideDisclaimer';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { buildHostAwarePageMetadata } from '@/lib/seo/host-metadata';
+
+
+
 import { Snowflake, ExternalLink, CheckCircle2, AlertTriangle, ShieldCheck } from 'lucide-react';
 
-export const metadata: Metadata = {
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildHostAwarePageMetadata({
+    path: '/guides/winter-tires',
+    caTitle: 'Canadian Winter Tire Laws & Toyota Fitment Guide | ToyotaWaits.ca',
+    caDescription:
+      'Provincial winter tire mandates for British Columbia and Quebec. Recommended wheel downsizing specs and winter tire packages for Toyota RAV4, Sienna, Grand Highlander, and Land Cruiser.',
+    usTitle: 'US Snow Tire Laws & Toyota Wheel Fitment Guide | ToyotaWaits',
+    usDescription:
+      'Mountain pass snow tire traction laws and 17-inch wheel downsizing specs for Toyota RAV4, Sienna, Grand Highlander, and Land Cruiser.',
+    type: 'article',
+  });
+}
+
+/* legacy static removed:
   title: 'Canadian Winter Tire Laws & Toyota Fitment Guide | ToyotaWaits.ca',
   description:
     'Provincial winter tire mandates for British Columbia and Quebec. Recommended wheel downsizing specs and winter tire packages for Toyota RAV4, Sienna, Grand Highlander, and Land Cruiser.',
   alternates: {
     canonical: 'https://www.toyotawaits.ca/guides/winter-tires',
   },
-};
+*/
 
 export const revalidate = 604800;
 

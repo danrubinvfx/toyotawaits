@@ -26,15 +26,21 @@ import { BackButton } from '@/components/common/back-button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { StorefrontLink } from '@/components/gear/StorefrontLink';
+import { buildHostAwarePageMetadata } from '@/lib/seo/host-metadata';
 
-export const metadata: Metadata = {
-  title: 'About ToyotaWaits | Community-Driven Toyota Wait Time & Pricing Tracker',
-  description:
-    'Learn about ToyotaWaits, our zero-PII open data methodology, community-vetted gear resources, and how we keep the tracker ad-free.',
-  alternates: {
-    canonical: 'https://www.toyotawaits.ca/about',
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildHostAwarePageMetadata({
+    path: '/about',
+    caTitle: 'About ToyotaWaits | Community-Driven Toyota Wait Time & Pricing Tracker',
+    caDescription:
+      'Learn about ToyotaWaits, our zero-PII open data methodology, community-vetted gear resources, and how we keep the tracker ad-free.',
+    usTitle: 'About ToyotaWaits | Community-Driven US Toyota Allocation & Markup Tracker',
+    usDescription:
+      'Learn about ToyotaWaits, our zero-PII open data methodology, US dealer markup transparency, and how we keep the tracker ad-free.',
+    caSiteName: 'ToyotaWaits',
+    type: 'website',
+  });
+}
 
 export default function AboutPage() {
   return (

@@ -6,7 +6,10 @@ import { ShareButton } from '@/components/ui/ShareButton';
 import { GuideDisclaimer } from '@/components/common/GuideDisclaimer';
 import { DayOneGearShelf } from '@/components/gear/DayOneGearShelf';
 import type { GearCardItem } from '@/components/gear/GearCard';
-import { getRequestMarketMetadata } from '@/lib/seo/host-metadata';
+import {
+  buildHostAwarePageMetadata,
+  getRequestMarketMetadata,
+} from '@/lib/seo/host-metadata';
 import { getPopularAccessoryWeights } from '@/lib/data/accessories-popularity';
 import { GEAR_MARKET_CATALOG } from '@/data/gear/catalog';
 import { sortAccessoriesByPopularity } from '@/data/accessories';
@@ -15,41 +18,27 @@ import { ShieldCheck } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 export const { instant } = { instant: false };
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://www.toyotawaits.ca'),
-  title: 'Canadian Toyota Winter Prep Guide (2026/2027) | Battery, Liners & Tire Mandates',
-  description:
-    'Essential winter prep for Canadian Toyota owners: BC highway tire laws, Quebec Dec 1 deadlines, hybrid 12V AGM auxiliary battery care, and laser-fit liners.',
-  keywords: [
-    'canadian toyota winter prep guide 2026 2027',
-    'bc highway tire laws winter 3pmsf',
-    'quebec dec 1 winter tire deadline',
-    'hybrid 12v agm auxiliary battery care',
-    'toyota hybrid cold weather start',
-    'toyota 12v jump point fuse box',
-    'rav4 hybrid winter floor mats tuxmat',
-    'tuxmat hybrid battery vent clearance',
-    'prius prime sub zero heat pump',
-  ],
-  alternates: {
-    canonical: 'https://www.toyotawaits.ca/winter-prep',
-  },
-  openGraph: {
-    title: 'Canadian Toyota Winter Prep Guide (2026/2027) | Battery, Liners & Tire Mandates',
-    description:
+export async function generateMetadata(): Promise<Metadata> {
+  return buildHostAwarePageMetadata({
+    path: '/winter-prep',
+    caTitle: 'Canadian Toyota Winter Prep Guide (2026/2027) | Battery, Liners & Tire Mandates',
+    caDescription:
       'Essential winter prep for Canadian Toyota owners: BC highway tire laws, Quebec Dec 1 deadlines, hybrid 12V AGM auxiliary battery care, and laser-fit liners.',
-    url: 'https://www.toyotawaits.ca/winter-prep',
-    siteName: 'ToyotaWaits.ca',
-    locale: 'en_CA',
+    usTitle: 'US Toyota Winter Prep Guide (2026/2027) | 12V Battery, Liners & Snow Tires',
+    usDescription:
+      'Essential winter prep for US Toyota owners: northern mountain pass traction laws, hybrid 12V AGM auxiliary battery care, and laser-fit all-weather floor liners.',
+    keywords: [
+      'toyota winter prep guide 2026 2027',
+      'hybrid 12v agm auxiliary battery care',
+      'toyota hybrid cold weather start',
+      'toyota 12v jump point fuse box',
+      'rav4 hybrid winter floor mats tuxmat',
+      'tuxmat hybrid battery vent clearance',
+      'prius prime sub zero heat pump',
+    ],
     type: 'article',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Canadian Toyota Winter Prep Guide (2026/2027) | Battery, Liners & Tire Mandates',
-    description:
-      'Essential winter prep for Canadian Toyota owners: BC highway tire laws, Quebec Dec 1 deadlines, hybrid 12V AGM auxiliary battery care, and laser-fit liners.',
-  },
-};
+  });
+}
 
 const MODEL_SPECIFIC_TOKENS = [
   'rav4',
@@ -142,7 +131,14 @@ export default async function WinterPrepPage() {
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 space-y-2">
         <div className="flex items-center justify-between gap-4">
           <BackButton />
-          <ShareButton variant="header" title="Canadian Toyota Winter Prep & 12V AGM Battery Guide" />
+          <ShareButton
+            variant="header"
+            title={
+              isUS
+                ? 'US Toyota Winter Prep & 12V AGM Battery Guide'
+                : 'Canadian Toyota Winter Prep & 12V AGM Battery Guide'
+            }
+          />
         </div>
         <p className="text-xs text-zinc-400">
           Curated owner picks · Qualifying Amazon &amp; partner links support ToyotaWaits.
@@ -157,7 +153,7 @@ export default async function WinterPrepPage() {
           placement="winter_prep_essential_kit"
         />
       </section>
-      <WinterPrepView />
+      <WinterPrepView market={isUS ? 'US' : 'CA'} />
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 pt-6 pb-16 space-y-6">
         <div
           role="region"
@@ -170,10 +166,18 @@ export default async function WinterPrepPage() {
             <span>Affiliate &amp; Community Transparency Disclosure</span>
           </div>
           <p className="leading-relaxed text-[11px] sm:text-xs">
-            <strong>FTC &amp; Ad Standards Canada Notice:</strong> toyotawaits.ca is an independent, enthusiast-run tracking platform and community resource. We participate in verified affiliate partner programs, including the Amazon Associates Program. As an Amazon Associate, toyotawaits.ca earns from qualifying purchases at no extra cost to you.
+            {isUS ? (
+              <>
+                <strong>FTC Affiliate Disclosure:</strong> toyotawaits.com is an independent, enthusiast-run tracking platform and community resource. We participate in verified affiliate partner programs, including the Amazon Associates Program. As an Amazon Associate, toyotawaits.com earns from qualifying purchases at no extra cost to you.
+              </>
+            ) : (
+              <>
+                <strong>FTC &amp; Ad Standards Canada Notice:</strong> toyotawaits.ca is an independent, enthusiast-run tracking platform and community resource. We participate in verified affiliate partner programs, including the Amazon Associates Program. As an Amazon Associate, toyotawaits.ca earns from qualifying purchases at no extra cost to you.
+              </>
+            )}
           </p>
         </div>
-        <GuideDisclaimer />
+        <GuideDisclaimer market={isUS ? 'US' : 'CA'} />
       </div>
     </main>
   );

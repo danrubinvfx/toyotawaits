@@ -39,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
     caTitle: 'Toyota Canada Delivery Tracking & Status Codes (2026 Guide) | ToyotaWaits',
     caDescription:
       'Track your Canadian Toyota order from factory allocation to dealership delivery. Demystify Status A, Freight Status F, rail tracking, and dealer PDI checks.',
-    usTitle: 'Toyota Delivery Tracking & Allocation Status Codes (2026 US Guide) | ToyotaWaits',
+    usTitle: 'Toyota US Delivery Tracking & Pickup Day Checklist | ToyotaWaits',
     usDescription:
       'Track your US Toyota allocation from factory build to dealership delivery. Demystify Status A, Freight Status F, transit timelines, USD MSRP audits, and PDI checks.',
     keywords: [
@@ -82,18 +82,50 @@ const DELIVERY_FAQ_ITEMS = [
   },
 ];
 
-const deliveryFaqPageSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: DELIVERY_FAQ_ITEMS.map((item) => ({
-    '@type': 'Question',
-    name: item.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: item.answer,
-    },
-  })),
-};
+const US_DELIVERY_FAQ_ITEMS = [
+  {
+    question: 'What does Toyota Status F mean?',
+    answer:
+      'Toyota Status F stands for Freight / In-Transit. It means your vehicle has officially completed factory assembly, passed final quality assurance inspection, and is loaded onto a US Class I freight railcar (BNSF, Union Pacific, CSX, Norfolk Southern) or ocean carrier bound for regional distribution hubs or US auto ports (Long Beach, Portland, Jacksonville, Newark). At this stage, a permanent 17-digit VIN is assigned.',
+  },
+  {
+    question: 'How long does a Toyota take to arrive once in transit?',
+    answer:
+      'Once reaching Status F (Freight), rail and auto-hauler transit typically takes 5 to 14 days for vehicles manufactured in US plants (Georgetown KY, Princeton IN, San Antonio TX) delivering within the Midwest or South. For coastal or port-allocated shipments (e.g., from Japan or Mexico), transit typically requires 12 to 21 days.',
+  },
+  {
+    question: 'Can my dealer track the train carrying my Toyota?',
+    answer:
+      'Toyota dealership Sales Managers and inventory controllers have access to Toyota’s internal Dealer Daily logistics portal. The system provides real-time tracking with the railcar ID, port processing status for PIOs, and projected ETA arrival window for dealership lot delivery (Status G).',
+  },
+  {
+    question: 'When do I get a VIN for my US Toyota allocation?',
+    answer:
+      'Your dealership will provide a temporary allocation spec code while your vehicle is in Status A. A permanent 17-character vehicle identification number (VIN) is usually generated approximately 7 to 14 days before scheduled physical assembly at the plant. Once Status F is reached, your dealer can print the full factory Monroney spec sheet.',
+  },
+  {
+    question: 'What should I inspect during Toyota delivery day PDI?',
+    answer:
+      'Before signing your final out-the-door Bill of Sale: (1) Ensure front suspension shipping spacer blocks were removed by the PDI technician; (2) Check for paint chips, rock dings, and panel gaps under bright daylight; (3) Verify the number of smart keys provided (obtain an official Toyota 2nd key IOU voucher if applicable); and (4) Audit your Monroney window sticker, PIO/DIO items, and Additional Dealer Markup (ADM) against your agreed quote.',
+  },
+];
+
+function getDeliveryFaqSchema(items: typeof DELIVERY_FAQ_ITEMS) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+const deliveryFaqPageSchema = getDeliveryFaqSchema(DELIVERY_FAQ_ITEMS);
 
 function ChecklistLoadingFallback() {
   return (
@@ -188,13 +220,19 @@ export default async function DeliveryPrepPage(props?: {
     getRequestMarketMetadata('/delivery-prep'),
   ]);
   const topDayOneItems = getUniversalDayOneEssentials(weights);
+  const market: 'CA' | 'US' = isUS ? 'US' : 'CA';
+  const heroTitle = isUS
+    ? 'Toyota US Delivery Tracking & Pickup Day Checklist'
+    : 'Toyota Canada Delivery Tracking & Pickup Day Checklist';
+  const faqItems = isUS ? US_DELIVERY_FAQ_ITEMS : DELIVERY_FAQ_ITEMS;
+  const faqSchema = isUS ? getDeliveryFaqSchema(US_DELIVERY_FAQ_ITEMS) : deliveryFaqPageSchema;
 
   return (
     <main className="min-h-screen pt-3 sm:pt-4 pb-16">
       {/* FAQPage JSON-LD Schema */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(deliveryFaqPageSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       <div className="container mx-auto max-w-5xl px-4 sm:px-6 space-y-6">
@@ -211,15 +249,20 @@ export default async function DeliveryPrepPage(props?: {
                 <span>Pre-Delivery Audit &amp; Status Tracking</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-                Toyota Canada Delivery Tracking &amp; Pickup Day Checklist
+                {heroTitle}
               </h1>
+              {isUS && (
+                <p className="text-xs sm:text-sm text-zinc-300 max-w-2xl leading-relaxed">
+                  Track your US dealer allocation (Status A / F / G), verify your Monroney window sticker and port/dealer-installed options (PIO/DIO), and audit MSRP vs. Additional Dealer Markup (ADM) on your out-the-door bill of sale.
+                </p>
+              )}
               <p className="text-xs text-zinc-400">
                 Curated owner picks · Qualifying Amazon &amp; partner links support ToyotaWaits.
               </p>
             </div>
 
             <div className="flex items-center gap-2 shrink-0 print:hidden">
-              <ShareButton variant="header" title="Toyota Canada Delivery Tracking & Pickup Day Checklist" />
+              <ShareButton variant="header" title={heroTitle} />
               <PrintButton />
             </div>
           </div>
@@ -279,7 +322,9 @@ export default async function DeliveryPrepPage(props?: {
             className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm print:hidden"
           >
             <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed">
-              Taking winter delivery? Check factory OEM tire sizing, 17-inch downsizing wheels, and provincial winter compliance.
+              {isUS
+                ? 'Taking winter delivery? Check factory OEM tire sizing, 17-inch downsizing wheels, and state/regional winter traction rules.'
+                : 'Taking winter delivery? Check factory OEM tire sizing, 17-inch downsizing wheels, and provincial winter compliance.'}
             </p>
             <Link
               href="/tires"
@@ -290,17 +335,17 @@ export default async function DeliveryPrepPage(props?: {
           </div>
 
           {/* 1. Toyota Canada Order Status Codes (Status A, F, G) */}
-          <FactoryStatusTracker />
+          <FactoryStatusTracker market={market} />
 
           <SeasonalDealBanner className="print:hidden" />
 
           {/* 2. Dealer Tracking FAQ & Pro-Tips + Cross-Link Hub */}
-          <DealerTrackingTips />
+          <DealerTrackingTips market={market} />
 
           {/* 3. Interactive Checklist Component wrapped in Suspense */}
           <section className="space-y-4 pt-2">
             <Suspense fallback={<ChecklistLoadingFallback />}>
-              <PickupChecklist defaultOpen={true} />
+              <PickupChecklist defaultOpen={true} market={market} />
             </Suspense>
           </section>
         </DeliveryPrepModelProvider>
@@ -335,7 +380,7 @@ export default async function DeliveryPrepPage(props?: {
                 discountCode: 'Toyotawaits',
                 discountText: '2% off',
                 badge: 'Partner Deal · 2% Off',
-                priceEstCad: '$24 – $30 CAD',
+                priceEst: isUS ? '$18 – $24 USD' : '$24 – $30 CAD',
                 description: 'Heavy-duty elastic envelope mesh securing grocery bags and gear upright against factory tie-down D-rings.',
                 whyBuy: 'Official Muslogy direct-fit trunk cargo net with exclusive 2% discount with code Toyotawaits.',
                 buttonLabel: 'Get 2% Off on Muslogy ↗',
@@ -346,6 +391,7 @@ export default async function DeliveryPrepPage(props?: {
               }}
               placement="delivery_prep_cargo"
               showCheckbox={false}
+              market={market}
               className="w-full max-w-none"
             />
             <GearCard
@@ -359,7 +405,7 @@ export default async function DeliveryPrepPage(props?: {
                 discountCode: 'Toyotawaits',
                 discountText: '2% off',
                 badge: 'Partner Deal · 2% Off',
-                priceEstCad: '$26 – $34 CAD',
+                priceEst: isUS ? '$20 – $26 USD' : '$26 – $34 CAD',
                 description: 'Custom-fit elastic envelope trunk cargo net securing groceries and luggage in the deep Sienna rear cargo well.',
                 whyBuy: 'Official Muslogy direct-fit cargo organizer with exclusive 2% discount with code Toyotawaits.',
                 buttonLabel: 'Get 2% Off on Muslogy ↗',
@@ -370,6 +416,7 @@ export default async function DeliveryPrepPage(props?: {
               }}
               placement="delivery_prep_cargo"
               showCheckbox={false}
+              market={market}
               className="w-full max-w-none"
             />
             <GearCard
@@ -383,7 +430,7 @@ export default async function DeliveryPrepPage(props?: {
                 discountCode: 'Toyotawaits',
                 discountText: '2% off',
                 badge: 'Partner Deal · 2% Off',
-                priceEstCad: '$26 – $34 CAD',
+                priceEst: isUS ? '$20 – $26 USD' : '$26 – $34 CAD',
                 description: 'Custom-fit envelope trunk cargo net securing groceries and camping equipment upright behind the 3rd row.',
                 whyBuy: 'Official Muslogy direct-fit trunk cargo net with exclusive 2% discount with code Toyotawaits.',
                 buttonLabel: 'Get 2% Off on Muslogy ↗',
@@ -394,6 +441,7 @@ export default async function DeliveryPrepPage(props?: {
               }}
               placement="delivery_prep_cargo"
               showCheckbox={false}
+              market={market}
               className="w-full max-w-none"
             />
           </div>
@@ -411,10 +459,14 @@ export default async function DeliveryPrepPage(props?: {
               <span>Finance Office Defense</span>
             </div>
             <h2 className="text-lg sm:text-xl font-black tracking-tight text-white">
-              Surviving the Finance Office: ECP Extended Warranty Defense
+              {isUS
+                ? 'Surviving the Finance Office: Toyota VSA Extended Warranty Defense'
+                : 'Surviving the Finance Office: ECP Extended Warranty Defense'}
             </h2>
             <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-              Facing a $2,800–$3,200 CAD quote for Toyota Extra Care Protection? Compare ECP Platinum vs. Gold, factory 8-yr/160k hybrid overlap, wholesale dealer target pricing ($1,900–$2,100 CAD), and the 31-day post-delivery grace period.
+              {isUS
+                ? 'Facing a $2,400–$3,200 USD quote for a Toyota Vehicle Service Agreement (VSA)? Compare Platinum vs. Gold coverage, factory 10-yr/150,000-mile hybrid battery overlap, wholesale dealer target pricing ($1,300–$1,800 USD), and the 3-yr/36,000-mile grace window.'
+                : 'Facing a $2,800–$3,200 CAD quote for Toyota Extra Care Protection? Compare ECP Platinum vs. Gold, factory 8-yr/160k hybrid overlap, wholesale dealer target pricing ($1,900–$2,100 CAD), and the 31-day post-delivery grace period.'}
             </p>
           </div>
           <Link
@@ -462,7 +514,9 @@ export default async function DeliveryPrepPage(props?: {
               <span>Post-Delivery Ownership</span>
             </div>
             <h2 className="text-lg sm:text-xl font-black tracking-tight text-white">
-              Plan Your First 8,000 km DIY Maintenance &amp; Fluid Kit
+              {isUS
+                ? 'Plan Your First 5,000-Mile DIY Maintenance & Fluid Kit'
+                : 'Plan Your First 8,000 km DIY Maintenance & Fluid Kit'}
             </h2>
             <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
               Verify your exact 0W-8 / 0W-16 / 0W-20 oil spec, OEM 90915-YZZN1 filter, hybrid battery cooling fan intake cleaning, and 76 ft-lbs lug torque tools.
@@ -472,7 +526,9 @@ export default async function DeliveryPrepPage(props?: {
             href="/guides/toyota-diy-maintenance-guide"
             className="shrink-0 inline-flex items-center justify-center rounded-xl bg-amber-500 hover:bg-amber-400 px-4 py-2.5 text-xs font-bold text-zinc-950 shadow-md transition-colors"
           >
-            After Delivery: Set Up Your 8,000 km DIY Maintenance &amp; Fluid Kit →
+            {isUS
+              ? 'After Delivery: Set Up Your 5,000-Mile DIY Maintenance & Fluid Kit →'
+              : 'After Delivery: Set Up Your 8,000 km DIY Maintenance & Fluid Kit →'}
           </Link>
         </section>
 
@@ -527,17 +583,21 @@ export default async function DeliveryPrepPage(props?: {
         </section>
 
         {/* Surviving the Business Office: Dealer Fee Audit & ECP Warranty Defense */}
-        <DealerFeeAudit />
+        <DealerFeeAudit market={market} />
 
         {/* Interactive Dealer Fee Auditor */}
-        <DealerFeeAuditor />
+        <DealerFeeAuditor market={market} />
 
         {/* Printable Inspection Checklist & Fee Refusal Worksheet */}
-        <FeeRefusalWorksheet />
+        <FeeRefusalWorksheet market={market} />
 
         {/* 5. Frequently Asked Questions Section */}
         <section
-          aria-label="Frequently Asked Questions: Toyota Canada Delivery Tracking"
+          aria-label={
+            isUS
+              ? 'Frequently Asked Questions: Toyota US Delivery Tracking'
+              : 'Frequently Asked Questions: Toyota Canada Delivery Tracking'
+          }
           className="py-4"
         >
           <Card className="border-zinc-800 bg-zinc-900/60 shadow-xl overflow-hidden">
@@ -547,11 +607,11 @@ export default async function DeliveryPrepPage(props?: {
                 <span>Tracking &amp; Logistics FAQs • 2026 Guide</span>
               </div>
               <CardTitle as="h2" className="text-xl sm:text-2xl font-black text-white tracking-tight mt-1">
-                Toyota Canada Order Tracking &amp; PDI FAQs
+                {isUS ? 'Toyota US Order Tracking & PDI FAQs' : 'Toyota Canada Order Tracking & PDI FAQs'}
               </CardTitle>
             </CardHeader>
             <CardContent className="p-5 sm:p-6 space-y-4">
-              {DELIVERY_FAQ_ITEMS.map((faq, idx) => (
+              {faqItems.map((faq, idx) => (
                 <div
                   key={idx}
                   className="p-4 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-2"
@@ -605,12 +665,20 @@ export default async function DeliveryPrepPage(props?: {
             <span>Affiliate &amp; Community Transparency Disclosure</span>
           </div>
           <p className="leading-relaxed text-[11px] sm:text-xs">
-            <strong>FTC &amp; Ad Standards Canada Notice:</strong> toyotawaits.ca is an independent, enthusiast-run tracking platform and community resource. We participate in verified affiliate partner programs, including the Amazon Associates Program. As an Amazon Associate, toyotawaits.ca earns from qualifying purchases at no extra cost to you.
+            {isUS ? (
+              <>
+                <strong>FTC Affiliate Disclosure:</strong> toyotawaits.com is an independent, enthusiast-run tracking platform and community resource. We participate in verified affiliate partner programs, including the Amazon Associates Program. As an Amazon Associate, toyotawaits.com earns from qualifying purchases at no extra cost to you.
+              </>
+            ) : (
+              <>
+                <strong>FTC &amp; Ad Standards Canada Notice:</strong> toyotawaits.ca is an independent, enthusiast-run tracking platform and community resource. We participate in verified affiliate partner programs, including the Amazon Associates Program. As an Amazon Associate, toyotawaits.ca earns from qualifying purchases at no extra cost to you.
+              </>
+            )}
           </p>
         </div>
 
         {/* Legal & Safety Disclaimer */}
-        <GuideDisclaimer />
+        <GuideDisclaimer market={market} />
       </div>
     </main>
   );

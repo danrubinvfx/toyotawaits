@@ -1,13 +1,19 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import { ShieldAlert } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useMarket } from '@/context/MarketContext';
 
 export interface GuideDisclaimerProps {
   className?: string;
+  market?: 'CA' | 'US';
 }
 
-export function GuideDisclaimer({ className }: GuideDisclaimerProps) {
+export function GuideDisclaimer({ className, market }: GuideDisclaimerProps) {
+  const { market: ctxMarket } = useMarket();
+  const isUS = (market ?? ctxMarket) === 'US';
   return (
     <aside
       data-testid="guide-disclaimer"
@@ -28,7 +34,9 @@ export function GuideDisclaimer({ className }: GuideDisclaimerProps) {
       <div className="space-y-2.5 leading-relaxed text-[11px] sm:text-xs">
         <p>
           <strong className="text-zinc-900 dark:text-zinc-200">Non-Affiliation Notice:</strong>{' '}
-          ToyotaWaits (toyotawaits.ca / toyotawaits.com) is an independent, community-driven platform and is NOT affiliated with, sponsored by, authorized by, or endorsed by Toyota Canada Inc., Toyota Motor Sales, U.S.A., Inc., Toyota Motor Corporation, or any affiliated dealership.
+          {isUS
+            ? 'ToyotaWaits (toyotawaits.com) is an independent, community-driven platform and is NOT affiliated with, sponsored by, authorized by, or endorsed by Toyota Motor Sales, U.S.A., Inc., Toyota Motor Corporation, or any affiliated dealership.'
+            : 'ToyotaWaits (toyotawaits.ca / toyotawaits.com) is an independent, community-driven platform and is NOT affiliated with, sponsored by, authorized by, or endorsed by Toyota Canada Inc., Toyota Motor Sales, U.S.A., Inc., Toyota Motor Corporation, or any affiliated dealership.'}
         </p>
         <p>
           <strong className="text-zinc-900 dark:text-zinc-200">DIY &amp; Safety Advisory:</strong>{' '}
@@ -36,7 +44,9 @@ export function GuideDisclaimer({ className }: GuideDisclaimerProps) {
         </p>
         <p>
           <strong className="text-zinc-900 dark:text-zinc-200">Pricing &amp; Timing Notice:</strong>{' '}
-          Wait-time estimates, pricing points, and provincial rebate figures reflect community-reported experiences (alongside US dealer markups and ADM) and may differ by market, region, trim, and dealer allocation policies.
+          {isUS
+            ? 'Wait-time estimates, pricing points, and state/regional rebate figures reflect community-reported experiences (alongside US dealer markups and ADM) and may differ by market, region, trim, and dealer allocation policies.'
+            : 'Wait-time estimates, pricing points, and provincial rebate figures reflect community-reported experiences (alongside US dealer markups and ADM) and may differ by market, region, trim, and dealer allocation policies.'}
         </p>
         <p className="pt-1">
           <Link

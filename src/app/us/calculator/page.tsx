@@ -46,7 +46,7 @@ const US_CALCULATOR_NEWS_ITEMS: NewsTickerItem[] = [
 ];
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://toyotawaits.ca'),
+  metadataBase: new URL('https://www.toyotawaits.com'),
   title: 'Toyota Fuel Savings & Payback Calculator (US) | ToyotaWaits',
   description:
     'Calculate real-world US fuel and electricity savings comparing Hybrid (HEV), Plug-in Hybrid (PHEV), and Gas vehicles with official EPA ratings in MPG and USD.',
@@ -59,13 +59,13 @@ export const metadata: Metadata = {
     'hybrid payback calculator miles mpg',
   ],
   alternates: {
-    canonical: 'https://toyotawaits.ca/us/calculator',
+    canonical: 'https://www.toyotawaits.com/us/calculator',
   },
   openGraph: {
     title: 'Toyota Fuel Savings & Payback Calculator (US) | ToyotaWaits',
     description:
       'Compare real-world US fuel and electricity costs across Hybrid (HEV), Plug-in Hybrid (PHEV), and Gas vehicles in MPG, gallons, and USD.',
-    url: 'https://toyotawaits.ca/us/calculator',
+    url: 'https://www.toyotawaits.com/us/calculator',
     siteName: 'ToyotaWaits',
     locale: 'en_US',
     type: 'website',

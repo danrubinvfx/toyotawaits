@@ -26,6 +26,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { buildAmazonAffiliateUrl } from '@/lib/gear/affiliate';
+import { useMarket } from '@/context/MarketContext';
 
 export interface DealerFeeItem {
   id: string;
@@ -149,7 +150,119 @@ export const CANADIAN_DEALER_FEES: DealerFeeItem[] = [
   },
 ];
 
-export function DealerFeeAudit() {
+export const US_DEALER_FEES: DealerFeeItem[] = [
+  {
+    id: 'freight-pdi',
+    name: 'Destination & Handling',
+    costRange: '~$1,395–$1,495 USD',
+    costValue: 1450,
+    classification: 'mandatory',
+    statusLabel: 'Mandatory / Statutory',
+    authority: 'Toyota Motor North America (Monroney Sticker)',
+    description:
+      'Factory-to-dealer rail and auto-hauler delivery charge printed directly on the federal Monroney window sticker.',
+    defenseAction:
+      'Legitimate manufacturer destination charge set by Toyota USA. Non-negotiable.',
+  },
+  {
+    id: 'air-tax',
+    name: 'State Sales Tax & Title / Registration',
+    costRange: 'Varies by state',
+    costValue: 0,
+    classification: 'mandatory',
+    statusLabel: 'Mandatory / Statutory',
+    authority: 'State DMV & Tax Authority',
+    description:
+      'Statutory state/local sales tax, title transfer, and registration fees collected at closing.',
+    defenseAction:
+      'Verify the tax rate matches your home county/state and that trade-in sales tax credits are applied where eligible.',
+  },
+  {
+    id: 'tire-levy',
+    name: 'State Tire / Battery Disposal Fee',
+    costRange: '$5–$15 state statutory',
+    costValue: 10,
+    classification: 'mandatory',
+    statusLabel: 'Mandatory / Statutory',
+    authority: 'State Environmental Agency',
+    description:
+      'Small statutory state recycling fee assessed per new tire or lead-acid/AGM battery.',
+    defenseAction:
+      'Statutory state fee remitted to state agencies. Non-negotiable.',
+  },
+  {
+    id: 'council-levy',
+    name: 'Port-Installed Options (PIO)',
+    costRange: '$0–$1,500+ (Monroney)',
+    costValue: 500,
+    classification: 'mandatory',
+    statusLabel: 'Mandatory / Statutory',
+    authority: 'Toyota / SET / GST Port Processor',
+    description:
+      'Factory/port-installed accessories (all-weather mats, roof racks, mudguards) printed on the Monroney label.',
+    defenseAction:
+      'If listed on the Monroney sticker, it is already built into the factory invoice. Ask early in Status A if PIOs can be deselected.',
+  },
+  {
+    id: 'doc-fee',
+    name: 'Dealer Doc Fee / Processing Fee',
+    costRange: '$150–$995 USD',
+    costValue: 699,
+    classification: 'negotiable',
+    statusLabel: '100% Negotiable Dealer Margin (Push to remove)',
+    authority: 'Dealership Discretionary Markup',
+    description:
+      'Internal dealership paperwork and title clerk fee. Some states cap it (e.g., $85 CA, $175 NY, $225 TX); others like FL have no cap.',
+    defenseAction:
+      'Verify your state doc fee cap. In uncapped states, negotiate the total out-the-door (OTD) price down to offset inflated doc fees.',
+  },
+  {
+    id: 'block-heater',
+    name: 'Additional Dealer Markup (ADM)',
+    costRange: '$1,000–$5,000+ USD',
+    costValue: 2000,
+    classification: 'negotiable',
+    statusLabel: '100% Negotiable Dealer Margin (Push to remove)',
+    authority: 'Dealer Addendum Sticker',
+    description:
+      'Market adjustment or "market value" surcharge added by the dealer above the Monroney MSRP.',
+    defenseAction:
+      'Demand removal or shop no-markup MSRP dealers on ToyotaWaits. Never pay ADM on common trims when allocations are normalizing.',
+  },
+  {
+    id: 'protection-packages',
+    name: 'Dealer-Installed Options (DIO) & Protection Packs',
+    costRange: '$800–$2,500 USD',
+    costValue: 1500,
+    classification: 'negotiable',
+    statusLabel: '100% Negotiable Dealer Margin (Push to remove)',
+    authority: 'Dealership Addendum / F&I Bundle',
+    description:
+      'Nitrogen tire fills, paint sealants, fabric guard, wheel locks, or "pulse" brake lights marked up 400%+.',
+    defenseAction:
+      'Decline all unrequested DIO addendum items. Compare against the official Monroney sticker—any item only on the dealer addendum is optional.',
+  },
+  {
+    id: 'etching-packs',
+    name: 'VIN Etching / Theft Security Packs',
+    costRange: '$399–$895 USD',
+    costValue: 499,
+    classification: 'negotiable',
+    statusLabel: '100% Negotiable Dealer Margin (Push to remove)',
+    authority: 'Dealership F&I Profit Center',
+    description:
+      'Window glass VIN etching or LoJack/GPS tracker bundles presented as mandatory.',
+    defenseAction:
+      'Pure profit add-ons. US auto insurers rarely offer meaningful discounts for window etching. Demand removal before signing.',
+  },
+];
+
+export function DealerFeeAudit({ market }: { market?: 'CA' | 'US' }) {
+  const { market: ctxMarket } = useMarket();
+  const effectiveMarket: 'CA' | 'US' = market ?? ctxMarket;
+  const isUS = effectiveMarket === 'US';
+  const feeItems = isUS ? US_DEALER_FEES : CANADIAN_DEALER_FEES;
+  const currency = isUS ? 'USD' : 'CAD';
   const [filter, setFilter] = useState<'all' | 'mandatory' | 'negotiable'>('all');
   const [checkedFees, setCheckedFees] = useState<Record<string, boolean>>({
     'doc-fee': true,
@@ -158,7 +271,7 @@ export function DealerFeeAudit() {
     'etching-packs': true,
   });
 
-  const filteredFees = CANADIAN_DEALER_FEES.filter((fee) => {
+  const filteredFees = feeItems.filter((fee) => {
     if (filter === 'all') return true;
     return fee.classification === filter;
   });
@@ -173,17 +286,17 @@ export function DealerFeeAudit() {
   // Calculate live user potential savings from checked negotiable fees + ECP markup ($800)
   const negotiableTotal = Object.entries(checkedFees).reduce((acc, [id, checked]) => {
     if (!checked) return acc;
-    const item = CANADIAN_DEALER_FEES.find((f) => f.id === id);
+    const item = feeItems.find((f) => f.id === id);
     return acc + (item?.costValue || 0);
   }, 0);
 
   // ECP typical dealer retail ($2,600) vs wholesale ($1,800) markup = $800
   const estimatedTotalSavings = negotiableTotal + 800;
 
-  // Day-1 Protection Gear URLs routed via buildAmazonAffiliateUrl (tag toyotawaits-20 for CA)
-  const tuxmatUrl = buildAmazonAffiliateUrl('TuxMat Toyota RAV4 custom all weather floor mats', 'CA');
-  const fitcamxUrl = buildAmazonAffiliateUrl('Fitcamx dash cam Toyota OEM 4K', 'CA');
-  const spigenUrl = buildAmazonAffiliateUrl('Spigen screen protector Toyota tempered glass matte 9H', 'CA');
+  // Day-1 Protection Gear URLs routed via buildAmazonAffiliateUrl
+  const tuxmatUrl = buildAmazonAffiliateUrl('TuxMat Toyota RAV4 custom all weather floor mats', effectiveMarket);
+  const fitcamxUrl = buildAmazonAffiliateUrl('Fitcamx dash cam Toyota OEM 4K', effectiveMarket);
+  const spigenUrl = buildAmazonAffiliateUrl('Spigen screen protector Toyota tempered glass matte 9H', effectiveMarket);
 
   return (
     <section
@@ -198,14 +311,14 @@ export function DealerFeeAudit() {
           <BadgeAlert className="h-3.5 w-3.5" />
           <span>Finance Office Defense &amp; Dealer Fee Audit</span>
           <span className="text-zinc-600">•</span>
-          <span>Canadian Consumer Bill of Sale Audit</span>
+          <span>{isUS ? 'US Monroney & Bill of Sale Audit' : 'Canadian Consumer Bill of Sale Audit'}</span>
         </div>
         <h2
           id="dealer-fee-audit-heading"
           className="text-xl sm:text-2xl font-black tracking-tight text-white flex items-center gap-2"
         >
           <DollarSign className="h-5 w-5 text-emerald-400 shrink-0" />
-          <span>Canadian Dealer Fees: Mandatory vs. Negotiable</span>
+          <span>{isUS ? 'US Dealer Fees & ADM: Mandatory vs. Negotiable' : 'Canadian Dealer Fees: Mandatory vs. Negotiable'}</span>
         </h2>
         <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-3xl">
           When your vehicle arrives at Status G, the finance office will present your final bill of sale.
@@ -225,7 +338,7 @@ export function DealerFeeAudit() {
                   : 'bg-zinc-900 text-zinc-400 hover:text-zinc-200 border border-zinc-800'
               }`}
             >
-              All Canadian Fees (8)
+              {isUS ? 'All US Fees (8)' : 'All Canadian Fees (8)'}
             </button>
             <button
               onClick={() => setFilter('mandatory')}
@@ -253,7 +366,7 @@ export function DealerFeeAudit() {
 
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold shrink-0">
             <Calculator className="h-3.5 w-3.5" />
-            <span>Audit Tally: Up to ~${estimatedTotalSavings.toLocaleString()} CAD Saved</span>
+            <span>Audit Tally: Up to ~${estimatedTotalSavings.toLocaleString()} {currency} Saved</span>
           </div>
         </div>
 
@@ -332,24 +445,34 @@ export function DealerFeeAudit() {
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-0.5 text-xs font-bold text-amber-400">
               <ShieldCheck className="h-3.5 w-3.5" />
-              <span>ECP Extended Warranty Strategy</span>
+              <span>{isUS ? 'Toyota VSA Extended Warranty Strategy' : 'ECP Extended Warranty Strategy'}</span>
             </div>
             <h3
               id="ecp-defense-heading"
               className="text-lg sm:text-xl font-bold tracking-tight text-white flex items-center gap-2"
             >
-              Surviving the Finance Office: The 31-Day Toyota ECP Warranty Rule
+              {isUS
+                ? 'Surviving the Finance Office: The Toyota VSA Wholesale Rule'
+                : 'Surviving the Finance Office: The 31-Day Toyota ECP Warranty Rule'}
             </h3>
             <h4 className="text-xs font-semibold uppercase tracking-wider text-amber-400">
-              Surviving the Business Office: Extended Warranty (ECP) Defense
+              {isUS
+                ? 'Surviving the Business Office: Extended Warranty (VSA) Defense'
+                : 'Surviving the Business Office: Extended Warranty (ECP) Defense'}
             </h4>
             <p className="text-xs text-zinc-300 leading-relaxed max-w-2xl">
-              Wholesale cost baseline ($1,900–$2,100 on 7yr/120k Platinum vs $2,800+ dealer desk retail), reminder that ECP can be purchased from any Canadian dealer within 31 days of delivery. Target benchmark: Platinum 7yr/120,000km wholesale is ~$1,700–$2,000 CAD (vs. $2,600+ dealer retail).
+              {isUS
+                ? 'Wholesale cost baseline ($1,300–$1,800 USD on Platinum vs $2,800+ dealer desk retail); TFS Vehicle Service Agreements (VSA) can be purchased from any US Toyota dealer before the 3yr/36k factory warranty expires.'
+                : 'Wholesale cost baseline ($1,900–$2,100 on 7yr/120k Platinum vs $2,800+ dealer desk retail), reminder that ECP can be purchased from any Canadian dealer within 31 days of delivery. Target benchmark: Platinum 7yr/120,000km wholesale is ~$1,700–$2,000 CAD (vs. $2,600+ dealer retail).'}
             </p>
           </div>
 
           <div className="p-3 rounded-xl bg-zinc-950/80 border border-amber-500/30 text-amber-300 text-xs font-semibold shrink-0">
-            ⏳ <strong>Key Rule:</strong> 31-day grace window after delivery to shop ECP at ANY Canadian Toyota dealership. ECP can be purchased from any Canadian dealer within 31 days of delivery.
+            {isUS ? (
+              <>⏳ <strong>Key Rule:</strong> Shop Toyota VSA at ANY US Toyota dealership before 3yr/36,000 miles expires—no need to buy on delivery day.</>
+            ) : (
+              <>⏳ <strong>Key Rule:</strong> 31-day grace window after delivery to shop ECP at ANY Canadian Toyota dealership. ECP can be purchased from any Canadian dealer within 31 days of delivery.</>
+            )}
           </div>
         </div>
 
@@ -358,13 +481,15 @@ export function DealerFeeAudit() {
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider">
               <FileText className="h-4 w-4" />
-              <span>Interactive Provincial Rules Engine</span>
+              <span>{isUS ? 'Interactive US Bill of Sale & ADM Rules' : 'Interactive Provincial Rules Engine'}</span>
             </div>
             <h4 className="text-sm sm:text-base font-bold text-white">
               Got a quote or bill of sale from your dealer?
             </h4>
             <p className="text-xs text-zinc-300 leading-relaxed max-w-xl">
-              Run it through our free Dealer Fee Auditor to inspect doc fees and add-ons before signing. Strip bogus charges with our 1-click provincial negotiation script (AMVIC, OMVIC, VSA).
+              {isUS
+                ? 'Run it through our free Dealer Fee Auditor to inspect doc fees, ADM, and dealer addendum packs before signing. Strip bogus charges with our 1-click negotiation script.'
+                : 'Run it through our free Dealer Fee Auditor to inspect doc fees and add-ons before signing. Strip bogus charges with our 1-click provincial negotiation script (AMVIC, OMVIC, VSA).'}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
@@ -389,13 +514,17 @@ export function DealerFeeAudit() {
           <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-950/70 space-y-2">
             <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider">
               <Clock className="h-4 w-4 shrink-0" />
-              <span>The 31-Day Window</span>
+              <span>{isUS ? 'The 3-Yr / 36k Window' : 'The 31-Day Window'}</span>
             </div>
             <h4 className="text-sm font-bold text-zinc-100">Never Sign on Delivery Day Under Pressure</h4>
             <p className="text-xs text-zinc-400 leading-relaxed">
-              Finance managers claim you forfeit the 3-year complimentary maintenance package unless you sign immediately.
-              False: Toyota Canada honors the maintenance perks within <strong>31 days of registration</strong>.
-              Buyers have a 31-day grace window after delivery to shop ECP at ANY Canadian Toyota dealership. Take the contract home to review.
+              {isUS ? (
+                <>Finance managers claim you must buy the extended warranty on pickup day. False: official Toyota Financial Services (TFS) VSA coverage can be purchased from <strong>any US Toyota dealership</strong> before your 3-year/36,000-mile basic warranty expires.</>
+              ) : (
+                <>Finance managers claim you forfeit the 3-year complimentary maintenance package unless you sign immediately. False: Toyota Canada honors the maintenance perks within <strong>31 days of registration</strong>. Buyers have a 31-day grace window after delivery to shop ECP at ANY Canadian Toyota dealership. Take the contract home to review.</>
+              )}
+
+
             </p>
           </div>
 
@@ -404,11 +533,17 @@ export function DealerFeeAudit() {
               <DollarSign className="h-4 w-4 shrink-0" />
               <span>Target Wholesale Cost</span>
             </div>
-            <h4 className="text-sm font-bold text-zinc-100">The $1,900–$2,100 CAD Target (Never Pay Sticker)</h4>
+            <h4 className="text-sm font-bold text-zinc-100">
+              {isUS ? 'The $1,300–$1,800 USD Target (Never Pay Sticker)' : 'The $1,900–$2,100 CAD Target (Never Pay Sticker)'}
+            </h4>
             <p className="text-xs text-zinc-400 leading-relaxed">
-              Dealerships mark up ECP by <strong>$800–$1,400 CAD</strong> above wholesale.
-              Target benchmark: Platinum 7yr/120,000km wholesale is ~$1,700–$2,000 CAD (vs. $2,600+ dealer retail), while Platinum 7yr/160,000km wholesale is ~$1,900–$2,100 CAD.
-              Counter-offer at dealer wholesale cost plus a modest $150–$200 margin, or choose to self-insure.
+              {isUS ? (
+                <>Dealerships mark up VSA contracts by <strong>$1,000–$1,600 USD</strong> above wholesale. Target benchmark: Platinum 7yr/100k or 10yr/100k VSA from high-volume US wholesale Toyota dealers is ~$1,300–$1,800 USD (vs. $2,800+ finance desk retail).</>
+              ) : (
+                <>Dealerships mark up ECP by <strong>$800–$1,400 CAD</strong> above wholesale. Target benchmark: Platinum 7yr/120,000km wholesale is ~$1,700–$2,000 CAD (vs. $2,600+ dealer retail), while Platinum 7yr/160,000km wholesale is ~$1,900–$2,100 CAD. Counter-offer at dealer wholesale cost plus a modest $150–$200 margin, or choose to self-insure.</>
+              )}
+
+
             </p>
           </div>
 
@@ -417,7 +552,9 @@ export function DealerFeeAudit() {
               <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>The Named-Component Trap</span>
             </div>
-            <h4 className="text-sm font-bold text-zinc-100">Avoid ECP Gold (Insist on Platinum Only)</h4>
+            <h4 className="text-sm font-bold text-zinc-100">
+              {isUS ? 'Avoid Gold / Third-Party Plans (Insist on TFS Platinum)' : 'Avoid ECP Gold (Insist on Platinum Only)'}
+            </h4>
             <p className="text-xs text-zinc-400 leading-relaxed">
               Gold is a restrictive named-component contract that denies claims for touchscreen digitizers, radar sensors, camera modules, and wiring harness corrosion.
               Modern failure points are high-tech sensors and harness lines excluded by named-component policies. If buying ECP, insist strictly on exclusionary Platinum.
@@ -427,7 +564,9 @@ export function DealerFeeAudit() {
 
         <div className="pt-2 border-t border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p className="text-xs text-zinc-400">
-            Unpack real Canadian repair costs, the 7% loan interest trap, and hybrid warranty overlap.
+            {isUS
+              ? 'Unpack real US repair costs, dealer markup math, and 10-yr/150,000-mile hybrid battery warranty overlap.'
+              : 'Unpack real Canadian repair costs, the 7% loan interest trap, and hybrid warranty overlap.'}
           </p>
           <Link
             href="/guides/toyota-ecp-warranty-guide"
@@ -474,10 +613,12 @@ export function DealerFeeAudit() {
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <h4 className="text-sm font-bold text-zinc-100">TuxMat Custom Floor Liners</h4>
-                  <span className="text-xs font-mono font-semibold text-zinc-300">~$230–$340 CAD</span>
+                  <span className="text-xs font-mono font-semibold text-zinc-300">{isUS ? '~$190–$260 USD' : '~$230–$340 CAD'}</span>
                 </div>
                 <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
-                  Maximum Canadian winter slush and road salt containment with high-wall laser coverage and integrated dead-pedal protection.
+                  {isUS
+                    ? 'Maximum winter slush, snow, and road salt containment with high-wall laser coverage and integrated dead-pedal protection.'
+                    : 'Maximum Canadian winter slush and road salt containment with high-wall laser coverage and integrated dead-pedal protection.'}
                 </p>
               </div>
             </div>
@@ -487,7 +628,7 @@ export function DealerFeeAudit() {
               rel="sponsored noopener noreferrer nofollow"
               className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs shadow transition-colors"
             >
-              <span>Check on Amazon.ca</span>
+              <span>{isUS ? 'Check on Amazon.com' : 'Check on Amazon.ca'}</span>
               <ExternalLink className="h-3 w-3" />
             </a>
           </div>
@@ -510,7 +651,7 @@ export function DealerFeeAudit() {
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <h4 className="text-sm font-bold text-zinc-100">FitcamX OEM 4K Dashcam</h4>
-                  <span className="text-xs font-mono font-semibold text-zinc-300">~$210–$260 CAD</span>
+                  <span className="text-xs font-mono font-semibold text-zinc-300">{isUS ? '~$160–$200 USD' : '~$210–$260 CAD'}</span>
                 </div>
                 <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
                   Discrete factory look replacing the rear-view mirror shroud. Taps directly into factory harness with zero dangling wires.
@@ -523,7 +664,7 @@ export function DealerFeeAudit() {
               rel="sponsored noopener noreferrer nofollow"
               className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs shadow transition-colors"
             >
-              <span>Check on Amazon.ca</span>
+              <span>{isUS ? 'Check on Amazon.com' : 'Check on Amazon.ca'}</span>
               <ExternalLink className="h-3 w-3" />
             </a>
           </div>
@@ -546,7 +687,7 @@ export function DealerFeeAudit() {
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <h4 className="text-sm font-bold text-zinc-100">Spigen Screen Protectors</h4>
-                  <span className="text-xs font-mono font-semibold text-zinc-300">~$35–$45 CAD</span>
+                  <span className="text-xs font-mono font-semibold text-zinc-300">{isUS ? '~$25–$35 USD' : '~$35–$45 CAD'}</span>
                 </div>
                 <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
                   Oleophobic anti-glare 9H tempered glass safeguarding 10.5&quot; and 12.3&quot; multimedia touchscreens against micro-scratches.
@@ -559,7 +700,7 @@ export function DealerFeeAudit() {
               rel="sponsored noopener noreferrer nofollow"
               className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs shadow transition-colors"
             >
-              <span>Check on Amazon.ca</span>
+              <span>{isUS ? 'Check on Amazon.com' : 'Check on Amazon.ca'}</span>
               <ExternalLink className="h-3 w-3" />
             </a>
           </div>

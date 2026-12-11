@@ -19,6 +19,7 @@ import {
 import { cn } from '@/lib/utils';
 import { WinterGuide } from '@/components/winter-prep/winter-guide';
 import { WinterModelKey } from '@/data/winter-prep';
+import { useMarket } from '@/context/MarketContext';
 
 export interface WinterVehicleOption {
   id: WinterModelKey;
@@ -66,7 +67,10 @@ export const WINTER_VEHICLE_OPTIONS: WinterVehicleOption[] = [
   },
 ];
 
-export function WinterPrepView() {
+export function WinterPrepView({ market }: { market?: 'CA' | 'US' }) {
+  const { market: ctxMarket } = useMarket();
+  const effectiveMarket: 'CA' | 'US' = market ?? ctxMarket;
+  const isUS = effectiveMarket === 'US';
   const [selectedModel, setSelectedModel] = useState<WinterModelKey>('rav4');
 
   const activeVehicle =
@@ -80,19 +84,19 @@ export function WinterPrepView() {
         <div className="container mx-auto max-w-5xl px-4 sm:px-6 text-center space-y-5">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-semibold text-cyan-400">
             <Snowflake className="h-3.5 w-3.5 text-cyan-400" />
-            <span>🇨🇦 Canadian Winter Survival Playbook</span>
+            <span>{isUS ? '🇺🇸 US Snow Belt & Winter Survival Playbook' : '🇨🇦 Canadian Winter Survival Playbook'}</span>
             <span className="text-zinc-600">•</span>
-            <span>Jump Packs Rated -20°C to +50°C</span>
+            <span>{isUS ? 'Jump Packs Rated -4°F to +122°F' : 'Jump Packs Rated -20°C to +50°C'}</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white max-w-3xl mx-auto leading-tight">
-            Canadian Winter Delivery &amp; Cold-Weather Survival Guide
+            {isUS ? 'US Winter Delivery & Cold-Weather Survival Guide' : 'Canadian Winter Delivery & Cold-Weather Survival Guide'}
           </h1>
 
           <p className="text-sm sm:text-base text-zinc-300 max-w-2xl mx-auto leading-relaxed">
-            Taking winter delivery of a Canadian Toyota? Sub-zero temperatures, corrosive road salt,
-            and freezing rain demand model-specific prep. Learn exact 12V hybrid jump procedures,
-            critical rear seat battery vent clearances, and windshield freeze defense.
+            {isUS
+              ? 'Taking winter delivery of a US Toyota? Sub-zero temperatures, corrosive road salt, and freezing rain demand model-specific prep. Learn exact 12V hybrid jump procedures, critical rear seat battery vent clearances, and windshield freeze defense.'
+              : 'Taking winter delivery of a Canadian Toyota? Sub-zero temperatures, corrosive road salt, and freezing rain demand model-specific prep. Learn exact 12V hybrid jump procedures, critical rear seat battery vent clearances, and windshield freeze defense.'}
           </p>
 
           {/* Quick Realities Ticker */}
@@ -140,13 +144,15 @@ export function WinterPrepView() {
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-0.5 text-xs font-semibold text-cyan-400">
                 <Disc3 className="h-3.5 w-3.5" />
-                <span>🇨🇦 Winter Tire Mandates &amp; Direct-Fit Sizing</span>
+                <span>{isUS ? '🇺🇸 Winter Traction Laws & Direct-Fit Sizing' : '🇨🇦 Winter Tire Mandates & Direct-Fit Sizing'}</span>
               </div>
               <h2 className="text-lg sm:text-xl font-black text-white tracking-tight">
-                Canadian Provincial Tire Mandates &amp; 17&quot; Downsizing Specs
+                {isUS ? 'US Mountain Pass Traction Rules & 17" Downsizing Specs' : 'Canadian Provincial Tire Mandates & 17" Downsizing Specs'}
               </h2>
               <p className="text-xs sm:text-sm text-zinc-400">
-                Quebec Dec 1 deadlines, BC mountain pass laws, and 17-inch wheel downsizing for RAV4, Sienna, and Corolla Cross.
+                {isUS
+                  ? 'Colorado, Washington, and California traction laws plus 17-inch wheel downsizing for RAV4, Sienna, and Corolla Cross.'
+                  : 'Quebec Dec 1 deadlines, BC mountain pass laws, and 17-inch wheel downsizing for RAV4, Sienna, and Corolla Cross.'}
               </p>
             </div>
             <Button
@@ -161,37 +167,69 @@ export function WinterPrepView() {
           </div>
 
           {/* Quick Mandate Reference Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-1">
-            <div className="p-3 rounded-xl border border-rose-500/30 bg-rose-950/20 space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-white">British Columbia</span>
-                <span className="text-[10px] font-mono text-rose-300 font-bold">Oct 1 – Apr 30</span>
+          {isUS ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-1">
+              <div className="p-3 rounded-xl border border-rose-500/30 bg-rose-950/20 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-white">Colorado (I-70)</span>
+                  <span className="text-[10px] font-mono text-rose-300 font-bold">Sep 1 – May 31</span>
+                </div>
+                <p className="text-zinc-300 text-[11px] leading-snug">
+                  CO Traction Law requires AWD/4WD or 3PMSF / M+S tires with <strong>3/16&quot; tread depth</strong> on I-70 mountain corridors.
+                </p>
               </div>
-              <p className="text-zinc-300 text-[11px] leading-snug">
-                Mandatory M+S or 3PMSF with minimum <strong>3.5mm tread</strong> on designated highways (Coquihalla, Sea-to-Sky, Hwy 1).
-              </p>
+              <div className="p-3 rounded-xl border border-rose-500/30 bg-rose-950/20 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-white">WA / OR Passes</span>
+                  <span className="text-[10px] font-mono text-rose-300 font-bold">Nov 1 – Apr 1</span>
+                </div>
+                <p className="text-zinc-300 text-[11px] leading-snug">
+                  Snoqualmie, Stevens &amp; Mt. Hood passes enforce traction tires (3PMSF) or chains carried during winter alerts.
+                </p>
+              </div>
+              <div className="p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-white">Snow Belt States</span>
+                  <span className="text-[10px] font-mono text-emerald-300 font-bold">3PMSF Rated</span>
+                </div>
+                <p className="text-zinc-300 text-[11px] leading-snug">
+                  Dedicated <strong>3PMSF snow tires</strong> cut ice stopping distances by up to 30% vs. factory all-season tires.
+                </p>
+              </div>
             </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-1">
+              <div className="p-3 rounded-xl border border-rose-500/30 bg-rose-950/20 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-white">British Columbia</span>
+                  <span className="text-[10px] font-mono text-rose-300 font-bold">Oct 1 – Apr 30</span>
+                </div>
+                <p className="text-zinc-300 text-[11px] leading-snug">
+                  Mandatory M+S or 3PMSF with minimum <strong>3.5mm tread</strong> on designated highways (Coquihalla, Sea-to-Sky, Hwy 1).
+                </p>
+              </div>
 
-            <div className="p-3 rounded-xl border border-rose-500/30 bg-rose-950/20 space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-white">Quebec</span>
-                <span className="text-[10px] font-mono text-rose-300 font-bold">Dec 1 – Mar 15</span>
+              <div className="p-3 rounded-xl border border-rose-500/30 bg-rose-950/20 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-white">Quebec</span>
+                  <span className="text-[10px] font-mono text-rose-300 font-bold">Dec 1 – Mar 15</span>
+                </div>
+                <p className="text-zinc-300 text-[11px] leading-snug">
+                  Mandatory <strong>3PMSF winter tires</strong> on all passenger vehicles province-wide. M+S without mountain snowflake is illegal.
+                </p>
               </div>
-              <p className="text-zinc-300 text-[11px] leading-snug">
-                Mandatory <strong>3PMSF winter tires</strong> on all passenger vehicles province-wide. M+S without mountain snowflake is illegal.
-              </p>
-            </div>
 
-            <div className="p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-white">Ontario &amp; Alberta</span>
-                <span className="text-[10px] font-mono text-emerald-300 font-bold">2%–5% Discount</span>
+              <div className="p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-white">Ontario &amp; Alberta</span>
+                  <span className="text-[10px] font-mono text-emerald-300 font-bold">2%–5% Discount</span>
+                </div>
+                <p className="text-zinc-300 text-[11px] leading-snug">
+                  Up to <strong>2%–5% annual auto insurance discounts</strong> for certified 4-tire winter setups installed by winter deadlines.
+                </p>
               </div>
-              <p className="text-zinc-300 text-[11px] leading-snug">
-                Up to <strong>2%–5% annual auto insurance discounts</strong> for certified 4-tire winter setups installed by winter deadlines.
-              </p>
             </div>
-          </div>
+          )}
         </div>
       </section>
 
@@ -230,7 +268,7 @@ export function WinterPrepView() {
         </div>
 
         {/* 3. Model-Specific Winter Prep Guide Cards */}
-        <WinterGuide modelKey={activeVehicle.id} />
+        <WinterGuide modelKey={activeVehicle.id} market={effectiveMarket} />
       </section>
 
       {/* 4. Cross-Navigation & Action Footer */}
@@ -240,7 +278,7 @@ export function WinterPrepView() {
             <div className="text-center sm:text-left space-y-1">
               <h2 className="text-lg sm:text-xl font-bold text-zinc-100 flex items-center justify-center sm:justify-start gap-2">
                 <Flame className="h-5 w-5 text-amber-500" />
-                Next Steps for Canadian Toyota Buyers
+                {isUS ? 'Next Steps for US Toyota Buyers' : 'Next Steps for Canadian Toyota Buyers'}
               </h2>
               <p className="text-xs sm:text-sm text-zinc-400">
                 Continue planning your delivery timeline or browse verified trim DIY mods and accessories.
@@ -261,7 +299,9 @@ export function WinterPrepView() {
                       Delivery Timeline Calculator
                     </p>
                     <p className="text-xs text-zinc-400">
-                      Check real-world wait times by province, trim, and powertrain.
+                      {isUS
+                        ? 'Check real-world wait times by state, trim, and powertrain.'
+                        : 'Check real-world wait times by province, trim, and powertrain.'}
                     </p>
                   </div>
                 </div>

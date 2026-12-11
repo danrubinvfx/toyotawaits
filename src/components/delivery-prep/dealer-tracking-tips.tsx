@@ -13,7 +13,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 
-export function DealerTrackingTips() {
+export function DealerTrackingTips({ market = 'CA' }: { market?: 'CA' | 'US' }) {
+  const isUS = market === 'US';
   return (
     <div className="space-y-8 pt-4">
       {/* 1. Dealer Tracking Secrets & Pro-Tips */}
@@ -48,7 +49,7 @@ export function DealerTrackingTips() {
               <p className="text-xs text-zinc-300 leading-relaxed">
                 Dealership Sales Managers and inventory controllers have direct access to Toyota&apos;s internal{' '}
                 <strong>Dealer Daily</strong> portal. Once a vehicle reaches Status F, the portal displays the exact{' '}
-                <strong>CN or CPKC railcar number</strong>, railhead interchange junction, and ETA delivery windows.
+                <strong>{isUS ? 'BNSF / UP / CSX railcar number or port ETA' : 'CN or CPKC railcar number'}</strong>, railhead interchange junction, and ETA delivery windows.
                 If your salesperson says &ldquo;we have no way to know where it is,&rdquo; ask to speak with the inventory manager.
               </p>
             </div>
@@ -92,8 +93,10 @@ export function DealerTrackingTips() {
               <p className="text-xs text-zinc-300 leading-relaxed">
                 During the 24–48 hour Pre-Delivery Inspection (PDI), some aggressive dealerships slip in unrequested add-ons:
                 $199 nitrogen tire fills, $499 security window etching, or $1,499 paint protection coatings.
-                Under Canadian provincial regulations (OMVIC in Ontario, AMVIC in Alberta, VSA in BC), dealer accessories cannot
-                be forced unless explicitly contracted in your signed Bill of Sale.
+                {isUS
+                  ? 'Compare your Monroney window sticker, port-installed options (PIO), and dealer-installed options (DIO) against your signed purchase agreement; dealer addendum add-ons cannot be forced without your consent.'
+                  : 'Under Canadian provincial regulations (OMVIC in Ontario, AMVIC in Alberta, VSA in BC), dealer accessories cannot be forced unless explicitly contracted in your signed Bill of Sale.'}
+
               </p>
             </div>
             <div className="p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] text-amber-300">
@@ -121,8 +124,10 @@ export function DealerTrackingTips() {
           </h2>
           <p className="text-xs sm:text-sm text-zinc-300 max-w-3xl leading-relaxed">
             Don&apos;t wait until pickup day to scramble for high-wall floor mats, console organizers, or tempered screen protectors.
-            Package shipments typically take 3 to 7 days across Canada—order during Status F so your gear arrives right at your front door
-            before taking handover at the dealership lot.
+            {isUS
+              ? 'Package shipments typically take 3 to 7 days across the US—order during Status F so your gear arrives right at your front door before taking handover at the dealership lot.'
+              : 'Package shipments typically take 3 to 7 days across Canada—order during Status F so your gear arrives right at your front door before taking handover at the dealership lot.'}
+
           </p>
         </div>
 
@@ -137,7 +142,7 @@ export function DealerTrackingTips() {
               </h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
                 TuxMat vs WeatherTech vs OEM Toyota floor liners. Verified laser-fit models for RAV4, Sienna, Grand Highlander,
-                and Camry protecting your interior carpets from Canadian winter road salt and mud.
+                and Camry protecting your interior carpets from {isUS ? 'winter road salt, snow, and mud.' : 'Canadian winter road salt and mud.'}
               </p>
             </div>
             <div className="pt-2">

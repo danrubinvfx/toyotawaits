@@ -4,7 +4,7 @@ import { HelpCircle, Scale } from 'lucide-react';
 import { BackButton } from '@/components/common/back-button';
 import { Badge } from '@/components/ui/badge';
 import { FAQInteractiveView, FAQ_CATEGORIES } from '@/components/faq/FAQInteractiveView';
-import { buildHostAwarePageMetadata } from '@/lib/seo/host-metadata';
+import { buildHostAwarePageMetadata, getRequestMarketMetadata } from '@/lib/seo/host-metadata';
 
 export const dynamic = 'force-dynamic';
 export const { instant } = { instant: false };
@@ -23,8 +23,9 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default function FAQPage() {
-  const allFaqs = FAQ_CATEGORIES.flatMap((category) => category.items);
+export default async function FAQPage() {
+  const { isUS } = await getRequestMarketMetadata('/faq');
+  const allFaqs = FAQ_CATEGORIES.filter((c) => !isUS || c.id !== 'ca').flatMap((category) => category.items);
 
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -34,7 +35,9 @@ export default function FAQPage() {
       name: faq.question,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: faq.answer,
+        text: isUS
+          ? faq.answer.replace(', or Toyota Canada Inc.', ', or Toyota Motor Corporation.')
+          : faq.answer,
       },
     })),
   };
@@ -59,7 +62,7 @@ export default function FAQPage() {
             className="border-zinc-300 text-zinc-700 dark:border-zinc-700 dark:text-zinc-300 gap-1"
           >
             <Scale className="h-3 w-3" />
-            Dual-Market: 🇺🇸 United States &amp; 🇨🇦 Canada (2026)
+            {isUS ? '🇺🇸 United States (2026)' : 'Dual-Market: 🇺🇸 United States & 🇨🇦 Canada (2026)'}
           </Badge>
         </div>
 
@@ -68,12 +71,14 @@ export default function FAQPage() {
         </h1>
 
         <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
-          Everything you need to know about Toyota factory allocation pipelines, transit timetables, dealer markups (ADM), deposit refund rights, and our crowdsourced wait-time and pricing methodology across the United States and Canada.
+          {isUS
+            ? 'Everything you need to know about Toyota factory allocation pipelines, transit timetables, dealer markups (ADM), deposit refund rights, and our crowdsourced wait-time and pricing methodology across the United States.'
+            : 'Everything you need to know about Toyota factory allocation pipelines, transit timetables, dealer markups (ADM), deposit refund rights, and our crowdsourced wait-time and pricing methodology across the United States and Canada.'}
         </p>
       </div>
 
       {/* Interactive FAQ View with Market Toggle & Categorized Accordions */}
-      <FAQInteractiveView />
+      <FAQInteractiveView initialMarket={isUS ? 'US' : 'CA'} />
     </div>
   );
 }

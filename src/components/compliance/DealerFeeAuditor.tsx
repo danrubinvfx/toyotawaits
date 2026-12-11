@@ -22,6 +22,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { buildAmazonAffiliateUrl } from '@/lib/gear/affiliate';
+import { useMarket } from '@/context/MarketContext';
 import { DEALERS } from '@/config/dealers';
 import { trackUserEvent } from '@/lib/analytics';
 
@@ -72,10 +73,56 @@ export function generateNegotiationScript(
   values: FeeInputValues,
   toggles: ActiveFeeToggles,
   province: AuditorProvince,
-  dealerName?: string
+  dealerName?: string,
+  market: 'CA' | 'US' = 'CA'
 ): string {
   const recipient = dealerName?.trim() ? dealerName.trim() : 'Sales & Finance Management Team';
   const lines: string[] = [];
+
+  if (market === 'US') {
+    lines.push(`Attention: ${recipient},`);
+    lines.push('');
+    lines.push(
+      'Thank you for providing the vehicle pricing worksheet. I am looking forward to completing this purchase and finalizing delivery.'
+    );
+    lines.push('');
+    lines.push(
+      'In reviewing the line items against the official Monroney window sticker and agreed MSRP, I require the following adjustments prior to executing the final Bill of Sale:'
+    );
+    lines.push('');
+    if (toggles.docFee && values.docFee > 0) {
+      lines.push(
+        `• Documentation / Processing Fee ($${values.docFee.toLocaleString()} USD): Please verify this aligns with our state doc fee cap or reduce the vehicle selling price to keep the out-the-door total at our agreed quote.`
+      );
+    }
+    if (toggles.etching && values.etching > 0) {
+      lines.push(
+        `• Window Security Etch / Theft Pack ($${values.etching.toLocaleString()} USD): I did not request this dealer-installed option (DIO). Please remove this line item from the dealer addendum.`
+      );
+    }
+    if (toggles.rustModule && values.rustModule > 0) {
+      lines.push(
+        `• Dealer Protection / Paint / Rust Pack ($${values.rustModule.toLocaleString()} USD): I am declining all unrequested dealer-installed protection packages not listed on the Monroney sticker. Please remove this charge.`
+      );
+    }
+    if (toggles.blockHeater && values.blockHeater > 0) {
+      lines.push(
+        `• Additional Dealer Markup (ADM) / Addendum ($${values.blockHeater.toLocaleString()} USD): I am purchasing at Monroney MSRP without market adjustment. Please remove this addendum markup.`
+      );
+    }
+    if (toggles.ecp && values.ecp > 0) {
+      lines.push(
+        `• Toyota VSA Extended Warranty ($${values.ecp.toLocaleString()} USD): I am aware that official Toyota Financial Services VSA coverage can be purchased from any US Toyota dealer before 3yr/36,000 miles at wholesale pricing ($1,300–$1,800 USD). Please remove it from today's worksheet unless you can match wholesale.`
+      );
+    }
+    lines.push('');
+    lines.push(
+      'Once these addendum items are updated to reflect the Monroney sticker and agreed State Sales Tax & Doc Fee schedule, I am ready to sign and finalize payment.'
+    );
+    lines.push('');
+    lines.push('Thank you for your prompt cooperation.');
+    return lines.join('\n');
+  }
 
   lines.push(`Attention: ${recipient},`);
   lines.push('');
@@ -191,11 +238,17 @@ const DEALER_SUGGESTIONS = Array.from(
 export function DealerFeeAuditor({
   className,
   showTitle = true,
+  market,
 }: {
   className?: string;
   showTitle?: boolean;
+  market?: 'CA' | 'US';
 }) {
-  const [province, setProvince] = useState<AuditorProvince>('AB');
+  const { market: ctxMarket } = useMarket();
+  const effectiveMarket: 'CA' | 'US' = market ?? ctxMarket;
+  const isUS = effectiveMarket === 'US';
+  const currency = isUS ? 'USD' : 'CAD';
+  const [province, setProvince] = useState<AuditorProvince>(isUS ? 'OTHER' : 'AB');
   const [dealerName, setDealerName] = useState<string>('');
   const [feeValues, setFeeValues] = useState<FeeInputValues>(DEFAULT_FEE_VALUES);
   const [activeToggles, setActiveToggles] = useState<ActiveFeeToggles>(DEFAULT_TOGGLES);
@@ -203,7 +256,7 @@ export function DealerFeeAuditor({
 
   // Anonymous dealer fee logging drawer state
   const [logDrawerOpen, setLogDrawerOpen] = useState<boolean>(false);
-  const [logProvince, setLogProvince] = useState<string>('AB');
+  const [logProvince, setLogProvince] = useState<string>(isUS ? 'CA' : 'AB');
   const [logProvinceTouched, setLogProvinceTouched] = useState<boolean>(false);
   const [logDealerName, setLogDealerName] = useState<string>('');
   const [isSubmittingLog, setIsSubmittingLog] = useState<boolean>(false);
@@ -353,7 +406,7 @@ export function DealerFeeAuditor({
 
   // Generate negotiation script
   const scriptText = useMemo(() => {
-    return generateNegotiationScript(feeValues, activeToggles, province, dealerName);
+    return generateNegotiationScript(feeValues, activeToggles, province, dealerName, effectiveMarket);
   }, [feeValues, activeToggles, province, dealerName]);
 
   const handleCopy = async () => {
@@ -367,7 +420,7 @@ export function DealerFeeAuditor({
   };
 
   const tuxmatUrl = buildAmazonAffiliateUrl('TuxMat Toyota RAV4 custom all weather floor mats', 'CA');
-  const fitcamxUrl = buildAmazonAffiliateUrl('Fitcamx dash cam Toyota OEM 4K', 'CA');
+  const fitcamxUrl = buildAmazonAffiliateUrl('Fitcamx dash cam Toyota OEM 4K', effectiveMarket);
 
   return (
     <div
@@ -381,7 +434,7 @@ export function DealerFeeAuditor({
             <Scale className="h-3.5 w-3.5" />
             <span>Interactive Dealer Fee Auditor</span>
             <span className="text-zinc-600">•</span>
-            <span>AMVIC &amp; OMVIC All-In Pricing Engine</span>
+            <span>{isUS ? 'US Monroney & Bill of Sale Engine' : 'AMVIC & OMVIC All-In Pricing Engine'}</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white flex items-center gap-2">
             <DollarSign className="h-5 w-5 text-emerald-400 shrink-0" />
@@ -389,7 +442,9 @@ export function DealerFeeAuditor({
           </h2>
           <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-3xl">
             Input the line items quoted on your Toyota bill of sale or purchase worksheet.
-            This tool audits extra doc fees, etching, rust modules, marked-up block heaters, and ECP extended warranty against Alberta AMVIC and Ontario OMVIC all-in pricing laws.
+            {isUS
+              ? 'This tool audits doc fees, VIN etching, dealer protection packs, Additional Dealer Markup (ADM), and VSA extended warranty against your Monroney window sticker.'
+              : 'This tool audits extra doc fees, etching, rust modules, marked-up block heaters, and ECP extended warranty against Alberta AMVIC and Ontario OMVIC all-in pricing laws.'}
           </p>
         </div>
       )}
@@ -398,8 +453,11 @@ export function DealerFeeAuditor({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl border border-zinc-800/80 bg-zinc-900/40">
         <div className="space-y-1.5 md:col-span-2">
           <label className="text-xs font-bold text-zinc-300 block">
-            Select Your Province (All-In Pricing Enforcement Jurisdiction):
+            {isUS
+              ? 'Bill of Sale Jurisdiction (State Sales Tax & Doc Fee Audit):'
+              : 'Select Your Province (All-In Pricing Enforcement Jurisdiction):'}
           </label>
+          {!isUS && (
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -450,6 +508,12 @@ export function DealerFeeAuditor({
               Other Provinces / Territories
             </button>
           </div>
+          )}
+          {isUS && (
+            <p className="text-xs text-zinc-400">
+              Auditing against Monroney MSRP, port/dealer-installed options (PIO/DIO), and Additional Dealer Markup (ADM).
+            </p>
+          )}
         </div>
 
         <div className="space-y-1.5">
@@ -507,13 +571,15 @@ export function DealerFeeAuditor({
                     Documentation / Admin Fee (Doc Fee)
                   </label>
                   <p className="text-[11px] text-zinc-400 mt-0.5">
-                    Internal dealership overhead charge. Under Alberta AMVIC and Ontario OMVIC regulations, adding extra doc fees above advertised price is non-compliant.
+                    {isUS
+                      ? 'Internal dealership processing fee. Verify against your state doc fee cap or negotiate the out-the-door price down.'
+                      : 'Internal dealership overhead charge. Under Alberta AMVIC and Ontario OMVIC regulations, adding extra doc fees above advertised price is non-compliant.'}
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
-                <span className="text-xs text-zinc-400">$ CAD</span>
+                <span className="text-xs text-zinc-400">$ {currency}</span>
                 <input
                   type="number"
                   aria-label="Documentation / Admin Fee"
@@ -579,7 +645,7 @@ export function DealerFeeAuditor({
               </div>
 
               <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
-                <span className="text-xs text-zinc-400">$ CAD</span>
+                <span className="text-xs text-zinc-400">$ {currency}</span>
                 <input
                   type="number"
                   aria-label="Window Security Etching"
@@ -595,7 +661,10 @@ export function DealerFeeAuditor({
               <div className="mt-2.5 pt-2.5 border-t border-zinc-800/80 flex items-start gap-2 text-xs">
                 <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
                 <p className="text-zinc-300">
-                  <span className="font-bold text-amber-400">Pure Profit Add-On:</span> Canadian auto insurers offer zero premium discount for window etching. Dealers cannot mandate this unrequested add-on on factory orders.
+                  <span className="font-bold text-amber-400">Pure Profit Add-On:</span>{' '}
+                  {isUS
+                    ? 'US auto insurers offer negligible or zero discount for window etching. Dealers cannot force this unrequested DIO addendum.'
+                    : 'Canadian auto insurers offer zero premium discount for window etching. Dealers cannot mandate this unrequested add-on on factory orders.'}
                 </p>
               </div>
             )}
@@ -630,7 +699,7 @@ export function DealerFeeAuditor({
               </div>
 
               <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
-                <span className="text-xs text-zinc-400">$ CAD</span>
+                <span className="text-xs text-zinc-400">$ {currency}</span>
                 <input
                   type="number"
                   aria-label="Electronic Rust Module"
@@ -672,16 +741,18 @@ export function DealerFeeAuditor({
                 />
                 <div>
                   <label htmlFor="toggle-block-heater" className="text-xs font-bold text-zinc-100 cursor-pointer">
-                    Engine Block Heater &amp; Cordset
+                    {isUS ? 'Additional Dealer Markup (ADM) / Addendum' : 'Engine Block Heater & Cordset'}
                   </label>
                   <p className="text-[11px] text-zinc-400 mt-0.5">
-                    Engine heating element installed before delivery. Standard factory cartridge installation value is ~$300–$350 CAD.
+                    {isUS
+                      ? 'Dealer addendum market adjustment above Monroney MSRP. Should be $0 at no-markup dealers.'
+                      : 'Engine heating element installed before delivery. Standard factory cartridge installation value is ~$300–$350 CAD.'}
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
-                <span className="text-xs text-zinc-400">$ CAD</span>
+                <span className="text-xs text-zinc-400">$ {currency}</span>
                 <input
                   type="number"
                   aria-label="Engine Block Heater"
@@ -693,11 +764,19 @@ export function DealerFeeAuditor({
               </div>
             </div>
 
-            {activeToggles.blockHeater && feeValues.blockHeater > WHOLESALE_BENCHMARKS.blockHeater && (
+            {activeToggles.blockHeater && feeValues.blockHeater > (isUS ? 0 : WHOLESALE_BENCHMARKS.blockHeater) && (
               <div className="mt-2.5 pt-2.5 border-t border-zinc-800/80 flex items-start gap-2 text-xs">
                 <AlertTriangle className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
                 <p className="text-zinc-300">
-                  <span className="font-bold text-cyan-400">Padded Installation Markup:</span> You are being charged ${feeValues.blockHeater} CAD for a 45-minute install. Demand adjustment to the OEM standard benchmark of $350 CAD or purchase the OEM part over the parts counter.
+                  {isUS ? (
+                    <>
+                      <span className="font-bold text-cyan-400">Dealer Addendum / ADM Check:</span> You are being quoted ${feeValues.blockHeater} USD above Monroney MSRP. Demand removal or compare no-markup dealers.
+                    </>
+                  ) : (
+                    <>
+                      <span className="font-bold text-cyan-400">Padded Installation Markup:</span> You are being charged ${feeValues.blockHeater} CAD for a 45-minute install. Demand adjustment to the OEM standard benchmark of $350 CAD or purchase the OEM part over the parts counter.
+                    </>
+                  )}
                 </p>
               </div>
             )}
@@ -723,16 +802,18 @@ export function DealerFeeAuditor({
                 />
                 <div>
                   <label htmlFor="toggle-ecp" className="text-xs font-bold text-zinc-100 cursor-pointer">
-                    Toyota ECP Extended Warranty (Extra Care Protection)
+                    {isUS ? 'Toyota VSA Extended Warranty (Vehicle Service Agreement)' : 'Toyota ECP Extended Warranty (Extra Care Protection)'}
                   </label>
                   <p className="text-[11px] text-zinc-400 mt-0.5">
-                    Dealer desk retail ($2,800+ CAD) vs wholesale cost baseline ($1,900–$2,100 CAD on 7yr/120k Platinum).
+                    {isUS
+                      ? 'Dealer desk retail ($2,400–$3,200+ USD) vs wholesale cost baseline ($1,300–$1,800 USD on TFS Platinum).'
+                      : 'Dealer desk retail ($2,800+ CAD) vs wholesale cost baseline ($1,900–$2,100 CAD on 7yr/120k Platinum).'}
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
-                <span className="text-xs text-zinc-400">$ CAD</span>
+                <span className="text-xs text-zinc-400">$ {currency}</span>
                 <input
                   type="number"
                   aria-label="Toyota ECP Warranty"
@@ -748,7 +829,15 @@ export function DealerFeeAuditor({
               <div className="mt-2.5 pt-2.5 border-t border-zinc-800/80 flex items-start gap-2 text-xs">
                 <ShieldCheck className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
                 <p className="text-zinc-300">
-                  <span className="font-bold text-amber-400">The 31-Day Rule:</span> Under Toyota Canada policy, ECP can be purchased from any Canadian dealer within 31 days of delivery. Never pay retail under finance office pressure.
+                  {isUS ? (
+                    <>
+                      <span className="font-bold text-amber-400">The 3-Yr/36k Window:</span> Under Toyota Financial Services policy, official VSA coverage can be purchased from any US Toyota dealer before 3yr/36,000 miles expires. Never pay retail under finance office pressure.
+                    </>
+                  ) : (
+                    <>
+                      <span className="font-bold text-amber-400">The 31-Day Rule:</span> Under Toyota Canada policy, ECP can be purchased from any Canadian dealer within 31 days of delivery. Never pay retail under finance office pressure.
+                    </>
+                  )}
                 </p>
               </div>
             )}
@@ -765,12 +854,12 @@ export function DealerFeeAuditor({
             </span>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-2xl sm:text-3xl font-black text-white">
-                ${calculations.totalSavings.toLocaleString()} CAD
+                ${calculations.totalSavings.toLocaleString()} {currency}
               </span>
               <span className="text-xs text-zinc-400">potential savings to remove or counter-offer</span>
             </div>
             <p className="text-[11px] text-zinc-400 mt-1">
-              Quoted Total: ${calculations.totalQuoted.toLocaleString()} CAD • Target Fair Price: ${calculations.compliantTarget.toLocaleString()} CAD
+              Quoted Total: ${calculations.totalQuoted.toLocaleString()} {currency} • Target Fair Price: ${calculations.compliantTarget.toLocaleString()} {currency}
             </p>
           </div>
 

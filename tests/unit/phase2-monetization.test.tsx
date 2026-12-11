@@ -144,8 +144,8 @@ describe('Phase 2 Monetization Diversification', () => {
       );
     });
 
-    it('renders installed winter tire & rim package CTA card on /tires', () => {
-      render(<TiresPage />);
+    it('renders installed winter tire & rim package CTA card on /tires', async () => {
+      render(await TiresPage());
       expect(screen.getByText('Compare Installed Winter Tire & Rim Packages')).toBeInTheDocument();
 
       const caLink = screen.getByTestId('tire-retailer-ca-cta');

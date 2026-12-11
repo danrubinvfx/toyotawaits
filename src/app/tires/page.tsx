@@ -10,7 +10,10 @@ import { BackButton } from '@/components/common/back-button';
 import { ShareButton } from '@/components/ui/ShareButton';
 import { GuideDisclaimer } from '@/components/common/GuideDisclaimer';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import { buildHostAwarePageMetadata } from '@/lib/seo/host-metadata';
+import {
+  buildHostAwarePageMetadata,
+  getRequestMarketMetadata,
+} from '@/lib/seo/host-metadata';
 import {
   HelpCircle,
   Loader2,
@@ -89,18 +92,55 @@ const FAQ_ITEMS = [
   },
 ];
 
-const faqPageSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: FAQ_ITEMS.map((item) => ({
-    '@type': 'Question',
-    name: item.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: item.answer,
-    },
-  })),
-};
+const US_FAQ_ITEMS = [
+  {
+    question: 'Can you downsize 18-inch or 19-inch wheels to 17-inch for snow tires on a Toyota RAV4?',
+    answer:
+      'Downsizing Toyota RAV4 wheels from factory 18-inch (225/60R18) or 19-inch (235/55R19) wheels to 17-inch wheels with 225/65R17 tires is fully supported and recommended for snow driving on all 5th-Gen and 6th-Gen Toyota RAV4 models, including the RAV4 Plug-in Hybrid. 17-inch rims with a 5x114.3 bolt pattern, 60.1mm center bore, and +35 to +45 offset safely clear the brake calipers and save $150 to $260 USD per set.',
+  },
+  {
+    question: 'What are the legal snow tire and traction requirements on US mountain passes?',
+    answer:
+      'States with mountain corridors—such as Colorado (I-70 Traction Law, Sep 1–May 31), Washington (WSDOT passes, Nov 1–Apr 1), Oregon, and California (Caltrans R1/R2 chain control)—require AWD/4WD or 3PMSF / M+S traction tires with sufficient tread depth, or tire chains carried in the vehicle during active winter weather alerts.',
+  },
+  {
+    question: 'Will 225/65R17 or 235/65R17 tires fit on a Toyota Sienna AWD?',
+    answer:
+      'Both 225/65R17 and 235/65R17 snow tires mounted on 17x7J or 17x7.5J wheels (5x114.3 bolt pattern, 60.1mm hub bore, +35 to +45 offset) are a proven direct-fit winter package for the 4th-Gen (2021–2026+) Toyota Sienna AWD and FWD.',
+  },
+  {
+    question: 'What bolt pattern does the Toyota Grand Highlander use for winter wheels?',
+    answer:
+      'The Toyota Grand Highlander uses a heavy-duty 5x120 PCD bolt pattern with a 60.1mm center bore, differing from the traditional 5x114.3 pattern on RAV4, Sienna, and standard Highlander models. Winter wheels must be at least 18 inches (e.g., 255/60R18) to clear the large dual-piston front brake calipers on Hybrid MAX models.',
+  },
+  {
+    question: 'Does the Toyota Sienna come with a spare tire for winter emergencies?',
+    answer:
+      'Many 4th-Gen Toyota Sienna trims ship with a 12V inflator and sealant kit instead of a physical spare tire (unless equipped with the factory spare option). Carrying a cordless 150 PSI tire inflator is strongly recommended for cold-weather pressure drops.',
+  },
+  {
+    question: 'What is the OEM winter tire size and 17-inch downsize for the Toyota Corolla Cross?',
+    answer:
+      'The Toyota Corolla Cross comes with 215/65R17 tires on L and LE trims (17x6.5J ET40, 5x114.3 bolt pattern, 60.1mm center bore) and 225/55R18 tires on XLE and XSE Hybrid trims. Downsizing 18-inch wheels to 215/65R17 for winter driving is fully supported.',
+  },
+];
+
+function getTireFaqSchema(items: typeof FAQ_ITEMS) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+const faqPageSchema = getTireFaqSchema(FAQ_ITEMS);
 
 function CatalogLoadingFallback() {
   return (
@@ -111,18 +151,29 @@ function CatalogLoadingFallback() {
   );
 }
 
-export default function TiresPage() {
+export default async function TiresPage() {
+  const { isUS } = await getRequestMarketMetadata('/tires');
+  const market: 'CA' | 'US' = isUS ? 'US' : 'CA';
+  const faqItems = isUS ? US_FAQ_ITEMS : FAQ_ITEMS;
+  const activeFaqSchema = isUS ? getTireFaqSchema(US_FAQ_ITEMS) : faqPageSchema;
   return (
     <main className="min-h-screen pt-3 sm:pt-4">
       {/* FAQPage JSON-LD Schema */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(activeFaqSchema) }}
       />
 
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 flex items-center justify-between gap-4 mb-2">
         <BackButton />
-        <ShareButton variant="header" title='Toyota Winter Tire Sizing, 17" Downsizing & Provincial Mandates' />
+        <ShareButton
+          variant="header"
+          title={
+            isUS
+              ? 'Toyota Snow & All-Weather Tire Sizing, 17" Downsizing & Traction Laws'
+              : 'Toyota Winter Tire Sizing, 17" Downsizing & Provincial Mandates'
+          }
+        />
       </div>
 
       {/* 1. Server-Rendered Hero Section */}
@@ -131,13 +182,15 @@ export default function TiresPage() {
           <div className="max-w-4xl mx-auto text-center space-y-2.5">
             <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-semibold text-cyan-400">
               <Snowflake className="h-3.5 w-3.5 text-cyan-400" />
-              <span>🇨🇦 Canadian Toyota Winter &amp; All-Weather Guide</span>
+              <span>{isUS ? '🇺🇸 US Toyota Snow & All-Weather Tire Guide' : '🇨🇦 Canadian Toyota Winter & All-Weather Guide'}</span>
               <span className="text-zinc-600">•</span>
               <span>2026/2027 Season</span>
             </div>
 
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
-              Toyota Winter Tire Sizing, 17&quot; Downsizing &amp; Provincial Mandates
+              {isUS
+                ? 'Toyota Snow & All-Weather Tire Sizing, 17" Downsizing & Traction Laws'
+                : 'Toyota Winter Tire Sizing, 17" Downsizing & Provincial Mandates'}
             </h1>
 
             <p className="text-xs text-zinc-400">
@@ -174,7 +227,7 @@ export default function TiresPage() {
       </section>
 
       {/* 2. Direct-Fit Sizing Quick-Lookup Matrix (Server Rendered Directly Beneath Hero) */}
-      <DirectFitSizingMatrix />
+      <DirectFitSizingMatrix market={market} />
 
       {/* Quick Context Highlights */}
       <section className="container mx-auto max-w-6xl px-4 sm:px-6 py-3">
@@ -185,27 +238,33 @@ export default function TiresPage() {
               <span>17&quot; Downsize Approved</span>
             </div>
             <p className="text-zinc-400 text-[11px] leading-snug">
-              RAV4 (including Prime PHEV) &amp; Sienna safely clear 17&quot; wheels, saving $200–$350 CAD per set.
+              {isUS
+                ? 'RAV4 (including Plug-in Hybrid) & Sienna safely clear 17" wheels, saving $150–$260 USD per set.'
+                : 'RAV4 (including Prime PHEV) & Sienna safely clear 17" wheels, saving $200–$350 CAD per set.'}
             </p>
           </div>
 
           <div className="p-3 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-1">
             <div className="flex items-center gap-1.5 text-amber-400 font-bold">
               <Calendar className="w-3.5 h-3.5 shrink-0" />
-              <span>QC Dec 1 &amp; BC Oct 1 Mandates</span>
+              <span>{isUS ? 'Mountain Pass Traction Laws' : 'QC Dec 1 & BC Oct 1 Mandates'}</span>
             </div>
             <p className="text-zinc-400 text-[11px] leading-snug">
-              Quebec mandates 3PMSF Dec 1–Mar 15; BC requires 3PMSF or M+S with ≥3.5mm tread on highways.
+              {isUS
+                ? 'Colorado (I-70), WA/OR passes, and CA chain control enforce 3PMSF / M+S traction tires in winter.'
+                : 'Quebec mandates 3PMSF Dec 1–Mar 15; BC requires 3PMSF or M+S with ≥3.5mm tread on highways.'}
             </p>
           </div>
 
           <div className="p-3 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-1">
             <div className="flex items-center gap-1.5 text-emerald-400 font-bold">
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-              <span>2%–5% Insurance Discount</span>
+              <span>{isUS ? '3PMSF Severe Snow Rated' : '2%–5% Insurance Discount'}</span>
             </div>
             <p className="text-zinc-400 text-[11px] leading-snug">
-              Ontario FSRA mandates discounts for certified 4-tire winter setups; Alberta insurers offer equal savings.
+              {isUS
+                ? 'Three-Peak Mountain Snowflake tires cut ice braking distance by up to 30% vs. all-season tires.'
+                : 'Ontario FSRA mandates discounts for certified 4-tire winter setups; Alberta insurers offer equal savings.'}
             </p>
           </div>
         </div>
@@ -231,48 +290,62 @@ export default function TiresPage() {
             </p>
           </div>
           <div className="shrink-0 flex flex-col items-start sm:items-end gap-2">
-            <a
-              href="/out/tire-retailer-ca"
-              target="_blank"
-              rel="sponsored noopener noreferrer nofollow"
-              data-testid="tire-retailer-ca-cta"
-              className="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-zinc-950 font-bold text-xs shadow-md inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
-            >
-              <span>Compare Canadian Tire Packages (Blackcircles.ca) ↗</span>
-            </a>
-            <a
-              href="/out/tire-retailer-us"
-              target="_blank"
-              rel="sponsored noopener noreferrer nofollow"
-              data-testid="tire-retailer-us-cta"
-              className="text-[11px] font-semibold text-cyan-300 hover:text-cyan-200 hover:underline inline-flex items-center gap-1"
-            >
-              <span>US Buyer? Compare Tire Rack Packages ↗</span>
-            </a>
+            {isUS ? (
+              <a
+                href="/out/tire-retailer-us"
+                target="_blank"
+                rel="sponsored noopener noreferrer nofollow"
+                data-testid="tire-retailer-us-cta"
+                className="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-zinc-950 font-bold text-xs shadow-md inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+              >
+                <span>Compare US Tire &amp; Wheel Packages (Tire Rack) ↗</span>
+              </a>
+            ) : (
+              <>
+                <a
+                  href="/out/tire-retailer-ca"
+                  target="_blank"
+                  rel="sponsored noopener noreferrer nofollow"
+                  data-testid="tire-retailer-ca-cta"
+                  className="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-zinc-950 font-bold text-xs shadow-md inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                >
+                  <span>Compare Canadian Tire Packages (Blackcircles.ca) ↗</span>
+                </a>
+                <a
+                  href="/out/tire-retailer-us"
+                  target="_blank"
+                  rel="sponsored noopener noreferrer nofollow"
+                  data-testid="tire-retailer-us-cta"
+                  className="text-[11px] font-semibold text-cyan-300 hover:text-cyan-200 hover:underline inline-flex items-center gap-1"
+                >
+                  <span>US Buyer? Compare Tire Rack Packages ↗</span>
+                </a>
+              </>
+            )}
           </div>
         </div>
       </section>
 
       {/* 3. Canadian Provincial Winter Tire Mandate & Insurance Table */}
-      <ProvincialMandateMatrix />
+      {!isUS && <ProvincialMandateMatrix />}
 
       {/* 4. Trim-by-Trim OEM Tire Sizing Reference Table */}
-      <TrimSizingTable />
+      <TrimSizingTable market={market} />
 
       {/* 5. Top Recommended Winter & All-Weather Tire Solutions */}
-      <TopRecommendedSolutions />
+      <TopRecommendedSolutions market={market} />
 
       {/* 6. Main Interactive Tire Catalog & Reviews wrapped in Suspense */}
       <Suspense fallback={<CatalogLoadingFallback />}>
-        <TireCatalog />
+        <TireCatalog market={market} />
       </Suspense>
 
       {/* 7. Contextual Winter Gear Integration */}
-      <ContextualWinterGear />
+      <ContextualWinterGear market={market} />
 
       {/* 8. Frequently Asked Questions Section */}
       <section
-        aria-label="Frequently Asked Questions: Canadian Toyota Winter Tires"
+        aria-label={isUS ? 'Frequently Asked Questions: US Toyota Snow Tires' : 'Frequently Asked Questions: Canadian Toyota Winter Tires'}
         className="container mx-auto max-w-6xl px-4 sm:px-6 py-8"
       >
         <Card className="border-zinc-800 bg-zinc-900/60 shadow-xl overflow-hidden">
@@ -282,11 +355,11 @@ export default function TiresPage() {
               <span>Winter Tire FAQs • 2026 Guide</span>
             </div>
             <CardTitle as="h2" className="text-xl sm:text-2xl font-black text-white tracking-tight mt-1">
-              Canadian Winter Tire Sizing, Regulations &amp; Insurance FAQs
+              {isUS ? 'US Snow Tire Sizing, Traction Laws & Fitment FAQs' : 'Canadian Winter Tire Sizing, Regulations & Insurance FAQs'}
             </CardTitle>
           </CardHeader>
           <CardContent className="p-5 sm:p-6 space-y-5">
-            {FAQ_ITEMS.map((faq, idx) => (
+            {faqItems.map((faq, idx) => (
               <div
                 key={idx}
                 className="p-4 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-2"
@@ -317,10 +390,18 @@ export default function TiresPage() {
             <span>Affiliate &amp; Community Transparency Disclosure</span>
           </div>
           <p className="leading-relaxed text-[11px] sm:text-xs">
-            <strong>FTC &amp; Ad Standards Canada Notice:</strong> toyotawaits.ca is an independent, enthusiast-run tracking platform and community resource. We participate in verified affiliate partner programs, including the Amazon Associates Program and tire retailer partner programs. As an Amazon Associate, toyotawaits.ca earns from qualifying purchases at no extra cost to you.
+            {isUS ? (
+              <>
+                <strong>FTC Affiliate Disclosure:</strong> toyotawaits.com is an independent, enthusiast-run tracking platform and community resource. We participate in verified affiliate partner programs, including the Amazon Associates Program and tire retailer partner programs. As an Amazon Associate, toyotawaits.com earns from qualifying purchases at no extra cost to you.
+              </>
+            ) : (
+              <>
+                <strong>FTC &amp; Ad Standards Canada Notice:</strong> toyotawaits.ca is an independent, enthusiast-run tracking platform and community resource. We participate in verified affiliate partner programs, including the Amazon Associates Program and tire retailer partner programs. As an Amazon Associate, toyotawaits.ca earns from qualifying purchases at no extra cost to you.
+              </>
+            )}
           </p>
         </div>
-        <GuideDisclaimer />
+        <GuideDisclaimer market={market} />
       </div>
     </main>
   );

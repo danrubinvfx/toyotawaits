@@ -16,6 +16,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { buildAmazonAffiliateUrl } from '@/lib/affiliate';
+import { useMarket } from '@/context/MarketContext';
 
 export type CampingCategory =
   | 'Sleep Setup'
@@ -81,6 +82,7 @@ export interface SiennaCampingGridProps {
 }
 
 export function SiennaCampingGrid({ items }: SiennaCampingGridProps) {
+  const { market } = useMarket();
   const [activeCategory, setActiveCategory] = useState<string>('All');
 
   const filteredItems = useMemo(() => {
@@ -137,7 +139,7 @@ export function SiennaCampingGrid({ items }: SiennaCampingGridProps) {
       {/* Responsive Gear Grid (1 col mobile, 2–3 col desktop) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredItems.map((gear) => {
-          const amazonUrl = buildAmazonAffiliateUrl(gear.query, 'CA');
+          const amazonUrl = buildAmazonAffiliateUrl(gear.query, market);
 
           return (
             <Card

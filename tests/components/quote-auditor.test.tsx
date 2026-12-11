@@ -2,7 +2,7 @@ import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { QuoteAuditorClient } from '@/components/compliance/QuoteAuditorClient';
-import QuoteAuditorPage, { metadata, dynamic, instant } from '@/app/tools/quote-auditor/page';
+import QuoteAuditorPage, { generateMetadata, dynamic, instant } from '@/app/tools/quote-auditor/page';
 
 vi.mock('@/lib/data/dealer-scorecard', () => ({
   getDealerScorecards: vi.fn().mockResolvedValue([]),
@@ -14,7 +14,8 @@ describe('Canadian Dealer Quote Auditor Component & Page', () => {
     expect(instant).toBe(false);
   });
 
-  it('exports valid metadata for SEO and canonical URL', () => {
+  it('exports valid metadata for SEO and canonical URL', async () => {
+    const metadata = await generateMetadata();
     expect(metadata.title).toBe(
       'Toyota Dealer Quote Auditor Canada | Check AMVIC, OMVIC & VSA Fees'
     );

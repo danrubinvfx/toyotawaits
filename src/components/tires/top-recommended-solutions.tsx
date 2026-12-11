@@ -99,10 +99,11 @@ export const TOP_RECOMMENDED_SOLUTIONS: RecommendedTireSolution[] = [
   },
 ];
 
-export function TopRecommendedSolutions() {
+export function TopRecommendedSolutions({ market = 'CA' }: { market?: 'CA' | 'US' }) {
+  const isUS = market === 'US';
   const inflatorUrl = buildAmazonAffiliateUrl({
     query: 'portable cordless tire inflator 150 psi auto shutoff',
-    market: 'CA',
+    market,
   });
 
   return (
@@ -115,14 +116,16 @@ export function TopRecommendedSolutions() {
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyan-400">
             <Award className="w-3.5 h-3.5" />
-            <span>Curated Canadian Winter Rubber</span>
+            <span>{isUS ? 'Curated Snow & All-Weather Rubber' : 'Curated Canadian Winter Rubber'}</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight mt-1">
             Top 3 Recommended Winter &amp; All-Weather Tire Solutions
           </h2>
           <p className="text-xs sm:text-sm text-zinc-400 mt-1 max-w-3xl leading-relaxed">
-            Tested across Canadian blizzards, freezing mountain passes, and urban freeze-thaw cycles.
-            Select the tire solution matching your local climate and driving habits.
+            {isUS
+              ? 'Tested across harsh blizzards, freezing mountain passes, and freeze-thaw cycles. Select the tire solution matching your local climate and driving habits.'
+              : 'Tested across Canadian blizzards, freezing mountain passes, and urban freeze-thaw cycles. Select the tire solution matching your local climate and driving habits.'}
+
           </p>
         </div>
 
@@ -130,7 +133,7 @@ export function TopRecommendedSolutions() {
           {TOP_RECOMMENDED_SOLUTIONS.map((solution) => {
             const mainSearchUrl = buildAmazonAffiliateUrl({
               query: solution.searchQuery,
-              market: 'CA',
+              market,
             });
 
             return (
@@ -197,7 +200,7 @@ export function TopRecommendedSolutions() {
                         {solution.popularSizes.map((size) => {
                           const sizeUrl = buildAmazonAffiliateUrl({
                             query: size.query,
-                            market: 'CA',
+                            market,
                           });
                           return (
                             <a
@@ -222,7 +225,7 @@ export function TopRecommendedSolutions() {
                       className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-2 px-3 text-xs shadow-md transition-colors mt-2"
                     >
                       <Snowflake className="w-3.5 h-3.5" />
-                      <span>Search {solution.title} on Amazon.ca</span>
+                      <span>Search {solution.title} on {isUS ? 'Amazon.com' : 'Amazon.ca'}</span>
                       <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                     </a>
                   </div>

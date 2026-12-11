@@ -21,31 +21,23 @@ import {
 } from 'lucide-react';
 import { PopularGearCard } from '@/components/guides/popular-gear-card';
 import { SeasonalDealBanner } from '@/components/monetization/SeasonalDealBanner';
+import { buildHostAwarePageMetadata } from '@/lib/seo/host-metadata';
 
 export const dynamic = 'force-dynamic';
 export const { instant } = { instant: false };
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
   const currentDate = new Date();
   const currentMonthYear = currentDate.toLocaleString('en-US', { month: 'long', year: 'numeric' });
 
-  return {
-    title: `Toyota DIY Mod Guides & Delivery Prep Almanac (Updated ${currentMonthYear}) | ToyotaWaits.ca`,
-    description:
-      `Comprehensive Canadian DIY upgrade playbooks and delivery day prep gear for Toyota RAV4 Prime, Sienna, Grand Highlander, and Land Cruiser 250 buyers (Updated ${currentMonthYear}).`,
-    alternates: {
-      canonical: 'https://www.toyotawaits.ca/guides',
-    },
-    openGraph: {
-      title: `Toyota DIY Mod Guides & Delivery Prep Almanac (Updated ${currentMonthYear})`,
-      description:
-        'Skip lengthy dealer waitlists with DIY trim upgrades, and prep your vehicle for Canadian roads with community-vetted accessories.',
-      url: 'https://www.toyotawaits.ca/guides',
-      siteName: 'ToyotaWaits.ca',
-      locale: 'en_CA',
-      type: 'website',
-    },
-  };
+  return buildHostAwarePageMetadata({
+    path: '/guides',
+    caTitle: `Toyota DIY Mod Guides & Delivery Prep Almanac (Updated ${currentMonthYear}) | ToyotaWaits.ca`,
+    caDescription: `Comprehensive Canadian DIY upgrade playbooks and delivery day prep gear for Toyota RAV4 Prime, Sienna, Grand Highlander, and Land Cruiser 250 buyers (Updated ${currentMonthYear}).`,
+    usTitle: `Toyota DIY Mod Guides & Delivery Prep Almanac (Updated ${currentMonthYear}) | ToyotaWaits`,
+    usDescription: `Comprehensive US DIY upgrade playbooks and delivery day prep gear for Toyota RAV4, Sienna, Grand Highlander, Tacoma, and Land Cruiser buyers (Updated ${currentMonthYear}).`,
+    type: 'website',
+  });
 }
 
 const POPULAR_GUIDES = [

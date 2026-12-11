@@ -367,7 +367,7 @@ export default async function InventoryPage({
             '@context': 'https://schema.org',
             '@type': 'AutoDealer',
             name: 'Toyota Public Inventory Explorer',
-            url: 'https://www.toyotawaits.ca/inventory',
+            url: isUS ? 'https://www.toyotawaits.com/inventory' : 'https://www.toyotawaits.ca/inventory',
             description:
               'Explore 140+ observed Toyota vehicles across Vancouver, Surrey, and Pitt Meadows dealership feeds. Find in-transit and lot-ready units to skip the wait.',
           }),
@@ -403,7 +403,7 @@ export default async function InventoryPage({
           </div>
 
           <span className="inline-flex items-center gap-1 rounded-full border border-zinc-800 bg-zinc-900/80 px-2 py-0.5 text-[11px] sm:text-xs font-medium text-zinc-400">
-            BC &amp; ON Fleet (30 Dealers)
+            {isUS ? 'US Allocation Feed' : 'BC & ON Fleet (30 Dealers)'}
           </span>
         </header>
 
@@ -423,10 +423,13 @@ export default async function InventoryPage({
         {/* Footer Disclaimer & Transparency Notice */}
         <footer className="mt-8 pt-4 border-t border-zinc-800/80 text-[11px] text-zinc-500 space-y-1.5">
           <p>
-            <strong>Epistemic Honesty Guarantee:</strong> ToyotaWaits.ca is an independent community tracker. We do not sell vehicles, receive allocation kickbacks, or synthesize unconfirmed vehicle data.
+            <strong>Epistemic Honesty Guarantee:</strong> {isUS ? 'ToyotaWaits' : 'ToyotaWaits.ca'} is an independent community tracker. We do not sell vehicles, receive allocation kickbacks, or synthesize unconfirmed vehicle data.
           </p>
           <p>
-            Zero-PII Canadian Automotive Analytics &bull; Inquiries: <a href="mailto:support@toyotawaits.ca" className="underline hover:text-zinc-300">support@toyotawaits.ca</a>
+            {isUS ? 'Zero-PII US Automotive Analytics' : 'Zero-PII Canadian Automotive Analytics'} &bull; Inquiries:{' '}
+            <a href={isUS ? 'mailto:support@toyotawaits.com' : 'mailto:support@toyotawaits.ca'} className="underline hover:text-zinc-300">
+              {isUS ? 'support@toyotawaits.com' : 'support@toyotawaits.ca'}
+            </a>
           </p>
         </footer>
       </div>

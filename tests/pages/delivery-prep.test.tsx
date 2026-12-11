@@ -1,12 +1,21 @@
 import React from 'react';
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { render, screen, within, fireEvent } from '@testing-library/react';
+
+const mockHeaders = vi.fn();
+vi.mock('next/headers', () => ({
+  headers: () => mockHeaders(),
+}));
+
 import DeliveryPrepPage, { generateMetadata, dynamic, instant } from '@/app/delivery-prep/page';
 import * as hostMetadata from '@/lib/seo/host-metadata';
 import * as popularityData from '@/lib/data/accessories-popularity';
 import { DayOneGearShelf } from '@/components/gear/DayOneGearShelf';
 
 describe('DeliveryPrepPage Route', () => {
+  beforeEach(() => {
+    mockHeaders.mockReturnValue(new Headers({ host: 'www.toyotawaits.ca' }));
+  });
   it('exports force-dynamic and instant=false route segment configuration', () => {
     expect(dynamic).toBe('force-dynamic');
     expect(instant).toBe(false);
@@ -557,6 +566,69 @@ describe('DeliveryPrepPage Route', () => {
       const bottomDisclosure = screen.getByTestId('bottom-affiliate-disclosure');
       expect(bottomDisclosure).toBeInTheDocument();
       expect(bottomDisclosure).toHaveTextContent(/FTC & Ad Standards Canada Notice/i);
+    });
+  });
+
+  describe('US Market Localization (/delivery-prep on toyotawaits.com)', () => {
+    afterEach(() => {
+      vi.restoreAllMocks();
+      mockHeaders.mockReturnValue(new Headers({ host: 'www.toyotawaits.ca' }));
+    });
+
+    it('emits US title, canonical, and siteName from generateMetadata when market is US', async () => {
+      mockHeaders.mockReturnValue(new Headers({ host: 'www.toyotawaits.com' }));
+
+      const metadata = await generateMetadata();
+      expect(metadata.title).toBe(
+        'Toyota US Delivery Tracking & Pickup Day Checklist | ToyotaWaits'
+      );
+      expect(metadata.alternates?.canonical).toBe('https://www.toyotawaits.com/delivery-prep');
+      expect(metadata.openGraph?.url).toBe('https://www.toyotawaits.com/delivery-prep');
+      expect(metadata.openGraph?.siteName).toBe('ToyotaWaits');
+    });
+
+    it('renders US H1, Monroney/PIO/ADM/NHTSA/MPH copy, amazon.com links, and zero Canada leaks', async () => {
+      mockHeaders.mockReturnValue(new Headers({ host: 'www.toyotawaits.com' }));
+      vi.spyOn(popularityData, 'getPopularAccessoryWeights').mockResolvedValue({});
+
+      const { container } = render(await DeliveryPrepPage());
+
+      expect(
+        screen.getByRole('heading', {
+          name: /Toyota US Delivery Tracking & Pickup Day Checklist/i,
+        })
+      ).toBeInTheDocument();
+
+      const text = container.textContent || '';
+      expect(text).toContain('Monroney');
+      expect(text).toContain('PIO/DIO');
+      expect(text).toContain('Additional Dealer Markup (ADM)');
+      expect(text).toContain('NHTSA');
+      expect(text).toContain('MPH');
+      expect(text).toContain('State Sales Tax & Doc Fee');
+      expect(text).toContain('Dealer Addendum / ADM');
+
+      // Zero Canadian-only leaks in US mode
+      expect(text).not.toMatch(/Toyota Canada/i);
+      expect(text).not.toMatch(/toyotawaits\.ca/i);
+      expect(text).not.toMatch(/\bOMVIC\b/i);
+      expect(text).not.toMatch(/\bAMVIC\b/i);
+      expect(text).not.toMatch(/\bGST\/HST\b/i);
+      expect(text).not.toMatch(/block heater/i);
+      expect(text).not.toMatch(/amazon\.ca/i);
+      expect(text).not.toMatch(/toyotawaits-20/i);
+
+      // Verify all outbound Amazon links use amazon.com + toyotawaits07-20
+      const allLinks = Array.from(container.querySelectorAll('a[href]'));
+      const amazonLinks = allLinks.filter((a) => (a.getAttribute('href') || '').includes('amazon.'));
+      expect(amazonLinks.length).toBeGreaterThanOrEqual(4);
+      for (const link of amazonLinks) {
+        const href = link.getAttribute('href') || '';
+        expect(href).toContain('amazon.com');
+        expect(href).toContain('tag=toyotawaits07-20');
+        expect(href).not.toContain('amazon.ca');
+        expect(href).not.toContain('toyotawaits-20');
+      }
     });
   });
 });

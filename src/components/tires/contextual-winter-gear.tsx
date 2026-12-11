@@ -11,11 +11,12 @@ import {
 import { buildAmazonAffiliateUrl } from '@/lib/affiliate';
 import { HolidayShippingBanner } from '@/components/gear/HolidayShippingBanner';
 
-export function ContextualWinterGear() {
-  const rav4TuxmatUrl = 'https://www.amazon.ca/dp/B0833DT93B?tag=toyotawaits-20';
-  const siennaTuxmatUrl = 'https://www.amazon.ca/dp/B0CFV5R8QM?tag=toyotawaits-20';
-  const nocoGb40Url = 'https://www.amazon.ca/dp/B015TKUPIC?tag=toyotawaits-20';
-  const inflatorUrl = buildAmazonAffiliateUrl('portable cordless tire inflator 150 psi', 'CA');
+export function ContextualWinterGear({ market = 'CA' }: { market?: 'CA' | 'US' }) {
+  const isUS = market === 'US';
+  const rav4TuxmatUrl = buildAmazonAffiliateUrl({ query: 'TuxMat Toyota RAV4 custom all weather floor mats', asin: 'B0833DT93B', market });
+  const siennaTuxmatUrl = buildAmazonAffiliateUrl({ query: 'TuxMat Toyota Sienna custom all weather floor mats', asin: 'B0CFV5R8QM', market });
+  const nocoGb40Url = buildAmazonAffiliateUrl({ query: 'NOCO Boost Plus GB40 1000A jump starter', asin: 'B015TKUPIC', market });
+  const inflatorUrl = buildAmazonAffiliateUrl('portable cordless tire inflator 150 psi', market);
 
   return (
     <section
@@ -27,14 +28,16 @@ export function ContextualWinterGear() {
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Canadian Cold-Weather Gear Essentials</span>
+            <span>{isUS ? 'US Cold-Weather Gear Essentials' : 'Canadian Cold-Weather Gear Essentials'}</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight mt-1">
             Essential Winter Delivery Gear &amp; Hybrid Protection
           </h2>
           <p className="text-xs sm:text-sm text-zinc-400 mt-1 max-w-2xl">
-            Field-tested winter survival accessories protecting Canadian Toyota owners from road salt crust,
-            severe cold 12V auxiliary discharge, and winter morning tire pressure drops.
+            {isUS
+              ? 'Field-tested winter survival accessories protecting US Toyota owners from road salt crust, severe cold 12V auxiliary discharge, and winter morning tire pressure drops.'
+              : 'Field-tested winter survival accessories protecting Canadian Toyota owners from road salt crust, severe cold 12V auxiliary discharge, and winter morning tire pressure drops.'}
+
           </p>
         </div>
 
@@ -58,7 +61,7 @@ export function ContextualWinterGear() {
 
             <CardContent className="space-y-4 flex-1 flex flex-col justify-between pt-0 text-xs">
               <p className="text-zinc-300 leading-relaxed">
-                Maximum edge-to-edge footwell and dead-pedal coverage locking out Canadian calcium chloride road salt.
+                Maximum edge-to-edge footwell and dead-pedal coverage locking out {isUS ? 'winter calcium chloride road salt.' : 'Canadian calcium chloride road salt.'}
                 Laser-scanned to ensure 100% unobstructed airflow to rear hybrid battery intake vents.
               </p>
 
@@ -105,7 +108,7 @@ export function ContextualWinterGear() {
             <CardContent className="space-y-4 flex-1 flex flex-col justify-between pt-0 text-xs">
               <p className="text-zinc-300 leading-relaxed">
                 Rated for severe cold (-20°C to +50°C). Delivers the essential 12V auxiliary surge required
-                to close Toyota Hybrid System (THS-II) contactor relays and wake up READY mode on sub-zero Canadian mornings.
+                to close Toyota Hybrid System (THS-II) contactor relays and wake up READY mode on sub-zero {isUS ? 'winter mornings.' : 'Canadian mornings.'}
               </p>
 
               <div className="pt-3 border-t border-zinc-800/80">

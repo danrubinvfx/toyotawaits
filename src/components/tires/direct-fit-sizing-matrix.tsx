@@ -94,7 +94,8 @@ export const CANADIAN_WINTER_SIZING_MATRIX: SizingMatrixRow[] = [
   },
 ];
 
-export function DirectFitSizingMatrix() {
+export function DirectFitSizingMatrix({ market = 'CA' }: { market?: 'CA' | 'US' }) {
+  const isUS = market === 'US';
   return (
     <section
       aria-label="Direct OEM Toyota Winter Tire Sizing & Downsizing Matrix"
@@ -108,7 +109,7 @@ export function DirectFitSizingMatrix() {
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-0.5 text-xs font-semibold text-cyan-400">
                 <Disc3 className="h-3.5 w-3.5" />
-                <span>🇨🇦 Canadian Direct-Fit Fitment Matrix</span>
+                <span>{isUS ? '🇺🇸 US Direct-Fit Fitment Matrix' : '🇨🇦 Canadian Direct-Fit Fitment Matrix'}</span>
                 <span className="text-zinc-600">•</span>
                 <span>Direct OEM &amp; Downsizing Specs</span>
               </div>
@@ -117,7 +118,7 @@ export function DirectFitSizingMatrix() {
               </CardTitle>
               <p className="text-xs sm:text-sm text-zinc-400 max-w-3xl leading-relaxed">
                 Factory OEM tire sizes, recommended cost-saving 17-inch winter downsizing specs,
-                bolt patterns, center bores, and offsets for Canadian Toyota deliveries.
+                bolt patterns, center bores, and offsets for {isUS ? 'US Toyota deliveries.' : 'Canadian Toyota deliveries.'}
               </p>
             </div>
             <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
@@ -200,12 +201,12 @@ export function DirectFitSizingMatrix() {
               <div className="p-3 rounded-xl border border-zinc-800 bg-zinc-900/50 space-y-1">
                 <div className="flex items-center gap-2 font-bold text-cyan-400">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>Why Downsize to 17-Inch Wheels in Canada?</span>
+                  <span>{isUS ? 'Why Downsize to 17-Inch Wheels for Snow?' : 'Why Downsize to 17-Inch Wheels in Canada?'}</span>
                 </div>
                 <p className="text-zinc-400 leading-relaxed text-[11px] sm:text-xs">
                   Narrower tread widths (e.g. 215 or 225 vs 235/255) concentrate vehicle weight onto a smaller footprint,
                   slicing through slush instead of hydroplaning over it. Taller sidewalls cushion expensive alloy rims against
-                  hidden snowbank curb strikes and frozen frost-heave potholes while saving <strong>$200–$350 CAD</strong> per set of 3PMSF tires.
+                  hidden snowbank curb strikes and frozen frost-heave potholes while saving <strong>{isUS ? '$150–$260 USD' : '$200–$350 CAD'}</strong> per set of 3PMSF tires.
                 </p>
               </div>
 

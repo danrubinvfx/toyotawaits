@@ -5,28 +5,32 @@ import { ShieldCheck } from 'lucide-react';
 import { QuoteAuditorClient } from '@/components/compliance/QuoteAuditorClient';
 import { DealerScorecard } from '@/components/transparency/DealerScorecard';
 import { getDealerScorecards } from '@/lib/data/dealer-scorecard';
+import {
+  buildHostAwarePageMetadata,
+  getRequestMarketMetadata,
+} from '@/lib/seo/host-metadata';
 
 export const dynamic = 'force-dynamic';
 export const { instant } = { instant: false };
 
-export const metadata: Metadata = {
-  title: 'Toyota Dealer Quote Auditor Canada | Check AMVIC, OMVIC & VSA Fees',
-  description:
-    'Audit your Toyota dealership bill of sale or quote. Strip doc fees, $800 block heaters, and unnecessary protection packages before signing.',
-  alternates: {
-    canonical: 'https://www.toyotawaits.ca/tools/quote-auditor',
-  },
-  openGraph: {
-    title: 'Toyota Dealer Quote Auditor Canada | Check AMVIC, OMVIC & VSA Fees',
-    description:
+export async function generateMetadata(): Promise<Metadata> {
+  return buildHostAwarePageMetadata({
+    path: '/tools/quote-auditor',
+    caTitle: 'Toyota Dealer Quote Auditor Canada | Check AMVIC, OMVIC & VSA Fees',
+    caDescription:
       'Audit your Toyota dealership bill of sale or quote. Strip doc fees, $800 block heaters, and unnecessary protection packages before signing.',
-    url: 'https://www.toyotawaits.ca/tools/quote-auditor',
+    usTitle: 'Toyota Dealer Quote & ADM Auditor (US) | Check Monroney, PIO & Doc Fees',
+    usDescription:
+      'Audit your US Toyota dealership bill of sale or quote. Flag Additional Dealer Markup (ADM), inflated doc fees, and unrequested dealer add-ons before signing.',
     type: 'website',
-  },
-};
+  });
+}
 
 export default async function QuoteAuditorPage() {
-  const dealerEntries = await getDealerScorecards('CA');
+  const [{ isUS }, dealerEntries] = await Promise.all([
+    getRequestMarketMetadata('/tools/quote-auditor'),
+    getDealerScorecards('CA'),
+  ]);
 
   return (
     <Suspense fallback={<div className="min-h-screen bg-zinc-950" />}>
@@ -38,13 +42,15 @@ export default async function QuoteAuditorPage() {
           <div className="space-y-1.5 max-w-2xl">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-0.5 text-xs font-bold text-amber-400">
               <ShieldCheck className="h-3.5 w-3.5" />
-              <span>ECP Extended Warranty Benchmark</span>
+              <span>{isUS ? 'Toyota VSA Extended Warranty Benchmark' : 'ECP Extended Warranty Benchmark'}</span>
             </div>
             <h2 className="text-lg sm:text-xl font-black tracking-tight text-white">
-              Flagged an ECP Extended Warranty on Your Quote?
+              {isUS ? 'Flagged an Extended Warranty (VSA) on Your Quote?' : 'Flagged an ECP Extended Warranty on Your Quote?'}
             </h2>
             <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-              Before paying $2,800–$3,200 CAD at the finance desk, compare Toyota&apos;s factory 8-year/160,000 km hybrid &amp; 10-year/240,000 km battery coverage against ECP wholesale pricing ($1,900–$2,100 CAD) and the 31-day post-delivery rule.
+              {isUS
+                ? 'Before paying $2,400–$3,200 USD at the finance desk, compare Toyota’s factory 8-year/100,000-mile hybrid & 10-year/150,000-mile battery coverage against TFS VSA wholesale pricing ($1,300–$1,800 USD) and the 3-year/36,000-mile grace window.'
+                : 'Before paying $2,800–$3,200 CAD at the finance desk, compare Toyota’s factory 8-year/160,000 km hybrid & 10-year/240,000 km battery coverage against ECP wholesale pricing ($1,900–$2,100 CAD) and the 31-day post-delivery rule.'}
             </p>
           </div>
           <Link

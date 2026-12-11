@@ -96,6 +96,7 @@ export interface GearCardProps {
   className?: string;
   placement?: string;
   buttonLabel?: string;
+  market?: 'CA' | 'US';
 }
 
 export type ModCardProps = GearCardProps;
@@ -280,6 +281,7 @@ export function GearCard({
   className,
   placement,
   buttonLabel,
+  market: marketProp,
 }: GearCardProps) {
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -290,7 +292,7 @@ export function GearCard({
     activeModel ||
     item.activeModel ||
     (item.models?.length === 1 && item.models[0] !== 'all' ? item.models[0] : undefined);
-  const activeMarket = market || (isUs ? 'US' : 'CA');
+  const activeMarket = marketProp || market || (isUs ? 'US' : 'CA');
   const isUsMarket = activeMarket === 'US';
   const config = getGearMarketConfig(item.slug || item.id, currentModel);
   const amazonAffiliateUrl = getAffiliateUrl(

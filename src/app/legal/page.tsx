@@ -14,15 +14,21 @@ import {
   HelpCircle,
   ExternalLink,
 } from 'lucide-react';
+import { buildHostAwarePageMetadata } from '@/lib/seo/host-metadata';
 
-export const metadata: Metadata = {
-  title: 'Legal Disclaimers, Non-Affiliation & Pricing Disclosures | ToyotaWaits',
-  description:
-    'Legal notices, nominative fair use disclaimers, crowdsourced wait-time estimations, and US/Canadian dealer pricing regulations (OMVIC/VSA & ADM).',
-  alternates: {
-    canonical: 'https://www.toyotawaits.ca/legal',
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildHostAwarePageMetadata({
+    path: '/legal',
+    caTitle: 'Legal Disclaimers, Non-Affiliation & Pricing Disclosures | ToyotaWaits',
+    caDescription:
+      'Legal notices, nominative fair use disclaimers, crowdsourced wait-time estimations, and US/Canadian dealer pricing regulations (OMVIC/VSA & ADM).',
+    usTitle: 'Legal Disclaimers, Non-Affiliation & Pricing Disclosures | ToyotaWaits',
+    usDescription:
+      'Legal notices, nominative fair use disclaimers, crowdsourced wait-time estimations, and US dealer pricing & ADM disclosures.',
+    caSiteName: 'ToyotaWaits',
+    type: 'website',
+  });
+}
 
 export default function LegalPage() {
   return (

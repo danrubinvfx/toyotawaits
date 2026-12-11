@@ -6,15 +6,29 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ShieldCheck, ExternalLink, CheckCircle2, AlertTriangle, FileText } from 'lucide-react';
+import { buildHostAwarePageMetadata } from '@/lib/seo/host-metadata';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return buildHostAwarePageMetadata({
+    path: '/guides/insurance',
+    caTitle: 'Canadian Auto Insurance Guide for New Toyota Deliveries | ToyotaWaits.ca',
+    caDescription:
+      'How high vehicle theft rates in Ontario and Quebec affect Toyota insurance premiums. Comparing quotes, TAG system installation discounts, and hybrid replacement policies.',
+    usTitle: 'US Auto Insurance Guide for New Toyota Deliveries | ToyotaWaits',
+    usDescription:
+      'How to compare new-vehicle auto insurance quotes, gap coverage, and hybrid replacement policies before taking Toyota dealership delivery.',
+    type: 'article',
+  });
+}
+
+/* legacy static removed:
   title: 'Canadian Auto Insurance Guide for New Toyota Deliveries | ToyotaWaits.ca',
   description:
     'How high vehicle theft rates in Ontario and Quebec affect Toyota insurance premiums. Comparing quotes, TAG system installation discounts, and hybrid replacement policies.',
   alternates: {
     canonical: 'https://www.toyotawaits.ca/guides/insurance',
   },
-};
+*/
 
 export const revalidate = 604800;
 

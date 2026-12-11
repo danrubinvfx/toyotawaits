@@ -17,10 +17,10 @@ describe('FAQPage (/faq Route)', () => {
     expect(metadata.alternates?.canonical).toBe('https://www.toyotawaits.ca/faq');
   });
 
-  it('renders the clean page heading, subcopy, and semantic details accordions', () => {
+  it('renders the clean page heading, subcopy, and semantic details accordions', async () => {
     const { container } = render(
       <MarketProvider initialMarket="CA">
-        <FAQPage />
+        {await FAQPage()}
       </MarketProvider>
     );
 
@@ -45,10 +45,10 @@ describe('FAQPage (/faq Route)', () => {
     });
   });
 
-  it('injects machine-readable FAQPage JSON-LD structured data declaring US and CA queries', () => {
+  it('injects machine-readable FAQPage JSON-LD structured data declaring US and CA queries', async () => {
     const { container } = render(
       <MarketProvider initialMarket="CA">
-        <FAQPage />
+        {await FAQPage()}
       </MarketProvider>
     );
 
@@ -90,10 +90,10 @@ describe('FAQPage (/faq Route)', () => {
     );
   });
 
-  it('renders all 4 high-intent United States allocation and ADM questions', () => {
+  it('renders all 4 high-intent United States allocation and ADM questions', async () => {
     render(
       <MarketProvider initialMarket="US">
-        <FAQPage />
+        {await FAQPage()}
       </MarketProvider>
     );
 
@@ -140,10 +140,10 @@ describe('FAQPage (/faq Route)', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders non-affiliation disclosure and community data transparency items', () => {
+  it('renders non-affiliation disclosure and community data transparency items', async () => {
     render(
       <MarketProvider initialMarket="CA">
-        <FAQPage />
+        {await FAQPage()}
       </MarketProvider>
     );
 
@@ -157,10 +157,10 @@ describe('FAQPage (/faq Route)', () => {
     ).toBeInTheDocument();
   });
 
-  it('supports interactive market filtering via pills', () => {
+  it('supports interactive market filtering via pills', async () => {
     render(
       <MarketProvider initialMarket="CA">
-        <FAQPage />
+        {await FAQPage()}
       </MarketProvider>
     );
 

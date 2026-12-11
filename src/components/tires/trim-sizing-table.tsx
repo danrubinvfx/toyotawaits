@@ -121,7 +121,7 @@ export const TRIM_SIZING_DATA: TrimSizingSpec[] = [
   },
 ];
 
-export function TrimSizingTable() {
+export function TrimSizingTable({ market = 'CA' }: { market?: 'CA' | 'US' }) {
   return (
     <section
       aria-label="Trim-by-Trim OEM Toyota Tire Sizing Reference Table"
@@ -179,7 +179,7 @@ export function TrimSizingTable() {
                 {vehicle.trims.map((trim) => {
                   const caSearchUrl = buildAmazonAffiliateUrl({
                     query: trim.searchQuery,
-                    market: 'CA',
+                    market,
                   });
                   return (
                     <div

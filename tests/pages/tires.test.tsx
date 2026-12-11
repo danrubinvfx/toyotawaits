@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import TiresPage, { generateMetadata } from '@/app/tires/page';
 
-describe('TiresPage Route', () => {
+describe('TiresPage Route', async () => {
   it('defines correct page metadata matching Canadian Toyota seasonal tire specifications', async () => {
     const metadata = await generateMetadata();
     expect(metadata.title).toBe(
@@ -15,8 +15,8 @@ describe('TiresPage Route', () => {
     expect(metadata.alternates?.canonical).toBe('https://www.toyotawaits.ca/tires');
   });
 
-  it('renders top-of-page jump links for RAV4, Sienna, and Corolla Cross OEM sizes', () => {
-    render(<TiresPage />);
+  it('renders top-of-page jump links for RAV4, Sienna, and Corolla Cross OEM sizes', async () => {
+    render(await TiresPage());
 
     const jumpNav = screen.getByTestId('tire-oem-jump-links');
     expect(jumpNav).toBeInTheDocument();
@@ -31,8 +31,8 @@ describe('TiresPage Route', () => {
     expect(ccJump).toHaveAttribute('href', '#corolla-cross-oem-sizes');
   });
 
-  it('renders the Direct-Fit Sizing Quick-Lookup Matrix with 17-inch downsizing specs', () => {
-    render(<TiresPage />);
+  it('renders the Direct-Fit Sizing Quick-Lookup Matrix with 17-inch downsizing specs', async () => {
+    render(await TiresPage());
 
     const matrix = screen.getByTestId('direct-fit-sizing-matrix');
     expect(matrix).toBeInTheDocument();
@@ -57,8 +57,8 @@ describe('TiresPage Route', () => {
     expect(matrixWithin.getAllByText(/215\/55R17/).length).toBeGreaterThanOrEqual(1);
   });
 
-  it('renders provincial regulations matrix with BC, Quebec, Ontario, and Manitoba programs', () => {
-    render(<TiresPage />);
+  it('renders provincial regulations matrix with BC, Quebec, Ontario, and Manitoba programs', async () => {
+    render(await TiresPage());
 
     expect(
       screen.getByRole('heading', {
@@ -76,8 +76,8 @@ describe('TiresPage Route', () => {
     expect(screen.getAllByText(/(Financing up to \$2,000|finance up to \$2,000)/i).length).toBeGreaterThanOrEqual(1);
   });
 
-  it('renders trim-by-trim factory tire sizing table for RAV4, Sienna, Grand Highlander, and Corolla Cross', () => {
-    render(<TiresPage />);
+  it('renders trim-by-trim factory tire sizing table for RAV4, Sienna, Grand Highlander, and Corolla Cross', async () => {
+    render(await TiresPage());
 
     expect(
       screen.getByRole('heading', {
@@ -107,8 +107,8 @@ describe('TiresPage Route', () => {
     expect(screen.getAllByText('225/55R18').length).toBeGreaterThanOrEqual(1);
   });
 
-  it('renders top 3 recommended winter & all-weather tire solutions', () => {
-    render(<TiresPage />);
+  it('renders top 3 recommended winter & all-weather tire solutions', async () => {
+    render(await TiresPage());
 
     expect(screen.getAllByText('Michelin CrossClimate 2').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/Bridgestone Blizzak WS90 \/ Nokian Hakkapeliitta R5/i).length).toBeGreaterThanOrEqual(1);
@@ -116,8 +116,8 @@ describe('TiresPage Route', () => {
     expect(screen.getByText(/Search Cordless Inflator Kits/i)).toBeInTheDocument();
   });
 
-  it('renders contextual winter gear recommendations with verified ASINs', () => {
-    render(<TiresPage />);
+  it('renders contextual winter gear recommendations with verified ASINs', async () => {
+    render(await TiresPage());
 
     expect(screen.getByText(/TuxMat Custom High-Wall Liners/i)).toBeInTheDocument();
     expect(screen.getByText(/NOCO Boost Plus GB40 \/ GBX45/i)).toBeInTheDocument();
@@ -134,8 +134,8 @@ describe('TiresPage Route', () => {
     expect(nocoLink).toHaveAttribute('href', 'https://www.amazon.ca/dp/B015TKUPIC?tag=toyotawaits-20');
   });
 
-  it('renders FAQ section covering RAV4 downsizing, Sienna 17-inch fitment, and BC/Quebec laws', () => {
-    const { container } = render(<TiresPage />);
+  it('renders FAQ section covering RAV4 downsizing, Sienna 17-inch fitment, and BC/Quebec laws', async () => {
+    const { container } = render(await TiresPage());
 
     expect(
       screen.getByText(/(When do I need to switch to winter tires in BC and Quebec\?|What are the legal winter tire requirements in BC and Quebec\?)/i)
@@ -158,8 +158,8 @@ describe('TiresPage Route', () => {
     expect(faqScript?.innerHTML).toContain('What tire size fits a Toyota RAV4 Hybrid?');
   });
 
-  it('renders compact 1-line affiliate cue at top and full disclosure at bottom', () => {
-    render(<TiresPage />);
+  it('renders compact 1-line affiliate cue at top and full disclosure at bottom', async () => {
+    render(await TiresPage());
 
     expect(
       screen.getByText(/Curated owner picks · Qualifying Amazon & partner links support ToyotaWaits\./i)

@@ -114,9 +114,12 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
   },
 ];
 
-export function FAQInteractiveView() {
-  const { market, setMarket } = useMarket();
-  const [activeFilter, setActiveFilter] = useState<'all' | 'us' | 'ca' | 'general'>('all');
+export function FAQInteractiveView({ initialMarket }: { initialMarket?: Market }) {
+  const { market: ctxMarket, setMarket } = useMarket();
+  const market = initialMarket ?? ctxMarket;
+  const [activeFilter, setActiveFilter] = useState<'all' | 'us' | 'ca' | 'general'>(
+    market === 'US' ? 'us' : 'all'
+  );
 
   const handleFilterClick = (filter: 'all' | 'us' | 'ca' | 'general') => {
     setActiveFilter(filter);

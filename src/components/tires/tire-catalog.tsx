@@ -18,6 +18,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useMarket } from '@/context/MarketContext';
+import { sanitizeAmazonAffiliateUrl } from '@/lib/gear/affiliate';
 import {
   TIRE_VEHICLE_OPTIONS,
   TIRE_CATALOG_DATA,
@@ -29,9 +31,13 @@ import {
 export interface TireCatalogProps {
   initialModelId?: string;
   className?: string;
+  market?: 'CA' | 'US';
 }
 
-export function TireCatalog({ initialModelId = 'rav4', className }: TireCatalogProps) {
+export function TireCatalog({ initialModelId = 'rav4', className, market }: TireCatalogProps) {
+  const { market: ctxMarket } = useMarket();
+  const activeMarket = market ?? ctxMarket;
+  const isUS = activeMarket === 'US';
   const [selectedModel, setSelectedModel] = useState<string>(initialModelId);
   const [selectedCategory, setSelectedCategory] = useState<TireCategory | 'all'>('all');
 
@@ -72,7 +78,7 @@ export function TireCatalog({ initialModelId = 'rav4', className }: TireCatalogP
 
           <p className="text-xs sm:text-sm text-zinc-300 max-w-2xl mx-auto leading-relaxed">
             Select your Toyota model below to browse verified tire fitments across Dedicated Winter,
-            All-Weather 3PMSF, and All-Season categories with real-world Canadian cold-weather ratings.
+            All-Weather 3PMSF, and All-Season categories with real-world {isUS ? 'snow-belt cold-weather ratings.' : 'Canadian cold-weather ratings.'}
           </p>
 
           <div
@@ -80,7 +86,7 @@ export function TireCatalog({ initialModelId = 'rav4', className }: TireCatalogP
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-zinc-950/80 px-4 py-2 text-xs text-zinc-300 max-w-2xl mx-auto shadow-xs"
           >
             <Info className="h-4 w-4 text-amber-500 shrink-0" />
-            <span>Scores represent editorial ratings based on Canadian severe-snow compliance (3PMSF), compound flexibility below 7°C, and real-world treadwear feedback.</span>
+            <span>Scores represent editorial ratings based on {isUS ? 'severe-snow compliance (3PMSF)' : 'Canadian severe-snow compliance (3PMSF)'}, compound flexibility below 7°C, and real-world treadwear feedback.</span>
           </div>
         </div>
       </section>
@@ -205,7 +211,7 @@ export function TireCatalog({ initialModelId = 'rav4', className }: TireCatalogP
                 </Badge>
               </div>
               <p className="text-xs text-zinc-500 mt-0.5">
-                Official factory fitments &amp; Canadian winter rim recommendations
+                Official factory fitments &amp; {isUS ? 'snow-belt winter rim recommendations' : 'Canadian winter rim recommendations'}
               </p>
             </div>
 
@@ -329,7 +335,7 @@ export function TireCatalog({ initialModelId = 'rav4', className }: TireCatalogP
       <section className="container mx-auto max-w-5xl px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {filteredTires.map((tire) => (
-            <TireCard key={tire.id} tire={tire} />
+            <TireCard key={tire.id} tire={tire} market={activeMarket} />
           ))}
         </div>
       </section>
@@ -355,7 +361,7 @@ export function TireCatalog({ initialModelId = 'rav4', className }: TireCatalogP
               className="bg-cyan-500 hover:bg-cyan-400 text-zinc-950 font-bold text-xs h-9 gap-1.5 shrink-0"
             >
               <Link href="/winter-prep">
-                <span>View Canadian Winter Prep Guide →</span>
+                <span>{isUS ? 'View US Winter Prep Guide →' : 'View Canadian Winter Prep Guide →'}</span>
               </Link>
             </Button>
           </div>
@@ -365,7 +371,7 @@ export function TireCatalog({ initialModelId = 'rav4', className }: TireCatalogP
         <div className="border-t border-zinc-200 dark:border-zinc-800 pt-4 text-center">
           <p className="text-[11px] text-zinc-500 leading-relaxed max-w-3xl mx-auto">
             <strong>Amazon Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying
-            purchases. Pricing and availability are subject to change on Amazon.ca. We recommend
+            purchases. Pricing and availability are subject to change on {isUS ? 'Amazon.com' : 'Amazon.ca'}. We recommend
             verifying tire size matching your vehicle&apos;s door jamb B-pillar placard prior to ordering.
           </p>
         </div>
@@ -376,9 +382,12 @@ export function TireCatalog({ initialModelId = 'rav4', className }: TireCatalogP
 
 interface TireCardProps {
   tire: TireRecommendation;
+  market?: 'CA' | 'US';
 }
 
-function TireCard({ tire }: TireCardProps) {
+function TireCard({ tire, market = 'CA' }: TireCardProps) {
+  const activeMarket = market;
+  const isUS = activeMarket === 'US';
   const isDedicatedWinter = tire.category === 'Dedicated Winter';
 
   return (
@@ -460,7 +469,7 @@ function TireCard({ tire }: TireCardProps) {
         <div className="space-y-1.5">
           <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
             <CheckCircle2 className="h-3.5 w-3.5" />
-            Why Canadian Owners Love It:
+            {isUS ? 'Why US Owners Love It:' : 'Why Canadian Owners Love It:'}
           </span>
           <ul className="space-y-1 text-xs text-zinc-600 dark:text-zinc-300">
             {tire.pros.map((pro, idx) => (
@@ -491,8 +500,8 @@ function TireCard({ tire }: TireCardProps) {
         {/* Pricing Notice & Amazon CTA */}
         <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 space-y-2 mt-auto">
           <div className="flex items-center justify-between text-[11px] text-zinc-500">
-            <span>{tire.asin ? 'Amazon.ca Live Listing' : 'Search on Amazon.ca'}</span>
-            <span className="text-zinc-400">Check live stock on Amazon.ca</span>
+            <span>{tire.asin ? (isUS ? 'Amazon.com Live Listing' : 'Amazon.ca Live Listing') : (isUS ? 'Search on Amazon.com' : 'Search on Amazon.ca')}</span>
+            <span className="text-zinc-400">Check live stock on {isUS ? 'Amazon.com' : 'Amazon.ca'}</span>
           </div>
 
           <Button
@@ -505,12 +514,12 @@ function TireCard({ tire }: TireCardProps) {
             )}
           >
             <a
-              href={formatAmazonAffiliateUrl(tire.amazonUrl)}
+              href={sanitizeAmazonAffiliateUrl(formatAmazonAffiliateUrl(tire.amazonUrl), activeMarket)}
               target="_blank"
               rel="noopener noreferrer nofollow sponsored"
-              aria-label="Check Price on Amazon.ca"
+              aria-label={isUS ? 'Check Price on Amazon.com' : 'Check Price on Amazon.ca'}
             >
-              <span>{tire.asin ? 'Check Price on Amazon.ca' : 'Search on Amazon.ca'}</span>
+              <span>{tire.asin ? (isUS ? 'Check Price on Amazon.com' : 'Check Price on Amazon.ca') : (isUS ? 'Search on Amazon.com' : 'Search on Amazon.ca')}</span>
               <ExternalLink className="h-3.5 w-3.5 ml-auto shrink-0" />
             </a>
           </Button>

@@ -12,8 +12,11 @@ import {
   BadgeAlert,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useMarket } from '@/context/MarketContext';
 
-export function FeeRefusalWorksheet() {
+export function FeeRefusalWorksheet({ market }: { market?: 'CA' | 'US' }) {
+  const { market: ctxMarket } = useMarket();
+  const isUS = (market ?? ctxMarket) === 'US';
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({
     'doc-fee': true,
     etching: true,
@@ -158,7 +161,7 @@ export function FeeRefusalWorksheet() {
       <div className="space-y-3">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-400">
           <BadgeAlert className="h-4 w-4" />
-          <span>Part 2: Finance Office Fee Refusal &amp; All-In Pricing Worksheet</span>
+          <span>{isUS ? 'Part 2: Finance Office Fee Refusal & Out-the-Door (ADM) Worksheet' : 'Part 2: Finance Office Fee Refusal & All-In Pricing Worksheet'}</span>
         </div>
 
         <div className="overflow-x-auto -mx-4 sm:mx-0">
@@ -182,9 +185,11 @@ export function FeeRefusalWorksheet() {
                 <td className="py-2.5 px-3 font-bold text-zinc-100 font-sans">
                   Documentation / Admin Fee
                 </td>
-                <td className="py-2.5 px-3 text-zinc-300">$599 – $999 CAD</td>
+                <td className="py-2.5 px-3 text-zinc-300">{isUS ? '$150 – $995 USD' : '$599 – $999 CAD'}</td>
                 <td className="py-2.5 px-3 text-zinc-400 font-sans leading-relaxed">
-                  Struck out under AMVIC (Alberta Consumer Protection Act s. 11) and OMVIC (MVDA 2002 s. 36) all-in pricing rules prohibiting fees over advertised price.
+                  {isUS
+                    ? 'Verify against state doc fee cap or deduct equivalent amount from out-the-door price. Compare against Monroney sticker and State Sales Tax & Doc Fee schedule.'
+                    : 'Struck out under AMVIC (Alberta Consumer Protection Act s. 11) and OMVIC (MVDA 2002 s. 36) all-in pricing rules prohibiting fees over advertised price.'}
                 </td>
                 <td className="py-2.5 px-3 text-zinc-500 border-l border-zinc-800">
                   ________
@@ -200,7 +205,7 @@ export function FeeRefusalWorksheet() {
                 <td className="py-2.5 px-3 font-bold text-zinc-100 font-sans">
                   Window Security Etching
                 </td>
-                <td className="py-2.5 px-3 text-zinc-300">$399 – $699 CAD</td>
+                <td className="py-2.5 px-3 text-zinc-300">{isUS ? '$399 – $895 USD' : '$399 – $699 CAD'}</td>
                 <td className="py-2.5 px-3 text-zinc-400 font-sans leading-relaxed">
                   Unsolicited dealer add-on pack. Pure dealer gross margin with zero material insurance discount.
                 </td>
@@ -216,11 +221,13 @@ export function FeeRefusalWorksheet() {
                   </span>
                 </td>
                 <td className="py-2.5 px-3 font-bold text-zinc-100 font-sans">
-                  Electronic Rust Module
+                  {isUS ? 'Dealer Protection / Paint Pack' : 'Electronic Rust Module'}
                 </td>
-                <td className="py-2.5 px-3 text-zinc-300">$1,000 – $1,500 CAD</td>
+                <td className="py-2.5 px-3 text-zinc-300">{isUS ? '$800 – $2,000 USD' : '$1,000 – $1,500 CAD'}</td>
                 <td className="py-2.5 px-3 text-zinc-400 font-sans leading-relaxed">
-                  Scientifically ineffective on automotive unibodies manufactured with factory electro-galvanized zinc steel. Struck out.
+                  {isUS
+                    ? 'Unsolicited dealer-installed option (DIO) not on the Monroney window sticker. Struck out from out-the-door bill of sale.'
+                    : 'Scientifically ineffective on automotive unibodies manufactured with factory electro-galvanized zinc steel. Struck out.'}
                 </td>
                 <td className="py-2.5 px-3 text-zinc-500 border-l border-zinc-800">
                   ________
@@ -234,11 +241,13 @@ export function FeeRefusalWorksheet() {
                   </span>
                 </td>
                 <td className="py-2.5 px-3 font-bold text-zinc-100 font-sans">
-                  Engine Block Heater
+                  {isUS ? 'Additional Dealer Markup (ADM)' : 'Engine Block Heater'}
                 </td>
-                <td className="py-2.5 px-3 text-zinc-300">$700 – $900 CAD</td>
+                <td className="py-2.5 px-3 text-zinc-300">{isUS ? '$1,000 – $5,000+ USD' : '$700 – $900 CAD'}</td>
                 <td className="py-2.5 px-3 text-zinc-400 font-sans leading-relaxed">
-                  Reduced to genuine Toyota OEM installed cost benchmark (~$350 CAD) or removed from bill of sale.
+                  {isUS
+                    ? 'Dealer Addendum / ADM check: removed above-MSRP market adjustment or reduced to $0 agreed out-the-door price.'
+                    : 'Reduced to genuine Toyota OEM installed cost benchmark (~$350 CAD) or removed from bill of sale.'}
                 </td>
                 <td className="py-2.5 px-3 text-zinc-500 border-l border-zinc-800">
                   ________
@@ -252,11 +261,13 @@ export function FeeRefusalWorksheet() {
                   </span>
                 </td>
                 <td className="py-2.5 px-3 font-bold text-zinc-100 font-sans">
-                  Toyota ECP Extended Warranty
+                  {isUS ? 'Toyota VSA Extended Warranty' : 'Toyota ECP Extended Warranty'}
                 </td>
-                <td className="py-2.5 px-3 text-zinc-300">$2,800+ CAD Retail</td>
+                <td className="py-2.5 px-3 text-zinc-300">{isUS ? '$2,400+ USD Retail' : '$2,800+ CAD Retail'}</td>
                 <td className="py-2.5 px-3 text-zinc-400 font-sans leading-relaxed">
-                  Refused retail price. Exercising 31-day grace window to purchase from any Canadian Toyota dealership at wholesale cost baseline ($1,900–$2,100 on 7yr/120k Platinum).
+                  {isUS
+                    ? 'Refused retail price. Exercising 3yr/36k window to purchase official TFS VSA Platinum from any US Toyota dealer at wholesale (~$1,300–$1,800 USD).'
+                    : 'Refused retail price. Exercising 31-day grace window to purchase from any Canadian Toyota dealership at wholesale cost baseline ($1,900–$2,100 on 7yr/120k Platinum).'}
                 </td>
                 <td className="py-2.5 px-3 text-zinc-500 border-l border-zinc-800">
                   ________
@@ -270,7 +281,11 @@ export function FeeRefusalWorksheet() {
       {/* Sign-Off Block for Taking to Dealer Desk */}
       <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-900/50 space-y-3">
         <p className="text-[11px] text-zinc-400 leading-relaxed font-sans">
-          <strong>Mandatory Disclosure:</strong> By signing below, both parties confirm the purchase agreement conforms to provincial all-in price regulations. The purchaser retains the unilateral statutory right under Toyota Canada policy to purchase official ECP warranty coverage from any franchised Canadian Toyota dealership within 31 days of delivery.
+          {isUS ? (
+            <><strong>Mandatory Disclosure:</strong> By signing below, both parties confirm the purchase agreement reflects the Monroney window sticker, State Sales Tax &amp; Doc Fee terms, and agreed out-the-door price. The purchaser retains the right to purchase official Toyota Financial Services VSA coverage from any US Toyota dealership before the 3-year / 36,000-mile basic warranty expires.</>
+          ) : (
+            <><strong>Mandatory Disclosure:</strong> By signing below, both parties confirm the purchase agreement conforms to provincial all-in price regulations. The purchaser retains the unilateral statutory right under Toyota Canada policy to purchase official ECP warranty coverage from any franchised Canadian Toyota dealership within 31 days of delivery.</>
+          )}
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 pt-2 border-t border-zinc-800/80 text-xs font-mono">

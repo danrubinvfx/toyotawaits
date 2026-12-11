@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useMarket } from '@/context/MarketContext';
 import {
   useDeliveryPrepModel,
   normalizeDeliveryPrepModel,
@@ -86,6 +87,39 @@ export const DELIVERY_INSPECTION_ITEMS: InspectionCheckItem[] = [
   },
 ];
 
+export const US_DELIVERY_INSPECTION_ITEMS: InspectionCheckItem[] = [
+  {
+    id: 'inspect-bill-of-sale',
+    category: 'Paperwork & Finance',
+    title: 'Bill of Sale, Monroney Sticker & ADM Verification',
+    badge: 'Mandatory',
+    badgeColor: 'border-red-500/30 text-red-400 bg-red-500/10',
+    description: 'Verify final out-the-door price matches your agreed MSRP/quote and Monroney window sticker before signing.',
+    tips: [
+      'Audit the purchase agreement against the Monroney window sticker; inspect any dealer addendum for Additional Dealer Markup (ADM), state doc fee caps, and port-installed options (PIO) vs. dealer-installed options (DIO).',
+      'Verify State Sales Tax, title/registration, and Doc Fee match your signed buyer order—decline unapproved dealer margin packs.',
+      'Ensure dealer has not added mandatory protection packages (VIN etching, tire warranty, nitrogen fill, paint guard).',
+      'For PHEV/EV: verify applicable federal clean-vehicle credits (Section 30D / 45W lease pass-through) and state rebates before settling.',
+    ],
+  },
+  DELIVERY_INSPECTION_ITEMS[1],
+  {
+    ...DELIVERY_INSPECTION_ITEMS[2],
+    tips: [
+      ...DELIVERY_INSPECTION_ITEMS[2].tips,
+      'Confirm NHTSA safety/recall campaigns are 100% cleared prior to delivery.',
+    ],
+  },
+  {
+    ...DELIVERY_INSPECTION_ITEMS[3],
+    tips: [
+      DELIVERY_INSPECTION_ITEMS[3].tips[0],
+      'Check odometer: Brand-new dealer arrivals typically show 3 to 20 miles (verify MPH gauge cluster). If over 30 miles, ask for explanation in writing.',
+      DELIVERY_INSPECTION_ITEMS[3].tips[2],
+    ],
+  },
+];
+
 export const PDI_CHECKLIST_STORAGE_KEY = 'toyotawaits_pdi_checklist_v1';
 
 export interface PickupChecklistProps {
@@ -95,6 +129,7 @@ export interface PickupChecklistProps {
   onReset?: () => void;
   className?: string;
   defaultOpen?: boolean;
+  market?: 'CA' | 'US';
 }
 
 export function PickupChecklist({
@@ -104,7 +139,11 @@ export function PickupChecklist({
   onReset,
   className,
   defaultOpen = false,
+  market,
 }: PickupChecklistProps) {
+  const { market: ctxMarket } = useMarket();
+  const isUS = (market ?? ctxMarket) === 'US';
+  const checklistItems = isUS ? US_DELIVERY_INSPECTION_ITEMS : DELIVERY_INSPECTION_ITEMS;
   const modelCtx = useDeliveryPrepModel();
   const activeModelId = model
     ? normalizeDeliveryPrepModel(model)
@@ -262,8 +301,8 @@ export function PickupChecklist({
     }
   };
 
-  const totalCount = DELIVERY_INSPECTION_ITEMS.length;
-  const verifiedCount = DELIVERY_INSPECTION_ITEMS.filter((item) => !!activeChecks[item.id]).length;
+  const totalCount = checklistItems.length;
+  const verifiedCount = checklistItems.filter((item) => !!activeChecks[item.id]).length;
 
   return (
     <div className="space-y-2.5">
@@ -388,7 +427,7 @@ export function PickupChecklist({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {DELIVERY_INSPECTION_ITEMS.map((item) => {
+            {checklistItems.map((item) => {
               const isChecked = !!activeChecks[item.id];
               return (
                 <div

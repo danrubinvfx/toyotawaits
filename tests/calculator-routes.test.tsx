@@ -122,12 +122,11 @@ describe('Stage 5: Search Rollout & Site Integration', () => {
   });
 
   describe('2. Truthful Schema.org WebApplication Metadata', () => {
-    it('renders WebApplication JSON-LD and excludes deprecated FAQPage schema', () => {
-      const { container } = render(
-        <CalculatorLayout>
-          <div>Calculator Child Content</div>
-        </CalculatorLayout>
-      );
+    it('renders WebApplication JSON-LD and excludes deprecated FAQPage schema', async () => {
+      const layoutEl = await CalculatorLayout({
+        children: <div>Calculator Child Content</div>,
+      });
+      const { container } = render(layoutEl);
 
       const script = container.querySelector('script[type="application/ld+json"]');
       expect(script).not.toBeNull();

@@ -6,15 +6,29 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Zap, ShieldCheck, ExternalLink, ThermometerSnowflake, CheckCircle2 } from 'lucide-react';
+import { buildHostAwarePageMetadata } from '@/lib/seo/host-metadata';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return buildHostAwarePageMetadata({
+    path: '/guides/ev-charging',
+    caTitle: 'Canadian Level 2 EV Home Charging Prep Guide | ToyotaWaits.ca',
+    caDescription:
+      'Comprehensive Canadian winter charging guide for Toyota RAV4 Prime / Plug-in Hybrid owners. Comparing Grizzl-E Classic and FLO Home G5 EVSE stations.',
+    usTitle: 'US Level 2 EV Home Charging Prep Guide for Toyota PHEVs | ToyotaWaits',
+    usDescription:
+      'Complete Level 2 home charging guide for Toyota RAV4 Plug-in Hybrid and Prius Prime owners. Comparing NEMA 14-50 chargers and cold-weather performance.',
+    type: 'article',
+  });
+}
+
+/* legacy static removed:
   title: 'Canadian Level 2 EV Home Charging Prep Guide | ToyotaWaits.ca',
   description:
     'Comprehensive Canadian winter charging guide for Toyota RAV4 Prime / Plug-in Hybrid owners. Comparing Grizzl-E Classic and FLO Home G5 EVSE stations.',
   alternates: {
     canonical: 'https://www.toyotawaits.ca/guides/ev-charging',
   },
-};
+*/
 
 export const revalidate = 604800;
 

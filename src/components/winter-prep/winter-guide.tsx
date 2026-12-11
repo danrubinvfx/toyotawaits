@@ -27,21 +27,25 @@ import {
 export interface WinterGuideProps {
   modelKey?: string;
   className?: string;
+  market?: 'CA' | 'US';
 }
 
 interface RecommendedGearModuleProps {
   product: WinterRecommendedProduct;
   badgeVariant?: 'amber' | 'emerald' | 'cyan';
   testId?: string;
+  market?: 'CA' | 'US';
 }
 
 function RecommendedGearModule({
   product,
   badgeVariant = 'amber',
   testId,
+  market: marketProp,
 }: RecommendedGearModuleProps) {
   const { market, isUs } = useMarket();
-  const targetUrl = sanitizeAmazonAffiliateUrl(product.url, market || (isUs ? 'US' : 'CA'));
+  const activeMarket = marketProp ?? market ?? (isUs ? 'US' : 'CA');
+  const targetUrl = sanitizeAmazonAffiliateUrl(product.url, activeMarket);
   const buttonLabel = getAffiliateButtonLabel(targetUrl);
 
   const badgeColors = {
@@ -95,7 +99,7 @@ function RecommendedGearModule({
           rel="noopener noreferrer nofollow sponsored"
         >
           <span>{buttonLabel}</span>
-          <span className="sr-only"> (View on Amazon.ca)</span>
+          <span className="sr-only"> ({activeMarket === 'US' ? 'View on Amazon.com' : 'View on Amazon.ca'})</span>
           <ExternalLink className="h-3.5 w-3.5 ml-auto shrink-0" />
         </Link>
       </Button>
@@ -103,7 +107,10 @@ function RecommendedGearModule({
   );
 }
 
-export function WinterGuide({ modelKey = 'rav4', className }: WinterGuideProps) {
+export function WinterGuide({ modelKey = 'rav4', className, market }: WinterGuideProps) {
+  const { market: ctxMarket } = useMarket();
+  const activeMarket = market ?? ctxMarket;
+  const isUS = activeMarket === 'US';
   const config = getWinterPrepForModel(modelKey);
   const { batteryTopic, floorTopic, windshieldTopic } = config;
 
@@ -121,13 +128,15 @@ export function WinterGuide({ modelKey = 'rav4', className }: WinterGuideProps) 
               <Snowflake className="h-4 w-4" />
             </span>
             <h3 className="text-base sm:text-lg font-bold text-zinc-100 tracking-tight flex items-center gap-2">
-              <span>Canadian Winter Prep &amp; Survival Guide:</span>
+              <span>{isUS ? 'US Winter Prep & Survival Guide:' : 'Canadian Winter Prep & Survival Guide:'}</span>
               <span className="text-cyan-400">{config.vehicleName}</span>
             </h3>
           </div>
           <p className="text-xs text-zinc-400 max-w-2xl">
             Critical sub-zero jump points, road salt and slush armor, and freezing rain defense
-            calibrated for Canadian deep-freeze conditions (jump-starter operating range: -20°C to +50°C).
+            {isUS
+              ? 'Critical sub-zero jump points, road salt and slush armor, and freezing rain defense calibrated for deep-freeze conditions (jump-starter operating range: -4°F to +122°F / -20°C to +50°C).'
+              : 'Critical sub-zero jump points, road salt and slush armor, and freezing rain defense calibrated for Canadian deep-freeze conditions (jump-starter operating range: -20°C to +50°C).'}
           </p>
         </div>
 
@@ -203,6 +212,7 @@ export function WinterGuide({ modelKey = 'rav4', className }: WinterGuideProps) 
           {/* Lower Section: Embedded Recommended Gear Module */}
           <div className="px-4 pb-4">
             <RecommendedGearModule
+              market={activeMarket}
               product={batteryTopic.product}
               badgeVariant="amber"
               testId="recommended-gear-battery"
@@ -270,6 +280,7 @@ export function WinterGuide({ modelKey = 'rav4', className }: WinterGuideProps) 
           {/* Lower Section: Embedded Recommended Gear Module */}
           <div className="px-4 pb-4">
             <RecommendedGearModule
+              market={activeMarket}
               product={floorTopic.product}
               badgeVariant="emerald"
               testId="recommended-gear-floors"
@@ -337,6 +348,7 @@ export function WinterGuide({ modelKey = 'rav4', className }: WinterGuideProps) 
           {/* Lower Section: Embedded Recommended Gear Module */}
           <div className="px-4 pb-4">
             <RecommendedGearModule
+              market={activeMarket}
               product={windshieldTopic.product}
               badgeVariant="cyan"
               testId="recommended-gear-windshield"

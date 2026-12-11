@@ -17,14 +17,20 @@ import {
   Scale,
 } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Privacy Charter & PIPEDA Compliance | ToyotaWaits.ca',
-  description:
-    'Vehicle order timeline submissions are anonymous and never require personal identifiers. Optional email addresses provided for delivery notifications and status alerts are stored securely and never sold or shared.',
-  alternates: {
-    canonical: 'https://www.toyotawaits.ca/privacy',
-  },
-};
+import { buildHostAwarePageMetadata } from '@/lib/seo/host-metadata';
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildHostAwarePageMetadata({
+    path: '/privacy',
+    caTitle: 'Privacy Charter & PIPEDA Compliance | ToyotaWaits.ca',
+    caDescription:
+      'Vehicle order timeline submissions are anonymous and never require personal identifiers. Optional email addresses provided for delivery notifications and status alerts are stored securely and never sold or shared.',
+    usTitle: 'Privacy Charter & Zero-PII Architecture | ToyotaWaits',
+    usDescription:
+      'Vehicle allocation and markup submissions are anonymous and never require personal identifiers. Optional email addresses for delivery alerts are stored securely and never sold or shared.',
+    type: 'website',
+  });
+}
 
 export default function PrivacyPage() {
   return (
