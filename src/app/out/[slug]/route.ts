@@ -8,7 +8,10 @@ import {
   getTradeInAffiliateUrl,
   getTireRetailerAffiliateUrl,
   getDirectBrandPartnerUrl,
+  MAPLETORQUE_DIRECT_URLS,
 } from '@/config/affiliates';
+
+export { MAPLETORQUE_DIRECT_URLS };
 
 export const dynamic = 'force-dynamic';
 
@@ -150,6 +153,11 @@ export async function GET(
       destinationUrl = getDirectBrandPartnerUrl('muslogy', market);
     } else if (MUSLOGY_DIRECT_URLS[validatedSlug]) {
       destinationUrl = MUSLOGY_DIRECT_URLS[validatedSlug];
+    } else if (
+      Object.prototype.hasOwnProperty.call(MAPLETORQUE_DIRECT_URLS, validatedSlug)
+    ) {
+      destinationUrl =
+        MAPLETORQUE_DIRECT_URLS[validatedSlug as keyof typeof MAPLETORQUE_DIRECT_URLS];
     } else if (OUT_PROXY_URLS[validatedSlug]) {
       destinationUrl = OUT_PROXY_URLS[validatedSlug];
     } else {

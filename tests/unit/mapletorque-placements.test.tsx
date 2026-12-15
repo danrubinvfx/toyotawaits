@@ -1,0 +1,298 @@
+import React from 'react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { NextRequest } from 'next/server';
+
+const { mockTrack, mockInsert, mockFrom } = vi.hoisted(() => {
+  const mockInsert = vi.fn().mockReturnValue({
+    then: vi.fn((cb?: () => void) => {
+      if (cb) cb();
+      return Promise.resolve({ data: null, error: null });
+    }),
+  });
+  const mockFrom = vi.fn().mockReturnValue({
+    insert: mockInsert,
+  });
+  return {
+    mockTrack: vi.fn(),
+    mockInsert,
+    mockFrom,
+  };
+});
+
+vi.mock('@vercel/analytics', () => ({
+  track: mockTrack,
+}));
+
+vi.mock('@/lib/supabase/server', () => ({
+  createServerClient: () => ({
+    from: mockFrom,
+  }),
+}));
+
+import { GET, MAPLETORQUE_DIRECT_URLS } from '@/app/out/[slug]/route';
+import { WhileYouWaitGear } from '@/components/submission/WhileYouWaitGear';
+import { MapleTorqueCallout } from '@/app/guides/best-toyota-all-weather-floor-mats/MapleTorqueCallout';
+import { MarketProvider } from '@/context/MarketContext';
+import { ADMIN_OPT_OUT_KEY, IGNORE_ANALYTICS_KEY } from '@/lib/analytics';
+import type { MapleTorqueSlug } from '@/config/affiliates';
+
+const EXPECTED_SLUGS: Array<{ slug: MapleTorqueSlug; productPath: string }> = [
+  {
+    slug: 'mapletorque-rav4-hybrid-liners',
+    productPath:
+      'https://mapletorque.ca/products/husky-liners-weatherbeater-front-2nd-row-floor-liners-black-2026-toyota-rav4-hybrid-96651',
+  },
+  {
+    slug: 'mapletorque-rav4-gas-liners',
+    productPath:
+      'https://mapletorque.ca/products/husky-liners-floor-liner-weatherbeater-front-rear-5501',
+  },
+  {
+    slug: 'mapletorque-rav4-cargo',
+    productPath:
+      'https://mapletorque.ca/products/husky-liners-cargo-liner-weatherbeater-series-25501',
+  },
+  {
+    slug: 'mapletorque-sienna-2021-2026',
+    productPath:
+      'https://mapletorque.ca/products/husky-liners-front-floor-liners-18821',
+  },
+  {
+    slug: 'mapletorque-sienna-2011-2020',
+    productPath:
+      'https://mapletorque.ca/products/husky-liners-passenger-model-front-floor-liners-18851',
+  },
+  {
+    slug: 'mapletorque-grand-highlander-liners',
+    productPath:
+      'https://mapletorque.ca/products/husky-liners-wb-floorliners-3-set-99351',
+  },
+  {
+    slug: 'mapletorque-grand-highlander-cargo',
+    productPath:
+      'https://mapletorque.ca/products/husky-liners-wb-cargo-liner-1-25451',
+  },
+];
+
+describe('MapleTorque Canadian Sponsored Placements & Tracking', () => {
+  beforeEach(() => {
+    mockTrack.mockReset();
+    mockInsert.mockClear();
+    mockFrom.mockClear();
+    window.localStorage.clear();
+    document.cookie = 'toyotawaits_market=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+  });
+
+  afterEach(() => {
+    window.localStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  describe('1. /out/[slug] Cloaked Redirects & Supabase Telemetry', () => {
+    it('registers all 7 MapleTorque SKUs with required Shopify UTM parameters', () => {
+      expect(Object.keys(MAPLETORQUE_DIRECT_URLS)).toHaveLength(7);
+
+      for (const { slug, productPath } of EXPECTED_SLUGS) {
+        const mapped = MAPLETORQUE_DIRECT_URLS[slug];
+        expect(mapped).toBeDefined();
+        const url = new URL(mapped);
+        expect(`${url.origin}${url.pathname}`).toBe(productPath);
+        expect(url.searchParams.get('utm_source')).toBe('toyotawaits');
+        expect(url.searchParams.get('utm_medium')).toBe('sponsored_placement');
+        expect(url.searchParams.get('utm_campaign')).toBe('mapletorque_trial');
+        expect(url.searchParams.get('utm_content')).toBe(slug);
+      }
+    });
+
+    it.each(EXPECTED_SLUGS)(
+      'returns 307 redirect and logs telemetry_affiliate_clicks for /out/$slug',
+      async ({ slug, productPath }) => {
+        const req = new NextRequest(`https://www.toyotawaits.ca/out/${slug}?model=rav4`);
+        const res = await GET(req, { params: Promise.resolve({ slug }) });
+
+        expect(res.status).toBe(307);
+        const location = res.headers.get('location');
+        expect(location).toBe(
+          `${productPath}?utm_source=toyotawaits&utm_medium=sponsored_placement&utm_campaign=mapletorque_trial&utm_content=${slug}`
+        );
+
+        expect(mockFrom).toHaveBeenCalledWith('telemetry_affiliate_clicks');
+        expect(mockInsert).toHaveBeenCalledWith({
+          accessory_id: slug,
+          placement: 'while_you_wait',
+          model_context: 'rav4',
+          target_url: location,
+        });
+      }
+    );
+
+    it('skips telemetry_affiliate_clicks insert when tw_admin_opt_out or tw_ignore_analytics is set', async () => {
+      const slug = 'mapletorque-rav4-hybrid-liners';
+      const reqAdminOptOut = new NextRequest(
+        `https://www.toyotawaits.ca/out/${slug}?tw_admin_opt_out=true`
+      );
+      const res1 = await GET(reqAdminOptOut, { params: Promise.resolve({ slug }) });
+      expect(res1.status).toBe(307);
+      expect(mockInsert).not.toHaveBeenCalled();
+
+      const reqIgnoreCookie = new NextRequest(`https://www.toyotawaits.ca/out/${slug}`, {
+        headers: { cookie: 'tw_ignore_analytics=true' },
+      });
+      const res2 = await GET(reqIgnoreCookie, { params: Promise.resolve({ slug }) });
+      expect(res2.status).toBe(307);
+      expect(mockInsert).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('2. WhileYouWaitGear Canadian Market Gating & Fitment Routing', () => {
+    it('renders MapleTorque sponsored card on CA for RAV4 with primary and secondary fitment links', () => {
+      render(
+        <MarketProvider initialMarket="CA">
+          <WhileYouWaitGear modelName="RAV4" />
+        </MarketProvider>
+      );
+
+      const card = screen.getByTestId('mapletorque-sponsored-card');
+      expect(card).toBeInTheDocument();
+      expect(screen.getByText('Sponsored · Canadian Retailer (ON)')).toBeInTheDocument();
+      expect(screen.getByText('Husky WeatherBeater Custom Floor Liners')).toBeInTheDocument();
+      expect(
+        screen.getByText('Priced in CAD · No duties or brokerage · Ships from Cambridge, ON')
+      ).toBeInTheDocument();
+
+      const primaryLink = screen.getByRole('link', {
+        name: /Check CAD Price & Fitment for 2026 RAV4 Hybrid on MapleTorque/i,
+      });
+      expect(primaryLink).toHaveAttribute('href', '/out/mapletorque-rav4-hybrid-liners');
+      expect(primaryLink).toHaveAttribute('target', '_blank');
+      expect(primaryLink).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+
+      const gasLink = screen.getByRole('link', { name: /2019–2025 Gas Only/i });
+      expect(gasLink).toHaveAttribute('href', '/out/mapletorque-rav4-gas-liners');
+      expect(gasLink).toHaveAttribute('target', '_blank');
+      expect(gasLink).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+
+      const cargoLink = screen.getByRole('link', { name: /2019–2025 Cargo Liner/i });
+      expect(cargoLink).toHaveAttribute('href', '/out/mapletorque-rav4-cargo');
+      expect(cargoLink).toHaveAttribute('target', '_blank');
+      expect(cargoLink).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+    });
+
+    it('renders MapleTorque sponsored card on CA for Sienna and Grand Highlander', () => {
+      const { unmount } = render(
+        <MarketProvider initialMarket="CA">
+          <WhileYouWaitGear modelName="Sienna" />
+        </MarketProvider>
+      );
+
+      expect(
+        screen.getByRole('link', {
+          name: /Check CAD Price & Fitment for 2021–2026 \(2nd-Row Bench\) on MapleTorque/i,
+        })
+      ).toHaveAttribute('href', '/out/mapletorque-sienna-2021-2026');
+      expect(screen.getByRole('link', { name: /2011–2020 Passenger Front/i })).toHaveAttribute(
+        'href',
+        '/out/mapletorque-sienna-2011-2020'
+      );
+      unmount();
+
+      render(
+        <MarketProvider initialMarket="CA">
+          <WhileYouWaitGear modelName="Grand Highlander" />
+        </MarketProvider>
+      );
+
+      expect(
+        screen.getByRole('link', {
+          name: /Check CAD Price & Fitment for 2024–2026 Front & 2nd Row on MapleTorque/i,
+        })
+      ).toHaveAttribute('href', '/out/mapletorque-grand-highlander-liners');
+      expect(screen.getByRole('link', { name: /2024–2026 Cargo Liner/i })).toHaveAttribute(
+        'href',
+        '/out/mapletorque-grand-highlander-cargo'
+      );
+    });
+
+    it('hides MapleTorque sponsored card on US (toyotawaits.com) sessions', () => {
+      render(
+        <MarketProvider initialMarket="US">
+          <WhileYouWaitGear modelName="RAV4" />
+        </MarketProvider>
+      );
+
+      expect(screen.queryByTestId('mapletorque-sponsored-card')).not.toBeInTheDocument();
+      expect(screen.queryByText('Sponsored · Canadian Retailer (ON)')).not.toBeInTheDocument();
+    });
+  });
+
+  describe('3. Floor Mat Guide MapleTorque Callout & Analytics Events', () => {
+    it('renders all 7 MapleTorque fitment links grouped by model on CA and hides on US', () => {
+      const { unmount } = render(
+        <MarketProvider initialMarket="CA">
+          <MapleTorqueCallout />
+        </MarketProvider>
+      );
+
+      expect(screen.getByTestId('mapletorque-guide-callout')).toBeInTheDocument();
+      expect(
+        screen.getByText('Sponsored Canadian Retailer · MapleTorque (Cambridge, ON)')
+      ).toBeInTheDocument();
+      expect(screen.getByText('RAV4 Hybrid')).toBeInTheDocument();
+      expect(screen.getByText('RAV4 Gas')).toBeInTheDocument();
+      expect(screen.getByText('Sienna')).toBeInTheDocument();
+      expect(screen.getByText('Grand Highlander')).toBeInTheDocument();
+
+      const links = screen.getAllByRole('link');
+      expect(links).toHaveLength(7);
+      links.forEach((link) => {
+        expect(link).toHaveAttribute('target', '_blank');
+        expect(link).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+        expect(link.getAttribute('href')).toMatch(/^\/out\/mapletorque-/);
+      });
+      unmount();
+
+      render(
+        <MarketProvider initialMarket="US">
+          <MapleTorqueCallout />
+        </MarketProvider>
+      );
+      expect(screen.queryByTestId('mapletorque-guide-callout')).not.toBeInTheDocument();
+    });
+
+    it('fires affiliate_gear_clicked and sponsored_retailer_clicked on click and respects opt-out flags', () => {
+      render(
+        <MarketProvider initialMarket="CA">
+          <WhileYouWaitGear modelName="RAV4" placement="while_you_wait" />
+        </MarketProvider>
+      );
+
+      const primaryLink = screen.getByRole('link', {
+        name: /Check CAD Price & Fitment for 2026 RAV4 Hybrid on MapleTorque/i,
+      });
+      fireEvent.click(primaryLink);
+
+      expect(mockTrack).toHaveBeenCalledWith('affiliate_gear_clicked', {
+        accessoryId: 'mapletorque-rav4-hybrid-liners',
+        model: 'RAV4',
+        placement: 'while_you_wait',
+      });
+      expect(mockTrack).toHaveBeenCalledWith('sponsored_retailer_clicked', {
+        partner: 'mapletorque',
+        accessoryId: 'mapletorque-rav4-hybrid-liners',
+        model: 'RAV4',
+        placement: 'while_you_wait',
+      });
+
+      mockTrack.mockReset();
+      window.localStorage.setItem(ADMIN_OPT_OUT_KEY, 'true');
+      fireEvent.click(primaryLink);
+      expect(mockTrack).not.toHaveBeenCalled();
+
+      window.localStorage.removeItem(ADMIN_OPT_OUT_KEY);
+      window.localStorage.setItem(IGNORE_ANALYTICS_KEY, 'true');
+      fireEvent.click(primaryLink);
+      expect(mockTrack).not.toHaveBeenCalled();
+    });
+  });
+});

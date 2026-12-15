@@ -7,7 +7,17 @@ import { getAccessoriesForModel, AccessoryItem } from '@/data/accessories';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { trackAffiliateClick } from '@/lib/gear';
-import { trackUserEvent, trackMuslogyGearClick } from '@/lib/analytics';
+import {
+  trackUserEvent,
+  trackMuslogyGearClick,
+  trackMapleTorqueGearClick,
+  isAnalyticsOptedOut,
+} from '@/lib/analytics';
+import {
+  MAPLETORQUE_FITMENT_ITEMS,
+  resolveMapleTorqueModelKey,
+  type MapleTorquePlacementItem,
+} from '@/config/affiliates';
 import { useMarket } from '@/context/MarketContext';
 import { buildAmazonAffiliateUrl } from '@/lib/gear/affiliate';
 
@@ -139,7 +149,37 @@ export function WhileYouWaitGear({
 }: WhileYouWaitGearProps) {
   const [fetchedCounts, setFetchedCounts] = React.useState<Record<string, number>>({});
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
-  const { market } = useMarket();
+  const { market, isUs } = useMarket();
+  const isCanadianMarket = market === 'CA' && !isUs;
+  const mapleTorqueModelKey = React.useMemo(
+    () => (!isDeliveryDay && isCanadianMarket ? resolveMapleTorqueModelKey(modelName) : null),
+    [isDeliveryDay, isCanadianMarket, modelName]
+  );
+  const mapleTorqueOptions = React.useMemo(
+    () =>
+      mapleTorqueModelKey
+        ? MAPLETORQUE_FITMENT_ITEMS.filter((item) => item.modelKey === mapleTorqueModelKey)
+        : [],
+    [mapleTorqueModelKey]
+  );
+
+  const handleMapleTorqueClick = (option: MapleTorquePlacementItem) => {
+    const effectivePlacement =
+      placement || (isDeliveryDay ? 'delivery_congratulations' : 'while_you_wait');
+    trackMapleTorqueGearClick({
+      accessoryId: option.slug,
+      model: modelName || option.modelKey,
+      placement: effectivePlacement,
+    });
+    if (!isAnalyticsOptedOut()) {
+      trackAffiliateClick({
+        accessory_id: option.slug,
+        placement: effectivePlacement,
+        model_context: modelName || null,
+        target_url: option.href,
+      });
+    }
+  };
 
   const handleCopyCode = (code: string, id: string) => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -256,6 +296,81 @@ export function WhileYouWaitGear({
 
       {/* Grid of Accessories */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {mapleTorqueOptions.length > 0 && (() => {
+          const primaryOption =
+            mapleTorqueOptions.find((option) => option.isPrimary) || mapleTorqueOptions[0];
+          const secondaryOptions = mapleTorqueOptions.filter(
+            (option) => option.slug !== primaryOption.slug
+          );
+
+          return (
+            <div
+              data-testid="mapletorque-sponsored-card"
+              className="sm:col-span-2 flex flex-col justify-between bg-zinc-950/90 border border-amber-500/40 rounded-lg p-3 sm:p-3.5 hover:border-amber-400/60 transition-colors"
+            >
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-medium px-1.5 py-0.5 rounded border text-emerald-400 bg-emerald-950/60 border-emerald-800/50">
+                    <Shield className="h-2.5 w-2.5" />
+                    <span>Protection</span>
+                  </span>
+                  <Badge
+                    variant="outline"
+                    className="text-[9px] font-bold py-0 px-1.5 border-amber-500/50 text-amber-300 bg-amber-950/60"
+                  >
+                    Sponsored · Canadian Retailer (ON)
+                  </Badge>
+                </div>
+
+                <div className="space-y-1">
+                  <h5 className="text-xs sm:text-sm font-semibold text-zinc-100">
+                    Husky WeatherBeater Custom Floor Liners
+                  </h5>
+                  <p className="text-[11px] text-emerald-300/90 font-medium">
+                    Priced in CAD · No duties or brokerage · Ships from Cambridge, ON
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-800/80">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700 text-zinc-200">
+                      {primaryOption.fitmentLabel}
+                    </span>
+                    {secondaryOptions.map((option) => (
+                      <a
+                        key={option.slug}
+                        href={option.href}
+                        target="_blank"
+                        rel="sponsored noopener noreferrer nofollow"
+                        onClick={() => handleMapleTorqueClick(option)}
+                        className="text-[10px] font-medium px-2 py-0.5 rounded bg-zinc-900/70 border border-zinc-800 text-amber-300 hover:border-amber-500/50 hover:text-amber-200 transition-colors"
+                      >
+                        {option.fitmentLabel} ↗
+                      </a>
+                    ))}
+                  </div>
+
+                  <Button
+                    asChild
+                    size="sm"
+                    variant="outline"
+                    className="h-7 px-2.5 text-[11px] gap-1 shrink-0 font-bold border-amber-500/50 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 hover:text-amber-200 cursor-pointer"
+                  >
+                    <a
+                      href={primaryOption.href}
+                      target="_blank"
+                      rel="sponsored noopener noreferrer nofollow"
+                      aria-label={`Check CAD Price & Fitment for ${primaryOption.fitmentLabel} on MapleTorque`}
+                      onClick={() => handleMapleTorqueClick(primaryOption)}
+                    >
+                      <span>Check CAD Price &amp; Fitment →</span>
+                    </a>
+                  </Button>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
         {accessories.map((item) => {
           const categoryMeta = CATEGORY_META[item.category] || CATEGORY_META.protection;
           const CategoryIcon = categoryMeta.icon;

@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { GearCard } from '@/components/gear/GearCard';
 import { SeasonalDealBanner } from '@/components/monetization/SeasonalDealBanner';
+import { MapleTorqueCallout } from './MapleTorqueCallout';
 import {
   Layers,
   ShieldCheck,
@@ -447,6 +448,9 @@ export default function BestToyotaAllWeatherFloorMatsPage() {
             </table>
           </div>
         </div>
+
+        {/* Husky WeatherBeater — Sponsored Canadian Retailer Callout (CA-only) */}
+        <MapleTorqueCallout />
       </section>
 
       {/* Section 1: Why OEM Carpet Mats Fail in Canadian Winters */}

@@ -90,3 +90,26 @@ export function trackMuslogyGearClick(params: {
     trackUserEvent('affiliate_gear_clicked', properties);
   }
 }
+
+export function trackMapleTorqueGearClick(params: {
+  accessoryId: string;
+  model?: string;
+  placement?: string;
+}): void {
+  const accessoryId = params.accessoryId;
+  const model = params.model || 'universal';
+  const placement = params.placement || 'while_you_wait';
+
+  trackUserEvent('affiliate_gear_clicked', {
+    accessoryId,
+    model,
+    placement,
+  });
+
+  trackUserEvent('sponsored_retailer_clicked', {
+    partner: 'mapletorque',
+    accessoryId,
+    model,
+    placement,
+  });
+}
