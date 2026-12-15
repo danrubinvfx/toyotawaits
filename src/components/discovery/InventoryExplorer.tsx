@@ -28,6 +28,17 @@ import {
 import { useDonationReminder } from '@/hooks/useDonationReminder';
 import { NewsletterToast } from '@/components/newsletter/NewsletterToast';
 import { Car, AlertCircle, Bell, AlertTriangle } from 'lucide-react';
+import { useMarket } from '@/context/MarketContext';
+import {
+  MAPLETORQUE_FITMENT_ITEMS,
+  resolveMapleTorqueModelKey,
+  type MapleTorqueModelKey,
+} from '@/config/affiliates';
+import {
+  trackMapleTorqueGearClick,
+  isAnalyticsOptedOut,
+} from '@/lib/analytics';
+import { trackAffiliateClick } from '@/lib/gear';
 import {
   normalizeDrivetrain,
   normalizeModelName,
@@ -400,6 +411,8 @@ export function InventoryExplorer({
   totalFleetCount: initialTotalFleetCount,
   totalCount: initialTotalCount,
 }: InventoryExplorerProps) {
+  const { market, isUs } = useMarket();
+  const isCanadianMarket = market === 'CA' && !isUs;
   let isPreviewQuery = false;
   let queryModel = initialModel || '';
   let queryVins: string[] = initialVins || [];
@@ -1371,6 +1384,32 @@ export function InventoryExplorer({
               const shouldInsertOntarioAntiTheft =
                 isHighTheftOntario && index === firstHighTheftIndex;
 
+              const mapleModelKey: MapleTorqueModelKey | null =
+                isCanadianMarket && (index + 1) % 10 === 4
+                  ? resolveMapleTorqueModelKey(
+                      filters.model && filters.model !== 'all' ? filters.model : listing.model
+                    ) ||
+                    displayedListings
+                      .map((item) => resolveMapleTorqueModelKey(item.model))
+                      .find((key): key is MapleTorqueModelKey => Boolean(key)) ||
+                    null
+                  : null;
+              const mapleOption = mapleModelKey
+                ? MAPLETORQUE_FITMENT_ITEMS.find(
+                    (entry) => entry.modelKey === mapleModelKey && entry.isPrimary
+                  ) ||
+                  MAPLETORQUE_FITMENT_ITEMS.find(
+                    (entry) => entry.modelKey === mapleModelKey
+                  ) ||
+                  null
+                : null;
+              const mapleModelDisplay =
+                mapleModelKey === 'grand-highlander'
+                  ? 'Grand Highlander'
+                  : mapleModelKey === 'sienna'
+                  ? 'Sienna'
+                  : 'RAV4';
+
               return (
                 <React.Fragment key={listing.id}>
                   <VehicleListingCard
@@ -1397,6 +1436,49 @@ export function InventoryExplorer({
                       region="ON"
                       modelContext={filters.model || listing.model}
                     />
+                  )}
+                  {mapleOption && (
+                    <aside
+                      key={`mapletorque-inventory-strip-${index}`}
+                      data-testid="mapletorque-inventory-strip"
+                      aria-label={`Sponsored MapleTorque ${mapleModelDisplay} floor liners`}
+                      className="md:col-span-2 xl:col-span-3 rounded-xl border border-amber-500/40 bg-zinc-950/90 p-3.5 sm:p-4 text-zinc-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm"
+                    >
+                      <div className="space-y-1 min-w-0">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                          SPONSORED · CANADIAN RETAILER (CAMBRIDGE, ON)
+                        </div>
+                        <p className="text-xs sm:text-sm font-bold text-white">
+                          Picking up a {mapleModelDisplay}? Protect your carpet in CAD with zero duties.
+                        </p>
+                        <p className="text-xs text-zinc-300">
+                          In-stock Husky WeatherBeater custom floor &amp; cargo liners from MapleTorque.
+                        </p>
+                      </div>
+                      <a
+                        href={mapleOption.href}
+                        target="_blank"
+                        rel="sponsored noopener noreferrer nofollow"
+                        onClick={() => {
+                          trackMapleTorqueGearClick({
+                            accessoryId: mapleOption.slug,
+                            model: mapleOption.modelKey,
+                            placement: 'inventory_feed',
+                          });
+                          if (!isAnalyticsOptedOut()) {
+                            trackAffiliateClick({
+                              accessory_id: mapleOption.slug,
+                              placement: 'inventory_feed',
+                              model_context: mapleOption.modelKey,
+                              target_url: mapleOption.href,
+                            });
+                          }
+                        }}
+                        className="inline-flex shrink-0 items-center justify-center rounded-lg border border-amber-500/50 bg-amber-500/15 hover:bg-amber-500/25 px-3.5 py-2 text-xs font-bold text-amber-300 hover:text-amber-200 transition-colors"
+                      >
+                        Check {mapleModelDisplay} CAD Fitment →
+                      </a>
+                    </aside>
                   )}
                 </React.Fragment>
               );

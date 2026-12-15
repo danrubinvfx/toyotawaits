@@ -4,7 +4,23 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { TickerItem, TickerItemType, TICKER_BADGE_COLORS } from '@/types/ticker';
 import { trackAffiliateClick } from '@/lib/gear/telemetry';
+import {
+  trackMapleTorqueGearClick,
+  isAnalyticsOptedOut,
+} from '@/lib/analytics';
 import { useMarket } from '@/context/MarketContext';
+
+const MAPLETORQUE_TICKER_ITEM: TickerItem = {
+  id: 'mapletorque-ticker-sponsored',
+  type: 'gear',
+  badge: '🍁 SPONSORED',
+  badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+  text: '🍁 Sponsored · MapleTorque (ON): Husky WeatherBeater Liners in CAD with no duties or brokerage →',
+  linkUrl: '/out/mapletorque-rav4-hybrid-liners',
+  isExternal: true,
+  accessoryId: 'mapletorque-rav4-hybrid-liners',
+  modelContext: 'rav4',
+};
 
 export interface TickerWireProps {
   initialData?: Array<TickerItem | Record<string, any> | null | undefined>;
@@ -145,7 +161,8 @@ class TickerErrorBoundary extends React.Component<
 }
 
 function TickerWireInner({ initialData = [] }: TickerWireProps) {
-  const { isUs } = useMarket();
+  const { market, isUs } = useMarket();
+  const isCanadianMarket = market === 'CA' && !isUs;
   const [items, setItems] = useState<TickerItem[]>(() =>
     Array.isArray(initialData)
       ? (initialData
@@ -206,20 +223,51 @@ function TickerWireInner({ initialData = [] }: TickerWireProps) {
     return () => clearInterval(interval);
   }, []);
 
+  const effectiveItems = useMemo(() => {
+    const rawItems = Array.isArray(items) ? items.filter(Boolean) : [];
+    if (rawItems.length === 0) return [];
+    if (!isCanadianMarket) return rawItems;
+    if (rawItems.some((item) => item.id === MAPLETORQUE_TICKER_ITEM.id)) {
+      return rawItems;
+    }
+    const insertIndex = Math.min(1, rawItems.length);
+    return [
+      ...rawItems.slice(0, insertIndex),
+      MAPLETORQUE_TICKER_ITEM,
+      ...rawItems.slice(insertIndex),
+    ];
+  }, [items, isCanadianMarket]);
+
   const displayItems = useMemo(() => {
-    const safeItems = Array.isArray(items) ? items.filter(Boolean) : [];
+    const safeItems = effectiveItems;
     if (safeItems.length === 0) return [];
     if (safeItems.length < 4) {
       return [...safeItems, ...safeItems, ...safeItems];
     }
     return safeItems;
-  }, [items]);
+  }, [effectiveItems]);
 
   if (!Array.isArray(items) || items.length === 0) {
     return null;
   }
 
   const handleItemClick = (item: TickerItem) => {
+    if (item && item.id === MAPLETORQUE_TICKER_ITEM.id) {
+      trackMapleTorqueGearClick({
+        accessoryId: 'mapletorque-rav4-hybrid-liners',
+        model: 'rav4',
+        placement: 'ticker',
+      });
+      if (!isAnalyticsOptedOut()) {
+        trackAffiliateClick({
+          accessory_id: 'mapletorque-rav4-hybrid-liners',
+          placement: 'ticker',
+          model_context: 'rav4',
+          target_url: item.linkUrl,
+        });
+      }
+      return;
+    }
     if (item && item.type === 'gear') {
       trackAffiliateClick({
         accessory_id: item.accessoryId || item.id,
@@ -270,7 +318,13 @@ function TickerWireInner({ initialData = [] }: TickerWireProps) {
             href={item.linkUrl}
             tabIndex={isClone ? -1 : undefined}
             target={item.isExternal ? '_blank' : undefined}
-            rel={item.isExternal ? 'noopener noreferrer' : undefined}
+            rel={
+              item.id === MAPLETORQUE_TICKER_ITEM.id
+                ? 'sponsored noopener noreferrer nofollow'
+                : item.isExternal
+                ? 'noopener noreferrer'
+                : undefined
+            }
             onClick={() => handleItemClick(item)}
             className="text-zinc-200 hover:text-white hover:underline transition-colors whitespace-nowrap inline-flex items-center gap-1 cursor-pointer"
           >
@@ -328,7 +382,7 @@ function TickerWireInner({ initialData = [] }: TickerWireProps) {
           className="flex items-center overflow-x-auto no-scrollbar gap-8 px-4 text-xs sm:text-sm focus:outline-hidden focus:ring-1 focus:ring-emerald-500"
           aria-label="Scrollable list of curated Toyota news articles"
         >
-          {items.filter(Boolean).map((item, idx) => renderTickerItem(item, `red-${idx}`))}
+          {effectiveItems.map((item, idx) => renderTickerItem(item, `red-${idx}`))}
         </div>
       ) : (
         <div

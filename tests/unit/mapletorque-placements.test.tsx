@@ -33,6 +33,9 @@ vi.mock('@/lib/supabase/server', () => ({
 import { GET, MAPLETORQUE_DIRECT_URLS } from '@/app/out/[slug]/route';
 import { WhileYouWaitGear } from '@/components/submission/WhileYouWaitGear';
 import { ModelDeliveryShelf } from '@/components/gear/ModelDeliveryShelf';
+import { GearCarousel } from '@/components/gear/GearCarousel';
+import { TickerWire } from '@/components/common/TickerWire';
+import { InventoryExplorer, INITIAL_SAMPLE_LISTINGS } from '@/components/discovery/InventoryExplorer';
 import { MapleTorqueCallout } from '@/app/guides/best-toyota-all-weather-floor-mats/MapleTorqueCallout';
 import BestToyotaAllWeatherFloorMatsPage from '@/app/guides/best-toyota-all-weather-floor-mats/page';
 import { MarketProvider } from '@/context/MarketContext';
@@ -472,6 +475,180 @@ describe('MapleTorque Canadian Sponsored Placements & Tracking', () => {
         expect(link.getAttribute('href')).toContain('tag=toyotawaits07-20');
         expect(link.getAttribute('href')).not.toContain('/dp/');
       });
+    });
+  });
+
+  describe('5. Top GearCarousel, TickerWire & InventoryExplorer (CA-Only & US Isolation)', () => {
+    it('renders MapleTorque in GearCarousel on CA for RAV4/default, Sienna, and Grand Highlander, sanitizes /dp/ links, and hides on US', () => {
+      const mockItems = [
+        {
+          id: 'fitcamx-rav4',
+          slug: 'fitcamx-rav4',
+          title: 'FitcamX 4K Dash Cam',
+          destinationType: 'amazon',
+          searchQuery: 'Fitcamx 4K dash cam Toyota RAV4',
+          url: 'https://www.amazon.ca/dp/B09GLVMB76?tag=toyotawaits-20',
+          asin_ca: 'B09GLVMB76',
+        },
+      ];
+
+      const { unmount } = render(
+        <MarketProvider initialMarket="CA">
+          <GearCarousel activeModel="all" items={mockItems} />
+        </MarketProvider>
+      );
+
+      const card = screen.getByTestId('mapletorque-top-carousel-card');
+      expect(card).toBeInTheDocument();
+      expect(screen.getByText('Sponsored · Canadian Retailer (ON)')).toBeInTheDocument();
+      expect(screen.getByText('Husky WeatherBeater Liners')).toBeInTheDocument();
+      expect(screen.getByText('Priced in CAD · No Duties')).toBeInTheDocument();
+      expect(
+        screen.getByText('Exact-fit front, 2nd-row & cargo liners shipped from Cambridge, ON.')
+      ).toBeInTheDocument();
+
+      const cta = screen.getByRole('link', { name: /Check CAD Price & Fitment →/i });
+      expect(cta).toHaveAttribute('href', '/out/mapletorque-rav4-hybrid-liners');
+      expect(cta).toHaveAttribute('target', '_blank');
+      expect(cta).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+
+      fireEvent.click(cta);
+      expect(mockTrack).toHaveBeenCalledWith('affiliate_gear_clicked', {
+        accessoryId: 'mapletorque-rav4-hybrid-liners',
+        model: 'rav4',
+        placement: 'top_carousel',
+      });
+      expect(mockTrack).toHaveBeenCalledWith('sponsored_retailer_clicked', {
+        partner: 'mapletorque',
+        accessoryId: 'mapletorque-rav4-hybrid-liners',
+        model: 'rav4',
+        placement: 'top_carousel',
+      });
+
+      // Ensure retired /dp/ FitcamX link is sanitized to keyword search URL in GearCarousel
+      const fitcamCard = screen.getByTestId('checklist-item-fitcamx-rav4');
+      const fitcamLinks = Array.from(fitcamCard.querySelectorAll('a'));
+      expect(fitcamLinks.length).toBeGreaterThanOrEqual(1);
+      fitcamLinks.forEach((link) => {
+        expect(link.getAttribute('href') || '').not.toContain('/dp/');
+        expect(link.getAttribute('href') || '').toContain('amazon.ca/s?k=');
+      });
+      unmount();
+
+      render(
+        <MarketProvider initialMarket="US">
+          <GearCarousel activeModel="rav4" items={mockItems} />
+        </MarketProvider>
+      );
+      expect(screen.queryByTestId('mapletorque-top-carousel-card')).not.toBeInTheDocument();
+    });
+
+    it('injects MapleTorque sponsored highlight into TickerWire on CA and hides on US', () => {
+      const initialTicker = [
+        {
+          id: 'news-1',
+          type: 'news',
+          badge: '[🗞️ UPDATE]',
+          text: 'Toyota RAV4 Hybrid allocations updated',
+          linkUrl: '/wait-times/rav4',
+          isExternal: false,
+        },
+      ];
+
+      const { unmount } = render(
+        <MarketProvider initialMarket="CA">
+          <TickerWire initialData={initialTicker} />
+        </MarketProvider>
+      );
+
+      const mapleLinks = screen.getAllByRole('link', {
+        name: /Sponsored · MapleTorque \(ON\): Husky WeatherBeater Liners in CAD with no duties or brokerage/i,
+      });
+      expect(mapleLinks.length).toBeGreaterThanOrEqual(1);
+      expect(mapleLinks[0]).toHaveAttribute('href', '/out/mapletorque-rav4-hybrid-liners');
+      expect(mapleLinks[0]).toHaveAttribute('target', '_blank');
+      expect(mapleLinks[0]).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+
+      fireEvent.click(mapleLinks[0]);
+      expect(mockTrack).toHaveBeenCalledWith('affiliate_gear_clicked', {
+        accessoryId: 'mapletorque-rav4-hybrid-liners',
+        model: 'rav4',
+        placement: 'ticker',
+      });
+      expect(mockTrack).toHaveBeenCalledWith('sponsored_retailer_clicked', {
+        partner: 'mapletorque',
+        accessoryId: 'mapletorque-rav4-hybrid-liners',
+        model: 'rav4',
+        placement: 'ticker',
+      });
+      unmount();
+
+      render(
+        <MarketProvider initialMarket="US">
+          <TickerWire initialData={initialTicker} />
+        </MarketProvider>
+      );
+      expect(
+        screen.queryByText(/Sponsored · MapleTorque \(ON\)/i)
+      ).not.toBeInTheDocument();
+    });
+
+    it('renders inline MapleTorque strip in InventoryExplorer after listing #4 on CA and hides on US', () => {
+      const rav4Batch = Array.from({ length: 6 }, (_, i) => ({
+        ...INITIAL_SAMPLE_LISTINGS[0],
+        id: `rav4-sample-${i}`,
+        vin: `JTDACAAJ0T303821${i}`,
+        model: 'RAV4 Hybrid',
+      }));
+
+      const { unmount } = render(
+        <MarketProvider initialMarket="CA">
+          <InventoryExplorer
+            initialListings={rav4Batch}
+            initialModel="RAV4"
+            previewOverride={true}
+          />
+        </MarketProvider>
+      );
+
+      const strip = screen.getByTestId('mapletorque-inventory-strip');
+      expect(strip).toBeInTheDocument();
+      expect(
+        screen.getByText('SPONSORED · CANADIAN RETAILER (CAMBRIDGE, ON)')
+      ).toBeInTheDocument();
+      expect(
+        screen.getByText(/Picking up a RAV4\? Protect your carpet in CAD with zero duties\./i)
+      ).toBeInTheDocument();
+
+      const cta = screen.getByRole('link', { name: /Check RAV4 CAD Fitment →/i });
+      expect(cta).toHaveAttribute('href', '/out/mapletorque-rav4-hybrid-liners');
+      expect(cta).toHaveAttribute('target', '_blank');
+      expect(cta).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+
+      fireEvent.click(cta);
+      expect(mockTrack).toHaveBeenCalledWith('affiliate_gear_clicked', {
+        accessoryId: 'mapletorque-rav4-hybrid-liners',
+        model: 'rav4',
+        placement: 'inventory_feed',
+      });
+      expect(mockTrack).toHaveBeenCalledWith('sponsored_retailer_clicked', {
+        partner: 'mapletorque',
+        accessoryId: 'mapletorque-rav4-hybrid-liners',
+        model: 'rav4',
+        placement: 'inventory_feed',
+      });
+      unmount();
+
+      render(
+        <MarketProvider initialMarket="US">
+          <InventoryExplorer
+            initialListings={rav4Batch}
+            initialModel="RAV4"
+            previewOverride={true}
+          />
+        </MarketProvider>
+      );
+      expect(screen.queryByTestId('mapletorque-inventory-strip')).not.toBeInTheDocument();
     });
   });
 });
