@@ -6,6 +6,7 @@ import { ShareButton } from '@/components/ui/ShareButton';
 import { GuideDisclaimer } from '@/components/common/GuideDisclaimer';
 import { Badge } from '@/components/ui/badge';
 import { GearCard } from '@/components/gear/GearCard';
+import { MapleTorqueGuideBanner } from '@/components/gear/MapleTorqueGuideBanner';
 import { SeasonalDealBanner } from '@/components/monetization/SeasonalDealBanner';
 import {
   Car,
@@ -150,6 +151,9 @@ export default function Rav4MustHaveAccessoriesPage() {
           Curated owner picks &middot; Qualifying Amazon &amp; partner links support ToyotaWaits.
         </p>
       </div>
+
+      {/* Above-the-Fold Featured Canadian Retailer Hero Banner (CA-Only) */}
+      <MapleTorqueGuideBanner lockedModel="rav4" placement="guide_hero_banner" />
 
       {/* Top 7 RAV4 GearCard Grid (Above the Fold) */}
       <section aria-label="Top 7 RAV4 Delivery Day Essentials" className="space-y-4">

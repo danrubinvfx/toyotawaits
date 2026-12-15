@@ -37,8 +37,14 @@ import { GearCarousel } from '@/components/gear/GearCarousel';
 import { TickerWire } from '@/components/common/TickerWire';
 import { InventoryExplorer, INITIAL_SAMPLE_LISTINGS } from '@/components/discovery/InventoryExplorer';
 import { MapleTorqueCallout } from '@/app/guides/best-toyota-all-weather-floor-mats/MapleTorqueCallout';
-import { MapleTorqueGuideBanner } from '@/components/gear/MapleTorqueGuideBanner';
+import {
+  MapleTorqueGuideBanner,
+  MapleTorqueWaitTimeStrip,
+} from '@/components/gear/MapleTorqueGuideBanner';
 import BestToyotaAllWeatherFloorMatsPage from '@/app/guides/best-toyota-all-weather-floor-mats/page';
+import Rav4MustHaveAccessoriesPage from '@/app/guides/toyota-rav4-must-have-accessories/page';
+import SiennaModsGuidePage from '@/app/guides/sienna-mods/page';
+import GrandHighlanderModsGuidePage from '@/app/guides/grand-highlander-mods/page';
 import { MarketProvider } from '@/context/MarketContext';
 import { ADMIN_OPT_OUT_KEY, IGNORE_ANALYTICS_KEY } from '@/lib/analytics';
 import type { MapleTorqueSlug } from '@/config/affiliates';
@@ -798,5 +804,177 @@ describe('MapleTorque Canadian Sponsored Placements & Tracking', () => {
       );
       expect(screen.queryByTestId('mapletorque-inventory-strip')).not.toBeInTheDocument();
     });
+  });
+
+  describe('6. Locked-Model Accessory Guide Banners, Delivery Prep & Wait-Time Strips', () => {
+    it('hides the 3-model pill switcher when lockedModel is passed and supports custom placement', () => {
+      const { unmount } = render(
+        <MarketProvider initialMarket="CA">
+          <MapleTorqueGuideBanner lockedModel="sienna" placement="guide_hero_banner" />
+        </MarketProvider>
+      );
+
+      expect(screen.getByTestId('mapletorque-guide-hero-banner')).toBeInTheDocument();
+      expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+      const siennaCta = screen.getByRole('link', {
+        name: /Shop 2021–2026 Sienna Front Liners \(2nd-Row Bench\)/i,
+      });
+      expect(siennaCta).toHaveAttribute('href', '/out/mapletorque-sienna-2021-2026');
+      expect(siennaCta).toHaveAttribute('target', '_blank');
+      expect(siennaCta).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+
+      fireEvent.click(siennaCta);
+      expect(mockTrack).toHaveBeenCalledWith('sponsored_retailer_clicked', {
+        partner: 'mapletorque',
+        accessoryId: 'mapletorque-sienna-2021-2026',
+        model: 'sienna',
+        placement: 'guide_hero_banner',
+      });
+      unmount();
+
+      // Delivery prep banner with 3-model switcher and custom placement
+      mockTrack.mockReset();
+      const { unmount: unmountPrep } = render(
+        <MarketProvider initialMarket="CA">
+          <MapleTorqueGuideBanner placement="delivery_prep_banner" />
+        </MarketProvider>
+      );
+      expect(screen.getByRole('tablist')).toBeInTheDocument();
+      const rav4Cta = screen.getByRole('link', {
+        name: /Shop 2026 RAV4 Hybrid Liners \(CAD\)/i,
+      });
+      fireEvent.click(rav4Cta);
+      expect(mockTrack).toHaveBeenCalledWith('sponsored_retailer_clicked', {
+        partner: 'mapletorque',
+        accessoryId: 'mapletorque-rav4-hybrid-liners',
+        model: 'rav4',
+        placement: 'delivery_prep_banner',
+      });
+      unmountPrep();
+
+      render(
+        <MarketProvider initialMarket="US">
+          <MapleTorqueGuideBanner lockedModel="sienna" placement="guide_hero_banner" />
+        </MarketProvider>
+      );
+      expect(screen.queryByTestId('mapletorque-guide-hero-banner')).not.toBeInTheDocument();
+    });
+
+    it.each([
+      {
+        name: 'RAV4 Must-Have Accessories',
+        Component: Rav4MustHaveAccessoriesPage,
+        expectedHref: '/out/mapletorque-rav4-hybrid-liners',
+      },
+      {
+        name: 'Sienna Mods',
+        Component: SiennaModsGuidePage,
+        expectedHref: '/out/mapletorque-sienna-2021-2026',
+      },
+      {
+        name: 'Grand Highlander Mods',
+        Component: GrandHighlanderModsGuidePage,
+        expectedHref: '/out/mapletorque-grand-highlander-liners',
+      },
+    ])(
+      'mounts locked MapleTorqueGuideBanner on $name on CA and hides on US',
+      ({ Component, expectedHref }) => {
+        const { unmount } = render(
+          <MarketProvider initialMarket="CA">
+            <Component />
+          </MarketProvider>
+        );
+
+        const banner = screen.getByTestId('mapletorque-guide-hero-banner');
+        expect(banner).toBeInTheDocument();
+        expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+
+        const links = banner.querySelectorAll('a');
+        expect(links.length).toBeGreaterThanOrEqual(2);
+        expect(links[0]).toHaveAttribute('href', expectedHref);
+        links.forEach((link) => {
+          expect(link).toHaveAttribute('target', '_blank');
+          expect(link).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+        });
+        unmount();
+
+        render(
+          <MarketProvider initialMarket="US">
+            <Component />
+          </MarketProvider>
+        );
+        expect(screen.queryByTestId('mapletorque-guide-hero-banner')).not.toBeInTheDocument();
+      }
+    );
+
+    it.each([
+      {
+        modelKey: 'rav4' as const,
+        label: 'RAV4',
+        slug: 'mapletorque-rav4-hybrid-liners',
+      },
+      {
+        modelKey: 'sienna' as const,
+        label: 'Sienna',
+        slug: 'mapletorque-sienna-2021-2026',
+      },
+      {
+        modelKey: 'grand-highlander' as const,
+        label: 'Grand Highlander',
+        slug: 'mapletorque-grand-highlander-liners',
+      },
+    ])(
+      'renders 1-line MapleTorqueWaitTimeStrip for $modelKey on CA, fires wait_time_strip analytics, and hides on US',
+      ({ modelKey, label, slug }) => {
+        const { unmount } = render(
+          <MarketProvider initialMarket="CA">
+            <MapleTorqueWaitTimeStrip modelKey={modelKey} />
+          </MarketProvider>
+        );
+
+        const strip = screen.getByTestId('mapletorque-wait-time-strip');
+        expect(strip).toBeInTheDocument();
+        const link = screen.getByRole('link', {
+          name: new RegExp(
+            `Sponsored · Canadian Partner: In-stock ${label} Husky WeatherBeater Liners in CAD \\(No Duties\\)`,
+            'i'
+          ),
+        });
+        expect(link).toHaveAttribute('href', `/out/${slug}`);
+        expect(link).toHaveAttribute('target', '_blank');
+        expect(link).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+
+        fireEvent.click(link);
+        expect(mockTrack).toHaveBeenCalledWith('affiliate_gear_clicked', {
+          accessoryId: slug,
+          model: modelKey,
+          placement: 'wait_time_strip',
+        });
+        expect(mockTrack).toHaveBeenCalledWith('sponsored_retailer_clicked', {
+          partner: 'mapletorque',
+          accessoryId: slug,
+          model: modelKey,
+          placement: 'wait_time_strip',
+        });
+
+        mockTrack.mockReset();
+        window.localStorage.setItem(ADMIN_OPT_OUT_KEY, 'true');
+        fireEvent.click(link);
+        expect(mockTrack).not.toHaveBeenCalled();
+
+        window.localStorage.removeItem(ADMIN_OPT_OUT_KEY);
+        window.localStorage.setItem(IGNORE_ANALYTICS_KEY, 'true');
+        fireEvent.click(link);
+        expect(mockTrack).not.toHaveBeenCalled();
+        unmount();
+
+        render(
+          <MarketProvider initialMarket="US">
+            <MapleTorqueWaitTimeStrip modelKey={modelKey} />
+          </MarketProvider>
+        );
+        expect(screen.queryByTestId('mapletorque-wait-time-strip')).not.toBeInTheDocument();
+      }
+    );
   });
 });

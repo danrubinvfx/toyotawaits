@@ -14,6 +14,7 @@ import { TradeInValuationCard } from '@/components/discovery/TradeInValuationCar
 import { OntarioInsuranceCard } from '@/components/discovery/OntarioInsuranceCard';
 import { ShieldCheck, Car, KeyRound, Wrench, Luggage, HelpCircle, Loader2 } from 'lucide-react';
 import { GearCard, type GearCardItem } from '@/components/gear/GearCard';
+import { MapleTorqueGuideBanner } from '@/components/gear/MapleTorqueGuideBanner';
 import {
   DeliveryPrepModelProvider,
   DeliveryPrepDayOneKit,
@@ -276,6 +277,12 @@ export default async function DeliveryPrepPage(props?: {
               market={isUS ? 'US' : 'CA'}
             />
           </Suspense>
+
+          {!isUS && (
+            <div className="print:hidden">
+              <MapleTorqueGuideBanner placement="delivery_prep_banner" />
+            </div>
+          )}
 
           {/* Quick Pillars */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">

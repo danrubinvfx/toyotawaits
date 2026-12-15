@@ -20,6 +20,7 @@ import {
 import { CrossShopBridge } from '@/components/wait-times/CrossShopBridge';
 import { WhileYouWaitGear } from '@/components/submission/WhileYouWaitGear';
 import { GearCard } from '@/components/gear/GearCard';
+import { MapleTorqueWaitTimeStrip } from '@/components/gear/MapleTorqueGuideBanner';
 import { SeasonalDealBanner } from '@/components/monetization/SeasonalDealBanner';
 import { ModelSubmissionsTable } from '@/components/wait-times/ModelSubmissionsTable';
 import { EstimatorDisclaimer } from '@/components/wait-times/EstimatorDisclaimer';
@@ -789,6 +790,13 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
           isUS={isUS}
           ctaVariant={ctaVariant}
         />
+
+        {!isUS &&
+          (modelConfig.slug === 'rav4' ||
+            modelConfig.slug === 'sienna' ||
+            modelConfig.slug === 'grand-highlander') && (
+            <MapleTorqueWaitTimeStrip modelKey={modelConfig.slug} />
+          )}
 
         {isUS && (
           <div

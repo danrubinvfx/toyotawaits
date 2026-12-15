@@ -5,6 +5,7 @@ import { GuideHero } from '@/components/guides/guide-hero';
 import { ToolChecklist } from '@/components/guides/tool-checklist';
 import { ModComparisonCard } from '@/components/guides/mod-comparison-card';
 import { GearCard } from '@/components/gear/GearCard';
+import { MapleTorqueGuideBanner } from '@/components/gear/MapleTorqueGuideBanner';
 import { GuideDisclaimer } from '@/components/common/GuideDisclaimer';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -60,6 +61,9 @@ export default function GrandHighlanderModsGuidePage() {
       <p className="text-xs text-zinc-400">
         Curated owner picks · Qualifying Amazon &amp; partner links support ToyotaWaits.
       </p>
+
+      {/* Featured Canadian Retailer Hero Banner (CA-Only) */}
+      <MapleTorqueGuideBanner lockedModel="grand-highlander" placement="guide_hero_banner" />
 
       {/* Upgrades Section */}
       <section className="space-y-6">

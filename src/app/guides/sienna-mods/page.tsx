@@ -5,6 +5,7 @@ import { GuideHero } from '@/components/guides/guide-hero';
 import { ToolChecklist } from '@/components/guides/tool-checklist';
 import { GearItemCard, QuickJumpGrid, type QuickJumpItem } from '@/components/guides/GearItemCard';
 import { GearCard } from '@/components/gear/GearCard';
+import { MapleTorqueGuideBanner } from '@/components/gear/MapleTorqueGuideBanner';
 import { GuideDisclaimer } from '@/components/common/GuideDisclaimer';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -64,6 +65,9 @@ export default function SiennaModsGuidePage() {
       <p className="text-xs text-zinc-400">
         Curated owner picks &middot; Qualifying Amazon &amp; partner links support ToyotaWaits.
       </p>
+
+      {/* Featured Canadian Retailer Hero Banner (CA-Only) */}
+      <MapleTorqueGuideBanner lockedModel="sienna" placement="guide_hero_banner" />
 
       <QuickJumpGrid
         title="Quick-Jump Sienna Mechanical & Cabin Mods"
