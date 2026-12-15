@@ -378,7 +378,10 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     expect(siennaRender.getAllByText(/Delivery Day Upgrades & Partner Deals/i).length).toBeGreaterThan(0);
     expect(siennaRender.getAllByText(/Muslogy Sliding Center Console & Bridge Organizer/i).length).toBeGreaterThan(0);
 
-    const siennaLink = siennaRender.getAllByRole('link', { name: /Get 2% Off on Muslogy/i })[0];
+    const partnerDealsSection = siennaRender.getByTestId('partner-deals-section');
+    const siennaLink = within(partnerDealsSection).getAllByRole('link', {
+      name: /Get 2% Off on Muslogy/i,
+    })[0];
     expect(siennaLink).toHaveAttribute('href', '/out/muslogy-console');
     siennaRender.unmount();
 
@@ -431,39 +434,43 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     ).rejects.toThrow();
   });
 
-  it('wires 30-day popularityWeights into DayOneGearShelf beneath ModelDropAlertBridge and promotes top-clicked item to index 0', async () => {
+  it('renders consolidated WhileYouWaitGear beneath ModelDropAlertBridge without redundant above-the-fold gear carousels', async () => {
     const spy = vi.spyOn(popularityData, 'getPopularAccessoryWeights').mockResolvedValue({
-      'fitcamx-rav4': 120,
-      'high-wall-floor-liners-rav4': 25,
+      '4k-front-rear-dash-cam': 120,
+      'all-weather-floor-liners': 25,
     });
 
     const rav4Jsx = await ModelWaitTimePage({
       params: Promise.resolve({ model: 'rav4' }),
     });
-    const { getByTestId, unmount } = render(rav4Jsx);
+    const { getByTestId, queryByTestId, unmount } = render(rav4Jsx);
 
     const alertBridge = getByTestId('model-drop-alert-bridge');
-    const shelf = getByTestId('day-one-gear-shelf');
+    const gearShelf = getByTestId('while-you-wait-gear');
     expect(alertBridge).toBeInTheDocument();
-    expect(shelf).toBeInTheDocument();
+    expect(gearShelf).toBeInTheDocument();
 
-    // Verify DayOneGearShelf appears after ModelDropAlertBridge in DOM order
+    // Redundant above-the-fold carousels are removed
+    expect(queryByTestId('day-one-gear-shelf')).not.toBeInTheDocument();
+    expect(queryByTestId('delivery-day-prep-shelf')).not.toBeInTheDocument();
+
+    // Verify WhileYouWaitGear appears after ModelDropAlertBridge in DOM order
     expect(
-      alertBridge.compareDocumentPosition(shelf) & Node.DOCUMENT_POSITION_FOLLOWING
+      alertBridge.compareDocumentPosition(gearShelf) & Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy();
 
-    const cards = shelf.querySelectorAll('[data-testid^="checklist-item-"]');
-    expect(cards.length).toBe(3);
-    expect(cards[0]).toHaveAttribute('data-testid', 'checklist-item-fitcamx-rav4');
-    expect(within(cards[0] as HTMLElement).getByText('🔥 Community Top Pick')).toBeInTheDocument();
-
-    // Verify thumbnail and CTA links are clickable with sponsored rel attributes
-    const firstCardLinks = within(cards[0] as HTMLElement).getAllByRole('link');
-    expect(firstCardLinks.length).toBeGreaterThanOrEqual(2);
-    for (const link of firstCardLinks) {
+    // Verify MapleTorque (CA) and Muslogy are surfaced inside the unified shelf
+    const mapleCard = within(gearShelf).getByTestId('mapletorque-sponsored-card');
+    expect(mapleCard).toBeInTheDocument();
+    const mapleLinks = within(mapleCard).getAllByRole('link');
+    expect(mapleLinks.length).toBeGreaterThanOrEqual(1);
+    for (const link of mapleLinks) {
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
     }
+
+    const muslogyLinks = within(gearShelf).getAllByRole('link', { name: /View .* on Muslogy/i });
+    expect(muslogyLinks.length).toBeGreaterThanOrEqual(1);
 
     spy.mockRestore();
     unmount();

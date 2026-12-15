@@ -18,8 +18,7 @@ import {
   calculatorBridgeFraming,
 } from '@/flags';
 import { CrossShopBridge } from '@/components/wait-times/CrossShopBridge';
-import { DayOneGearShelf } from '@/components/gear/DayOneGearShelf';
-import { ModelDeliveryShelf } from '@/components/gear/ModelDeliveryShelf';
+import { WhileYouWaitGear } from '@/components/submission/WhileYouWaitGear';
 import { GearCard } from '@/components/gear/GearCard';
 import { SeasonalDealBanner } from '@/components/monetization/SeasonalDealBanner';
 import { ModelSubmissionsTable } from '@/components/wait-times/ModelSubmissionsTable';
@@ -814,13 +813,11 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
           </div>
         )}
 
-        {/* Live 30-Day Popularity-Sorted Day-One Gear Shelf */}
-        <DayOneGearShelf
-          modelSlug={modelConfig.slug}
+        {/* Unified While-You-Wait Gear Shelf (MapleTorque CA + Muslogy + Delivery Essentials) */}
+        <WhileYouWaitGear
           modelName={modelConfig.name}
-          popularityWeights={popularityWeights}
-          market={isUS ? 'US' : 'CA'}
-          placement="wait_times_day_one_shelf"
+          popularityCounts={popularityWeights}
+          placement="while_you_wait"
         />
 
         <div className="p-4 sm:p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 space-y-3">
@@ -1146,10 +1143,6 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
           modelName={modelConfig.name}
         />
       </Suspense>
-      <ModelDeliveryShelf
-        modelSlug={modelConfig.slug}
-        modelName={modelConfig.name}
-      />
 
       {/* Muslogy 2% Off Direct Deal Cards for Sienna & Grand Highlander */}
       {(modelConfig.slug === 'sienna' || modelConfig.slug === 'grand-highlander') && (
