@@ -85,18 +85,39 @@ describe('ModelDeliveryShelf Component', () => {
       screen.getByText('Top community-vetted essentials to have waiting in your garage before pickup.')
     ).toBeInTheDocument();
 
-    // 3 Cards rendered
-    expect(screen.getByText('All-Weather Liners')).toBeInTheDocument();
+    // 3 Cards rendered (MapleTorque replaces All-Weather Liners on CA for RAV4)
+    expect(screen.getByText('Husky WeatherBeater Liners')).toBeInTheDocument();
     expect(screen.getByText('Integrated Dash Cam')).toBeInTheDocument();
     expect(screen.getByText('Console Organizer')).toBeInTheDocument();
 
-    // Benefit Sublines (crisp 3-4 word lines)
-    expect(screen.getByText('Laser-fit spill and slush protection.')).toBeInTheDocument();
+    // Benefit Sublines
+    expect(
+      screen.getByText('Priced in CAD · No duties or brokerage · Ships from ON')
+    ).toBeInTheDocument();
     expect(screen.getByText('Stealth OEM mirror-tap recording.')).toBeInTheDocument();
     expect(screen.getByText('Dual-tier armrest storage divider.')).toBeInTheDocument();
 
     // Guide Link
     const guideLink = screen.getByRole('link', { name: /View RAV4 Gear Guide/i });
     expect(guideLink).toHaveAttribute('href', '/guides/toyota-rav4-must-have-accessories');
+  });
+
+  it('renders All-Weather Liners with search fallback (no direct ASIN 404s) on US market', () => {
+    render(
+      <MarketProvider initialMarket="US">
+        <ModelDeliveryShelf modelSlug="rav4" modelName="Toyota RAV4" />
+      </MarketProvider>
+    );
+
+    expect(screen.getByText('All-Weather Liners')).toBeInTheDocument();
+    expect(screen.queryByText('Husky WeatherBeater Liners')).not.toBeInTheDocument();
+
+    const searchButtons = screen.getAllByRole('link', { name: /Search on Amazon/i });
+    expect(searchButtons.length).toBeGreaterThanOrEqual(2);
+    searchButtons.forEach((link) => {
+      expect(link.getAttribute('href')).toContain('amazon.com/s?k=');
+      expect(link.getAttribute('href')).toContain('tag=toyotawaits07-20');
+      expect(link.getAttribute('href')).not.toContain('/dp/');
+    });
   });
 });

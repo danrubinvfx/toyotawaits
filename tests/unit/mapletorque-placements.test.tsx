@@ -32,6 +32,7 @@ vi.mock('@/lib/supabase/server', () => ({
 
 import { GET, MAPLETORQUE_DIRECT_URLS } from '@/app/out/[slug]/route';
 import { WhileYouWaitGear } from '@/components/submission/WhileYouWaitGear';
+import { ModelDeliveryShelf } from '@/components/gear/ModelDeliveryShelf';
 import { MapleTorqueCallout } from '@/app/guides/best-toyota-all-weather-floor-mats/MapleTorqueCallout';
 import BestToyotaAllWeatherFloorMatsPage from '@/app/guides/best-toyota-all-weather-floor-mats/page';
 import { MarketProvider } from '@/context/MarketContext';
@@ -382,6 +383,95 @@ describe('MapleTorque Canadian Sponsored Placements & Tracking', () => {
       window.localStorage.setItem(IGNORE_ANALYTICS_KEY, 'true');
       fireEvent.click(primaryLink);
       expect(mockTrack).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('4. ModelDeliveryShelf Top Carousel (CA MapleTorque & Search Fallbacks)', () => {
+    it.each([
+      {
+        modelSlug: 'rav4',
+        modelName: 'Toyota RAV4',
+        expectedHref: '/out/mapletorque-rav4-hybrid-liners',
+        expectedSlug: 'mapletorque-rav4-hybrid-liners',
+      },
+      {
+        modelSlug: 'sienna',
+        modelName: 'Toyota Sienna',
+        expectedHref: '/out/mapletorque-sienna-2021-2026',
+        expectedSlug: 'mapletorque-sienna-2021-2026',
+      },
+      {
+        modelSlug: 'grand-highlander',
+        modelName: 'Toyota Grand Highlander',
+        expectedHref: '/out/mapletorque-grand-highlander-liners',
+        expectedSlug: 'mapletorque-grand-highlander-liners',
+      },
+    ])(
+      'surfaces MapleTorque Liners on CA for $modelSlug and fires while_you_wait analytics',
+      ({ modelSlug, modelName, expectedHref, expectedSlug }) => {
+        render(
+          <MarketProvider initialMarket="CA">
+            <ModelDeliveryShelf modelSlug={modelSlug} modelName={modelName} />
+          </MarketProvider>
+        );
+
+        const card = screen.getByTestId('mapletorque-shelf-card');
+        expect(card).toBeInTheDocument();
+        expect(screen.getByText('Sponsored · Canadian Retailer (ON)')).toBeInTheDocument();
+        expect(screen.getByText('Husky WeatherBeater Liners')).toBeInTheDocument();
+        expect(
+          screen.getByText('Priced in CAD · No duties or brokerage · Ships from ON')
+        ).toBeInTheDocument();
+
+        const cta = screen.getByRole('link', { name: /Check CAD Price & Fitment →/i });
+        expect(cta).toHaveAttribute('href', expectedHref);
+        expect(cta).toHaveAttribute('target', '_blank');
+        expect(cta).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+
+        fireEvent.click(cta);
+        expect(mockTrack).toHaveBeenCalledWith('affiliate_gear_clicked', {
+          accessoryId: expectedSlug,
+          model: modelSlug,
+          placement: 'while_you_wait',
+        });
+        expect(mockTrack).toHaveBeenCalledWith('sponsored_retailer_clicked', {
+          partner: 'mapletorque',
+          accessoryId: expectedSlug,
+          model: modelSlug,
+          placement: 'while_you_wait',
+        });
+      }
+    );
+
+    it('uses keyword search fallback (zero /dp/ ASIN 404s) for FitcamX and hides MapleTorque on US', () => {
+      const { unmount } = render(
+        <MarketProvider initialMarket="CA">
+          <ModelDeliveryShelf modelSlug="rav4" modelName="Toyota RAV4" />
+        </MarketProvider>
+      );
+
+      const fitcamxLink = screen.getByRole('link', { name: /Search on Amazon/i });
+      expect(fitcamxLink).toHaveAttribute(
+        'href',
+        'https://www.amazon.ca/s?k=Fitcamx%204K%20dash%20cam%20Toyota%20RAV4&tag=toyotawaits-20'
+      );
+      expect(fitcamxLink.getAttribute('href')).not.toContain('/dp/');
+      unmount();
+
+      render(
+        <MarketProvider initialMarket="US">
+          <ModelDeliveryShelf modelSlug="rav4" modelName="Toyota RAV4" />
+        </MarketProvider>
+      );
+
+      expect(screen.queryByTestId('mapletorque-shelf-card')).not.toBeInTheDocument();
+      const usSearchLinks = screen.getAllByRole('link', { name: /Search on Amazon/i });
+      expect(usSearchLinks.length).toBe(2);
+      usSearchLinks.forEach((link) => {
+        expect(link.getAttribute('href')).toContain('https://www.amazon.com/s?k=');
+        expect(link.getAttribute('href')).toContain('tag=toyotawaits07-20');
+        expect(link.getAttribute('href')).not.toContain('/dp/');
+      });
     });
   });
 });

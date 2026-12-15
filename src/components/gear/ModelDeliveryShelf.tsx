@@ -2,8 +2,20 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Package, ChevronRight } from 'lucide-react';
+import { Package, ChevronRight, Layers } from 'lucide-react';
 import { GearCard, type GearCardItem } from '@/components/gear/GearCard';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { useMarket } from '@/context/MarketContext';
+import {
+  MAPLETORQUE_FITMENT_ITEMS,
+  resolveMapleTorqueModelKey,
+} from '@/config/affiliates';
+import {
+  trackMapleTorqueGearClick,
+  isAnalyticsOptedOut,
+} from '@/lib/analytics';
+import { trackAffiliateClick } from '@/lib/gear';
 
 export interface ModelDeliveryShelfProps {
   modelSlug: string;
@@ -28,8 +40,8 @@ export function getModelDeliveryShelfItems(modelSlug: string): GearCardItem[] {
         imageUrl: '/assets/gear/tuxmat-floor-liners.webp',
         fallbackIcon: 'layers',
         destinationType: 'amazon',
-        searchQuery: 'TuxMat Toyota RAV4 custom all weather floor mats',
-        asin_ca: 'B08FRPV812',
+        searchQuery: 'TuxMat Toyota RAV4 all weather floor mats',
+        buttonLabel: 'Search on Amazon ↗',
       },
       {
         id: 'fitcamx-rav4',
@@ -43,9 +55,8 @@ export function getModelDeliveryShelfItems(modelSlug: string): GearCardItem[] {
         imageUrl: '/assets/gear/fitcamx-rav4.webp',
         fallbackIcon: 'camera',
         destinationType: 'amazon',
-        asin_ca: 'B09GLVMB76',
-        asin_us: 'B09GLVMB76',
-        searchQuery: 'Fitcamx dash cam Toyota RAV4 OEM 4K',
+        searchQuery: 'Fitcamx 4K dash cam Toyota RAV4',
+        buttonLabel: 'Search on Amazon ↗',
       },
       {
         id: 'muslogy-rav4',
@@ -80,6 +91,7 @@ export function getModelDeliveryShelfItems(modelSlug: string): GearCardItem[] {
         fallbackIcon: 'layers',
         destinationType: 'amazon',
         searchQuery: 'Toyota Sienna all weather floor mats 2021-2026',
+        buttonLabel: 'Search on Amazon ↗',
       },
       {
         id: 'muslogy-console',
@@ -131,6 +143,7 @@ export function getModelDeliveryShelfItems(modelSlug: string): GearCardItem[] {
         fallbackIcon: 'layout-grid',
         destinationType: 'amazon',
         searchQuery: 'Toyota Grand Highlander screen protector tempered glass 12.3 inch',
+        buttonLabel: 'Search on Amazon ↗',
       },
       {
         id: 'muslogy-grand-highlander',
@@ -160,6 +173,7 @@ export function getModelDeliveryShelfItems(modelSlug: string): GearCardItem[] {
         fallbackIcon: 'layers',
         destinationType: 'amazon',
         searchQuery: 'Toyota Grand Highlander all weather floor mats liners',
+        buttonLabel: 'Search on Amazon ↗',
       },
     ];
   }
@@ -178,6 +192,7 @@ export function getModelDeliveryShelfItems(modelSlug: string): GearCardItem[] {
       fallbackIcon: 'layers',
       destinationType: 'amazon',
       searchQuery: `Toyota ${clean || 'all weather'} floor mats liners TPE`,
+      buttonLabel: 'Search on Amazon ↗',
     },
     {
       id: '4k-front-rear-dash-cam',
@@ -192,6 +207,7 @@ export function getModelDeliveryShelfItems(modelSlug: string): GearCardItem[] {
       fallbackIcon: 'camera',
       destinationType: 'amazon',
       searchQuery: `Fitcamx dash cam Toyota ${clean || 'OEM'} 4K`,
+      buttonLabel: 'Search on Amazon ↗',
     },
     {
       id: 'rfid-faraday-key-fob-pouch',
@@ -205,6 +221,7 @@ export function getModelDeliveryShelfItems(modelSlug: string): GearCardItem[] {
       fallbackIcon: 'lock',
       destinationType: 'amazon',
       searchQuery: 'Faraday bag key fob signal protector pouch',
+      buttonLabel: 'Search on Amazon ↗',
     },
   ];
 }
@@ -216,6 +233,20 @@ export function ModelDeliveryShelf({
 }: ModelDeliveryShelfProps) {
   const items = getModelDeliveryShelfItems(modelSlug);
   const clean = (modelSlug || '').toLowerCase().trim();
+  const { market, isUs } = useMarket();
+  const isCanadianMarket = market === 'CA' && !isUs;
+  const mapleTorqueModelKey = isCanadianMarket
+    ? resolveMapleTorqueModelKey(modelSlug)
+    : null;
+  const mapleTorquePrimary = mapleTorqueModelKey
+    ? MAPLETORQUE_FITMENT_ITEMS.find(
+        (entry) => entry.modelKey === mapleTorqueModelKey && entry.isPrimary
+      ) ||
+      MAPLETORQUE_FITMENT_ITEMS.find(
+        (entry) => entry.modelKey === mapleTorqueModelKey
+      ) ||
+      null
+    : null;
 
   const guideLink =
     clean === 'rav4' || clean.includes('rav4')
@@ -256,15 +287,83 @@ export function ModelDeliveryShelf({
 
       {/* 3-card horizontal shelf: swipeable on mobile, 3-column grid on desktop */}
       <div className="flex gap-4 overflow-x-auto pb-4 pt-1 snap-x scrollbar-thin scrollbar-thumb-zinc-700 scrollbar-track-transparent -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:overflow-visible">
-        {items.map((item) => (
-          <GearCard
-            key={item.id || item.slug}
-            item={item}
-            activeModel={modelSlug}
-            placement="wait_times_delivery_shelf"
-            className="w-[280px] sm:w-auto flex-shrink-0 sm:flex-shrink snap-start"
-          />
-        ))}
+        {items.map((item) => {
+          if (mapleTorquePrimary && item.title === 'All-Weather Liners') {
+            return (
+              <div
+                key={mapleTorquePrimary.slug}
+                data-testid="mapletorque-shelf-card"
+                className="w-[280px] sm:w-auto flex-shrink-0 sm:flex-shrink snap-start flex flex-col justify-between rounded-xl border border-amber-500/40 bg-zinc-950/90 p-4 text-zinc-100 shadow-sm hover:border-amber-400/60 transition-colors"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-medium px-1.5 py-0.5 rounded border text-emerald-400 bg-emerald-950/60 border-emerald-800/50">
+                      <Layers className="h-2.5 w-2.5" />
+                      <span>Protection</span>
+                    </span>
+                    <Badge
+                      variant="outline"
+                      className="text-[9px] font-bold py-0 px-1.5 border-amber-500/50 text-amber-300 bg-amber-950/60"
+                    >
+                      Sponsored · Canadian Retailer (ON)
+                    </Badge>
+                  </div>
+
+                  <div className="space-y-1">
+                    <h3 className="text-sm font-bold text-white leading-snug">
+                      Husky WeatherBeater Liners
+                    </h3>
+                    <p className="text-xs text-emerald-300/90 font-medium leading-relaxed">
+                      Priced in CAD · No duties or brokerage · Ships from ON
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-3 mt-3 border-t border-zinc-800/80">
+                  <Button
+                    asChild
+                    size="sm"
+                    variant="outline"
+                    className="w-full h-8 text-xs font-bold border-amber-500/50 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 hover:text-amber-200 cursor-pointer"
+                  >
+                    <a
+                      href={mapleTorquePrimary.href}
+                      target="_blank"
+                      rel="sponsored noopener noreferrer nofollow"
+                      onClick={() => {
+                        trackMapleTorqueGearClick({
+                          accessoryId: mapleTorquePrimary.slug,
+                          model: modelSlug,
+                          placement: 'while_you_wait',
+                        });
+                        if (!isAnalyticsOptedOut()) {
+                          trackAffiliateClick({
+                            accessory_id: mapleTorquePrimary.slug,
+                            placement: 'while_you_wait',
+                            model_context: modelSlug || null,
+                            target_url: mapleTorquePrimary.href,
+                          });
+                        }
+                      }}
+                    >
+                      <span>Check CAD Price &amp; Fitment →</span>
+                    </a>
+                  </Button>
+                </div>
+              </div>
+            );
+          }
+
+          return (
+            <GearCard
+              key={item.id || item.slug}
+              item={item}
+              activeModel={modelSlug}
+              placement="wait_times_delivery_shelf"
+              className="w-[280px] sm:w-auto flex-shrink-0 sm:flex-shrink snap-start"
+            />
+          );
+        })}
       </div>
     </section>
   );
