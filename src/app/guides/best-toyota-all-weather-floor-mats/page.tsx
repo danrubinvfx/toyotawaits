@@ -448,10 +448,12 @@ export default function BestToyotaAllWeatherFloorMatsPage() {
             </table>
           </div>
         </div>
-
-        {/* Husky WeatherBeater — Sponsored Canadian Retailer Callout (CA-only) */}
-        <MapleTorqueCallout />
       </section>
+
+      {/* Husky WeatherBeater — Sponsored Canadian Retailer Callout (CA-only) */}
+      <div id="mapletorque-ca">
+        <MapleTorqueCallout />
+      </div>
 
       {/* Section 1: Why OEM Carpet Mats Fail in Canadian Winters */}
       <section className="space-y-4">

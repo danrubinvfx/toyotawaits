@@ -33,6 +33,7 @@ vi.mock('@/lib/supabase/server', () => ({
 import { GET, MAPLETORQUE_DIRECT_URLS } from '@/app/out/[slug]/route';
 import { WhileYouWaitGear } from '@/components/submission/WhileYouWaitGear';
 import { MapleTorqueCallout } from '@/app/guides/best-toyota-all-weather-floor-mats/MapleTorqueCallout';
+import BestToyotaAllWeatherFloorMatsPage from '@/app/guides/best-toyota-all-weather-floor-mats/page';
 import { MarketProvider } from '@/context/MarketContext';
 import { ADMIN_OPT_OUT_KEY, IGNORE_ANALYTICS_KEY } from '@/lib/analytics';
 import type { MapleTorqueSlug } from '@/config/affiliates';
@@ -258,6 +259,37 @@ describe('MapleTorque Canadian Sponsored Placements & Tracking', () => {
         </MarketProvider>
       );
       expect(screen.queryByTestId('mapletorque-guide-callout')).not.toBeInTheDocument();
+    });
+
+    it('renders MapleTorqueCallout once, directly below the Head-to-Head Comparison Matrix and above Section 1 on the floor mats guide page', () => {
+      const { container } = render(
+        <MarketProvider initialMarket="CA">
+          <BestToyotaAllWeatherFloorMatsPage />
+        </MarketProvider>
+      );
+
+      const callouts = screen.getAllByTestId('mapletorque-guide-callout');
+      expect(callouts).toHaveLength(1);
+
+      const comparisonHeading = screen.getByText(
+        /Head-to-Head Comparison: TuxMat vs\. WeatherTech vs\. OEM/i
+      );
+      const section1Heading = screen.getByText(
+        /1\. Why OEM Carpet Mats Fail Catastrophically in Canadian Winters/i
+      );
+      const anchorWrapper = container.querySelector('#mapletorque-ca');
+      expect(anchorWrapper).not.toBeNull();
+      expect(anchorWrapper).toContainElement(callouts[0]);
+
+      // Verify DOM order: Comparison Heading < MapleTorqueCallout < Section 1 Heading
+      expect(
+        comparisonHeading.compareDocumentPosition(callouts[0]) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
+      expect(
+        callouts[0].compareDocumentPosition(section1Heading) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
     });
 
     it('fires affiliate_gear_clicked and sponsored_retailer_clicked on click and respects opt-out flags', () => {
