@@ -8,7 +8,11 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { GearCard } from '@/components/gear/GearCard';
 import { SeasonalDealBanner } from '@/components/monetization/SeasonalDealBanner';
-import { MapleTorqueCallout, MapleTorqueSecondaryLink } from './MapleTorqueCallout';
+import { MapleTorqueSecondaryLink } from './MapleTorqueCallout';
+import {
+  MapleTorqueGuideBanner,
+  MapleTorqueAnchorReminder,
+} from '@/components/gear/MapleTorqueGuideBanner';
 import {
   Layers,
   ShieldCheck,
@@ -200,6 +204,9 @@ export default function BestToyotaAllWeatherFloorMatsPage() {
           Curated owner picks &middot; Qualifying Amazon &amp; partner links support ToyotaWaits.
         </p>
       </div>
+
+      {/* Above-the-Fold Featured Canadian Retailer Hero Banner (CA-Only) */}
+      <MapleTorqueGuideBanner />
 
       {/* Section 4: Dynamic Model-Specific Floor Liner Cards */}
       <section className="space-y-6 pt-4">
@@ -469,9 +476,9 @@ export default function BestToyotaAllWeatherFloorMatsPage() {
         </div>
       </section>
 
-      {/* Husky WeatherBeater — Sponsored Canadian Retailer Callout (CA-only) */}
+      {/* Husky WeatherBeater — Compact Canadian Retailer Anchor Reminder (CA-only) */}
       <div id="mapletorque-ca">
-        <MapleTorqueCallout />
+        <MapleTorqueAnchorReminder />
       </div>
 
       {/* Section 1: Why OEM Carpet Mats Fail in Canadian Winters */}

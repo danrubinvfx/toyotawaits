@@ -37,6 +37,7 @@ import { GearCarousel } from '@/components/gear/GearCarousel';
 import { TickerWire } from '@/components/common/TickerWire';
 import { InventoryExplorer, INITIAL_SAMPLE_LISTINGS } from '@/components/discovery/InventoryExplorer';
 import { MapleTorqueCallout } from '@/app/guides/best-toyota-all-weather-floor-mats/MapleTorqueCallout';
+import { MapleTorqueGuideBanner } from '@/components/gear/MapleTorqueGuideBanner';
 import BestToyotaAllWeatherFloorMatsPage from '@/app/guides/best-toyota-all-weather-floor-mats/page';
 import { MarketProvider } from '@/context/MarketContext';
 import { ADMIN_OPT_OUT_KEY, IGNORE_ANALYTICS_KEY } from '@/lib/analytics';
@@ -265,16 +266,25 @@ describe('MapleTorque Canadian Sponsored Placements & Tracking', () => {
       expect(screen.queryByTestId('mapletorque-guide-callout')).not.toBeInTheDocument();
     });
 
-    it('renders MapleTorqueCallout once, directly below the Head-to-Head Comparison Matrix and above Section 1 on the floor mats guide page', () => {
-      const { container } = render(
+    it('renders above-the-fold MapleTorqueGuideBanner above the Comparison Matrix and deduplicates lower callout into a slim anchor reminder on CA, hiding both on US', () => {
+      const { container, unmount } = render(
         <MarketProvider initialMarket="CA">
           <BestToyotaAllWeatherFloorMatsPage />
         </MarketProvider>
       );
 
-      const callouts = screen.getAllByTestId('mapletorque-guide-callout');
-      expect(callouts).toHaveLength(1);
+      const heroBanner = screen.getByTestId('mapletorque-guide-hero-banner');
+      expect(heroBanner).toHaveAttribute('id', 'mapletorque-ca-banner');
+      expect(screen.queryByTestId('mapletorque-guide-callout')).not.toBeInTheDocument();
 
+      const reminder = screen.getByTestId('mapletorque-guide-anchor-reminder');
+      const anchorLink = reminder.querySelector('a');
+      expect(anchorLink).toHaveAttribute('href', '#mapletorque-ca-banner');
+
+      const h1 = screen.getByRole('heading', {
+        level: 1,
+        name: /Best Toyota All-Weather Floor Mats/i,
+      });
       const comparisonHeading = screen.getByText(
         /Head-to-Head Comparison: TuxMat vs\. WeatherTech vs\. OEM/i
       );
@@ -283,17 +293,155 @@ describe('MapleTorque Canadian Sponsored Placements & Tracking', () => {
       );
       const anchorWrapper = container.querySelector('#mapletorque-ca');
       expect(anchorWrapper).not.toBeNull();
-      expect(anchorWrapper).toContainElement(callouts[0]);
+      expect(anchorWrapper).toContainElement(reminder);
 
-      // Verify DOM order: Comparison Heading < MapleTorqueCallout < Section 1 Heading
+      // Verify DOM order: H1 < MapleTorqueGuideBanner < Comparison Heading < Slim Reminder < Section 1 Heading
       expect(
-        comparisonHeading.compareDocumentPosition(callouts[0]) &
+        h1.compareDocumentPosition(heroBanner) & Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
+      expect(
+        heroBanner.compareDocumentPosition(comparisonHeading) &
           Node.DOCUMENT_POSITION_FOLLOWING
       ).toBeTruthy();
       expect(
-        callouts[0].compareDocumentPosition(section1Heading) &
+        comparisonHeading.compareDocumentPosition(reminder) &
           Node.DOCUMENT_POSITION_FOLLOWING
       ).toBeTruthy();
+      expect(
+        reminder.compareDocumentPosition(section1Heading) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
+      unmount();
+
+      render(
+        <MarketProvider initialMarket="US">
+          <BestToyotaAllWeatherFloorMatsPage />
+        </MarketProvider>
+      );
+      expect(screen.queryByTestId('mapletorque-guide-hero-banner')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('mapletorque-guide-anchor-reminder')).not.toBeInTheDocument();
+    });
+
+    it('switches model tabs cleanly across all 7 SKUs, fires guide_hero_banner analytics, respects opt-outs, and hides on US', () => {
+      const { unmount } = render(
+        <MarketProvider initialMarket="CA">
+          <MapleTorqueGuideBanner />
+        </MarketProvider>
+      );
+
+      expect(screen.getByText(/FEATURED CANADIAN RETAILER · SPONSORED/i)).toBeInTheDocument();
+      expect(screen.getByText('Ships from Cambridge, ON')).toBeInTheDocument();
+      expect(
+        screen.getByText(/Buying Husky WeatherBeater Liners in Canada\? Skip US Duties & Brokerage\./i)
+      ).toBeInTheDocument();
+
+      // Default tab: RAV4
+      const rav4Tab = screen.getByRole('tab', { name: 'RAV4' });
+      const siennaTab = screen.getByRole('tab', { name: 'Sienna' });
+      const ghTab = screen.getByRole('tab', { name: 'Grand Highlander' });
+      expect(rav4Tab).toHaveAttribute('aria-selected', 'true');
+
+      const rav4Primary = screen.getByRole('link', {
+        name: /Shop 2026 RAV4 Hybrid Liners \(CAD\)/i,
+      });
+      expect(rav4Primary).toHaveAttribute('href', '/out/mapletorque-rav4-hybrid-liners');
+      expect(rav4Primary).toHaveAttribute('target', '_blank');
+      expect(rav4Primary).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+
+      const rav4Gas = screen.getByRole('link', {
+        name: /2019–2025 RAV4 Gas Front & 2nd Row/i,
+      });
+      expect(rav4Gas).toHaveAttribute('href', '/out/mapletorque-rav4-gas-liners');
+      expect(rav4Gas).toHaveAttribute('target', '_blank');
+      expect(rav4Gas).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+
+      const rav4Cargo = screen.getByRole('link', { name: /2019–2025 Cargo Liner/i });
+      expect(rav4Cargo).toHaveAttribute('href', '/out/mapletorque-rav4-cargo');
+      expect(rav4Cargo).toHaveAttribute('target', '_blank');
+      expect(rav4Cargo).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+
+      fireEvent.click(rav4Primary);
+      expect(mockTrack).toHaveBeenCalledWith('affiliate_gear_clicked', {
+        accessoryId: 'mapletorque-rav4-hybrid-liners',
+        model: 'rav4',
+        placement: 'guide_hero_banner',
+      });
+      expect(mockTrack).toHaveBeenCalledWith('sponsored_retailer_clicked', {
+        partner: 'mapletorque',
+        accessoryId: 'mapletorque-rav4-hybrid-liners',
+        model: 'rav4',
+        placement: 'guide_hero_banner',
+      });
+
+      // Switch to Sienna
+      mockTrack.mockReset();
+      fireEvent.click(siennaTab);
+      expect(siennaTab).toHaveAttribute('aria-selected', 'true');
+      const siennaPrimary = screen.getByRole('link', {
+        name: /Shop 2021–2026 Sienna Front Liners \(2nd-Row Bench\)/i,
+      });
+      expect(siennaPrimary).toHaveAttribute('href', '/out/mapletorque-sienna-2021-2026');
+      expect(siennaPrimary).toHaveAttribute('target', '_blank');
+      expect(siennaPrimary).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+
+      const siennaOld = screen.getByRole('link', {
+        name: /2011–2020 Sienna Passenger Front/i,
+      });
+      expect(siennaOld).toHaveAttribute('href', '/out/mapletorque-sienna-2011-2020');
+      expect(siennaOld).toHaveAttribute('target', '_blank');
+      expect(siennaOld).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+
+      fireEvent.click(siennaOld);
+      expect(mockTrack).toHaveBeenCalledWith('sponsored_retailer_clicked', {
+        partner: 'mapletorque',
+        accessoryId: 'mapletorque-sienna-2011-2020',
+        model: 'sienna',
+        placement: 'guide_hero_banner',
+      });
+
+      // Switch to Grand Highlander
+      mockTrack.mockReset();
+      fireEvent.click(ghTab);
+      expect(ghTab).toHaveAttribute('aria-selected', 'true');
+      const ghPrimary = screen.getByRole('link', {
+        name: /Shop 2024–2026 Grand Highlander Front & 2nd Row/i,
+      });
+      expect(ghPrimary).toHaveAttribute('href', '/out/mapletorque-grand-highlander-liners');
+      expect(ghPrimary).toHaveAttribute('target', '_blank');
+      expect(ghPrimary).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+
+      const ghCargo = screen.getByRole('link', { name: /2024–2026 Cargo Liner/i });
+      expect(ghCargo).toHaveAttribute('href', '/out/mapletorque-grand-highlander-cargo');
+      expect(ghCargo).toHaveAttribute('target', '_blank');
+      expect(ghCargo).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+
+      fireEvent.click(ghPrimary);
+      expect(mockTrack).toHaveBeenCalledWith('sponsored_retailer_clicked', {
+        partner: 'mapletorque',
+        accessoryId: 'mapletorque-grand-highlander-liners',
+        model: 'grand-highlander',
+        placement: 'guide_hero_banner',
+      });
+
+      // Respect tw_admin_opt_out and tw_ignore_analytics
+      mockTrack.mockReset();
+      window.localStorage.setItem(ADMIN_OPT_OUT_KEY, 'true');
+      fireEvent.click(ghCargo);
+      expect(mockTrack).not.toHaveBeenCalled();
+
+      window.localStorage.removeItem(ADMIN_OPT_OUT_KEY);
+      window.localStorage.setItem(IGNORE_ANALYTICS_KEY, 'true');
+      fireEvent.click(ghCargo);
+      expect(mockTrack).not.toHaveBeenCalled();
+      unmount();
+
+      // Hidden on US
+      render(
+        <MarketProvider initialMarket="US">
+          <MapleTorqueGuideBanner />
+        </MarketProvider>
+      );
+      expect(screen.queryByTestId('mapletorque-guide-hero-banner')).not.toBeInTheDocument();
     });
 
     it('renders secondary CA-only MapleTorque buttons under RAV4, Sienna, and Grand Highlander cards with placement "guide" and hides on US', () => {
