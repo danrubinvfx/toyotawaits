@@ -7,10 +7,10 @@ describe('TiresPage Route', async () => {
   it('defines correct page metadata matching Canadian Toyota seasonal tire specifications', async () => {
     const metadata = await generateMetadata();
     expect(metadata.title).toBe(
-      'Best Winter Tires & Wheel Sizes for Toyota RAV4, Sienna & Grand Highlander (2026–2027) | ToyotaWaits'
+      'Toyota & Lexus OEM Winter Tire Downsizing Chart (2020–2027) | Bolt Patterns & Offsets'
     );
     expect(metadata.description).toBe(
-      'OEM bolt patterns, hub bores, and top winter tire picks (Michelin X-Ice Snow, Bridgestone Blizzak DM-V2, Nokian Hakkapeliitta R5) for 2026–2027 Toyota SUVs and minivans.'
+      'Verified OEM bolt patterns, hub bore, offsets, and winter tire/wheel downsizing sizes across 2020–2027 RAV4, Sienna, Grand Highlander, Corolla Cross, and Tacoma.'
     );
     expect(metadata.alternates?.canonical).toBe('https://www.toyotawaits.ca/tires');
   });

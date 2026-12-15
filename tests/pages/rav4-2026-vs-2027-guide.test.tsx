@@ -30,7 +30,7 @@ describe('2026 vs. 2027 Toyota RAV4 Guide Page', () => {
       '2026 vs 2027 Toyota RAV4 Canada: NACS Port, 321-HP PHEV & $2,500 EVAP Rebate | ToyotaWaits'
     );
     expect(meta.description).toBe(
-      'Compare 2026 vs 2027 Toyota RAV4: native NACS Tesla port, 11 kW AC charger, 321 hp PHEV, 9.1" Woodland lift, TSS 4.0 dashcam, and allocation rollover rules.'
+      '$49,555 CAD PHEV SE EVAP cap check, native NACS charging port, and 321-hp PHEV vs. 229-hp Hybrid specs compared for 2026 vs. 2027 Toyota RAV4 buyers.'
     );
     expect(meta.alternates?.canonical).toBe(
       'https://www.toyotawaits.ca/guides/toyota-rav4-2026-vs-2027'
@@ -40,6 +40,15 @@ describe('2026 vs. 2027 Toyota RAV4 Guide Page', () => {
       'en-US': 'https://www.toyotawaits.com/guides/toyota-rav4-2026-vs-2027',
       'x-default': 'https://www.toyotawaits.ca/guides/toyota-rav4-2026-vs-2027',
     });
+
+    mockHeaders.mockResolvedValue(new Headers({ host: 'www.toyotawaits.com' }));
+    const usMeta = await generateMetadata();
+    expect(usMeta.description).toBe(
+      'Native NACS charging port, 321-hp PHEV vs. 229-hp Hybrid specs, U.S. MSRP changes, and allocation wait times compared for 2026 vs. 2027 Toyota RAV4.'
+    );
+    expect(usMeta.alternates?.canonical).toBe(
+      'https://www.toyotawaits.com/guides/toyota-rav4-2026-vs-2027'
+    );
   });
 
   it('renders JSON-LD FAQPage schema with the mandatory questions', async () => {

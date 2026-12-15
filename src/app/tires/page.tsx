@@ -30,12 +30,12 @@ export const revalidate = 86400;
 export async function generateMetadata(): Promise<Metadata> {
   return buildHostAwarePageMetadata({
     path: '/tires',
-    caTitle: 'Best Winter Tires & Wheel Sizes for Toyota RAV4, Sienna & Grand Highlander (2026–2027) | ToyotaWaits',
+    caTitle: 'Toyota & Lexus OEM Winter Tire Downsizing Chart (2020–2027) | Bolt Patterns & Offsets',
     caDescription:
-      'OEM bolt patterns, hub bores, and top winter tire picks (Michelin X-Ice Snow, Bridgestone Blizzak DM-V2, Nokian Hakkapeliitta R5) for 2026–2027 Toyota SUVs and minivans.',
-    usTitle: 'Best Snow & All-Weather Tires for Toyota RAV4, Sienna & Grand Highlander | ToyotaWaits',
+      'Verified OEM bolt patterns, hub bore, offsets, and winter tire/wheel downsizing sizes across 2020–2027 RAV4, Sienna, Grand Highlander, Corolla Cross, and Tacoma.',
+    usTitle: 'Toyota & Lexus OEM Winter Tire Downsizing Chart (2020–2027) | Bolt Patterns & Offsets',
     usDescription:
-      'OEM bolt patterns, hub bores, and top winter tire picks (Michelin X-Ice Snow, Bridgestone Blizzak DM-V2, Nokian Hakkapeliitta R5) for 2026–2027 Toyota SUVs and minivans.',
+      'Verified OEM bolt patterns, hub bore, offsets, and winter tire/wheel downsizing sizes across 2020–2027 RAV4, Sienna, Grand Highlander, Corolla Cross, and Tacoma.',
     keywords: [
       'toyota winter tire sizing',
       'toyota rav4 17 inch winter downsizing',

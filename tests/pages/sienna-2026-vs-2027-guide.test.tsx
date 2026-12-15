@@ -31,10 +31,19 @@ describe('2026 vs. 2027 Toyota Sienna Guide Page', () => {
       '2026 vs 2027 Toyota Sienna Canada: 251-HP Hybrid, $3,580 Price Hike & Wait Times | ToyotaWaits'
     );
     expect(meta.description).toBe(
-      'Official Nov 2026 specs: 2027 Toyota Sienna upgrades to 251 hp (6th-gen hybrid), TSS 4.0, and dual 12.3" screens—with a $3,580 CAD base price increase. Compare 2026 vs 2027 trims and wait times.'
+      '+$3,580 CAD MSRP hike, 251-hp 6th-gen hybrid & TSS 4.0 upgrades compared across 2026 vs. 2027 Toyota Sienna trims and real-world Canadian wait times.'
     );
     expect(meta.alternates?.canonical).toBe(
       'https://www.toyotawaits.ca/guides/toyota-sienna-2026-vs-2027'
+    );
+
+    mockHeaders.mockResolvedValue(new Headers({ host: 'www.toyotawaits.com' }));
+    const usMeta = await generateMetadata();
+    expect(usMeta.description).toBe(
+      'Compare 2026 vs. 2027 Toyota Sienna MSRP changes, 251-hp hybrid updates, trim allocations, and U.S. dealer wait times.'
+    );
+    expect(usMeta.alternates?.canonical).toBe(
+      'https://www.toyotawaits.com/guides/toyota-sienna-2026-vs-2027'
     );
   });
 
@@ -223,9 +232,9 @@ describe('2026 vs. 2027 Toyota Sienna Guide Page', () => {
     expect(meta.title).toBe(
       '2026 vs 2027 Toyota Sienna: 251-HP Hybrid, TSS 4.0 & Order Rollover Guide | ToyotaWaits'
     );
-    expect(meta.description).toContain('251 hp');
-    expect(meta.description).toContain('TSS 4.0');
-    expect(meta.description).toContain('12.3');
+    expect(meta.description).toBe(
+      'Compare 2026 vs. 2027 Toyota Sienna MSRP changes, 251-hp hybrid updates, trim allocations, and U.S. dealer wait times.'
+    );
     expect(meta.alternates?.canonical).toBe(
       'https://www.toyotawaits.com/guides/toyota-sienna-2026-vs-2027'
     );

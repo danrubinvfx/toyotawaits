@@ -347,7 +347,27 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
     },
   ];
 
+  const usModelFaqs =
+    modelConfig.slug === 'sienna'
+      ? [
+          {
+            question: 'How does the U.S. Toyota Sienna allocation & waitlist tracker work?',
+            answer:
+              'Toyota distributes the Sienna across the United States via semi-monthly dealer allocations from TMNA and independent distributors (SET/GST) rather than custom factory orders. Once a Sienna allocation is matched to your dealer waitlist, rail and truck transit from Princeton, Indiana (TMMI) typically takes 30–90 days, while high-demand AWD and XSE/Platinum queues can span 3 to 9+ months depending on ADM policies.',
+          },
+        ]
+      : modelConfig.slug === 'prius'
+        ? [
+            {
+              question: 'How long is the wait for a 2026–2027 Toyota Prius in the United States?',
+              answer:
+                'For the 2026–2027 Toyota Prius Hybrid and Prius Plug-in Hybrid, U.S. dealer waitlists typically run 2 to 6 months for AWD hybrid trims and 4 to 9+ months for Plug-in Hybrid allocations. Because all U.S. Prius models are built at the Tsutsumi plant in Japan, once a semi-monthly TMNA allocation is assigned, ocean shipping and port-to-dealer transit take 45–90 days.',
+            },
+          ]
+        : [];
+
   const usCoreFaqs = [
+    ...usModelFaqs,
     {
       question: `How long is the allocation and transit wait time for a ${modelConfig.name} in the United States?`,
       answer: `As of ${currentMonthYear}, once a ${modelConfig.name} allocation is assigned by Toyota Motor North America (TMNA) or regional distributors (SET/GST), transit from ${stats.factoryPlant} typically takes 30–90 days. High-demand hybrid and specialty trims can carry dealer reservation queues of 3 to 9+ months.`,
@@ -2115,6 +2135,80 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
 
       {/* Independent Platform Disclaimer Safe Harbor */}
       <EstimatorDisclaimer className="my-6" />
+
+      {/* U.S. Auto Insurance Quote Comparison Card (Sienna & RAV4 only) */}
+      {isUS && (modelConfig.slug === 'sienna' || modelConfig.slug === 'rav4') && (
+        <section
+          aria-label="U.S. Auto Insurance Quote Comparison"
+          data-testid="us-model-insurance-card"
+        >
+          <article className="w-full rounded-xl border border-sky-500/30 bg-gradient-to-r from-zinc-900 via-zinc-900/95 to-sky-950/30 p-4 sm:p-5 shadow-sm transition-all hover:border-sky-500/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1.5 min-w-0 flex-1">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/20 shrink-0">
+                  U.S. AUTO INSURANCE COMPARISON
+                </span>
+                <span className="text-[10px] font-medium uppercase tracking-wider text-zinc-400 truncate">
+                  {modelConfig.name}
+                </span>
+              </div>
+              <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                Compare U.S. Auto Insurance Quotes for Your {modelConfig.name}
+              </h2>
+              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                Hybrid and family vehicle insurance rates vary widely across U.S. carriers. Compare personalized quotes and lock in coverage before your dealer allocation arrives.
+              </p>
+            </div>
+
+            <div className="shrink-0 flex flex-col items-start sm:items-end gap-1">
+              <a
+                href="/out/insurance"
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                data-testid="us-model-insurance-cta"
+                className="px-4 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 active:scale-95 text-zinc-950 font-bold text-xs sm:text-sm shadow inline-flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer"
+              >
+                <span>Compare Auto Rates ↗</span>
+              </a>
+              <span className="text-[10px] text-zinc-400 tracking-tight">
+                Sponsored referral · Free 3-minute rate check
+              </span>
+            </div>
+          </article>
+        </section>
+      )}
+
+      {/* U.S. High-Intent Query H2/FAQ Hook: Sienna */}
+      {isUS && modelConfig.slug === 'sienna' && (
+        <section
+          aria-label="Sienna Allocation and Waitlist Tracker"
+          data-testid="us-sienna-waitlist-faq"
+          className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-5 sm:p-6 space-y-3"
+        >
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+            Sienna Allocation &amp; Waitlist Tracker
+          </h2>
+          <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+            {usModelFaqs[0]?.answer}
+          </p>
+        </section>
+      )}
+
+      {/* U.S. High-Intent Query H2/FAQ Hook: Prius */}
+      {isUS && modelConfig.slug === 'prius' && (
+        <section
+          aria-label="How Long Is the Wait for a 2026-2027 Prius"
+          data-testid="us-prius-waitlist-faq"
+          className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-5 sm:p-6 space-y-3"
+        >
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+            How Long Is the Wait for a 2026–2027 Prius?
+          </h2>
+          <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+            {usModelFaqs[0]?.answer}
+          </p>
+        </section>
+      )}
 
       {/* Section 5: FAQ Accordion Section with Schema.org JSON-LD */}
       <ModelFAQSection faqData={faqData} market={isUS ? 'US' : 'CA'} />

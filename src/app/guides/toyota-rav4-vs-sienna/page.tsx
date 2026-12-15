@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { GuideDisclaimer } from '@/components/common/GuideDisclaimer';
 import { Rav4VsSiennaDayOneGearShelf } from '@/components/guides/rav4-vs-sienna-day-one-gear';
+import { buildGuideMetadata } from '@/lib/seo/host-metadata';
 import {
   Car,
   Compass,
@@ -35,30 +36,16 @@ import {
 export const dynamic = 'force-dynamic';
 export const { instant } = { instant: false };
 
-export function generateMetadata(): Metadata {
-  return {
-    title: 'Toyota RAV4 vs. Sienna: Sizing, Cargo & Canadian Wait Times | ToyotaWaits',
-    description:
-      'Deciding between a Toyota RAV4 Hybrid/PHEV and Sienna AWD? Compare cargo packaging, ground clearance, sliding doors, fuel efficiency, and Canadian dealer wait times.',
-    alternates: {
-      canonical: 'https://www.toyotawaits.ca/guides/toyota-rav4-vs-sienna',
-    },
-    openGraph: {
-      title: 'Toyota RAV4 vs. Sienna: Sizing, Cargo & Canadian Wait Times | ToyotaWaits',
-      description:
-        'Deciding between a Toyota RAV4 Hybrid/PHEV and Sienna AWD? Compare cargo packaging, ground clearance, sliding doors, fuel efficiency, and Canadian dealer wait times.',
-      url: 'https://www.toyotawaits.ca/guides/toyota-rav4-vs-sienna',
-      siteName: 'ToyotaWaits.ca',
-      locale: 'en_CA',
-      type: 'article',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: 'Toyota RAV4 vs. Sienna: Sizing, Cargo & Canadian Wait Times',
-      description:
-        'Deciding between a Toyota RAV4 Hybrid/PHEV and Sienna AWD? Footprint, ground clearance, sliding doors, cargo, and Canadian wait times.',
-    },
-  };
+export async function generateMetadata(): Promise<Metadata> {
+  return buildGuideMetadata({
+    slug: 'toyota-rav4-vs-sienna',
+    caTitle: '2026–2027 Toyota RAV4 Hybrid vs. Sienna: Wait Times, Cargo & Real-World Cost',
+    caDescription:
+      'Compare 2026–2027 Toyota RAV4 Hybrid vs. Sienna AWD: family cargo capacity, hybrid fuel economy, Canadian MSRP spread, and current dealer delivery wait times.',
+    usTitle: '2026–2027 Toyota RAV4 Hybrid vs. Sienna: Wait Times, Cargo & Real-World Cost',
+    usDescription:
+      'Compare 2026–2027 Toyota RAV4 Hybrid vs. Sienna: family cargo capacity, hybrid fuel economy, U.S. MSRP spread, and current dealer allocation wait times.',
+  });
 }
 
 const rav4VsSiennaFaqData = [

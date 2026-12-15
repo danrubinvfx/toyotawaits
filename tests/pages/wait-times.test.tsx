@@ -625,4 +625,73 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     corollaUsRender.unmount();
     hostSpy.mockRestore();
   });
+
+  it('renders U.S. FAQ hooks for sienna and prius and /out/insurance card for sienna and rav4 strictly when isUS === true', async () => {
+    // CA check: U.S. FAQ hooks and insurance card must NOT render on CA host
+    const siennaCaJsx = await ModelWaitTimePage({
+      params: Promise.resolve({ model: 'sienna' }),
+    });
+    const siennaCaRender = render(siennaCaJsx);
+    expect(siennaCaRender.queryByTestId('us-sienna-waitlist-faq')).not.toBeInTheDocument();
+    expect(siennaCaRender.queryByTestId('us-model-insurance-card')).not.toBeInTheDocument();
+    siennaCaRender.unmount();
+
+    const hostSpy = vi.spyOn(hostMetadata, 'getRequestMarketMetadata').mockImplementation(async (path = '') => ({
+      market: 'US',
+      isUS: true,
+      baseUrl: 'https://www.toyotawaits.com',
+      alternatesLanguages: {
+        'en-CA': `https://www.toyotawaits.ca${path}`,
+        'en-US': `https://www.toyotawaits.com${path}`,
+        'x-default': `https://www.toyotawaits.ca${path}`,
+      },
+    }));
+
+    try {
+      // US Sienna: FAQ heading + JSON-LD + /out/insurance card
+      const siennaUsJsx = await ModelWaitTimePage({
+        params: Promise.resolve({ model: 'sienna' }),
+      });
+      const siennaUsRender = render(siennaUsJsx);
+      expect(
+        siennaUsRender.getByRole('heading', {
+          level: 2,
+          name: 'Sienna Allocation & Waitlist Tracker',
+        })
+      ).toBeInTheDocument();
+
+      const siennaInsuranceLink = siennaUsRender.getByTestId('us-model-insurance-cta');
+      expect(siennaInsuranceLink).toHaveAttribute('href', '/out/insurance');
+      expect(siennaInsuranceLink).toHaveAttribute('target', '_blank');
+      expect(siennaInsuranceLink).toHaveAttribute('rel', 'nofollow sponsored noopener');
+      siennaUsRender.unmount();
+
+      // US Prius: FAQ heading + JSON-LD (no insurance card)
+      const priusUsJsx = await ModelWaitTimePage({
+        params: Promise.resolve({ model: 'prius' }),
+      });
+      const priusUsRender = render(priusUsJsx);
+      expect(
+        priusUsRender.getByRole('heading', {
+          level: 2,
+          name: 'How Long Is the Wait for a 2026–2027 Prius?',
+        })
+      ).toBeInTheDocument();
+      expect(priusUsRender.queryByTestId('us-model-insurance-card')).not.toBeInTheDocument();
+      priusUsRender.unmount();
+
+      // US RAV4: /out/insurance card
+      const rav4UsJsx = await ModelWaitTimePage({
+        params: Promise.resolve({ model: 'rav4' }),
+      });
+      const rav4UsRender = render(rav4UsJsx);
+      const rav4InsuranceLink = rav4UsRender.getByTestId('us-model-insurance-cta');
+      expect(rav4InsuranceLink).toHaveAttribute('href', '/out/insurance');
+      expect(rav4InsuranceLink).toHaveAttribute('target', '_blank');
+      expect(rav4InsuranceLink).toHaveAttribute('rel', 'nofollow sponsored noopener');
+      rav4UsRender.unmount();
+    } finally {
+      hostSpy.mockRestore();
+    }
+  });
 });
