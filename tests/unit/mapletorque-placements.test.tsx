@@ -292,6 +292,63 @@ describe('MapleTorque Canadian Sponsored Placements & Tracking', () => {
       ).toBeTruthy();
     });
 
+    it('renders secondary CA-only MapleTorque buttons under RAV4, Sienna, and Grand Highlander cards with placement "guide" and hides on US', () => {
+      const { unmount } = render(
+        <MarketProvider initialMarket="CA">
+          <BestToyotaAllWeatherFloorMatsPage />
+        </MarketProvider>
+      );
+
+      const rav4Wrapper = screen.getByTestId('mapletorque-secondary-rav4');
+      const siennaWrapper = screen.getByTestId('mapletorque-secondary-sienna');
+      const ghWrapper = screen.getByTestId('mapletorque-secondary-grand-highlander');
+
+      const rav4Link = rav4Wrapper.querySelector('a');
+      const siennaLink = siennaWrapper.querySelector('a');
+      const ghLink = ghWrapper.querySelector('a');
+
+      expect(rav4Link).toHaveAttribute('href', '/out/mapletorque-rav4-hybrid-liners');
+      expect(siennaLink).toHaveAttribute('href', '/out/mapletorque-sienna-2021-2026');
+      expect(ghLink).toHaveAttribute('href', '/out/mapletorque-grand-highlander-liners');
+      expect(
+        screen.getByText('2026 Hybrid · 2019–2025 Gas also available')
+      ).toBeInTheDocument();
+
+      [rav4Link, siennaLink, ghLink].forEach((link) => {
+        expect(link).toHaveAttribute('target', '_blank');
+        expect(link).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+        expect(link).toHaveTextContent(
+          'Husky WeatherBeater Alternative (Canada · CAD, No Duties) →'
+        );
+      });
+
+      fireEvent.click(rav4Link!);
+      expect(mockTrack).toHaveBeenCalledWith('affiliate_gear_clicked', {
+        accessoryId: 'mapletorque-rav4-hybrid-liners',
+        model: 'rav4',
+        placement: 'guide',
+      });
+      expect(mockTrack).toHaveBeenCalledWith('sponsored_retailer_clicked', {
+        partner: 'mapletorque',
+        accessoryId: 'mapletorque-rav4-hybrid-liners',
+        model: 'rav4',
+        placement: 'guide',
+      });
+      unmount();
+
+      render(
+        <MarketProvider initialMarket="US">
+          <BestToyotaAllWeatherFloorMatsPage />
+        </MarketProvider>
+      );
+
+      expect(screen.queryByTestId('mapletorque-secondary-rav4')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('mapletorque-secondary-sienna')).not.toBeInTheDocument();
+      expect(
+        screen.queryByTestId('mapletorque-secondary-grand-highlander')
+      ).not.toBeInTheDocument();
+    });
+
     it('fires affiliate_gear_clicked and sponsored_retailer_clicked on click and respects opt-out flags', () => {
       render(
         <MarketProvider initialMarket="CA">

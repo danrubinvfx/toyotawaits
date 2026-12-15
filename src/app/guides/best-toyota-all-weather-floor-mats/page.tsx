@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { GearCard } from '@/components/gear/GearCard';
 import { SeasonalDealBanner } from '@/components/monetization/SeasonalDealBanner';
-import { MapleTorqueCallout } from './MapleTorqueCallout';
+import { MapleTorqueCallout, MapleTorqueSecondaryLink } from './MapleTorqueCallout';
 import {
   Layers,
   ShieldCheck,
@@ -217,88 +217,107 @@ export default function BestToyotaAllWeatherFloorMatsPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {/* Card 1: RAV4 */}
-          <GearCard
-            item={{
-              id: 'best-floor-mats-rav4',
-              slug: 'high-wall-floor-liners-rav4',
-              title: 'TuxMat Custom High-Wall Floor Liners (RAV4 2019–2026)',
-              brand: 'TuxMat',
-              category: 'Floor Protection',
-              badge: 'Top Pick · RAV4',
-              priceEstCad: '$260 – $320 CAD',
-              description: 'Maximum high-wall laser-measured coverage containing snow, salt, mud, and water spills. Full coverage of the left dead pedal.',
-              whyBuy: 'Protects the left dead pedal that OEM mats leave bare. Millimeter clearance for the hybrid battery intake grille.',
-              searchQuery: 'TuxMat Toyota RAV4 custom all weather floor mats',
-              searchKeywordsCA: 'TuxMat Toyota RAV4 custom all weather floor mats',
-              searchKeywordsUS: 'TuxMat Toyota RAV4 custom all weather floor mats',
-              compatibility: 'RAV4 Hybrid, Prime & Gas (2019-2026)',
-              fitment: '2019–2026 RAV4 Direct Fit',
-              buttonLabel: 'Search Live Stock on Amazon ↗',
-              imageUrl: '/assets/gear/tuxmat-floor-liners.webp',
-              fallbackIcon: 'layers',
-              models: ['rav4', 'rav4-hybrid', 'rav4-prime'],
-              activeModel: 'rav4',
-            }}
-            placement="guide_floor_mats"
-            showCheckbox={false}
-            className="w-full"
-          />
+          <div className="flex flex-col">
+            <GearCard
+              item={{
+                id: 'best-floor-mats-rav4',
+                slug: 'high-wall-floor-liners-rav4',
+                title: 'TuxMat Custom High-Wall Floor Liners (RAV4 2019–2026)',
+                brand: 'TuxMat',
+                category: 'Floor Protection',
+                badge: 'Top Pick · RAV4',
+                priceEstCad: '$260 – $320 CAD',
+                description: 'Maximum high-wall laser-measured coverage containing snow, salt, mud, and water spills. Full coverage of the left dead pedal.',
+                whyBuy: 'Protects the left dead pedal that OEM mats leave bare. Millimeter clearance for the hybrid battery intake grille.',
+                searchQuery: 'TuxMat Toyota RAV4 custom all weather floor mats',
+                searchKeywordsCA: 'TuxMat Toyota RAV4 custom all weather floor mats',
+                searchKeywordsUS: 'TuxMat Toyota RAV4 custom all weather floor mats',
+                compatibility: 'RAV4 Hybrid, Prime & Gas (2019-2026)',
+                fitment: '2019–2026 RAV4 Direct Fit',
+                buttonLabel: 'Search Live Stock on Amazon ↗',
+                imageUrl: '/assets/gear/tuxmat-floor-liners.webp',
+                fallbackIcon: 'layers',
+                models: ['rav4', 'rav4-hybrid', 'rav4-prime'],
+                activeModel: 'rav4',
+              }}
+              placement="guide_floor_mats"
+              showCheckbox={false}
+              className="w-full"
+            />
+            <MapleTorqueSecondaryLink
+              slug="mapletorque-rav4-hybrid-liners"
+              model="rav4"
+              note="2026 Hybrid · 2019–2025 Gas also available"
+            />
+          </div>
 
           {/* Card 2: Sienna */}
-          <GearCard
-            item={{
-              id: 'best-floor-mats-sienna',
-              slug: 'sienna-all-weather-liners',
-              title: '3-Row All-Weather High-Wall Liners (Sienna 2021–2026)',
-              brand: 'TuxMat / Custom Fit',
-              category: 'Floor Protection',
-              badge: 'Top Pick · Sienna 3-Row',
-              priceEstCad: '$360 – $430 CAD',
-              description: 'Complete 3-row high-wall liner coverage engineered with precision sliding channels for 7- and 8-passenger Sienna Super Long Slide tracks.',
-              whyBuy: 'Maximized spill containment along sliding seat tracks and rear deep well cargo area. Preserves full seat adjustability.',
-              searchQuery: 'Toyota Sienna 2021-2026 all weather floor mats liners 7 8 passenger',
-              searchKeywordsCA: 'Toyota Sienna 2021-2026 all weather floor mats liners 7 8 passenger',
-              searchKeywordsUS: 'Toyota Sienna 2021-2026 all weather floor mats liners 7 8 passenger',
-              compatibility: 'Sienna 7-Passenger & 8-Passenger (2021-2026)',
-              fitment: 'Sienna 4th-Gen 3-Row Fit',
-              buttonLabel: 'Search Live Stock on Amazon ↗',
-              imageUrl: '/assets/gear/tuxmat-floor-liners.webp',
-              fallbackIcon: 'layers',
-              models: ['sienna', 'sienna-hybrid'],
-              activeModel: 'sienna',
-            }}
-            placement="guide_floor_mats"
-            showCheckbox={false}
-            className="w-full"
-          />
+          <div className="flex flex-col">
+            <GearCard
+              item={{
+                id: 'best-floor-mats-sienna',
+                slug: 'sienna-all-weather-liners',
+                title: '3-Row All-Weather High-Wall Liners (Sienna 2021–2026)',
+                brand: 'TuxMat / Custom Fit',
+                category: 'Floor Protection',
+                badge: 'Top Pick · Sienna 3-Row',
+                priceEstCad: '$360 – $430 CAD',
+                description: 'Complete 3-row high-wall liner coverage engineered with precision sliding channels for 7- and 8-passenger Sienna Super Long Slide tracks.',
+                whyBuy: 'Maximized spill containment along sliding seat tracks and rear deep well cargo area. Preserves full seat adjustability.',
+                searchQuery: 'Toyota Sienna 2021-2026 all weather floor mats liners 7 8 passenger',
+                searchKeywordsCA: 'Toyota Sienna 2021-2026 all weather floor mats liners 7 8 passenger',
+                searchKeywordsUS: 'Toyota Sienna 2021-2026 all weather floor mats liners 7 8 passenger',
+                compatibility: 'Sienna 7-Passenger & 8-Passenger (2021-2026)',
+                fitment: 'Sienna 4th-Gen 3-Row Fit',
+                buttonLabel: 'Search Live Stock on Amazon ↗',
+                imageUrl: '/assets/gear/tuxmat-floor-liners.webp',
+                fallbackIcon: 'layers',
+                models: ['sienna', 'sienna-hybrid'],
+                activeModel: 'sienna',
+              }}
+              placement="guide_floor_mats"
+              showCheckbox={false}
+              className="w-full"
+            />
+            <MapleTorqueSecondaryLink
+              slug="mapletorque-sienna-2021-2026"
+              model="sienna"
+            />
+          </div>
 
           {/* Card 3: Grand Highlander */}
-          <GearCard
-            item={{
-              id: 'best-floor-mats-grand-highlander',
-              slug: 'grand-highlander-all-weather-liners',
-              title: 'Custom-Fit All-Weather 3-Row Floor Liners (Grand Highlander)',
-              brand: 'Custom Fit',
-              category: 'Floor Protection',
-              badge: 'Top Pick · Grand Highlander',
-              priceEstCad: '$340 – $410 CAD',
-              description: 'Laser-measured 3-row floor liner and cargo well protection custom-engineered for Grand Highlander captain chairs and bench configurations.',
-              whyBuy: 'Full-cabin protection for 3-row family road trips with deep channels for snow melt, muddy sports gear, and grocery spills.',
-              searchQuery: 'Toyota Grand Highlander all weather floor mats liners 3 row',
-              searchKeywordsCA: 'Toyota Grand Highlander all weather floor mats liners 3 row',
-              searchKeywordsUS: 'Toyota Grand Highlander all weather floor mats liners 3 row',
-              compatibility: 'Grand Highlander Gas & Hybrid (2024-2026)',
-              fitment: 'Grand Highlander 3-Row Fit',
-              buttonLabel: 'Search Live Stock on Amazon ↗',
-              imageUrl: '/assets/gear/tuxmat-floor-liners.webp',
-              fallbackIcon: 'layers',
-              models: ['grand-highlander', 'grand-highlander-hybrid'],
-              activeModel: 'grand-highlander',
-            }}
-            placement="guide_floor_mats"
-            showCheckbox={false}
-            className="w-full"
-          />
+          <div className="flex flex-col">
+            <GearCard
+              item={{
+                id: 'best-floor-mats-grand-highlander',
+                slug: 'grand-highlander-all-weather-liners',
+                title: 'Custom-Fit All-Weather 3-Row Floor Liners (Grand Highlander)',
+                brand: 'Custom Fit',
+                category: 'Floor Protection',
+                badge: 'Top Pick · Grand Highlander',
+                priceEstCad: '$340 – $410 CAD',
+                description: 'Laser-measured 3-row floor liner and cargo well protection custom-engineered for Grand Highlander captain chairs and bench configurations.',
+                whyBuy: 'Full-cabin protection for 3-row family road trips with deep channels for snow melt, muddy sports gear, and grocery spills.',
+                searchQuery: 'Toyota Grand Highlander all weather floor mats liners 3 row',
+                searchKeywordsCA: 'Toyota Grand Highlander all weather floor mats liners 3 row',
+                searchKeywordsUS: 'Toyota Grand Highlander all weather floor mats liners 3 row',
+                compatibility: 'Grand Highlander Gas & Hybrid (2024-2026)',
+                fitment: 'Grand Highlander 3-Row Fit',
+                buttonLabel: 'Search Live Stock on Amazon ↗',
+                imageUrl: '/assets/gear/tuxmat-floor-liners.webp',
+                fallbackIcon: 'layers',
+                models: ['grand-highlander', 'grand-highlander-hybrid'],
+                activeModel: 'grand-highlander',
+              }}
+              placement="guide_floor_mats"
+              showCheckbox={false}
+              className="w-full"
+            />
+            <MapleTorqueSecondaryLink
+              slug="mapletorque-grand-highlander-liners"
+              model="grand-highlander"
+            />
+          </div>
 
           {/* Card 4: Corolla Cross */}
           <GearCard

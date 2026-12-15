@@ -6,7 +6,9 @@ import { Badge } from '@/components/ui/badge';
 import { useMarket } from '@/context/MarketContext';
 import {
   MAPLETORQUE_FITMENT_ITEMS,
+  type MapleTorqueModelKey,
   type MapleTorquePlacementItem,
+  type MapleTorqueSlug,
 } from '@/config/affiliates';
 import {
   trackMapleTorqueGearClick,
@@ -104,5 +106,59 @@ export function MapleTorqueCallout() {
         })}
       </div>
     </section>
+  );
+}
+
+export function MapleTorqueSecondaryLink({
+  slug,
+  model,
+  note,
+}: {
+  slug: MapleTorqueSlug;
+  model: MapleTorqueModelKey;
+  note?: string;
+}) {
+  const { market, isUs } = useMarket();
+
+  if (market === 'US' || isUs) {
+    return null;
+  }
+
+  const href = `/out/${slug}`;
+
+  return (
+    <div
+      data-testid={`mapletorque-secondary-${model}`}
+      className="mt-2 px-1 space-y-1 text-center"
+    >
+      <a
+        href={href}
+        target="_blank"
+        rel="sponsored noopener noreferrer nofollow"
+        onClick={() => {
+          trackMapleTorqueGearClick({
+            accessoryId: slug,
+            model,
+            placement: 'guide',
+          });
+          if (!isAnalyticsOptedOut()) {
+            trackAffiliateClick({
+              accessory_id: slug,
+              placement: 'guide',
+              model_context: model,
+              target_url: href,
+            });
+          }
+        }}
+        className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 px-3 py-2 text-xs font-semibold text-amber-700 dark:text-amber-300 transition-colors"
+      >
+        <span>Husky WeatherBeater Alternative (Canada · CAD, No Duties) →</span>
+      </a>
+      {note && (
+        <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+          {note}
+        </p>
+      )}
+    </div>
   );
 }
