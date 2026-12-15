@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { Metadata } from 'next';
 import {
   getModelBySlug,
@@ -9,6 +9,7 @@ import {
   isRebateEligibleProvince,
   CANADIAN_VEHICLE_CATALOG,
 } from '@/lib/data/vehicles';
+import { getRequestMarketMetadata } from '@/lib/seo/host-metadata';
 import {
   getFacetedRouteWaitStats,
   getStaticBaselinePriors,
@@ -35,7 +36,24 @@ interface RouteProps {
   }>;
 }
 
-export const revalidate = 86400; // Cache on edge for 24 hours
+const CA_PROVINCES = new Set([
+  'ab',
+  'bc',
+  'mb',
+  'nb',
+  'nl',
+  'ns',
+  'nt',
+  'nu',
+  'on',
+  'pe',
+  'qc',
+  'sk',
+  'yt',
+]);
+
+export const dynamic = 'force-dynamic';
+export const { instant } = { instant: false };
 
 // Generate static params for common deep-link target paths (Reddit top targets)
 export async function generateStaticParams() {
@@ -60,36 +78,43 @@ export async function generateStaticParams() {
 // Dynamic OpenGraph and SEO metadata
 export async function generateMetadata({ params }: RouteProps): Promise<Metadata> {
   const { model: modelSlug, powertrain: powertrainSlug, province: provinceSlug } = await params;
+  const { isUS, baseUrl } = await getRequestMarketMetadata();
+  const normalizedRegion = provinceSlug.toLowerCase();
 
   const model = getModelBySlug(modelSlug);
   const powertrain = getPowertrainBySlug(modelSlug, powertrainSlug);
   const province = getProvinceByCode(provinceSlug);
 
+  const siteName = isUS ? 'ToyotaWaits' : 'ToyotaWaits.ca';
+
   if (!model || !powertrain || !province) {
     return {
-      title: 'Vehicle Delivery Not Found | ToyotaWaits.ca',
+      title: `Vehicle Delivery Not Found | ${siteName}`,
     };
   }
 
   const { medianDays } = getStaticBaselinePriors(model.slug, powertrain.slug, province.code);
 
   const months = (medianDays / 30.4).toFixed(1);
-  const title = `Toyota ${model.name} ${powertrain.name} Wait Times in ${province.name} (${province.code}) | ToyotaWaits.ca`;
-  const description = `Live crowdsourced delivery wait times for Toyota ${model.name} ${powertrain.name} in ${province.name}. Median wait: ~${medianDays} days (${months} months). Verified zero-PII community data, MSRP transparency, and provincial rebate insights.`;
+  const canonicalBase =
+    isUS && !CA_PROVINCES.has(normalizedRegion) ? baseUrl : 'https://www.toyotawaits.ca';
+  const canonicalUrl = `${canonicalBase}/${model.slug}/${powertrain.slug}/${province.code.toLowerCase()}`;
+  const title = `Toyota ${model.name} ${powertrain.name} Wait Times in ${province.name} (${province.code}) | ${siteName}`;
+  const description = `Live crowdsourced delivery wait times for Toyota ${model.name} ${powertrain.name} in ${province.name}. Median wait: ~${medianDays} days (${months} months). Verified zero-PII community data, MSRP transparency, and regional insights.`;
   const ogImageUrl = `/api/og?model=${model.slug}&powertrain=${powertrain.slug}&province=${province.code.toLowerCase()}`;
 
   return {
     title,
     description,
     alternates: {
-      canonical: `https://www.toyotawaits.ca/${model.slug}/${powertrain.slug}/${province.code.toLowerCase()}`,
+      canonical: canonicalUrl,
     },
     openGraph: {
       title,
       description,
-      url: `https://www.toyotawaits.ca/${model.slug}/${powertrain.slug}/${province.code.toLowerCase()}`,
-      siteName: 'ToyotaWaits.ca',
-      locale: 'en_CA',
+      url: canonicalUrl,
+      siteName,
+      locale: isUS ? 'en_US' : 'en_CA',
       type: 'website',
       images: [
         {
@@ -111,6 +136,14 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
 
 export default async function ProvincialVehiclePage({ params }: RouteProps) {
   const { model: modelSlug, powertrain: powertrainSlug, province: provinceSlug } = await params;
+  const normalizedRegion = provinceSlug.toLowerCase();
+  const { isUS } = await getRequestMarketMetadata();
+
+  if (isUS && CA_PROVINCES.has(normalizedRegion)) {
+    return permanentRedirect(
+      `https://www.toyotawaits.ca/${modelSlug.toLowerCase()}/${powertrainSlug.toLowerCase()}/${normalizedRegion}`
+    );
+  }
 
   const model = getModelBySlug(modelSlug);
   const powertrain = getPowertrainBySlug(modelSlug, powertrainSlug);
@@ -121,13 +154,20 @@ export default async function ProvincialVehiclePage({ params }: RouteProps) {
     notFound();
   }
 
-  const hasRebate = isRebateEligibleProvince(province.code);
+  const hasRebate = !isUS && isRebateEligibleProvince(province.code);
 
-  const { medianDays, p25Days, p75Days, sampleCount } = await getFacetedRouteWaitStats(
-    model.slug,
-    powertrain.slug,
-    province.code
-  );
+  let waitStats;
+  try {
+    waitStats = await getFacetedRouteWaitStats(
+      model.slug,
+      powertrain.slug,
+      province.code
+    );
+  } catch {
+    waitStats = getStaticBaselinePriors(model.slug, powertrain.slug, province.code);
+  }
+
+  const { medianDays, p25Days, p75Days, sampleCount } = waitStats;
 
   const medianMonths = (medianDays / 30.4).toFixed(1);
 
@@ -158,7 +198,7 @@ export default async function ProvincialVehiclePage({ params }: RouteProps) {
             <div className="space-y-2">
               <div className="flex items-center gap-2 flex-wrap">
                 <Badge className="bg-red-600 text-white font-semibold">
-                  🇨🇦 {province.name}
+                  {isUS ? '🇺🇸' : '🇨🇦'} {province.name}
                 </Badge>
                 {hasRebate && powertrain.slug === 'phev' && (
                   <Badge variant="secondary" className="bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
@@ -166,7 +206,7 @@ export default async function ProvincialVehiclePage({ params }: RouteProps) {
                   </Badge>
                 )}
                 <span className="text-xs text-zinc-500">
-                  {sampleCount}+ Verified Canadian Submissions
+                  {sampleCount}+ Verified {isUS ? 'U.S.' : 'Canadian'} Submissions
                 </span>
               </div>
 
@@ -276,12 +316,12 @@ export default async function ProvincialVehiclePage({ params }: RouteProps) {
         </div>
       </section>
 
-      {/* Official Canadian Trims & MSRP Reference */}
+      {/* Official Trims & MSRP Reference */}
       <section className="container mx-auto max-w-6xl px-4 sm:px-6">
         <Card className="border-zinc-200 dark:border-zinc-800">
           <CardHeader>
             <CardTitle className="text-lg sm:text-xl font-bold">
-              Official Canadian {model.name} {powertrain.name} Trims &amp; MSRP
+              Official {isUS ? 'U.S.' : 'Canadian'} {model.name} {powertrain.name} Trims &amp; MSRP
             </CardTitle>
             <CardDescription className="text-xs sm:text-sm">
               Current Toyota Canada published MSRP in CAD. Excludes provincial taxes, freight, and PDI.
@@ -342,7 +382,7 @@ export default async function ProvincialVehiclePage({ params }: RouteProps) {
             <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
               Share this live link on <code className="text-white bg-zinc-800 px-1.5 py-0.5 rounded">r/rav4club</code>,{' '}
               <code className="text-white bg-zinc-800 px-1.5 py-0.5 rounded">r/Toyota</code>, or RedFlagDeals to help
-              other Canadian buyers compare regional allocation wait times.
+              other buyers compare regional allocation wait times.
             </p>
           </div>
 
@@ -350,7 +390,7 @@ export default async function ProvincialVehiclePage({ params }: RouteProps) {
             <Button asChild variant="outline" className="w-full sm:w-auto font-semibold text-zinc-900 bg-white hover:bg-zinc-100">
               <Link href="/#community-log">
                 <TrendingUp className="h-4 w-4 mr-1.5 text-red-600" />
-                Provincial Analytics
+                Regional Analytics
               </Link>
             </Button>
             <Button asChild className="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white font-bold">

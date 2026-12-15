@@ -396,9 +396,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  const provinceSlugsSet = new Set<string>(
-    CANADIAN_PROVINCES_LIST.map((prov) => prov.code.toLowerCase())
-  );
+  const CA_PROVINCES = new Set([
+    'ab', 'bc', 'mb', 'nb', 'nl', 'ns', 'nt', 'nu', 'on', 'pe', 'qc', 'sk', 'yt',
+  ]);
 
   // Query Supabase for distinct active models
   if (isLiveSupabaseConfigured()) {
@@ -443,13 +443,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  return [...staticRoutes, ...dynamicRoutes].map((entry) => {
-    const path = entry.url.startsWith(baseUrl)
-      ? entry.url.slice(baseUrl.length)
-      : '';
-    return {
-      ...entry,
-      alternates: buildAlternates(path),
-    };
-  });
+  return [...staticRoutes, ...dynamicRoutes]
+    .filter((entry) => {
+      if (!isUS) return true;
+      const path = entry.url.startsWith(baseUrl)
+        ? entry.url.slice(baseUrl.length)
+        : entry.url;
+      const segments = path.split('/').filter(Boolean);
+      const lastSegment = segments[segments.length - 1]?.toLowerCase();
+      return !lastSegment || !CA_PROVINCES.has(lastSegment);
+    })
+    .map((entry) => {
+      const path = entry.url.startsWith(baseUrl)
+        ? entry.url.slice(baseUrl.length)
+        : '';
+      return {
+        ...entry,
+        alternates: buildAlternates(path),
+      };
+    });
 }
