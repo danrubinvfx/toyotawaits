@@ -83,8 +83,8 @@ describe('Vercel Web Analytics Custom Events (src/lib/analytics.ts)', () => {
       render(<VehicleSavingsCalculator />);
 
       // 1. Switch target model -> calculator_computed
-      const targetSelect = screen.getByLabelText('Select Target Toyota');
-      fireEvent.change(targetSelect, { target: { value: '2025-toyota-sienna-hybrid' } });
+      const modelSelect = screen.getByLabelText('Target Model');
+      fireEvent.change(modelSelect, { target: { value: 'Sienna' } });
 
       expect(mockTrack).toHaveBeenCalledWith(
         'calculator_computed',

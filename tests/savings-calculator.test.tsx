@@ -277,7 +277,7 @@ describe('Stage 2: ToyotaWaits.ca Savings Calculator (Energy MVP)', () => {
       expect(screen.queryByLabelText(/Electric driving share slider/i)).not.toBeInTheDocument();
     });
 
-    it('supports direct selection via vehicle pulldown menu', () => {
+    it('supports cascading Brand, Model, Year, and Powertrain filters', () => {
       const mockChange = vi.fn();
       render(
         <TargetVehicleCard
@@ -286,15 +286,16 @@ describe('Stage 2: ToyotaWaits.ca Savings Calculator (Energy MVP)', () => {
         />
       );
 
-      const select = screen.getByLabelText('Select Target Toyota');
-      expect(select.tagName).toBe('SELECT');
-      expect(screen.getByRole('option', { name: /RAV4 PHEV AWD/i })).toBeInTheDocument();
-      expect(screen.getByRole('option', { name: /Grand Highlander Hybrid AWD/i })).toBeInTheDocument();
-      expect(screen.getByRole('option', { name: /Crown Signia/i })).toBeInTheDocument();
-      expect(screen.queryByRole('tab')).not.toBeInTheDocument();
+      const modelSelect = screen.getByLabelText('Target Model');
+      const powertrainSelect = screen.getByLabelText('Target Powertrain');
+      expect(modelSelect.tagName).toBe('SELECT');
+      expect(powertrainSelect.tagName).toBe('SELECT');
+      expect(screen.getByRole('option', { name: 'Grand Highlander' })).toBeInTheDocument();
+      expect(screen.getByRole('option', { name: 'Crown Signia' })).toBeInTheDocument();
+      expect(screen.getByRole('option', { name: 'Tacoma' })).toBeInTheDocument();
 
-      // Select RAV4 PHEV
-      fireEvent.change(select, { target: { value: '2026-toyota-rav4-phev' } });
+      // Switch Powertrain to PHEV for 2026 RAV4
+      fireEvent.change(powertrainSelect, { target: { value: 'Plug-in Hybrid (PHEV)' } });
       expect(mockChange).toHaveBeenCalledWith(
         expect.objectContaining({
           presetId: '2026-toyota-rav4-phev',
@@ -304,11 +305,29 @@ describe('Stage 2: ToyotaWaits.ca Savings Calculator (Energy MVP)', () => {
         })
       );
 
-      // Select Crown Signia
-      fireEvent.change(select, { target: { value: '2025-toyota-crown-signia-hybrid' } });
+      // Switch Model to Crown Signia -> defaults to latest available year (2027)
+      fireEvent.change(modelSelect, { target: { value: 'Crown Signia' } });
       expect(mockChange).toHaveBeenCalledWith(
         expect.objectContaining({
-          presetId: '2025-toyota-crown-signia-hybrid',
+          presetId: '2027-toyota-crown-signia-hybrid',
+          powertrain: 'HEV',
+        })
+      );
+
+      // Switch Brand to Lexus -> defaults to Lexus GX 2026 Gas
+      fireEvent.click(screen.getByRole('button', { name: 'Lexus' }));
+      expect(mockChange).toHaveBeenCalledWith(
+        expect.objectContaining({
+          presetId: 'lexus-gx550',
+          powertrain: 'GAS',
+        })
+      );
+
+      // Switch Year to 2027 for RAV4
+      fireEvent.click(screen.getByRole('button', { name: '2027' }));
+      expect(mockChange).toHaveBeenCalledWith(
+        expect.objectContaining({
+          presetId: '2027-toyota-rav4-hybrid',
           powertrain: 'HEV',
         })
       );
@@ -457,8 +476,8 @@ describe('Stage 2: ToyotaWaits.ca Savings Calculator (Energy MVP)', () => {
 
       // Switch to PHEV to reveal electricity rate controls
       await act(async () => {
-        fireEvent.change(screen.getByLabelText('Select Target Toyota'), {
-          target: { value: '2026-toyota-rav4-phev' },
+        fireEvent.change(screen.getByLabelText('Target Powertrain'), {
+          target: { value: 'Plug-in Hybrid (PHEV)' },
         });
       });
 

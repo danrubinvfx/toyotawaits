@@ -5,11 +5,15 @@
  */
 
 import { VehiclePresetRecord } from '@/types/calculator';
+import {
+  CALCULATOR_VEHICLE_CATALOG,
+  buildPresetRecordFromCatalogEntry,
+} from '@/data/calculator/vehicle-catalog';
 
 const DATASET_VERSION = '2026.10-v3.1';
 const VERIFIED_DATE = '2026-10-19';
 
-export const VEHICLE_PRESETS: VehiclePresetRecord[] = [
+const BASE_VEHICLE_PRESETS: VehiclePresetRecord[] = [
   // -------------------------------------------------------------------------
   // 2026 Toyota Vehicles (Provisional announcements)
   // -------------------------------------------------------------------------
@@ -1007,6 +1011,16 @@ export const VEHICLE_PRESETS: VehiclePresetRecord[] = [
   },
 ];
 
+const BASE_PRESET_IDS = new Set(BASE_VEHICLE_PRESETS.map((p) => p.id.toLowerCase()));
+const EXPANDED_CATALOG_PRESETS: VehiclePresetRecord[] = CALCULATOR_VEHICLE_CATALOG
+  .filter((entry) => !BASE_PRESET_IDS.has(entry.presetId.toLowerCase()))
+  .map(buildPresetRecordFromCatalogEntry);
+
+export const VEHICLE_PRESETS: VehiclePresetRecord[] = [
+  ...BASE_VEHICLE_PRESETS,
+  ...EXPANDED_CATALOG_PRESETS,
+];
+
 export const NEW_VEHICLE_PRESETS = VEHICLE_PRESETS.filter((p) => !p.isTradeInArchetype);
 export const TRADE_IN_ARCHETYPES = VEHICLE_PRESETS.filter((p) => p.isTradeInArchetype);
 
@@ -1035,10 +1049,12 @@ export function getVehiclePresetById(id: string): VehiclePresetRecord | undefine
     VEHICLE_PRESETS.find((p) => p.id === id || p.id.toLowerCase() === clean) ||
     VEHICLE_PRESETS.find(
       (p) =>
-        p.id.replace(/^202[56]-/, '').toLowerCase() === clean.replace(/^202[56]-/, '')
+        p.id.replace(/^202[567]-/, '').toLowerCase() === clean.replace(/^202[567]-/, '')
     ) ||
     VEHICLE_PRESETS.find(
       (p) =>
+        p.id === `2027-${clean}` ||
+        `2027-${p.id}` === clean ||
         p.id === `2026-${clean}` ||
         `2026-${p.id}` === clean ||
         p.id === `2025-${clean}` ||

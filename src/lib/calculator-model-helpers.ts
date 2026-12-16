@@ -28,13 +28,34 @@ export function modelSlugToPresetId(modelOrSlug?: string | null): string | null 
   if (s.includes('corolla-cross') || s.includes('corollacross')) {
     return s.includes('gas') ? 'corolla-cross-gas' : 'corolla-cross-hybrid';
   }
+  if (s.includes('corolla')) {
+    return s.includes('gas') ? '2026-toyota-corolla-gas' : '2026-toyota-corolla-hybrid';
+  }
   if (s.includes('sienna')) return '2025-toyota-sienna-hybrid';
   if (s.includes('grand-highlander') || s.includes('grand_highlander') || s.includes('grand highlander')) {
     return '2025-toyota-grand-highlander-hybrid';
   }
+  if (s.includes('highlander')) {
+    return s.includes('gas') ? '2026-toyota-highlander-gas' : '2026-toyota-highlander-hybrid';
+  }
   if (s.includes('camry')) return '2025-toyota-camry-hybrid';
-  if (s.includes('prius')) return '2025-toyota-prius-hybrid';
+  if (s.includes('prius')) {
+    return s.includes('phev') || s.includes('prime') ? '2026-toyota-prius-phev' : '2025-toyota-prius-hybrid';
+  }
   if (s.includes('crown')) return '2025-toyota-crown-signia-hybrid';
+  if (s.includes('tacoma')) {
+    return s.includes('gas') ? '2026-toyota-tacoma-gas' : '2026-toyota-tacoma-iforce-max';
+  }
+  if (s.includes('tundra')) {
+    return s.includes('gas') ? '2026-toyota-tundra-gas' : '2026-toyota-tundra-iforce-max';
+  }
+  if (s.includes('4runner')) {
+    return s.includes('gas') ? '2026-toyota-4runner-gas' : '2026-toyota-4runner-iforce-max';
+  }
+  if (s.includes('land-cruiser') || s.includes('landcruiser') || s.includes('land cruiser')) {
+    return '2026-toyota-land-cruiser-iforce-max';
+  }
+  if (s.includes('sequoia')) return '2026-toyota-sequoia-iforce-max';
   if (s.includes('phev') || s.includes('prime')) return '2026-toyota-rav4-phev';
   if (s.includes('rav4')) return '2026-toyota-rav4-hybrid';
   return null;
@@ -48,11 +69,18 @@ export function presetIdToModelSlug(presetId?: string): string {
   if (clean.includes('nx')) return 'lexus-nx';
   if (clean.includes('rx')) return 'lexus-rx';
   if (clean.includes('corolla-cross') || clean.includes('corollacross')) return 'corolla-cross';
+  if (clean.includes('corolla')) return 'corolla';
   if (clean.includes('sienna')) return 'sienna';
   if (clean.includes('grand-highlander')) return 'grand-highlander';
+  if (clean.includes('highlander')) return 'highlander';
   if (clean.includes('camry')) return 'camry';
   if (clean.includes('prius')) return 'prius';
   if (clean.includes('crown')) return 'crown-signia';
+  if (clean.includes('tacoma')) return 'tacoma';
+  if (clean.includes('tundra')) return 'tundra';
+  if (clean.includes('4runner')) return '4runner';
+  if (clean.includes('land-cruiser') || clean.includes('landcruiser')) return 'land-cruiser';
+  if (clean.includes('sequoia')) return 'sequoia';
   if (clean.includes('rav4')) return 'rav4';
   return 'rav4';
 }
@@ -70,11 +98,20 @@ export function presetIdToModelName(presetId?: string): string {
   if (clean.includes('rx-350h') || clean.includes('rx')) return 'Lexus RX 350h';
   if (clean.includes('corolla-cross-hybrid') || clean.includes('corollacross-hybrid')) return 'Corolla Cross Hybrid';
   if (clean.includes('corolla-cross') || clean.includes('corollacross')) return 'Corolla Cross';
+  if (clean.includes('corolla-hybrid')) return 'Corolla Hybrid';
+  if (clean.includes('corolla')) return 'Corolla';
   if (clean.includes('sienna')) return 'Sienna';
   if (clean.includes('grand-highlander')) return 'Grand Highlander';
+  if (clean.includes('highlander')) return 'Highlander';
   if (clean.includes('camry')) return 'Camry';
+  if (clean.includes('prius-phev') || clean.includes('prius-prime')) return 'Prius PHEV';
   if (clean.includes('prius')) return 'Prius';
   if (clean.includes('crown')) return 'Crown Signia';
+  if (clean.includes('tacoma')) return 'Tacoma';
+  if (clean.includes('tundra')) return 'Tundra';
+  if (clean.includes('4runner')) return '4Runner';
+  if (clean.includes('land-cruiser') || clean.includes('landcruiser')) return 'Land Cruiser';
+  if (clean.includes('sequoia')) return 'Sequoia';
   if (clean.includes('rav4-phev') || clean.includes('prime')) return 'RAV4 Prime';
   if (clean.includes('rav4')) return 'RAV4';
   return 'RAV4';
