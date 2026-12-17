@@ -70,7 +70,6 @@ import {
   Calculator,
 } from 'lucide-react';
 
-export const revalidate = 86400; // Cache on edge for 24 hours
 export const dynamic = 'force-dynamic';
 export const { instant } = { instant: false };
 

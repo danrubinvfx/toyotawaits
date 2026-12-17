@@ -56,6 +56,22 @@ describe('Host-Aware Server Metadata (toyotawaits.com vs. toyotawaits.ca)', () =
       expect(ca.baseUrl).toBe('https://www.toyotawaits.ca');
     });
 
+    it('ALWAYS returns isUS: false and market: CA for www.toyotawaits.ca even when x-region: US is present', async () => {
+      setMockHeaders({ host: 'www.toyotawaits.ca', 'x-region': 'US' });
+      expect(await getRequestMarketMetadata('/wait-times/sienna')).toMatchObject({
+        market: 'CA',
+        isUS: false,
+        baseUrl: 'https://www.toyotawaits.ca',
+      });
+
+      setMockHeaders({ host: 'toyotawaits.ca', 'x-region': 'US', 'x-domain': 'toyotawaits.com' });
+      expect(await getRequestMarketMetadata('/wait-times/sienna')).toMatchObject({
+        market: 'CA',
+        isUS: false,
+        baseUrl: 'https://www.toyotawaits.ca',
+      });
+    });
+
     it('detects US market via x-region: US, host: www.toyotawaits.com, or x-domain', async () => {
       setMockHeaders({ 'x-region': 'US' });
       expect(await getRequestMarketMetadata('/')).toMatchObject({
@@ -314,6 +330,17 @@ describe('Host-Aware Server Metadata (toyotawaits.com vs. toyotawaits.ca)', () =
       expect(dataset?.creator?.url).toBe('https://www.toyotawaits.com');
       expect(JSON.stringify(faqPage)).toContain('USD');
       expect(JSON.stringify(faqPage)).toContain('30–90 days');
+    });
+
+    it('renders Canadian content on /wait-times/sienna when host is www.toyotawaits.ca even if stale x-region: US is present', async () => {
+      setMockHeaders({ host: 'www.toyotawaits.ca', 'x-region': 'US' });
+
+      const ui = await WaitTimesModelPage({ params: Promise.resolve({ model: 'sienna' }) });
+      const { container } = render(ui);
+
+      expect(container.textContent).toContain('Canadian Delivery Tracker');
+      expect(container.textContent).not.toContain('US Allocation & Markup Tracker');
+      expect(container.textContent).not.toContain('Wait Times & Dealer Markups US');
     });
   });
 });

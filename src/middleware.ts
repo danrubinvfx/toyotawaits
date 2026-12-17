@@ -68,6 +68,16 @@ export function middleware(request: NextRequest) {
   // Also attach to response headers for edge / client inspection
   response.headers.set('x-region', region);
   response.headers.set('x-domain', domain);
+  const existingVary = response.headers.get('Vary');
+  const varyParts = new Set(
+    (existingVary ? existingVary.split(',') : [])
+      .map((v) => v.trim())
+      .filter(Boolean)
+  );
+  varyParts.add('Host');
+  varyParts.add('x-region');
+  varyParts.add('x-domain');
+  response.headers.set('Vary', Array.from(varyParts).join(', '));
 
   if (!existingSeed) {
     response.cookies.set('tw_ab_seed', abSeed, {

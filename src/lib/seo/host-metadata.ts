@@ -33,12 +33,22 @@ export async function getRequestMarketMetadata(path = ''): Promise<RequestMarket
         .split(':')[0]
         .toLowerCase();
       const xDomain = (headersList.get('x-domain') || '').trim().toLowerCase();
-      isUS =
-        headersList.get('x-region') === 'US' ||
+      const isCaHost =
+        requestHost === 'toyotawaits.ca' ||
+        requestHost.endsWith('.toyotawaits.ca');
+      const isUsHost =
         requestHost === 'toyotawaits.com' ||
         requestHost.endsWith('.toyotawaits.com') ||
         xDomain === 'toyotawaits.com' ||
         xDomain.endsWith('.toyotawaits.com');
+
+      if (isCaHost) {
+        isUS = false;
+      } else if (isUsHost) {
+        isUS = true;
+      } else {
+        isUS = headersList.get('x-region') === 'US';
+      }
     }
   } catch {
     // Static build or unit test context without active request headers
