@@ -330,7 +330,8 @@ export function ModelDeliveryShelf({
                       href={mapleTorquePrimary.href}
                       target="_blank"
                       rel="sponsored noopener noreferrer nofollow"
-                      onClick={() => {
+                      onClick={(e) => {
+                        e.stopPropagation();
                         trackMapleTorqueGearClick({
                           accessoryId: mapleTorquePrimary.slug,
                           model: modelSlug,

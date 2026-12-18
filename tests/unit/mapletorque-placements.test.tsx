@@ -2,6 +2,8 @@ import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { NextRequest } from 'next/server';
+import { resetMapleTorqueClickCooldown } from '@/lib/analytics';
+import { resetAffiliateClickCooldown } from '@/lib/gear/telemetry';
 
 const { mockTrack, mockInsert, mockFrom } = vi.hoisted(() => {
   const mockInsert = vi.fn().mockReturnValue({
@@ -92,6 +94,8 @@ describe('MapleTorque Canadian Sponsored Placements & Tracking', () => {
     mockTrack.mockReset();
     mockInsert.mockClear();
     mockFrom.mockClear();
+    resetMapleTorqueClickCooldown();
+    resetAffiliateClickCooldown();
     window.localStorage.clear();
     document.cookie = 'toyotawaits_market=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
   });

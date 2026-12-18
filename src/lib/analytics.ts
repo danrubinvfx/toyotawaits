@@ -2,6 +2,27 @@ import { track } from '@vercel/analytics';
 
 export const ADMIN_OPT_OUT_KEY = 'tw_admin_opt_out';
 export const IGNORE_ANALYTICS_KEY = 'tw_ignore_analytics';
+export const CLIENT_CLICK_COOLDOWN_MS = 2000;
+
+const mapleTorqueClickTimestamps = new Map<string, number>();
+
+export function isDuplicateClientClick(
+  cache: Map<string, number>,
+  key: string,
+  cooldownMs: number = CLIENT_CLICK_COOLDOWN_MS
+): boolean {
+  const now = Date.now();
+  const lastFired = cache.get(key);
+  if (lastFired !== undefined && now - lastFired < cooldownMs) {
+    return true;
+  }
+  cache.set(key, now);
+  return false;
+}
+
+export function resetMapleTorqueClickCooldown(): void {
+  mapleTorqueClickTimestamps.clear();
+}
 
 export function isAnalyticsOptedOut(): boolean {
   if (typeof window === 'undefined') {
@@ -96,9 +117,17 @@ export function trackMapleTorqueGearClick(params: {
   model?: string;
   placement?: string;
 }): void {
+  if (isAnalyticsOptedOut()) {
+    return;
+  }
+
   const accessoryId = params.accessoryId;
   const model = params.model || 'universal';
   const placement = params.placement || 'while_you_wait';
+
+  if (isDuplicateClientClick(mapleTorqueClickTimestamps, `${accessoryId}:${placement}`)) {
+    return;
+  }
 
   trackUserEvent('affiliate_gear_clicked', {
     accessoryId,

@@ -26,7 +26,8 @@ export function StorefrontLink({
   const effectiveMarket: 'CA' | 'US' = propMarket ?? (isUs ? 'US' : 'CA');
   const href = getAmazonStorefrontUrl(effectiveMarket);
 
-  const handleClick = () => {
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.stopPropagation();
     trackAffiliateClick({
       accessory_id: 'amazon-storefront',
       placement: 'while_you_wait',

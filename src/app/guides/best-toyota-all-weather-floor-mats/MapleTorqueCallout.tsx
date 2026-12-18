@@ -31,7 +31,11 @@ export function MapleTorqueCallout() {
     return null;
   }
 
-  const handleFitmentClick = (item: MapleTorquePlacementItem) => {
+  const handleFitmentClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    item: MapleTorquePlacementItem
+  ) => {
+    e.stopPropagation();
     trackMapleTorqueGearClick({
       accessoryId: item.slug,
       model: item.modelKey,
@@ -93,7 +97,7 @@ export function MapleTorqueCallout() {
                     href={item.href}
                     target="_blank"
                     rel="sponsored noopener noreferrer nofollow"
-                    onClick={() => handleFitmentClick(item)}
+                    onClick={(e) => handleFitmentClick(e, item)}
                     className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 px-3 py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-300 transition-colors"
                   >
                     <span>{item.fitmentLabel}</span>
@@ -135,7 +139,8 @@ export function MapleTorqueSecondaryLink({
         href={href}
         target="_blank"
         rel="sponsored noopener noreferrer nofollow"
-        onClick={() => {
+        onClick={(e) => {
+          e.stopPropagation();
           trackMapleTorqueGearClick({
             accessoryId: slug,
             model,

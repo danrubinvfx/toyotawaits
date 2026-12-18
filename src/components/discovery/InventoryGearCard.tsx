@@ -187,7 +187,8 @@ export function InventoryGearCard({
             rel={outboundRel}
             data-testid="gear-strip-action-btn"
             aria-label={`${buttonText} for ${item.title} (opens in new tab)`}
-            onClick={() => {
+            onClick={(e) => {
+              e.stopPropagation();
               trackUserEvent('affiliate_gear_clicked', {
                 accessoryId: item.id,
                 model: modelContext || 'inventory',
@@ -221,7 +222,8 @@ export function InventoryGearCard({
               href={amazonFallbackUrl}
               target="_blank"
               rel="sponsored noopener noreferrer nofollow"
-              onClick={() => {
+              onClick={(e) => {
+                e.stopPropagation();
                 const amazonId = `${item.id}-amazon`;
                 trackMuslogyGearClick({
                   accessoryId: amazonId,

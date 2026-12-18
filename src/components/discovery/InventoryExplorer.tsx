@@ -1459,7 +1459,8 @@ export function InventoryExplorer({
                         href={mapleOption.href}
                         target="_blank"
                         rel="sponsored noopener noreferrer nofollow"
-                        onClick={() => {
+                        onClick={(e) => {
+                          e.stopPropagation();
                           trackMapleTorqueGearClick({
                             accessoryId: mapleOption.slug,
                             model: mapleOption.modelKey,

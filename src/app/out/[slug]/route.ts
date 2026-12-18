@@ -3,6 +3,7 @@ import { affiliateSlugSchema } from '@/lib/validations/schemas';
 import { getAffiliateRedirect } from '@/lib/db/affiliates';
 import { createServerClient } from '@/lib/supabase/server';
 import { buildAmazonDeepLinks, buildAmazonAffiliateUrl } from '@/lib/gear/affiliate';
+import { shouldSkipAffiliateTelemetry } from '@/lib/gear/telemetry-server';
 import {
   getInsuranceAffiliateUrl,
   getTradeInAffiliateUrl,
@@ -194,8 +195,9 @@ export async function GET(
       request.headers.get('x-admin-opt-out') === 'true' ||
       request.headers.get('x-ignore-analytics') === 'true';
 
-    // Telemetry click logging: skip entirely if admin opt-out is detected
-    if (!isOptOut) {
+    // Telemetry click logging: skip if admin opt-out, bot UA, prefetch/preview header, or HEAD/OPTIONS
+    const telemetryGuard = shouldSkipAffiliateTelemetry(request, ['GET']);
+    if (!isOptOut && !telemetryGuard.skip) {
       try {
         const placementParam = searchParams.get('placement');
         const validPlacements = ['inventory_feed', 'submission_modal', 'donation_toast', 'guide_rav4_mods', 'while_you_wait', 'guide_ecp_warranty', 'guide_warranty'];

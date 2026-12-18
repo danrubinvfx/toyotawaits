@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerClient } from '@/lib/supabase/server';
+import {
+  isDuplicateServerAffiliateClick,
+  shouldSkipAffiliateTelemetry,
+} from '@/lib/gear/telemetry-server';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,6 +43,15 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: true, ignored: true });
     }
 
+    const telemetryGuard = shouldSkipAffiliateTelemetry(request, ['POST']);
+    if (telemetryGuard.skip) {
+      return NextResponse.json({
+        success: true,
+        ignored: true,
+        reason: telemetryGuard.reason,
+      });
+    }
+
     const { accessory_id, placement, model_context, target_url } = payload;
 
     if (!accessory_id || typeof accessory_id !== 'string') {
@@ -63,11 +76,20 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const normalizedAccessoryId = accessory_id.trim();
+    if (isDuplicateServerAffiliateClick(request.headers, normalizedAccessoryId, placement)) {
+      return NextResponse.json({
+        success: true,
+        ignored: true,
+        deduplicated: true,
+      });
+    }
+
     const supabase = createServerClient();
     const { data, error } = await supabase
       .from('telemetry_affiliate_clicks')
       .insert({
-        accessory_id: accessory_id.trim(),
+        accessory_id: normalizedAccessoryId,
         placement,
         model_context: model_context ? String(model_context).trim() : null,
         target_url: target_url.trim(),

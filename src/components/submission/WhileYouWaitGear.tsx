@@ -163,7 +163,11 @@ export function WhileYouWaitGear({
     [mapleTorqueModelKey]
   );
 
-  const handleMapleTorqueClick = (option: MapleTorquePlacementItem) => {
+  const handleMapleTorqueClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    option: MapleTorquePlacementItem
+  ) => {
+    e.stopPropagation();
     const effectivePlacement =
       placement || (isDeliveryDay ? 'delivery_congratulations' : 'while_you_wait');
     trackMapleTorqueGearClick({
@@ -342,7 +346,7 @@ export function WhileYouWaitGear({
                         href={option.href}
                         target="_blank"
                         rel="sponsored noopener noreferrer nofollow"
-                        onClick={() => handleMapleTorqueClick(option)}
+                        onClick={(e) => handleMapleTorqueClick(e, option)}
                         className="text-[10px] font-medium px-2 py-0.5 rounded bg-zinc-900/70 border border-zinc-800 text-amber-300 hover:border-amber-500/50 hover:text-amber-200 transition-colors"
                       >
                         {option.fitmentLabel} ↗
@@ -361,7 +365,7 @@ export function WhileYouWaitGear({
                       target="_blank"
                       rel="sponsored noopener noreferrer nofollow"
                       aria-label={`Check CAD Price & Fitment for ${primaryOption.fitmentLabel} on MapleTorque`}
-                      onClick={() => handleMapleTorqueClick(primaryOption)}
+                      onClick={(e) => handleMapleTorqueClick(e, primaryOption)}
                     >
                       <span>Check CAD Price &amp; Fitment →</span>
                     </a>
@@ -526,7 +530,8 @@ export function WhileYouWaitGear({
                       href={amazonFallbackUrl}
                       target="_blank"
                       rel="sponsored noopener noreferrer nofollow"
-                      onClick={() => {
+                      onClick={(e) => {
+                        e.stopPropagation();
                         const amazonId = `${item.id}-amazon`;
                         trackMuslogyGearClick({
                           accessoryId: amazonId,

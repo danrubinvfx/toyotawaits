@@ -6,6 +6,12 @@
  * falling back to fire-and-forget fetch with keepalive.
  */
 
+import {
+  CLIENT_CLICK_COOLDOWN_MS,
+  isAnalyticsOptedOut,
+  isDuplicateClientClick,
+} from '@/lib/analytics';
+
 export interface AffiliateClickEvent {
   accessory_id: string;
   placement: 'inventory_feed' | 'submission_modal' | 'donation_toast' | 'guide_rav4_mods' | 'while_you_wait' | string;
@@ -13,8 +19,20 @@ export interface AffiliateClickEvent {
   target_url: string;
 }
 
+const affiliateClickTimestamps = new Map<string, number>();
+
+export function resetAffiliateClickCooldown(): void {
+  affiliateClickTimestamps.clear();
+}
+
 export function trackAffiliateClick(payload: AffiliateClickEvent): void {
   if (typeof window === 'undefined') return;
+  if (isAnalyticsOptedOut()) return;
+
+  const dedupKey = `${payload.accessory_id}:${payload.placement}`;
+  if (isDuplicateClientClick(affiliateClickTimestamps, dedupKey, CLIENT_CLICK_COOLDOWN_MS)) {
+    return;
+  }
 
   const endpoint = '/api/telemetry/affiliate-click';
   const serialized = JSON.stringify(payload);
@@ -51,6 +69,7 @@ export interface CrossShopClickEvent {
 
 export function trackCrossShopClick(sourceModel: string, targetModel: string): void {
   if (typeof window === 'undefined') return;
+  if (isAnalyticsOptedOut()) return;
 
   const endpoint = '/api/telemetry/cross-shop-click';
   const payload: CrossShopClickEvent = {

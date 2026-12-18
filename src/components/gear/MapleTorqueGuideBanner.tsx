@@ -101,7 +101,11 @@ export function MapleTorqueGuideBanner({
   const currentTab =
     MODEL_TABS.find((tab) => tab.key === activeModel) ?? MODEL_TABS[0];
 
-  const handleLinkClick = (item: BannerLinkItem) => {
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    item: BannerLinkItem
+  ) => {
+    e.stopPropagation();
     trackMapleTorqueGearClick({
       accessoryId: item.slug,
       model: activeModel,
@@ -178,7 +182,7 @@ export function MapleTorqueGuideBanner({
             href={currentTab.primary.href}
             target="_blank"
             rel="sponsored noopener noreferrer nofollow"
-            onClick={() => handleLinkClick(currentTab.primary)}
+            onClick={(e) => handleLinkClick(e, currentTab.primary)}
             className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 px-4 py-2 text-xs sm:text-sm font-bold text-zinc-950 transition-colors shadow-xs"
           >
             <span>{currentTab.primary.label}</span>
@@ -198,7 +202,7 @@ export function MapleTorqueGuideBanner({
                 href={sec.href}
                 target="_blank"
                 rel="sponsored noopener noreferrer nofollow"
-                onClick={() => handleLinkClick(sec)}
+                onClick={(e) => handleLinkClick(e, sec)}
                 className="underline decoration-zinc-500 underline-offset-2 hover:text-amber-300 hover:decoration-amber-400 transition-colors"
               >
                 {sec.label}
@@ -282,7 +286,8 @@ export function MapleTorqueWaitTimeStrip({
         href={config.href}
         target="_blank"
         rel="sponsored noopener noreferrer nofollow"
-        onClick={() => {
+        onClick={(e) => {
+          e.stopPropagation();
           trackMapleTorqueGearClick({
             accessoryId: config.slug,
             model: modelKey,

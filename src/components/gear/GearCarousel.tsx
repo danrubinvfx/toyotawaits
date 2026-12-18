@@ -149,7 +149,8 @@ export function GearCarousel({ activeModel, model, items, ...props }: GearCarous
               href={mapleTorqueOption.href}
               target="_blank"
               rel="sponsored noopener noreferrer nofollow"
-              onClick={() => {
+              onClick={(e) => {
+                e.stopPropagation();
                 const effectiveModel = currentModel === 'all' ? 'rav4' : currentModel;
                 trackMapleTorqueGearClick({
                   accessoryId: mapleTorqueOption.slug,
