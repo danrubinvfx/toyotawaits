@@ -494,6 +494,17 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
             : modelConfig.h1 || `${modelConfig.name} Wait Times Canada (Updated ${currentMonthYear})`}
         </h1>
 
+        {(modelConfig.slug === 'rav4' ||
+          modelConfig.slug === 'sienna' ||
+          modelConfig.slug === 'grand-highlander') && (
+          <Suspense fallback={<Skeleton className="h-20 w-full rounded-2xl my-4" />}>
+            <AllocationTestBanner
+              modelSlug={modelConfig.slug}
+              modelName={modelConfig.name}
+            />
+          </Suspense>
+        )}
+
         {/* RAV4 MSRP & Lead Time Summary Card (Featured Snippet Answer Box) */}
         {modelConfig.slug === 'rav4' && (
           <div
@@ -797,17 +808,6 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
             modelConfig.slug === 'grand-highlander') && (
             <MapleTorqueWaitTimeStrip modelKey={modelConfig.slug} />
           )}
-
-        {(modelConfig.slug === 'rav4' ||
-          modelConfig.slug === 'sienna' ||
-          modelConfig.slug === 'grand-highlander') && (
-          <Suspense fallback={<Skeleton className="h-20 w-full rounded-2xl my-4" />}>
-            <AllocationTestBanner
-              modelSlug={modelConfig.slug}
-              modelName={modelConfig.name}
-            />
-          </Suspense>
-        )}
 
         {isUS && (
           <div
