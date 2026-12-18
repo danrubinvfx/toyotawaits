@@ -305,7 +305,7 @@ export function PickupChecklist({
   const verifiedCount = checklistItems.filter((item) => !!activeChecks[item.id]).length;
 
   return (
-    <div className="space-y-2.5">
+    <div id="printable-pdi-checklist" className="space-y-2.5">
       {modelPdiNote && (
         <div
           data-testid="model-pdi-callout-pill"
@@ -391,7 +391,12 @@ export function PickupChecklist({
               onClick={(e) => {
                 e.stopPropagation();
                 if (typeof window !== 'undefined') {
-                  window.print();
+                  if (!isOpen) {
+                    setIsOpen(true);
+                    setTimeout(() => window.print(), 50);
+                  } else {
+                    window.print();
+                  }
                 }
               }}
               className="hidden sm:inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg border border-zinc-700 bg-zinc-900/80 hover:bg-zinc-800 text-[11px] font-semibold text-zinc-200 hover:text-white transition-colors cursor-pointer print:hidden"
@@ -408,7 +413,7 @@ export function PickupChecklist({
                 e.stopPropagation();
                 setIsOpen((prev) => !prev);
               }}
-              className="h-7 px-2 sm:px-2.5 text-xs font-semibold text-amber-400 hover:text-amber-300 hover:bg-amber-500/10 gap-1 cursor-pointer shrink-0"
+              className="h-7 px-2 sm:px-2.5 text-xs font-semibold text-amber-400 hover:text-amber-300 hover:bg-amber-500/10 gap-1 cursor-pointer shrink-0 print:hidden"
               aria-expanded={isOpen}
             >
               <span>{isOpen ? 'Hide Checklist ▴' : 'View Inspection Checks ▾'}</span>
@@ -486,7 +491,7 @@ export function PickupChecklist({
           </div>
 
           {/* Bottom Accordion Action Bar */}
-          <div className="flex items-center justify-between pt-2 border-t border-zinc-800/60 text-xs">
+          <div className="flex items-center justify-between pt-2 border-t border-zinc-800/60 text-xs print:hidden">
             {verifiedCount > 0 ? (
               <button
                 type="button"
@@ -505,7 +510,7 @@ export function PickupChecklist({
               variant="outline"
               size="sm"
               onClick={() => setIsOpen(false)}
-              className="h-7 px-3 text-[11px] font-semibold text-zinc-300 hover:text-amber-400 border-zinc-700 bg-zinc-900/60 hover:bg-zinc-800 gap-1 cursor-pointer"
+              className="h-7 px-3 text-[11px] font-semibold text-zinc-300 hover:text-amber-400 border-zinc-700 bg-zinc-900/60 hover:bg-zinc-800 gap-1 cursor-pointer print:hidden"
             >
               <span>Collapse Checklist ▴</span>
             </Button>

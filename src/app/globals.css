@@ -73,3 +73,49 @@ input[type="date"]::-webkit-date-and-time-value {
   min-height: 1.5em;
   margin: 0;
 }
+
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #printable-pdi-checklist,
+  #printable-pdi-checklist * {
+    visibility: visible;
+  }
+
+  #printable-pdi-checklist {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+    padding: 16px !important;
+  }
+
+  /* Clean light-mode overrides for dark-theme cards when printing */
+  #printable-pdi-checklist [class*="bg-"],
+  #printable-pdi-checklist [class*="border-"] {
+    background: transparent !important;
+    border-color: #d1d5db !important;
+    color: #111827 !important;
+  }
+
+  #printable-pdi-checklist p,
+  #printable-pdi-checklist span,
+  #printable-pdi-checklist li,
+  #printable-pdi-checklist h2,
+  #printable-pdi-checklist h3 {
+    color: #111827 !important;
+  }
+
+  /* Prevent cards from splitting awkwardly across pages */
+  #printable-pdi-checklist > div {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
