@@ -94,6 +94,14 @@ export const OUT_PROXY_URLS: Record<string, string> = {
     'Alpine PWE-S800 compact powered subwoofer',
     'CA'
   ),
+  'rav4-rear-trash-can': buildAmazonAffiliateUrl(
+    '2026 Toyota RAV4 rear center console trash can',
+    'CA'
+  ),
+  'rav4-glove-box-light': buildAmazonAffiliateUrl(
+    'mini USB rechargeable magnetic LED glove box light car',
+    'CA'
+  ),
 };
 
 export async function GET(

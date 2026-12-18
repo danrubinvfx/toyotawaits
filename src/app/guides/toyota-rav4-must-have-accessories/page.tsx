@@ -21,14 +21,14 @@ export const dynamic = 'force-dynamic';
 export const { instant } = { instant: false };
 
 export const metadata: Metadata = {
-  title: 'Top 10 Must-Have Toyota RAV4 Accessories (2026) — Delivery Day Gear | ToyotaWaits',
+  title: 'Top 12 Must-Have Toyota RAV4 Accessories (2026) — Delivery Day Gear | ToyotaWaits',
   description:
     'Community-vetted delivery day gear and must-have accessories for 2019–2026 Toyota RAV4 Hybrid & PHEV owners. Floor liners, dashcams, screen protectors, and console organization.',
   alternates: {
     canonical: 'https://www.toyotawaits.ca/guides/toyota-rav4-must-have-accessories',
   },
   openGraph: {
-    title: 'Top 10 Must-Have Toyota RAV4 Accessories (2026) — Delivery Day Gear | ToyotaWaits',
+    title: 'Top 12 Must-Have Toyota RAV4 Accessories (2026) — Delivery Day Gear | ToyotaWaits',
     description:
       'Community-vetted delivery day gear and must-have accessories for 2019–2026 Toyota RAV4 Hybrid & PHEV owners. Floor liners, dashcams, screen protectors, and console organization.',
     url: 'https://www.toyotawaits.ca/guides/toyota-rav4-must-have-accessories',
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Top 10 Must-Have Toyota RAV4 Accessories (2026) — Delivery Day Gear | ToyotaWaits',
+    title: 'Top 12 Must-Have Toyota RAV4 Accessories (2026) — Delivery Day Gear | ToyotaWaits',
     description:
       'Community-vetted delivery day gear and must-have accessories for 2019–2026 Toyota RAV4 Hybrid & PHEV owners.',
   },
@@ -88,7 +88,7 @@ const structuredFaqSchema = {
 const structuredArticleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Top 10 Must-Have Toyota RAV4 Accessories (2026) — Delivery Day Gear',
+  headline: 'Top 12 Must-Have Toyota RAV4 Accessories (2026) — Delivery Day Gear',
   description:
     'Community-vetted delivery day gear and must-have accessories for 2019–2026 Toyota RAV4 Hybrid & PHEV owners. Floor liners, dashcams, screen protectors, and console organization.',
   author: {
@@ -127,7 +127,7 @@ export default function Rav4MustHaveAccessoriesPage() {
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-4">
           <BackButton label="← Back to Guides Almanac" fallbackHref="/guides" />
-          <ShareButton variant="header" title="Top 10 Must-Have Toyota RAV4 Accessories" />
+          <ShareButton variant="header" title="Top 12 Must-Have Toyota RAV4 Accessories" />
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -139,7 +139,7 @@ export default function Rav4MustHaveAccessoriesPage() {
             2019–2026 Hybrid &amp; Prime
           </Badge>
           <Badge variant="secondary" className="text-xs">
-            10 Community Essentials
+            12 Community Essentials
           </Badge>
         </div>
 
@@ -380,7 +380,7 @@ export default function Rav4MustHaveAccessoriesPage() {
       </section>
 
       <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
-        Taking delivery of a new 5th-Gen Toyota RAV4, RAV4 Hybrid, or RAV4 Prime is the culmination of months on a Canadian allocation waitlist. These 10 community-tested accessories protect your vehicle from day one, fix factory cabin ergonomic oversights, prevent theft, and save you thousands over overpriced dealership add-on packages.
+        Taking delivery of a new 5th-Gen Toyota RAV4, RAV4 Hybrid, or RAV4 Prime is the culmination of months on a Canadian allocation waitlist. These 12 community-tested accessories protect your vehicle from day one, fix factory cabin ergonomic oversights, prevent theft, and save you thousands over overpriced dealership add-on packages.
       </p>
 
       {/* Cross-Link Callouts to Model Hub and Calculator */}
@@ -992,12 +992,12 @@ export default function Rav4MustHaveAccessoriesPage() {
         </div>
       </section>
 
-      {/* Items 8–10: Owner-Recommended Cabin & Delivery Add-Ons */}
+      {/* Items 8–12: Owner-Recommended Cabin & Delivery Add-Ons */}
       <section className="space-y-4 pt-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
           <div className="flex items-center gap-2">
             <span className="flex h-7 px-2.5 items-center justify-center rounded-full bg-amber-500 text-zinc-950 font-black text-xs">
-              8–10
+              8–12
             </span>
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
               Owner-Recommended Cabin &amp; Delivery Add-Ons
@@ -1009,7 +1009,7 @@ export default function Rav4MustHaveAccessoriesPage() {
         </div>
 
         <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-          Beyond the core 7 upgrades above, 2026 RAV4 owners consistently highlight three inexpensive day-one add-ons that eliminate hard-plastic cabin rattles, keep front door pockets clutter-free, and shield the dash and multimedia touchscreen from harsh UV heat.
+          Beyond the core 7 upgrades above, 2026 RAV4 owners consistently highlight five inexpensive day-one add-ons that eliminate hard-plastic cabin rattles, keep front and rear cabins clutter-free, light up the glove box with zero wiring, and shield the dash and multimedia touchscreen from harsh UV heat.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1090,6 +1090,77 @@ export default function Rav4MustHaveAccessoriesPage() {
             showCheckbox={false}
             className="w-full"
           />
+        </div>
+      </section>
+
+      {/* Items 11–12: 2026+ Rear Console Trash Can & Magnetic USB Glove Box Light */}
+      <section aria-label="2026+ RAV4 Rear Console & Lighting Upgrades" className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <GearCard
+            item={{
+              id: 'rav4-rear-trash-can',
+              slug: 'rav4-rear-trash-can',
+              title: 'Custom-Molded Rear Center Console Trash Can (2026–2027 RAV4)',
+              brand: 'Custom Fit',
+              category: 'Interior Organization',
+              badge: '2026+ Fit',
+              priceEstCad: '$28 – $38 CAD',
+              description: 'Waterproof silicone bin with a magnetic mount and flip lid that tucks neatly onto the rear floorboard directly under the rear A/C vents and USB charging ports without sliding around.',
+              whyBuy: 'Contoured specifically for the 2026+ RAV4 rear console floor area beneath the rear A/C vents and USB charging ports (unlike door-pocket mini bins for 2019–2025 models).',
+              searchQuery: '2026 Toyota RAV4 rear center console trash can',
+              searchKeywordsCA: '2026 Toyota RAV4 rear center console trash can',
+              searchKeywordsUS: '2026 Toyota RAV4 rear center console trash can',
+              compatibility: 'Toyota RAV4 (2026–2027 All Trims)',
+              fitment: '2026+ Rear Console Floor Fit',
+              buttonLabel: 'Search Live Stock on Amazon ↗',
+              fallbackIcon: 'package',
+              models: ['rav4', 'rav4-hybrid', 'rav4-prime'],
+              activeModel: 'rav4',
+            }}
+            placement="guide_rav4_accessories"
+            showCheckbox={false}
+            className="w-full"
+          />
+
+          <GearCard
+            item={{
+              id: 'rav4-glove-box-light',
+              slug: 'rav4-glove-box-light',
+              title: 'Mini USB-Rechargeable Magnetic LED Glove Box Light',
+              brand: 'Cabin Utility',
+              category: 'Interior Lighting',
+              badge: 'Zero-Wiring Fix',
+              priceEstCad: '$14 – $22 CAD',
+              description: 'Solves the missing factory glove box light on RAV4 Hybrid & PHEV trims in 30 seconds. Stick the included metal plate to the upper inside of the glove box, snap on the touch or motion-sensor LED, and pop it off to USB-recharge every few months.',
+              whyBuy: 'Requires zero trim removal or wiring splices and works across all 2019–2026 RAV4 Gas, Hybrid, and PHEV trims.',
+              searchQuery: 'mini USB rechargeable magnetic LED glove box light car',
+              searchKeywordsCA: 'mini USB rechargeable magnetic LED glove box light car',
+              searchKeywordsUS: 'mini USB rechargeable magnetic LED glove box light car',
+              compatibility: 'RAV4 Gas, Hybrid & PHEV (2019–2026)',
+              fitment: 'Zero-Wiring Magnetic Mount',
+              buttonLabel: 'Search Live Stock on Amazon ↗',
+              fallbackIcon: 'zap',
+              models: ['rav4', 'rav4-hybrid', 'rav4-prime', 'universal'],
+              activeModel: 'rav4',
+            }}
+            placement="guide_rav4_accessories"
+            showCheckbox={false}
+            className="w-full"
+          />
+        </div>
+
+        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/40 p-4 text-xs space-y-2">
+          <h3 className="font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider text-[11px]">
+            Fitment Notes for 2026+ &amp; Hybrid/PHEV Trims:
+          </h3>
+          <ul className="space-y-1.5 text-zinc-600 dark:text-zinc-400 list-disc list-inside">
+            <li>
+              <strong>Rear Console Trash Can (2026+ Fit):</strong> Contoured specifically for the 2026+ RAV4 rear console floor area directly beneath the rear A/C vents and USB charging ports (compared to the front door-pocket mini bins for 2019–2025 models).
+            </li>
+            <li>
+              <strong>Magnetic USB Glove Box Light (Zero-Wiring Fix):</strong> Requires zero trim removal or wiring splices and works across all 2019–2026 RAV4 Gas, Hybrid, and PHEV trims.
+            </li>
+          </ul>
         </div>
       </section>
 

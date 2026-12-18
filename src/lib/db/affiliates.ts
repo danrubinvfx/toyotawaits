@@ -1217,6 +1217,24 @@ export const FALLBACK_AFFILIATES: Record<string, AffiliateRecord> = {
     clickCount: 0,
     isActive: true,
   },
+  'rav4-rear-trash-can': {
+    id: 'f9000001-0001-4001-8001-000000000011',
+    slug: 'rav4-rear-trash-can',
+    destinationUrl: 'https://www.amazon.ca/s?k=2026+Toyota+RAV4+rear+center+console+trash+can&tag=toyotawaits-20',
+    title: 'Custom-Molded Rear Center Console Trash Can (2026–2027 RAV4)',
+    category: 'interior',
+    clickCount: 0,
+    isActive: true,
+  },
+  'rav4-glove-box-light': {
+    id: 'f9000001-0001-4001-8001-000000000012',
+    slug: 'rav4-glove-box-light',
+    destinationUrl: 'https://www.amazon.ca/s?k=mini+USB+rechargeable+magnetic+LED+glove+box+light+car&tag=toyotawaits-20',
+    title: 'Mini USB-Rechargeable Magnetic LED Glove Box Light',
+    category: 'interior',
+    clickCount: 0,
+    isActive: true,
+  },
 };
 
 function isLegacyPlaceholderUrl(url: string): boolean {
