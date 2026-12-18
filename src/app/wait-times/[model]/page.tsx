@@ -10,6 +10,7 @@ import { ModelFAQSection, type ModelFAQData } from '@/components/seo/ModelFAQSec
 import { ModelOtdPricingSection } from '@/components/seo/ModelOtdPricingSection';
 import { BenchmarkMyOrderWidget } from '@/components/estimator/BenchmarkMyOrderWidget';
 import { ModelDropAlertBridge } from '@/components/wait-times/ModelDropAlertBridge';
+import { AllocationTestBanner } from '@/components/alerts/AllocationTestBanner';
 import { CalculatorBridgeBanner } from '@/components/wait-times/CalculatorBridgeBanner';
 import { FlagValues } from 'flags/react';
 import {
@@ -796,6 +797,17 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
             modelConfig.slug === 'grand-highlander') && (
             <MapleTorqueWaitTimeStrip modelKey={modelConfig.slug} />
           )}
+
+        {(modelConfig.slug === 'rav4' ||
+          modelConfig.slug === 'sienna' ||
+          modelConfig.slug === 'grand-highlander') && (
+          <Suspense fallback={<Skeleton className="h-20 w-full rounded-2xl my-4" />}>
+            <AllocationTestBanner
+              modelSlug={modelConfig.slug}
+              modelName={modelConfig.name}
+            />
+          </Suspense>
+        )}
 
         {isUS && (
           <div
