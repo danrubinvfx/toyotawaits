@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { GuideDisclaimer } from '@/components/common/GuideDisclaimer';
 import { LexusTxRxDayOneGearShelf } from '@/components/guides/lexus-tx-rx-day-one-gear';
+import { buildGuideMetadata } from '@/lib/seo/host-metadata';
 import {
   Car,
   Compass,
@@ -32,30 +33,16 @@ import {
 export const dynamic = 'force-dynamic';
 export const { instant } = { instant: false };
 
-export function generateMetadata(): Metadata {
-  return {
-    title: 'Lexus TX vs. RX: Family Sizing, Parking Maneuverability & Wait Times | ToyotaWaits',
-    description:
-      'Compare the 3-row Lexus TX vs. 2-row Lexus RX. Detailed footprint dimensions, turning radius, adult passenger legroom, cargo capacity, and Canadian delivery wait times.',
-    alternates: {
-      canonical: 'https://www.toyotawaits.ca/guides/lexus-tx-vs-rx',
-    },
-    openGraph: {
-      title: 'Lexus TX vs. RX: Family Sizing, Parking Maneuverability & Wait Times | ToyotaWaits',
-      description:
-        'Compare the 3-row Lexus TX vs. 2-row Lexus RX. Detailed footprint dimensions, turning radius, adult passenger legroom, cargo capacity, and Canadian delivery wait times.',
-      url: 'https://www.toyotawaits.ca/guides/lexus-tx-vs-rx',
-      siteName: 'ToyotaWaits.ca',
-      locale: 'en_CA',
-      type: 'article',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: 'Lexus TX vs. RX: Family Sizing, Parking Maneuverability & Wait Times',
-      description:
-        'Compare the 3-row Lexus TX vs. 2-row Lexus RX. Footprint dimensions, turning radius, adult passenger legroom, cargo capacity, and Canadian delivery wait times.',
-    },
-  };
+export async function generateMetadata(): Promise<Metadata> {
+  return buildGuideMetadata({
+    slug: 'lexus-tx-vs-rx',
+    caTitle: '2026–2027 Lexus TX vs. RX Canada: 3-Row Space, Cargo, MSRP & Wait Times',
+    caDescription:
+      'Compare 2026–2027 Lexus TX 3-row legroom and cargo volume vs. RX 2-row efficiency across 350, 500h, 450h+, and 550h+ powertrains, Canadian MSRP spread, and wait times.',
+    usTitle: '2026–2027 Lexus TX vs. RX: 3-Row Space, Cargo, MSRP & Wait Times',
+    usDescription:
+      'Compare 2026–2027 Lexus TX 3-row legroom and cargo volume vs. RX 2-row efficiency across 350, 500h, 450h+, and 550h+ powertrains, U.S. MSRP spread, and wait times.',
+  });
 }
 
 const txVsRxFaqData = [

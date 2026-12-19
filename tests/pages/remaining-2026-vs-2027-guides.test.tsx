@@ -162,10 +162,10 @@ describe('Remaining 5 Official 2026 vs. 2027 Comparison Guides & Hub Bridges', (
 
       const metadata = await generateCamryMetadata();
       expect(metadata.title).toBe(
-        '2026 vs. 2027 Toyota Camry Canada: Pricing, AWD Trims & Wait Times | ToyotaWaits'
+        '2026 vs. 2027 Toyota Camry Hybrid Canada: MSRP, Specs & Wait Times'
       );
       expect(metadata.description).toBe(
-        'Compare the 2026 and 2027 Toyota Camry Hybrid in Canada (on sale Nov 2026). Full trim pricing ($39,148–$49,488 all-in), carryover 225/232-hp hybrid specs, and allocation advice.'
+        'Compare 2026 vs. 2027 Toyota Camry Hybrid Canada trim packages, AWD availability, 5.0–5.5 L/100 km fuel economy, CAD MSRP adjustments, and current dealer allocation timelines.'
       );
       expect(metadata.alternates?.canonical).toBe(
         'https://www.toyotawaits.ca/guides/toyota-camry-2026-vs-2027'

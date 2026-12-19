@@ -7,6 +7,7 @@ import { GuideDisclaimer } from '@/components/common/GuideDisclaimer';
 import { Badge } from '@/components/ui/badge';
 import { GearItemCard, QuickJumpGrid, type QuickJumpItem } from '@/components/guides/GearItemCard';
 import { SeasonalDealBanner } from '@/components/monetization/SeasonalDealBanner';
+import { buildGuideMetadata } from '@/lib/seo/host-metadata';
 import {
   Car,
   ShieldCheck,
@@ -19,32 +20,19 @@ import {
 export const dynamic = 'force-dynamic';
 export const { instant } = { instant: false };
 
-export function generateMetadata(): Metadata {
-  const title = 'Top 7 Must-Have Toyota Highlander Accessories (2020–2027) — Delivery Day Gear | ToyotaWaits';
+export async function generateMetadata(): Promise<Metadata> {
+  const title =
+    'Best Toyota Highlander & Grand Highlander Accessories (2020–2027): Day-One Essentials';
   const description =
-    'Community-vetted delivery day gear and must-have accessories for 2020–2027 Toyota Highlander Gas & Hybrid owners. 3-row floor liners, TSS dashcams, screen protectors, and console trays.';
-  const canonical = 'https://www.toyotawaits.ca/guides/toyota-highlander-must-have-accessories';
+    'Custom all-weather floor liners, OEM-style dual-channel dashcams, cargo organizers, tempered glass screen protectors, and roof/hitch add-ons vetted for 2020–2027 Highlander and Hybrid trims.';
 
-  return {
-    title,
-    description,
-    alternates: {
-      canonical,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      siteName: 'ToyotaWaits.ca',
-      locale: 'en_CA',
-      type: 'article',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-    },
-  };
+  return buildGuideMetadata({
+    slug: 'toyota-highlander-must-have-accessories',
+    caTitle: title,
+    caDescription: description,
+    usTitle: title,
+    usDescription: description,
+  });
 }
 
 const highlanderFaqData = [

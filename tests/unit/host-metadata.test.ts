@@ -26,6 +26,9 @@ import { generateMetadata as generateCcCalcMetadata } from '@/app/calculator/cor
 import { generateMetadata as generateRav4GuideMetadata } from '@/app/guides/toyota-rav4-2026-vs-2027/page';
 import { generateMetadata as generateSiennaGuideMetadata } from '@/app/guides/toyota-sienna-2026-vs-2027/page';
 import { generateMetadata as generateTundraGuideMetadata } from '@/app/guides/toyota-tundra-2026-vs-2027/page';
+import { generateMetadata as generateLexusTxRxMetadata } from '@/app/guides/lexus-tx-vs-rx/page';
+import { generateMetadata as generateHighlanderAccessoriesMetadata } from '@/app/guides/toyota-highlander-must-have-accessories/page';
+import { generateMetadata as generateCamryGuideMetadata } from '@/app/guides/toyota-camry-2026-vs-2027/page';
 
 function setMockHeaders(entries: Record<string, string>) {
   mockHeaders.mockResolvedValue(new Headers(entries));
@@ -341,6 +344,105 @@ describe('Host-Aware Server Metadata (toyotawaits.com vs. toyotawaits.ca)', () =
       expect(container.textContent).toContain('Canadian Delivery Tracker');
       expect(container.textContent).not.toContain('US Allocation & Markup Tracker');
       expect(container.textContent).not.toContain('Wait Times & Dealer Markups US');
+    });
+  });
+
+  describe('Sharpened Guide Metadata (lexus-tx-vs-rx, highlander-accessories, camry-2026-vs-2027)', () => {
+    it('emits host-aware titles, descriptions, canonicals, and hreflang alternates for isUS === true', async () => {
+      setMockHeaders({ host: 'www.toyotawaits.com', 'x-region': 'US' });
+
+      const lexusMeta = await generateLexusTxRxMetadata();
+      expect(lexusMeta.title).toBe(
+        '2026–2027 Lexus TX vs. RX: 3-Row Space, Cargo, MSRP & Wait Times'
+      );
+      expect(lexusMeta.description).toContain('3-row legroom');
+      expect(lexusMeta.description).toContain('U.S. MSRP spread');
+      expect(lexusMeta.description).not.toContain('Canadian');
+      expect(lexusMeta.alternates?.canonical).toBe(
+        'https://www.toyotawaits.com/guides/lexus-tx-vs-rx'
+      );
+      expect(lexusMeta.alternates?.languages).toEqual({
+        'en-CA': 'https://www.toyotawaits.ca/guides/lexus-tx-vs-rx',
+        'en-US': 'https://www.toyotawaits.com/guides/lexus-tx-vs-rx',
+        'x-default': 'https://www.toyotawaits.ca/guides/lexus-tx-vs-rx',
+      });
+
+      const highlanderMeta = await generateHighlanderAccessoriesMetadata();
+      expect(highlanderMeta.title).toBe(
+        'Best Toyota Highlander & Grand Highlander Accessories (2020–2027): Day-One Essentials'
+      );
+      expect(highlanderMeta.description).toContain('floor liners');
+      expect(highlanderMeta.description).toContain('dual-channel dashcams');
+      expect(highlanderMeta.alternates?.canonical).toBe(
+        'https://www.toyotawaits.com/guides/toyota-highlander-must-have-accessories'
+      );
+      expect(highlanderMeta.alternates?.languages).toEqual({
+        'en-CA': 'https://www.toyotawaits.ca/guides/toyota-highlander-must-have-accessories',
+        'en-US': 'https://www.toyotawaits.com/guides/toyota-highlander-must-have-accessories',
+        'x-default': 'https://www.toyotawaits.ca/guides/toyota-highlander-must-have-accessories',
+      });
+
+      const camryMeta = await generateCamryGuideMetadata();
+      expect(camryMeta.title).toBe(
+        '2026 vs. 2027 Toyota Camry Hybrid: Pricing, Trim Changes & Wait Times'
+      );
+      expect(camryMeta.description).toContain('USD MSRP adjustments');
+      expect(camryMeta.description).not.toContain('Canada');
+      expect(camryMeta.alternates?.canonical).toBe(
+        'https://www.toyotawaits.com/guides/toyota-camry-2026-vs-2027'
+      );
+      expect(camryMeta.alternates?.languages).toEqual({
+        'en-CA': 'https://www.toyotawaits.ca/guides/toyota-camry-2026-vs-2027',
+        'en-US': 'https://www.toyotawaits.com/guides/toyota-camry-2026-vs-2027',
+        'x-default': 'https://www.toyotawaits.ca/guides/toyota-camry-2026-vs-2027',
+      });
+    });
+
+    it('emits host-aware titles, descriptions, canonicals, and hreflang alternates for isUS === false', async () => {
+      setMockHeaders({ host: 'www.toyotawaits.ca', 'x-region': 'CA' });
+
+      const lexusMeta = await generateLexusTxRxMetadata();
+      expect(lexusMeta.title).toBe(
+        '2026–2027 Lexus TX vs. RX Canada: 3-Row Space, Cargo, MSRP & Wait Times'
+      );
+      expect(lexusMeta.description).toContain('Canadian MSRP spread');
+      expect(lexusMeta.description).not.toContain('U.S.');
+      expect(lexusMeta.alternates?.canonical).toBe(
+        'https://www.toyotawaits.ca/guides/lexus-tx-vs-rx'
+      );
+      expect(lexusMeta.alternates?.languages).toEqual({
+        'en-CA': 'https://www.toyotawaits.ca/guides/lexus-tx-vs-rx',
+        'en-US': 'https://www.toyotawaits.com/guides/lexus-tx-vs-rx',
+        'x-default': 'https://www.toyotawaits.ca/guides/lexus-tx-vs-rx',
+      });
+
+      const highlanderMeta = await generateHighlanderAccessoriesMetadata();
+      expect(highlanderMeta.title).toBe(
+        'Best Toyota Highlander & Grand Highlander Accessories (2020–2027): Day-One Essentials'
+      );
+      expect(highlanderMeta.description).toContain('floor liners');
+      expect(highlanderMeta.alternates?.canonical).toBe(
+        'https://www.toyotawaits.ca/guides/toyota-highlander-must-have-accessories'
+      );
+      expect(highlanderMeta.alternates?.languages).toEqual({
+        'en-CA': 'https://www.toyotawaits.ca/guides/toyota-highlander-must-have-accessories',
+        'en-US': 'https://www.toyotawaits.com/guides/toyota-highlander-must-have-accessories',
+        'x-default': 'https://www.toyotawaits.ca/guides/toyota-highlander-must-have-accessories',
+      });
+
+      const camryMeta = await generateCamryGuideMetadata();
+      expect(camryMeta.title).toBe(
+        '2026 vs. 2027 Toyota Camry Hybrid Canada: MSRP, Specs & Wait Times'
+      );
+      expect(camryMeta.description).toContain('CAD MSRP adjustments');
+      expect(camryMeta.alternates?.canonical).toBe(
+        'https://www.toyotawaits.ca/guides/toyota-camry-2026-vs-2027'
+      );
+      expect(camryMeta.alternates?.languages).toEqual({
+        'en-CA': 'https://www.toyotawaits.ca/guides/toyota-camry-2026-vs-2027',
+        'en-US': 'https://www.toyotawaits.com/guides/toyota-camry-2026-vs-2027',
+        'x-default': 'https://www.toyotawaits.ca/guides/toyota-camry-2026-vs-2027',
+      });
     });
   });
 });
