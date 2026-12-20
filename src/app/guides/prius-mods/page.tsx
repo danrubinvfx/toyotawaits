@@ -278,6 +278,31 @@ export default function PriusModsGuidePage() {
           ctaLabel="Check Fitment on Amazon.ca ↗"
           affiliateSublabel="16A Dual 120V/240V Portable EVSE (~$195 CAD)"
         />
+
+        {/* Mod 8: Compact Spare Tire & Jack Kit */}
+        <ModComparisonCard
+          stepNumber={8}
+          title="Compact Spare Tire & Jack Kit (5th-Gen Prius & Prius PHEV)"
+          categoryBadge="Roadside Backup"
+          icon={ShieldAlert}
+          priceEst="$550 – $1,100 CAD"
+          installEffort="Cargo-Stowed"
+          integration="Complete Wheel + Scissor Jack + Lug Wrench"
+          fitmentBadge="Essential for 19&quot; &amp; 17&quot; Trims"
+          whyThisPick="All North American 5th-gen Prius and Prius PHEV (Prime) trims omit a physical spare tire and use less-common 195/50R19 or 195/60R17 tires."
+          proTip="Store the compact spare in its zippered carrying case behind the rear seats or secure it with cargo tie-downs. Having a real donut spare prevents multi-day waits when local shops don't stock 195/50R19 tires."
+          factoryIssue="Toyota equips every North American 2023–2027 Prius and Prius PHEV with a 12V inflator and liquid sealant kit instead of a spare wheel. Because 195/50R19 and 195/60R17 tires are rarely stocked in stock at regional tire shops, a sidewall blowout can leave you stranded."
+          solution="A model-matched compact spare wheel, scissor jack, lug wrench, and storage bag engineered to clear 5th-gen Prius brake calipers and match rolling diameter."
+          steps={[
+            'Verify your Prius trim wheel size (17-inch 195/60R17 or 19-inch 195/50R19) and 5x114.3 bolt pattern.',
+            'Inspect the included scissor jack, lug wrench, and carrying case before stowing in the rear hatch.',
+            'Secure the spare kit in the cargo area with a strap or cargo net so it cannot shift during braking.',
+            'Check the compact spare tire pressure (typically 60 PSI) every 6 months alongside seasonal tire swaps.',
+          ]}
+          affiliateSlug="prius-compact-spare-tire-kit"
+          ctaLabel="Search Spare Kit on Amazon.ca ↗"
+          affiliateSublabel="5th-Gen Prius &amp; Prius PHEV Spare Kit ($550 – $1,100 CAD)"
+        />
       </section>
 
       {/* Disclaimers & Zero-PII Notice */}

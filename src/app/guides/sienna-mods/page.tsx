@@ -76,6 +76,7 @@ export default function SiennaModsGuidePage() {
           { rank: 2, label: 'Air Lift 1000', icon: 'air-spring' },
           { rank: 3, label: '4K Dashcam', icon: 'dashcam' },
           { rank: 4, label: 'Liftgate LEDs', icon: 'led-pods' },
+          { rank: 5, label: 'Spare Tire Kit', icon: 'trailer-hitch' },
         ] satisfies QuickJumpItem[]}
       />
 
@@ -229,6 +230,24 @@ export default function SiennaModsGuidePage() {
           illustration="led-pods"
           searchQuery="Powerty LED trunk cargo light Toyota Sienna liftgate"
           ctaLabel="View on Amazon ↗"
+        />
+
+        {/* Mod 5: Compact Spare Tire & Jack Kit */}
+        <GearItemCard
+          rank={5}
+          slug="sienna-compact-spare-tire-kit"
+          badgeText="No Factory Spare Fix · Road-Trip Backup"
+          title="Compact Spare Tire & Jack Kit"
+          fitmentPill="Fits 2021–2027 AWD & Upper Trims"
+          priceEst="$600 – $1,150 CAD"
+          bestFor="Avoiding stranded highway waits on trims shipped with only a 12V sealant kit."
+          bullets={[
+            'Fitment Note: Most 4th-gen Sienna AWD and upper trims ship with a sealant kit only—no physical spare wheel or jack.',
+            'Why It’s Worth It: Complete donut wheel, scissor jack, lug wrench, and carrying case handles sidewall blowouts that sealant cannot fix.',
+          ]}
+          illustration="trailer-hitch"
+          searchQuery="2021-2027 Toyota Sienna compact spare tire kit"
+          ctaLabel="Search Spare Kit ↗"
         />
       </section>
 

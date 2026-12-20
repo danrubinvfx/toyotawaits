@@ -14,6 +14,8 @@ import {
   buildHostAwarePageMetadata,
   getRequestMarketMetadata,
 } from '@/lib/seo/host-metadata';
+import { GEAR_MARKET_CATALOG } from '@/data/gear/catalog';
+import { buildAmazonAffiliateUrl } from '@/lib/gear/affiliate';
 import {
   HelpCircle,
   Loader2,
@@ -22,6 +24,8 @@ import {
   Calendar,
   ShieldCheck,
   Disc3,
+  AlertTriangle,
+  Wrench,
 } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -228,6 +232,116 @@ export default async function TiresPage() {
 
       {/* 2. Direct-Fit Sizing Quick-Lookup Matrix (Server Rendered Directly Beneath Hero) */}
       <DirectFitSizingMatrix market={market} />
+
+      {/* 2a. No Factory Spare? Compact Spare Tire Kits */}
+      <section
+        aria-label="No Factory Spare? Compact Spare Tire Kits"
+        data-testid="no-factory-spare-section"
+        className="container mx-auto max-w-6xl px-4 sm:px-6 py-4"
+      >
+        <Card className="border-amber-500/30 bg-zinc-900/80 shadow-xl overflow-hidden">
+          <CardHeader className="p-5 sm:p-6 pb-4 border-b border-zinc-800 space-y-2">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-400 w-fit">
+              <AlertTriangle className="h-3.5 w-3.5" />
+              <span>Roadside Readiness</span>
+            </div>
+            <CardTitle as="h2" className="text-xl sm:text-2xl font-black text-white tracking-tight">
+              No Factory Spare? Compact Spare Tire Kits
+            </CardTitle>
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-3xl">
+              Several Toyota hybrids and EVs—including <strong>Sienna AWD/upper trims</strong>,{' '}
+              <strong>Prius / Prius PHEV</strong>, <strong>Corolla Cross Hybrid</strong>,{' '}
+              <strong>Corolla Hybrid</strong>, and <strong>bZ4X</strong>—ship with a 12V inflator
+              and liquid sealant kit instead of a physical spare tire. Sealant kits cannot repair
+              sidewall blowouts or larger tread punctures.
+            </p>
+          </CardHeader>
+          <CardContent className="p-5 sm:p-6 space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                {
+                  slug: 'sienna-compact-spare-tire-kit',
+                  modelLabel: 'Sienna',
+                },
+                {
+                  slug: 'prius-compact-spare-tire-kit',
+                  modelLabel: 'Prius / PHEV',
+                },
+                {
+                  slug: 'corolla-cross-hybrid-spare-tire-kit',
+                  modelLabel: 'Corolla Cross Hybrid',
+                },
+                {
+                  slug: 'corolla-hybrid-spare-tire-kit',
+                  modelLabel: 'Corolla Hybrid',
+                },
+              ].map(({ slug, modelLabel }) => {
+                const kit = GEAR_MARKET_CATALOG[slug];
+                if (!kit) return null;
+                const href = buildAmazonAffiliateUrl({
+                  query: kit.searchQuery,
+                  market,
+                });
+                const priceRange = isUS ? kit.priceRangeUS : kit.priceRangeCA;
+
+                return (
+                  <div
+                    key={slug}
+                    data-testid={`spare-kit-card-${slug}`}
+                    className="rounded-xl border border-zinc-800 bg-zinc-950/80 p-4 flex flex-col justify-between gap-3 hover:border-amber-500/40 transition-colors"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                          {modelLabel}
+                        </span>
+                        {kit.badge && (
+                          <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
+                            {kit.badge}
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="text-sm font-bold text-white leading-snug">
+                        {kit.title}
+                      </h3>
+                      <p className="text-xs text-zinc-400 leading-relaxed">
+                        {kit.description}
+                      </p>
+                    </div>
+                    <div className="space-y-2.5 pt-2 border-t border-zinc-800/80">
+                      {priceRange && (
+                        <div className="flex items-center justify-between text-[11px] text-zinc-400">
+                          <span>Est. Kit Range</span>
+                          <span className="font-bold text-emerald-400">{priceRange}</span>
+                        </div>
+                      )}
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="sponsored noopener noreferrer nofollow"
+                        data-testid={`spare-kit-link-${slug}`}
+                        className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs px-3 py-2 transition-colors"
+                      >
+                        <Wrench className="h-3.5 w-3.5 shrink-0" />
+                        <span>Search Spare Kit ↗</span>
+                      </a>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-3.5 text-xs text-zinc-300 flex items-start gap-2.5">
+              <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+              <p className="leading-relaxed">
+                <strong className="text-white">Models With a Factory Spare:</strong> RAV4, Camry,
+                Grand Highlander, Tacoma, 4Runner, Land Cruiser, and Sequoia still include a factory
+                spare tire.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+      </section>
 
       {/* Quick Context Highlights */}
       <section className="container mx-auto max-w-6xl px-4 sm:px-6 py-3">

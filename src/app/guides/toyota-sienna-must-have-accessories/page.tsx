@@ -115,6 +115,7 @@ const quickJumpItems: QuickJumpItem[] = [
   { rank: 10, label: 'Bumper Guard', icon: 'bumper-guard' },
   { rank: 11, label: 'Window Shades', icon: 'screen-glass' },
   { rank: 12, label: 'Faraday Pouch', icon: 'faraday-pouch' },
+  { rank: 13, label: 'Spare Tire Kit', icon: 'trailer-hitch' },
 ];
 
 export default function SiennaMustHaveAccessoriesPage() {
@@ -410,6 +411,23 @@ export default function SiennaMustHaveAccessoriesPage() {
           asin="B07MDF5TX9"
           searchQuery="TICONN RFID Faraday key fob pouch"
           ctaLabel="View TICONN on Amazon ↗"
+        />
+
+        <GearItemCard
+          rank={13}
+          slug="sienna-compact-spare-tire-kit"
+          badgeText="No Factory Spare Fix"
+          title="Compact Spare Tire & Jack Kit"
+          fitmentPill="Fits 2021–2027"
+          priceEst="$600 – $1,150 CAD"
+          bestFor="Replacing the factory 12V sealant kit with a real donut wheel and scissor jack on road trips."
+          bullets={[
+            'Fitment Note: Most 4th-gen Sienna AWD and upper trims ship with only a 12V inflator and sealant kit—no physical spare tire.',
+            'Why It’s Worth It: Liquid sealant cannot repair sidewall blowouts or larger tread punctures; a compact spare + jack keeps your family moving.',
+          ]}
+          illustration="trailer-hitch"
+          searchQuery="2021-2027 Toyota Sienna compact spare tire kit"
+          ctaLabel="Search Spare Kit ↗"
         />
       </section>
 

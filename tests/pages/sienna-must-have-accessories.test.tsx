@@ -53,17 +53,17 @@ describe('Toyota Sienna Must-Have Accessories Guide (/guides/toyota-sienna-must-
     );
   });
 
-  it('renders 12 curated Sienna GearItemCards with quick-jump grid, fitment notes, and compliant affiliate link attributes', () => {
+  it('renders 13 curated Sienna GearItemCards with quick-jump grid, fitment notes, and compliant affiliate link attributes', () => {
     const { container } = render(<SiennaMustHaveAccessoriesPage />);
 
     const quickJump = screen.getByTestId('quick-jump-grid');
-    expect(quickJump.querySelectorAll('a[href^="#item-"]').length).toBe(12);
+    expect(quickJump.querySelectorAll('a[href^="#item-"]').length).toBe(13);
 
     const topGrid = screen.getByRole('region', {
       name: /Top 7 Sienna Delivery Day Essentials/i,
     });
     const cards = topGrid.querySelectorAll('[data-testid^="checklist-item-"]');
-    expect(cards.length).toBe(12);
+    expect(cards.length).toBe(13);
 
     // Key fitment notes
     expect(screen.getAllByText(/Super-Long Slide/i).length).toBeGreaterThanOrEqual(1);

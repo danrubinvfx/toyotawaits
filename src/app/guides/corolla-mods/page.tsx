@@ -223,6 +223,36 @@ export default function CorollaModsGuidePage() {
           ctaLabel="Check Fitment on Amazon.ca ↗"
           affiliateSublabel="Dual-Tier ABS Storage Insert (~$25 CAD)"
         />
+
+        {/* Hybrid Roadside Backup: Compact Spare Tire & Jack Kit */}
+        <ModComparisonCard
+          title="Compact Spare Tire & Jack Kit (Corolla Hybrid & Corolla Cross Hybrid)"
+          categoryBadge="Hybrid Repair-Kit Upgrade"
+          icon={ShieldCheck}
+          priceEst="$480 – $1,150 CAD"
+          installEffort="Cargo-Stowed"
+          integration="Complete Wheel + Scissor Jack + Lug Wrench"
+          fitmentBadge="Corolla Hybrid &amp; Corolla Cross Hybrid"
+          whyThisPick="Replaces the factory 12V tire repair/sealant kit on Hybrid trims with a real emergency spare wheel and jack."
+          proTip="Gas-only Corolla and Corolla Cross models generally include a factory spare tire, whereas Corolla Hybrid and Corolla Cross Hybrid trims ship with a 12V inflator and sealant kit instead."
+          factoryIssue="To package hybrid battery and e-AWD hardware, Toyota equips Corolla Hybrid and Corolla Cross Hybrid trims with a liquid tire repair kit instead of a spare tire—leaving you vulnerable to sidewall cuts or larger punctures."
+          solution="A dedicated compact spare tire and scissor jack kit matched to your Hybrid's bolt pattern and brake caliper clearance, packed in a carrying case."
+          steps={[
+            'Confirm whether your vehicle is a Corolla Hybrid (sedan/AWD) or Corolla Cross Hybrid shipped with a 12V repair kit.',
+            'Select the matching Corolla Hybrid or Corolla Cross Hybrid compact spare kit.',
+            'Verify the included lug wrench fits your factory 21mm Toyota lug nuts and check spare tire PSI (60 PSI) seasonally.',
+          ]}
+          affiliateSlug="corolla-hybrid-spare-tire-kit"
+          ctaLabel="Search Corolla Hybrid Spare Kit on Amazon.ca ↗"
+          affiliateSublabel="Corolla Hybrid ($480 – $1,050 CAD)"
+          secondaryActions={[
+            {
+              slug: 'corolla-cross-hybrid-spare-tire-kit',
+              label: 'Search Corolla Cross Hybrid Spare Kit on Amazon.ca',
+              sublabel: 'Corolla Cross Hybrid ($485 – $1,150 CAD)',
+            },
+          ]}
+        />
       </section>
 
       {/* ========================================================================= */}

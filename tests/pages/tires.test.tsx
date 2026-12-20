@@ -1,7 +1,8 @@
 import React from 'react';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import TiresPage, { generateMetadata } from '@/app/tires/page';
+import * as hostMetadata from '@/lib/seo/host-metadata';
 
 describe('TiresPage Route', async () => {
   it('defines correct page metadata matching Canadian Toyota seasonal tire specifications', async () => {
@@ -168,5 +169,60 @@ describe('TiresPage Route', async () => {
     const bottomDisclosure = screen.getByTestId('bottom-affiliate-disclosure');
     expect(bottomDisclosure).toBeInTheDocument();
     expect(bottomDisclosure).toHaveTextContent(/FTC & Ad Standards Canada Notice/i);
+  });
+
+  it('renders the No Factory Spare? Compact Spare Tire Kits section with localized CA and US search links', async () => {
+    render(await TiresPage());
+
+    const spareSection = screen.getByTestId('no-factory-spare-section');
+    expect(spareSection).toBeInTheDocument();
+    expect(
+      within(spareSection).getByRole('heading', { name: /No Factory Spare\? Compact Spare Tire Kits/i })
+    ).toBeInTheDocument();
+
+    const expectedSlugs = [
+      'sienna-compact-spare-tire-kit',
+      'prius-compact-spare-tire-kit',
+      'corolla-cross-hybrid-spare-tire-kit',
+      'corolla-hybrid-spare-tire-kit',
+    ];
+
+    for (const slug of expectedSlugs) {
+      const link = within(spareSection).getByTestId(`spare-kit-link-${slug}`);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
+      expect(link.getAttribute('href')).toContain('https://www.amazon.ca/s?k=');
+      expect(link.getAttribute('href')).toContain('tag=toyotawaits-20');
+    }
+
+    expect(spareSection).toHaveTextContent(/RAV4, Camry,\s*Grand Highlander, Tacoma, 4Runner, Land Cruiser, and Sequoia/i);
+
+    const spy = vi.spyOn(hostMetadata, 'getRequestMarketMetadata').mockResolvedValueOnce({
+      isUS: true,
+      market: 'US',
+      host: 'www.toyotawaits.com',
+      baseUrl: 'https://www.toyotawaits.com',
+      canonicalUrl: 'https://www.toyotawaits.com/tires',
+      siteName: 'ToyotaWaits.com',
+      locale: 'en_US',
+      alternatesLanguages: {
+        'en-CA': 'https://www.toyotawaits.ca/tires',
+        'en-US': 'https://www.toyotawaits.com/tires',
+        'x-default': 'https://www.toyotawaits.ca/tires',
+      },
+    } as Awaited<ReturnType<typeof hostMetadata.getRequestMarketMetadata>>);
+
+    try {
+      const { container } = render(await TiresPage());
+      const usSpareSection = container.querySelector('[data-testid="no-factory-spare-section"]');
+      expect(usSpareSection).not.toBeNull();
+      for (const slug of expectedSlugs) {
+        const usLink = usSpareSection!.querySelector(`[data-testid="spare-kit-link-${slug}"]`);
+        expect(usLink?.getAttribute('href')).toContain('https://www.amazon.com/s?k=');
+        expect(usLink?.getAttribute('href')).toContain('tag=toyotawaits07-20');
+      }
+    } finally {
+      spy.mockRestore();
+    }
   });
 });

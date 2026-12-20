@@ -37,6 +37,17 @@ describe('WhileYouWaitGear Component & Accessories Data', () => {
       const universalItems = items.filter((i) => i.applicableModels.includes('universal'));
       expect(universalItems.length).toBe(items.length);
     });
+
+    it('includes compact spare tire kits for Sienna and Prius while excluding RAV4', () => {
+      const siennaItems = getAccessoriesForModel('sienna');
+      expect(siennaItems.some((i) => i.id === 'sienna-compact-spare-tire-kit')).toBe(true);
+
+      const priusItems = getAccessoriesForModel('prius');
+      expect(priusItems.some((i) => i.id === 'prius-compact-spare-tire-kit')).toBe(true);
+
+      const rav4Items = getAccessoriesForModel('rav4');
+      expect(rav4Items.some((i) => i.id.includes('spare-tire-kit'))).toBe(false);
+    });
   });
 
   describe('WhileYouWaitGear UI Component', () => {

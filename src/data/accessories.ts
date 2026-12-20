@@ -158,6 +158,76 @@ export const ESSENTIAL_ACCESSORIES: AccessoryItem[] = [
     fallbackIcon: 'luggage',
   },
   {
+    id: 'sienna-compact-spare-tire-kit',
+    title: 'Compact Spare Tire & Jack Kit',
+    category: 'protection',
+    description:
+      'Complete donut wheel, scissor jack, lug wrench, and carrying case for trims shipped with only a sealant kit.',
+    estimatedPriceCad: '$600 – $1,150 CAD',
+    url: buildAmazonCaSearchUrl('2021-2027 Toyota Sienna compact spare tire kit'),
+    searchQuery: '2021-2027 Toyota Sienna compact spare tire kit',
+    amazonFallbackQuery: '2021-2027 Toyota Sienna compact spare tire kit',
+    applicableModels: ['Sienna', 'sienna', 'sienna-hybrid'],
+    badge: 'No Factory Spare Fix',
+    fallbackIcon: 'wrench',
+  },
+  {
+    id: 'prius-compact-spare-tire-kit',
+    title: 'Compact Spare Tire & Jack Kit',
+    category: 'protection',
+    description:
+      'Emergency spare wheel and jack kit to avoid being stranded by hard-to-find Prius tire sizes.',
+    estimatedPriceCad: '$550 – $1,100 CAD',
+    url: buildAmazonCaSearchUrl('2023-2027 Toyota Prius compact spare tire kit'),
+    searchQuery: '2023-2027 Toyota Prius compact spare tire kit',
+    amazonFallbackQuery: '2023-2027 Toyota Prius compact spare tire kit',
+    applicableModels: ['Prius', 'prius', 'prius-prime', 'prius-phev'],
+    badge: 'Essential for 19" & 17" Trims',
+    fallbackIcon: 'wrench',
+  },
+  {
+    id: 'corolla-cross-hybrid-spare-tire-kit',
+    title: 'Hybrid Compact Spare Tire Kit',
+    category: 'protection',
+    description:
+      'Model-specific spare wheel and changing kit for Corolla Cross Hybrid trims that omit the factory spare well.',
+    estimatedPriceCad: '$485 – $1,150 CAD',
+    url: buildAmazonCaSearchUrl('2023-2027 Toyota Corolla Cross Hybrid spare tire kit'),
+    searchQuery: '2023-2027 Toyota Corolla Cross Hybrid spare tire kit',
+    amazonFallbackQuery: '2023-2027 Toyota Corolla Cross Hybrid spare tire kit',
+    applicableModels: ['Corolla Cross', 'corolla-cross', 'corolla-cross-hybrid'],
+    badge: 'Hybrid Trims Only',
+    fallbackIcon: 'wrench',
+  },
+  {
+    id: 'corolla-hybrid-spare-tire-kit',
+    title: 'Compact Spare Tire & Jack Kit',
+    category: 'protection',
+    description:
+      'Space-saving emergency spare and jack kit for Corolla Hybrid models equipped only with a 12V sealant kit.',
+    estimatedPriceCad: '$480 – $1,050 CAD',
+    url: buildAmazonCaSearchUrl('Toyota Corolla Hybrid compact spare tire kit'),
+    searchQuery: 'Toyota Corolla Hybrid compact spare tire kit',
+    amazonFallbackQuery: 'Toyota Corolla Hybrid compact spare tire kit',
+    applicableModels: ['Corolla', 'corolla', 'corolla-hybrid'],
+    badge: 'Hybrid Repair-Kit Upgrade',
+    fallbackIcon: 'wrench',
+  },
+  {
+    id: 'bz4x-compact-spare-tire-kit',
+    title: 'Compact Spare Tire & Jack Kit',
+    category: 'protection',
+    description:
+      'Cargo-stowed compact spare wheel and jack kit for bZ / bZ4X models without a factory spare tire.',
+    estimatedPriceCad: '$600 – $1,150 CAD',
+    url: buildAmazonCaSearchUrl('Toyota bZ4X compact spare tire kit'),
+    searchQuery: 'Toyota bZ4X compact spare tire kit',
+    amazonFallbackQuery: 'Toyota bZ4X compact spare tire kit',
+    applicableModels: ['bz4x', 'bz'],
+    badge: 'EV Roadside Backup',
+    fallbackIcon: 'wrench',
+  },
+  {
     id: 'rav4-padded-armrest-cover',
     title: 'Custom-Fit Padded Center Console Armrest Cover',
     category: 'comfort',
@@ -678,6 +748,9 @@ export function getAccessoriesForModel(
   } else {
     // Filter items that match the model or are universal
     matching = ESSENTIAL_ACCESSORIES.filter((item) => {
+      if (item.id === 'corolla-hybrid-spare-tire-kit' && normalized.toLowerCase() === 'corolla cross') {
+        return false;
+      }
       if (item.applicableModels.includes('universal')) return true;
       return item.applicableModels.some(
         (m) =>
