@@ -15,6 +15,7 @@ export interface CupHolderDiagramProps {
   imageSrc?: string;
   alt: string;
   compact?: boolean;
+  size?: 'sm' | 'default';
   className?: string;
 }
 
@@ -215,6 +216,7 @@ export function CupHolderDiagram({
   imageSrc,
   alt,
   compact = false,
+  size = 'default',
   className,
 }: CupHolderDiagramProps) {
   const [imgError, setImgError] = useState(false);
@@ -224,7 +226,7 @@ export function CupHolderDiagram({
     return (
       <div
         className={cn(
-          'relative w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 shrink-0 flex items-center justify-center overflow-hidden p-1',
+          'relative w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 shrink-0 flex items-center justify-center overflow-hidden p-1',
           className
         )}
       >
@@ -233,7 +235,31 @@ export function CupHolderDiagram({
             src={imageSrc!}
             alt={alt}
             fill
-            sizes="40px"
+            sizes="32px"
+            className="object-cover"
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          renderVariantSvg(variant, true, alt)
+        )}
+      </div>
+    );
+  }
+
+  if (size === 'sm') {
+    return (
+      <div
+        className={cn(
+          'relative w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center overflow-hidden p-1.5',
+          className
+        )}
+      >
+        {showImage ? (
+          <Image
+            src={imageSrc!}
+            alt={alt}
+            fill
+            sizes="64px"
             className="object-cover"
             onError={() => setImgError(true)}
           />

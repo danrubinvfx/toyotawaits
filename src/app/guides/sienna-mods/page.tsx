@@ -13,6 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import {
   AlertTriangle,
   Car,
+  ChevronDown,
   Clock,
   ExternalLink,
   ShieldCheck,
@@ -194,39 +195,110 @@ export default function SiennaModsGuidePage() {
       <section
         id="cup-holder-expanders"
         data-testid="sienna-cup-holder-comparison"
-        className="space-y-5"
+        className="space-y-3"
       >
         <div className="space-y-2">
-          <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
             <Sliders className="h-5 w-5 text-amber-500 shrink-0" />
             Day-One Fix: Best Toyota Sienna Cup Holder Expanders (Head-to-Head Comparison)
           </h2>
 
-          {/* Short Problem Callout */}
-          <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 dark:bg-amber-500/10 p-4 space-y-1.5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
-              <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-              Why the Sienna&apos;s 18 Cup Holders Still Need a Fix
-            </h3>
-            <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
-              On 4th-gen (2021–2027) Siennas, the two rear front-console slots taper sharply (&ldquo;sippy cup&rdquo; holders) so even standard 12 oz cans wobble, wide 32–40 oz bottles (Hydro Flask, Yeti, Owala, Nalgene) do not fit anywhere upright, and tall bottles placed in the front-most slot can hit the lower dash overhang.
-            </p>
+          {/* Compact 2-Line Problem Callout */}
+          <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 dark:bg-amber-500/10 p-3 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-snug">
+            <span className="font-bold text-amber-700 dark:text-amber-300 inline-flex items-center gap-1 mr-1.5">
+              <AlertTriangle className="h-3.5 w-3.5 shrink-0 inline" />
+              Why the Sienna&apos;s 18 Cup Holders Still Need a Fix:
+            </span>
+            4th-gen (2021–2027) rear console slots taper sharply so cans wobble, 32–40 oz bottles (Hydro Flask, Yeti, Owala) don&apos;t fit upright, and tall bottles in the front-most slot hit the dash overhang.
           </div>
         </div>
 
-        {/* Responsive Head-to-Head Comparison Matrix */}
-        <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-2xs bg-white dark:bg-zinc-950">
-          <div className="overflow-x-auto">
+        {/* 4 Reviewed Picks: Mobile Horizontal Snap Carousel / Desktop 2x2 Grid */}
+        <div
+          data-testid="sienna-cup-holder-cards"
+          className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-4 px-4 sm:grid sm:grid-cols-2 sm:gap-3 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible"
+        >
+          {CUP_HOLDER_COMPARISON_DATA.map((item) => (
+            <div
+              key={item.slug}
+              className="w-[275px] shrink-0 snap-start sm:w-auto rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-3 shadow-2xs flex flex-col justify-between gap-2.5"
+            >
+              {/* Top Row: 64x64 CupHolderDiagram + Badge, Short Title, Price Tier */}
+              <div className="flex items-start gap-2.5">
+                <CupHolderDiagram
+                  variant={item.diagramVariant}
+                  alt={item.diagramAlt}
+                  size="sm"
+                />
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex flex-wrap items-center justify-between gap-1">
+                    <Badge
+                      className={`text-[10px] font-bold px-1.5 py-0 ${
+                        item.highlight
+                          ? 'bg-amber-500 text-zinc-950 hover:bg-amber-400'
+                          : 'bg-zinc-800 text-amber-300 border border-amber-500/30'
+                      }`}
+                    >
+                      {item.badge}
+                    </Badge>
+                    <span className="text-[10px] font-mono font-semibold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded">
+                      {item.priceTier}
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-50 leading-tight truncate">
+                    {item.tableName}
+                  </h3>
+                </div>
+              </div>
+
+              {/* Middle: Max 2 Short Lines */}
+              <div className="space-y-0.5 text-xs leading-snug">
+                <p className="text-zinc-700 dark:text-zinc-200 line-clamp-1">
+                  <span className="font-bold text-amber-600 dark:text-amber-400">Best For: </span>
+                  {item.bestFor}
+                </p>
+                <p className="text-zinc-500 dark:text-zinc-400 line-clamp-1">
+                  <span className="font-semibold text-zinc-700 dark:text-zinc-300">Note: </span>
+                  {item.tradeOff}
+                </p>
+              </div>
+
+              {/* Bottom: Compact Full-Width CTA */}
+              <Button
+                asChild
+                className="w-full h-8 text-xs bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold shadow-sm"
+              >
+                <a
+                  href={`/out/${item.slug}?placement=guide_sienna_mods&model=sienna`}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer nofollow"
+                  className="inline-flex items-center justify-center gap-1"
+                >
+                  <span>{item.ctaLabel}</span>
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+              </Button>
+            </div>
+          ))}
+        </div>
+
+        {/* Collapsible Comparison Matrix (Closed by Default, SSR-rendered for SEO) */}
+        <details className="group rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-2xs bg-white dark:bg-zinc-950">
+          <summary className="cursor-pointer list-none px-4 py-2.5 bg-zinc-100/80 dark:bg-zinc-900/80 text-xs font-bold text-zinc-800 dark:text-zinc-200 flex items-center justify-between gap-2 select-none hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
+            <span>Compare All 4 Specs Side-by-Side (Base, Clearance, Handle Slot)</span>
+            <ChevronDown className="h-4 w-4 text-zinc-500 transition-transform group-open:rotate-180 shrink-0" />
+          </summary>
+          <div className="overflow-x-auto border-t border-zinc-200 dark:border-zinc-800">
             <table className="w-full text-xs text-left border-collapse min-w-[720px]">
               <thead className="bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold uppercase tracking-wider text-[11px]">
                 <tr>
-                  <th className="py-3.5 px-4">Model</th>
-                  <th className="py-3.5 px-3">Base Style</th>
-                  <th className="py-3.5 px-3">Bottle Fit</th>
-                  <th className="py-3.5 px-3">Side-by-Side Clearance</th>
-                  <th className="py-3.5 px-3">Mug Handle Slot</th>
-                  <th className="py-3.5 px-3">Price Tier</th>
-                  <th className="py-3.5 px-4 text-right">Link</th>
+                  <th className="py-3 px-4">Model</th>
+                  <th className="py-3 px-3">Base Style</th>
+                  <th className="py-3 px-3">Bottle Fit</th>
+                  <th className="py-3 px-3">Side-by-Side Clearance</th>
+                  <th className="py-3 px-3">Mug Handle Slot</th>
+                  <th className="py-3 px-3">Price Tier</th>
+                  <th className="py-3 px-4 text-right">Link</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
@@ -239,8 +311,8 @@ export default function SiennaModsGuidePage() {
                         : 'hover:bg-zinc-50/70 dark:hover:bg-zinc-900/40 transition-colors'
                     }
                   >
-                    <td className="py-3.5 px-4">
-                      <div className="flex items-center gap-3">
+                    <td className="py-3 px-4">
+                      <div className="flex items-center gap-2.5">
                         <div className="hidden sm:block shrink-0">
                           <CupHolderDiagram
                             variant={row.diagramVariant}
@@ -254,7 +326,7 @@ export default function SiennaModsGuidePage() {
                           </div>
                           <Badge
                             variant={row.highlight ? 'default' : 'outline'}
-                            className={`text-[10px] mt-1 ${
+                            className={`text-[10px] mt-0.5 ${
                               row.highlight
                                 ? 'bg-amber-500 text-zinc-950 font-bold hover:bg-amber-400'
                                 : 'text-zinc-500'
@@ -265,22 +337,22 @@ export default function SiennaModsGuidePage() {
                         </div>
                       </div>
                     </td>
-                    <td className="py-3.5 px-3 text-zinc-700 dark:text-zinc-300">
+                    <td className="py-3 px-3 text-zinc-700 dark:text-zinc-300">
                       {row.baseStyle}
                     </td>
-                    <td className="py-3.5 px-3 text-zinc-700 dark:text-zinc-300">
+                    <td className="py-3 px-3 text-zinc-700 dark:text-zinc-300">
                       {row.bottleFit}
                     </td>
-                    <td className="py-3.5 px-3 text-zinc-700 dark:text-zinc-300">
+                    <td className="py-3 px-3 text-zinc-700 dark:text-zinc-300">
                       {row.clearance}
                     </td>
-                    <td className="py-3.5 px-3 text-zinc-700 dark:text-zinc-300">
+                    <td className="py-3 px-3 text-zinc-700 dark:text-zinc-300">
                       {row.mugHandleSlot}
                     </td>
-                    <td className="py-3.5 px-3 font-mono font-semibold text-zinc-900 dark:text-zinc-100">
+                    <td className="py-3 px-3 font-mono font-semibold text-zinc-900 dark:text-zinc-100">
                       {row.priceTier}
                     </td>
-                    <td className="py-3.5 px-4 text-right">
+                    <td className="py-3 px-4 text-right">
                       <a
                         href={`/out/${row.slug}?placement=guide_sienna_mods&model=sienna`}
                         target="_blank"
@@ -295,84 +367,17 @@ export default function SiennaModsGuidePage() {
               </tbody>
             </table>
           </div>
-        </div>
-
-        {/* 4-Card Reviewed Picks Grid (2x2 on Desktop) */}
-        <div
-          data-testid="sienna-cup-holder-cards"
-          className="grid grid-cols-1 md:grid-cols-2 gap-4"
-        >
-          {CUP_HOLDER_COMPARISON_DATA.map((item) => (
-            <div
-              key={item.slug}
-              className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 overflow-hidden shadow-2xs flex flex-col"
-            >
-              <div className="relative">
-                <CupHolderDiagram
-                  variant={item.diagramVariant}
-                  alt={item.diagramAlt}
-                />
-                <Badge
-                  className={`absolute top-3 left-3 text-[10px] font-bold shadow-sm ${
-                    item.highlight
-                      ? 'bg-amber-500 text-zinc-950 hover:bg-amber-400'
-                      : 'bg-zinc-950/90 text-amber-300 border border-amber-500/40'
-                  }`}
-                >
-                  {item.badge}
-                </Badge>
-              </div>
-
-              <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
-                <div className="space-y-2.5">
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-50 leading-snug">
-                      {item.title}
-                    </h3>
-                    <span className="shrink-0 text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded">
-                      {item.priceTier}
-                    </span>
-                  </div>
-
-                  <p className="text-xs text-zinc-700 dark:text-zinc-200 leading-relaxed">
-                    <span className="font-bold text-amber-600 dark:text-amber-400">Best For: </span>
-                    {item.bestFor}
-                  </p>
-
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                    <span className="font-semibold text-zinc-800 dark:text-zinc-200">Fitment Trade-Off: </span>
-                    {item.tradeOff}
-                  </p>
-                </div>
-
-                <Button
-                  asChild
-                  className="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold shadow-sm"
-                >
-                  <a
-                    href={`/out/${item.slug}?placement=guide_sienna_mods&model=sienna`}
-                    target="_blank"
-                    rel="sponsored noopener noreferrer nofollow"
-                    className="inline-flex items-center justify-center gap-1.5"
-                  >
-                    <span>{item.ctaLabel}</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                </Button>
-              </div>
-            </div>
-          ))}
-        </div>
+        </details>
 
         {/* 1-Line No-Adapter Alternative Tip */}
-        <p className="text-xs text-zinc-600 dark:text-zinc-400 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/40 px-4 py-3">
+        <p className="text-xs text-zinc-600 dark:text-zinc-400 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/40 px-3.5 py-2.5">
           <span className="font-bold text-zinc-900 dark:text-zinc-100">No-Adapter Alternative: </span>
           Tapered-base tumblers (2.7&quot; or narrower base, like a 40 oz Stanley or 30 oz Owala FreeSip Sway) fit the two larger front console slots natively.
         </p>
       </section>
 
       {/* Upgrades Section */}
-      <section className="space-y-6">
+      <section className="space-y-3">
         {/* Muslogy 2% Off Direct Partner Gear Shelf */}
         <div
           data-testid="sienna-muslogy-partner-shelf"

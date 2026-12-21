@@ -228,39 +228,33 @@ export function GearItemCard({
     <article
       id={`item-${rank}`}
       data-testid={`checklist-item-${slug}`}
-      className="scroll-mt-24 rounded-2xl border border-border/80 bg-card p-5 shadow-sm space-y-4"
+      className="scroll-mt-24 rounded-2xl border border-border/80 bg-card p-3.5 sm:p-4 shadow-sm space-y-2.5"
     >
       {/* Card Header Row */}
-      <div className="space-y-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge className="bg-amber-500 text-zinc-950 font-bold text-xs hover:bg-amber-400">
+      <div className="space-y-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Badge className="bg-amber-500 text-zinc-950 font-bold text-[11px] hover:bg-amber-400">
             #{rank} &middot; {badgeText}
           </Badge>
-          <Badge
-            variant="outline"
-            className="border-amber-500/30 text-amber-600 dark:text-amber-300 text-xs font-semibold"
-          >
-            {fitmentPill}
-          </Badge>
           {priceEst && (
-            <Badge variant="secondary" className="text-xs font-semibold">
+            <Badge variant="secondary" className="text-[11px] font-semibold">
               {priceEst}
             </Badge>
           )}
         </div>
-        <h3 className="text-lg sm:text-xl font-black tracking-tight text-zinc-950 dark:text-zinc-50 leading-snug">
+        <h3 className="text-base sm:text-lg font-black tracking-tight text-zinc-950 dark:text-zinc-50 leading-snug">
           {title}
         </h3>
       </div>
 
-      {/* Visual Thumbnail + Scannable 3-Element Body */}
-      <div className="flex flex-col sm:flex-row gap-4 items-start">
-        <div className="w-[88px] h-[88px] sm:w-[112px] sm:h-[112px] shrink-0 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 overflow-hidden flex items-center justify-center">
+      {/* Visual Thumbnail + Scannable Body */}
+      <div className="flex flex-row gap-3 items-start">
+        <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 overflow-hidden flex items-center justify-center">
           {imageUrl && !imgFailed ? (
             <img
               src={imageUrl}
               alt={title}
-              className="w-full h-full object-contain p-1.5"
+              className="w-full h-full object-contain p-1"
               loading="lazy"
               onError={() => setImgFailed(true)}
             />
@@ -269,32 +263,38 @@ export function GearItemCard({
           )}
         </div>
 
-        <div className="flex-1 min-w-0 space-y-3 w-full">
+        <div className="flex-1 min-w-0 space-y-2 w-full">
           {/* 1. 1-line bold "Best For:" takeaway */}
-          <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100 leading-snug">
+          <p className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 leading-snug">
             <span className="text-amber-600 dark:text-amber-400">Best For:</span> {bestFor}
           </p>
 
-          {/* 2. 2-3 concise bullet points */}
-          <ul className="space-y-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300">
-            {bullets.slice(0, 3).map((bullet, idx) => (
-              <li key={idx} className="flex items-start gap-2 leading-snug">
-                <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+          {/* 2. Max 2 concise bullet points */}
+          <ul className="space-y-1 text-xs leading-snug text-zinc-600 dark:text-zinc-300">
+            {bullets.slice(0, 2).map((bullet, idx) => (
+              <li key={idx} className="flex items-start gap-1.5 leading-snug">
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0 mt-0.5" />
                 <span>{bullet}</span>
               </li>
             ))}
           </ul>
 
-          {/* 3. Full-width (mobile) / inline (desktop) primary CTA button */}
-          <div className="pt-1">
+          {/* 3. Inline Footer Row: Fitment Pill + Compact CTA Button */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <Badge
+              variant="outline"
+              className="border-amber-500/30 text-amber-600 dark:text-amber-300 text-[11px] font-semibold"
+            >
+              {fitmentPill}
+            </Badge>
             <a
               href={href}
               target="_blank"
               rel={rel}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm px-5 py-2.5 shadow-sm transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs py-1.5 px-3 shadow-sm transition-colors"
             >
               <span>{resolvedCta}</span>
-              <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+              <ExternalLink className="h-3 w-3 shrink-0" />
             </a>
           </div>
         </div>

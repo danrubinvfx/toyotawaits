@@ -29,6 +29,14 @@ describe('Sienna Cup Holder Expander Comparison (/guides/sienna-mods)', () => {
     expect(section).toBeInTheDocument();
     expect(cardsGrid).toBeInTheDocument();
 
+    // Collapsible comparison matrix is closed by default but keeps all 4 rows in SSR HTML
+    const detailsEl = section.querySelector('details');
+    expect(detailsEl).not.toBeNull();
+    expect(detailsEl).not.toHaveAttribute('open');
+    expect(
+      screen.getByText('Compare All 4 Specs Side-by-Side (Base, Clearance, Handle Slot)')
+    ).toBeInTheDocument();
+
     // All 4 reviewed /out/sienna-cup-holder-* slugs appear in both table and cards with proper rel & target
     for (const slug of REVIEWED_SLUGS) {
       const links = section.querySelectorAll(`a[href^="/out/${slug}"]`);
@@ -80,7 +88,7 @@ describe('Sienna Cup Holder Expander Comparison (/guides/sienna-mods)', () => {
     const section = screen.getByTestId('sienna-cup-holder-comparison');
 
     const svgPreviews = section.querySelectorAll('svg[role="img"]');
-    // 4 compact table thumbnails + 4 card 16:9 previews = 8 accessible SVG diagrams
+    // 4 compact table thumbnails + 4 card size="sm" previews = 8 accessible SVG diagrams
     expect(svgPreviews.length).toBe(8);
     svgPreviews.forEach((svg) => {
       const ariaLabel = svg.getAttribute('aria-label') || '';
