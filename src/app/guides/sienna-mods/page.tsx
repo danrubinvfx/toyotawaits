@@ -5,17 +5,107 @@ import { GuideHero } from '@/components/guides/guide-hero';
 import { ToolChecklist } from '@/components/guides/tool-checklist';
 import { GearItemCard, QuickJumpGrid, type QuickJumpItem } from '@/components/guides/GearItemCard';
 import { GearCard } from '@/components/gear/GearCard';
+import { CupHolderDiagram, type CupHolderDiagramVariant } from '@/components/gear/CupHolderDiagram';
 import { MapleTorqueGuideBanner } from '@/components/gear/MapleTorqueGuideBanner';
 import { GuideDisclaimer } from '@/components/common/GuideDisclaimer';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
+  AlertTriangle,
   Car,
   Clock,
+  ExternalLink,
   ShieldCheck,
+  Sliders,
 } from 'lucide-react';
 
 export const revalidate = 604800;
+
+interface CupHolderReviewEntry {
+  slug: string;
+  tableName: string;
+  title: string;
+  badge: string;
+  diagramVariant: CupHolderDiagramVariant;
+  diagramAlt: string;
+  baseStyle: string;
+  bottleFit: string;
+  clearance: string;
+  mugHandleSlot: 'Yes' | 'No';
+  priceTier: string;
+  ctaLabel: 'Check Price on Amazon ↗' | 'Browse on Etsy ↗';
+  bestFor: string;
+  tradeOff: string;
+  highlight?: boolean;
+}
+
+const CUP_HOLDER_COMPARISON_DATA: CupHolderReviewEntry[] = [
+  {
+    slug: 'sienna-cup-holder-swigzy',
+    tableName: 'Swigzy Offset Expander',
+    title: 'Swigzy Offset Car Cup Holder Expander',
+    badge: 'Best Overall · Offset Base',
+    diagramVariant: 'swigzy-offset',
+    diagramAlt: 'Technical diagram of Swigzy Offset Car Cup Holder Expander showing off-center twist-lock base and silicone grip tabs clearing the adjacent Sienna slot',
+    baseStyle: 'Offset twist-lock (2.6"–3.8")',
+    bottleFit: '32–40 oz (up to 9.8 cm)',
+    clearance: 'Yes (clears adjacent slot)',
+    mugHandleSlot: 'No',
+    priceTier: '$$$ (Premium)',
+    ctaLabel: 'Check Price on Amazon ↗',
+    bestFor: 'Rattle-free daily highway driving with 32–40 oz Hydro Flask, Yeti, or Nalgene bottles.',
+    tradeOff: 'Sits on a higher tier above the console, so extra-tall bottles can near the lower dash overhang in the front-most slot.',
+    highlight: true,
+  },
+  {
+    slug: 'sienna-cup-holder-seven-sparta',
+    tableName: 'SEVEN SPARTA Offset',
+    title: 'SEVEN SPARTA Offset Car Cup Holder Expander',
+    badge: 'Best Value · Mug Handle Slot',
+    diagramVariant: 'seven-sparta-handle',
+    diagramAlt: 'Technical diagram of SEVEN SPARTA Offset Car Cup Holder Expander showing 1-inch sideways offset base and U-shaped mug handle cutout',
+    baseStyle: 'Offset twist-lock (2.5"–3.75")',
+    bottleFit: '32–40 oz (up to 9.7 cm)',
+    clearance: 'Yes (shifts 1" sideways)',
+    mugHandleSlot: 'Yes',
+    priceTier: '$$ (Mid-Range)',
+    ctaLabel: 'Check Price on Amazon ↗',
+    bestFor: 'Coffee commuters who alternate between wide insulated bottles and handled travel mugs.',
+    tradeOff: 'Two-piece screw-together base must be snugged down firmly before twisting into the Sienna slot to prevent loosening.',
+  },
+  {
+    slug: 'sienna-cup-holder-etsy-3d',
+    tableName: '3D-Printed Sienna Insert (Etsy)',
+    title: 'Custom 3D-Printed 2021-2026 Sienna Cup Holder Insert (PETG)',
+    badge: 'Custom Direct Fit · No Twist Lock',
+    diagramVariant: 'etsy-petg-custom',
+    diagramAlt: 'Technical diagram of Custom 3D-Printed PETG Sienna Cup Holder Insert sitting flush inside the factory console recess with lower dash clearance',
+    baseStyle: 'Custom PETG drop-in',
+    bottleFit: 'Exact size (up to 97 mm)',
+    clearance: 'Yes (molded per slot)',
+    mugHandleSlot: 'No',
+    priceTier: '$$ (Custom)',
+    ctaLabel: 'Browse on Etsy ↗',
+    bestFor: 'Owners who want an OEM-flush drop-in that maximizes vertical clearance under the lower dash.',
+    tradeOff: 'Requires matching your exact bottle diameter when ordering and does not expand to fit other bottle sizes.',
+  },
+  {
+    slug: 'sienna-cup-holder-amazon-basics',
+    tableName: 'Amazon Basics Expander',
+    title: 'Amazon Basics Adjustable Car Cup Holder Expander',
+    badge: 'Budget Pick · Single Bottle',
+    diagramVariant: 'amazon-basics-centered',
+    diagramAlt: 'Technical diagram of Amazon Basics Adjustable Car Cup Holder Expander showing centered twist-lock base and tight side-by-side slot clearance',
+    baseStyle: 'Centered twist-lock (2.6"–3.9")',
+    bottleFit: '32–40 oz (up to 9.65 cm)',
+    clearance: 'Tight (crowds next slot)',
+    mugHandleSlot: 'No',
+    priceTier: '$ (Budget)',
+    ctaLabel: 'Check Price on Amazon ↗',
+    bestFor: 'Solo drivers or occasional road-trippers who only need one oversized bottle slot in the front console.',
+    tradeOff: 'Centered twist-lock base rises straight up and crowds the neighboring Sienna cup holder when holding a wide bottle.',
+  },
+];
 
 export function generateMetadata(): Metadata {
   const currentDate = new Date();
@@ -99,6 +189,187 @@ export default function SiennaModsGuidePage() {
           </Link>
         </Button>
       </div>
+
+      {/* Day-One Fix: Cup Holder Expander Head-to-Head Comparison */}
+      <section
+        id="cup-holder-expanders"
+        data-testid="sienna-cup-holder-comparison"
+        className="space-y-5"
+      >
+        <div className="space-y-2">
+          <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
+            <Sliders className="h-5 w-5 text-amber-500 shrink-0" />
+            Day-One Fix: Best Toyota Sienna Cup Holder Expanders (Head-to-Head Comparison)
+          </h2>
+
+          {/* Short Problem Callout */}
+          <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 dark:bg-amber-500/10 p-4 space-y-1.5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
+              <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+              Why the Sienna&apos;s 18 Cup Holders Still Need a Fix
+            </h3>
+            <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+              On 4th-gen (2021–2027) Siennas, the two rear front-console slots taper sharply (&ldquo;sippy cup&rdquo; holders) so even standard 12 oz cans wobble, wide 32–40 oz bottles (Hydro Flask, Yeti, Owala, Nalgene) do not fit anywhere upright, and tall bottles placed in the front-most slot can hit the lower dash overhang.
+            </p>
+          </div>
+        </div>
+
+        {/* Responsive Head-to-Head Comparison Matrix */}
+        <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-2xs bg-white dark:bg-zinc-950">
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs text-left border-collapse min-w-[720px]">
+              <thead className="bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold uppercase tracking-wider text-[11px]">
+                <tr>
+                  <th className="py-3.5 px-4">Model</th>
+                  <th className="py-3.5 px-3">Base Style</th>
+                  <th className="py-3.5 px-3">Bottle Fit</th>
+                  <th className="py-3.5 px-3">Side-by-Side Clearance</th>
+                  <th className="py-3.5 px-3">Mug Handle Slot</th>
+                  <th className="py-3.5 px-3">Price Tier</th>
+                  <th className="py-3.5 px-4 text-right">Link</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+                {CUP_HOLDER_COMPARISON_DATA.map((row) => (
+                  <tr
+                    key={row.slug}
+                    className={
+                      row.highlight
+                        ? 'bg-amber-500/5 dark:bg-amber-500/10 font-medium'
+                        : 'hover:bg-zinc-50/70 dark:hover:bg-zinc-900/40 transition-colors'
+                    }
+                  >
+                    <td className="py-3.5 px-4">
+                      <div className="flex items-center gap-3">
+                        <div className="hidden sm:block shrink-0">
+                          <CupHolderDiagram
+                            variant={row.diagramVariant}
+                            alt={row.diagramAlt}
+                            compact
+                          />
+                        </div>
+                        <div>
+                          <div className="font-bold text-zinc-900 dark:text-zinc-100">
+                            {row.tableName}
+                          </div>
+                          <Badge
+                            variant={row.highlight ? 'default' : 'outline'}
+                            className={`text-[10px] mt-1 ${
+                              row.highlight
+                                ? 'bg-amber-500 text-zinc-950 font-bold hover:bg-amber-400'
+                                : 'text-zinc-500'
+                            }`}
+                          >
+                            {row.badge}
+                          </Badge>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="py-3.5 px-3 text-zinc-700 dark:text-zinc-300">
+                      {row.baseStyle}
+                    </td>
+                    <td className="py-3.5 px-3 text-zinc-700 dark:text-zinc-300">
+                      {row.bottleFit}
+                    </td>
+                    <td className="py-3.5 px-3 text-zinc-700 dark:text-zinc-300">
+                      {row.clearance}
+                    </td>
+                    <td className="py-3.5 px-3 text-zinc-700 dark:text-zinc-300">
+                      {row.mugHandleSlot}
+                    </td>
+                    <td className="py-3.5 px-3 font-mono font-semibold text-zinc-900 dark:text-zinc-100">
+                      {row.priceTier}
+                    </td>
+                    <td className="py-3.5 px-4 text-right">
+                      <a
+                        href={`/out/${row.slug}?placement=guide_sienna_mods&model=sienna`}
+                        target="_blank"
+                        rel="sponsored noopener noreferrer nofollow"
+                        className="inline-flex items-center gap-1 font-semibold text-amber-600 dark:text-amber-400 hover:underline whitespace-nowrap"
+                      >
+                        {row.ctaLabel}
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* 4-Card Reviewed Picks Grid (2x2 on Desktop) */}
+        <div
+          data-testid="sienna-cup-holder-cards"
+          className="grid grid-cols-1 md:grid-cols-2 gap-4"
+        >
+          {CUP_HOLDER_COMPARISON_DATA.map((item) => (
+            <div
+              key={item.slug}
+              className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 overflow-hidden shadow-2xs flex flex-col"
+            >
+              <div className="relative">
+                <CupHolderDiagram
+                  variant={item.diagramVariant}
+                  alt={item.diagramAlt}
+                />
+                <Badge
+                  className={`absolute top-3 left-3 text-[10px] font-bold shadow-sm ${
+                    item.highlight
+                      ? 'bg-amber-500 text-zinc-950 hover:bg-amber-400'
+                      : 'bg-zinc-950/90 text-amber-300 border border-amber-500/40'
+                  }`}
+                >
+                  {item.badge}
+                </Badge>
+              </div>
+
+              <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+                <div className="space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-50 leading-snug">
+                      {item.title}
+                    </h3>
+                    <span className="shrink-0 text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded">
+                      {item.priceTier}
+                    </span>
+                  </div>
+
+                  <p className="text-xs text-zinc-700 dark:text-zinc-200 leading-relaxed">
+                    <span className="font-bold text-amber-600 dark:text-amber-400">Best For: </span>
+                    {item.bestFor}
+                  </p>
+
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    <span className="font-semibold text-zinc-800 dark:text-zinc-200">Fitment Trade-Off: </span>
+                    {item.tradeOff}
+                  </p>
+                </div>
+
+                <Button
+                  asChild
+                  className="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold shadow-sm"
+                >
+                  <a
+                    href={`/out/${item.slug}?placement=guide_sienna_mods&model=sienna`}
+                    target="_blank"
+                    rel="sponsored noopener noreferrer nofollow"
+                    className="inline-flex items-center justify-center gap-1.5"
+                  >
+                    <span>{item.ctaLabel}</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </Button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* 1-Line No-Adapter Alternative Tip */}
+        <p className="text-xs text-zinc-600 dark:text-zinc-400 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/40 px-4 py-3">
+          <span className="font-bold text-zinc-900 dark:text-zinc-100">No-Adapter Alternative: </span>
+          Tapered-base tumblers (2.7&quot; or narrower base, like a 40 oz Stanley or 30 oz Owala FreeSip Sway) fit the two larger front console slots natively.
+        </p>
+      </section>
 
       {/* Upgrades Section */}
       <section className="space-y-6">
@@ -298,7 +569,7 @@ export default function SiennaModsGuidePage() {
           ToyotaWaits.ca participates in privacy-safe affiliate programs. When you follow product links via <code>/out/[slug]</code>, we may earn an affiliate commission at no extra cost to you. We route all outbound clicks through our zero-PII serverless proxy to prevent advertising pixels from tracking your browsing activity.
         </p>
         <p className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">
-          As an Amazon Associate, toyotawaits.ca earns from qualifying purchases at no extra cost to you.
+          As an Amazon Associate, ToyotaWaits earns from qualifying purchases.
         </p>
       </div>
 

@@ -102,6 +102,20 @@ export const OUT_PROXY_URLS: Record<string, string> = {
     'mini USB rechargeable magnetic LED glove box light car',
     'CA'
   ),
+  'sienna-cup-holder-swigzy': buildAmazonAffiliateUrl(
+    'Swigzy car cup holder expander offset base',
+    'CA'
+  ),
+  'sienna-cup-holder-seven-sparta': buildAmazonAffiliateUrl(
+    'Seven Sparta car cup holder expander offset base',
+    'CA'
+  ),
+  'sienna-cup-holder-etsy-3d':
+    'https://www.etsy.com/market/toyota_sienna_cup_holder',
+  'sienna-cup-holder-amazon-basics': buildAmazonAffiliateUrl(
+    'Amazon Basics car cup holder expander adjustable base',
+    'CA'
+  ),
 };
 
 export async function GET(
@@ -208,7 +222,7 @@ export async function GET(
     if (!isOptOut && !telemetryGuard.skip) {
       try {
         const placementParam = searchParams.get('placement');
-        const validPlacements = ['inventory_feed', 'submission_modal', 'donation_toast', 'guide_rav4_mods', 'while_you_wait', 'guide_ecp_warranty', 'guide_warranty'];
+        const validPlacements = ['inventory_feed', 'submission_modal', 'donation_toast', 'guide_rav4_mods', 'guide_sienna_mods', 'while_you_wait', 'guide_ecp_warranty', 'guide_warranty'];
         const effectivePlacement = (placementParam && validPlacements.includes(placementParam)) ? placementParam : 'while_you_wait';
         const modelContext = searchParams.get('model') || null;
 
