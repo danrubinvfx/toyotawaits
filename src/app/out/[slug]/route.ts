@@ -6,6 +6,7 @@ import { buildAmazonDeepLinks, buildAmazonAffiliateUrl } from '@/lib/gear/affili
 import { shouldSkipAffiliateTelemetry } from '@/lib/gear/telemetry-server';
 import {
   getInsuranceAffiliateUrl,
+  getUsInsuranceAffiliateUrl,
   getTradeInAffiliateUrl,
   getTireRetailerAffiliateUrl,
   getDirectBrandPartnerUrl,
@@ -161,7 +162,21 @@ export async function GET(
     // 2. Query target redirect URL (including centralized CPA, tire, and direct brand partners)
     let destinationUrl: string | null = null;
     if (validatedSlug === 'insurance') {
-      destinationUrl = getInsuranceAffiliateUrl(isUS ? 'US' : 'ON');
+      if (isUS) {
+        const usInsuranceUrl = getUsInsuranceAffiliateUrl();
+        if (!usInsuranceUrl) {
+          const fallbackResponse = NextResponse.redirect(
+            new URL('/delivery-prep', request.url),
+            { status: 302 }
+          );
+          fallbackResponse.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate');
+          fallbackResponse.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+          return fallbackResponse;
+        }
+        destinationUrl = usInsuranceUrl;
+      } else {
+        destinationUrl = getInsuranceAffiliateUrl('ON');
+      }
     } else if (validatedSlug === 'trade-in-quote') {
       destinationUrl = getTradeInAffiliateUrl(market);
     } else if (validatedSlug === 'tire-retailer-ca') {

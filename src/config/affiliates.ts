@@ -8,15 +8,29 @@
 export const ONTARIO_INSURANCE_FALLBACK_URL =
   'https://www.ratehub.ca/insurance/best-car-insurance-quote?utm_source=toyotawaits&utm_medium=referral&utm_campaign=ontario_delivery';
 
-export const US_INSURANCE_FALLBACK_URL = 'https://sovrn.co/1f06ea2';
+export const US_INSURANCE_AFFILIATE_URL: string | null =
+  process.env.US_INSURANCE_AFFILIATE_URL?.trim() ||
+  process.env.NEXT_PUBLIC_US_INSURANCE_AFFILIATE_URL?.trim() ||
+  null;
+
+/**
+ * Resolves the configured U.S. auto insurance affiliate URL from environment variables,
+ * or null when no approved U.S. partner (CJ Affiliate / Impact.com) is configured.
+ */
+export function getUsInsuranceAffiliateUrl(): string | null {
+  const configured = (
+    process.env.US_INSURANCE_AFFILIATE_URL ||
+    process.env.NEXT_PUBLIC_US_INSURANCE_AFFILIATE_URL ||
+    ''
+  ).trim();
+  return configured.length > 0 ? configured : null;
+}
 
 export const INSURANCE_AFFILIATE_URLS: Record<string, string> = {
   ON:
     process.env.NEXT_PUBLIC_ONTARIO_INSURANCE_AFFILIATE_URL ||
     ONTARIO_INSURANCE_FALLBACK_URL,
-  US:
-    process.env.NEXT_PUBLIC_US_INSURANCE_AFFILIATE_URL ||
-    US_INSURANCE_FALLBACK_URL,
+  ...(US_INSURANCE_AFFILIATE_URL ? { US: US_INSURANCE_AFFILIATE_URL } : {}),
 };
 
 /**
@@ -25,11 +39,7 @@ export const INSURANCE_AFFILIATE_URLS: Record<string, string> = {
 export function getInsuranceAffiliateUrl(region: 'ON' | 'BC' | 'US' | string = 'ON'): string {
   const normalized = region.trim().toUpperCase();
   if (normalized === 'US' || normalized === 'USA') {
-    return (
-      process.env.NEXT_PUBLIC_US_INSURANCE_AFFILIATE_URL ||
-      INSURANCE_AFFILIATE_URLS.US ||
-      US_INSURANCE_FALLBACK_URL
-    );
+    return getUsInsuranceAffiliateUrl() || '/delivery-prep';
   }
   if (normalized === 'ON' || normalized === 'ONTARIO') {
     return (

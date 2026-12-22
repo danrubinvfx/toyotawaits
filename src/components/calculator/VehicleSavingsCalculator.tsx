@@ -23,6 +23,7 @@ import { Button } from '@/components/ui/button';
 import { getVehiclePresetById } from '@/data/vehicle-presets';
 import { useCalculatorContext } from '@/context/CalculatorContext';
 import { useMarket } from '@/context/MarketContext';
+import { getUsInsuranceAffiliateUrl } from '@/config/affiliates';
 import {
   presetIdToModelSlug,
   presetIdToModelName,
@@ -396,7 +397,7 @@ export function VehicleSavingsCalculator(props: VehicleSavingsCalculatorProps = 
         </div>
       </details>
 
-      {isUs && (
+      {isUs && Boolean(getUsInsuranceAffiliateUrl()) && (
         <article
           data-testid="calculator-us-insurance-card"
           aria-label="Compare New-Vehicle Auto Insurance Quotes Before Pickup"

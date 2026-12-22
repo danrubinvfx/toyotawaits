@@ -633,7 +633,10 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     hostSpy.mockRestore();
   });
 
-  it('renders U.S. FAQ hooks for sienna and prius and /out/insurance card for sienna and rav4 strictly when isUS === true', async () => {
+  it('renders U.S. FAQ hooks for sienna and prius and gates /out/insurance card for sienna and rav4 behind US_INSURANCE_AFFILIATE_URL when isUS === true', async () => {
+    const originalUsInsuranceUrl = process.env.US_INSURANCE_AFFILIATE_URL;
+    delete process.env.US_INSURANCE_AFFILIATE_URL;
+
     // CA check: U.S. FAQ hooks and insurance card must NOT render on CA host
     const siennaCaJsx = await ModelWaitTimePage({
       params: Promise.resolve({ model: 'sienna' }),
@@ -655,25 +658,41 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     }));
 
     try {
-      // US Sienna: FAQ heading + JSON-LD + /out/insurance card
-      const siennaUsJsx = await ModelWaitTimePage({
+      // US Sienna with US_INSURANCE_AFFILIATE_URL unset: FAQ heading renders, insurance card is hidden
+      const siennaUsUnsetJsx = await ModelWaitTimePage({
         params: Promise.resolve({ model: 'sienna' }),
       });
-      const siennaUsRender = render(siennaUsJsx);
+      const siennaUsUnsetRender = render(siennaUsUnsetJsx);
       expect(
-        siennaUsRender.getByRole('heading', {
+        siennaUsUnsetRender.getByRole('heading', {
           level: 2,
           name: 'Sienna Allocation & Waitlist Tracker',
         })
       ).toBeInTheDocument();
+      expect(siennaUsUnsetRender.queryByTestId('us-model-insurance-card')).not.toBeInTheDocument();
+      siennaUsUnsetRender.unmount();
 
+      // US RAV4 with US_INSURANCE_AFFILIATE_URL unset: insurance card is hidden
+      const rav4UsUnsetJsx = await ModelWaitTimePage({
+        params: Promise.resolve({ model: 'rav4' }),
+      });
+      const rav4UsUnsetRender = render(rav4UsUnsetJsx);
+      expect(rav4UsUnsetRender.queryByTestId('us-model-insurance-card')).not.toBeInTheDocument();
+      rav4UsUnsetRender.unmount();
+
+      // US Sienna with US_INSURANCE_AFFILIATE_URL set: /out/insurance card renders
+      process.env.US_INSURANCE_AFFILIATE_URL = 'https://partners.example.com/us-insurance';
+      const siennaUsJsx = await ModelWaitTimePage({
+        params: Promise.resolve({ model: 'sienna' }),
+      });
+      const siennaUsRender = render(siennaUsJsx);
       const siennaInsuranceLink = siennaUsRender.getByTestId('us-model-insurance-cta');
       expect(siennaInsuranceLink).toHaveAttribute('href', '/out/insurance');
       expect(siennaInsuranceLink).toHaveAttribute('target', '_blank');
       expect(siennaInsuranceLink).toHaveAttribute('rel', 'nofollow sponsored noopener');
       siennaUsRender.unmount();
 
-      // US Prius: FAQ heading + JSON-LD (no insurance card)
+      // US Prius: FAQ heading + JSON-LD (no insurance card even when env is set)
       const priusUsJsx = await ModelWaitTimePage({
         params: Promise.resolve({ model: 'prius' }),
       });
@@ -687,7 +706,7 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
       expect(priusUsRender.queryByTestId('us-model-insurance-card')).not.toBeInTheDocument();
       priusUsRender.unmount();
 
-      // US RAV4: /out/insurance card
+      // US RAV4 with US_INSURANCE_AFFILIATE_URL set: /out/insurance card renders
       const rav4UsJsx = await ModelWaitTimePage({
         params: Promise.resolve({ model: 'rav4' }),
       });
@@ -699,6 +718,11 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
       rav4UsRender.unmount();
     } finally {
       hostSpy.mockRestore();
+      if (originalUsInsuranceUrl === undefined) {
+        delete process.env.US_INSURANCE_AFFILIATE_URL;
+      } else {
+        process.env.US_INSURANCE_AFFILIATE_URL = originalUsInsuranceUrl;
+      }
     }
   });
 });

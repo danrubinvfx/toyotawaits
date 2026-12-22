@@ -41,6 +41,7 @@ import {
   type ModelRegistryEntry,
 } from '@/lib/data/model-registry';
 import { getRequestMarketMetadata } from '@/lib/seo/host-metadata';
+import { getUsInsuranceAffiliateUrl } from '@/config/affiliates';
 import { getPopularAccessoryWeights } from '@/lib/data/accessories-popularity';
 import {
   computeModelStats,
@@ -2149,7 +2150,9 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
       <EstimatorDisclaimer className="my-6" />
 
       {/* U.S. Auto Insurance Quote Comparison Card (Sienna & RAV4 only) */}
-      {isUS && (modelConfig.slug === 'sienna' || modelConfig.slug === 'rav4') && (
+      {isUS &&
+        Boolean(getUsInsuranceAffiliateUrl()) &&
+        (modelConfig.slug === 'sienna' || modelConfig.slug === 'rav4') && (
         <section
           aria-label="U.S. Auto Insurance Quote Comparison"
           data-testid="us-model-insurance-card"
