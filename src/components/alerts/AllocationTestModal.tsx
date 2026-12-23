@@ -25,6 +25,8 @@ export interface AllocationTestModalProps {
   onClose: () => void;
   modelSlug: string;
   modelName: string;
+  placement?: 'wait_times' | 'inventory';
+  initialRegion?: string;
 }
 
 const CONFIRMATION_MESSAGES: Record<AllocationIntentChoice, string> = {
@@ -39,12 +41,21 @@ export function AllocationTestModal({
   onClose,
   modelSlug,
   modelName,
+  placement,
+  initialRegion,
 }: AllocationTestModalProps) {
   const { market } = useMarket();
   const regions = getRegionsForMarket(market);
   const regionLabel = getRegionLabel(market);
 
-  const [region, setRegion] = useState<string>(() => getDefaultRegion(market));
+  const resolvePreferredRegion = () => {
+    if (initialRegion && isValidRegionForMarket(initialRegion, market)) {
+      return initialRegion;
+    }
+    return getDefaultRegion(market);
+  };
+
+  const [region, setRegion] = useState<string>(resolvePreferredRegion);
   const [email, setEmail] = useState('');
   const [intentType, setIntentType] = useState<AllocationIntentChoice>('priority_pass_29');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -54,18 +65,21 @@ export function AllocationTestModal({
   // Keep region synchronized with active market (CA vs US isolation)
   useEffect(() => {
     if (!isValidRegionForMarket(region, market)) {
-      setRegion(getDefaultRegion(market));
+      setRegion(resolvePreferredRegion());
     }
-  }, [market, region]);
+  }, [market, region, initialRegion]);
 
-  // Reset transient state when modal opens
+  // Reset transient state and apply preferred region when modal opens
   useEffect(() => {
     if (isOpen) {
       setErrorMessage(null);
       setSubmittedIntent(null);
       setIsSubmitting(false);
+      if (initialRegion && isValidRegionForMarket(initialRegion, market)) {
+        setRegion(initialRegion);
+      }
     }
-  }, [isOpen]);
+  }, [isOpen, initialRegion, market]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -115,6 +129,7 @@ export function AllocationTestModal({
           market,
           region,
           intent_type: intentType,
+          ...(placement ? { placement } : {}),
         });
       }
 

@@ -111,6 +111,7 @@ describe('/inventory host-aware market branching', () => {
       expect(screen.queryByText('BC & ON Fleet (30 Dealers)')).not.toBeInTheDocument();
       expect(screen.queryByTestId('unconfirmed-feed-badge')).not.toBeInTheDocument();
       expect(screen.queryByTestId('inventory-filter-bar')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('allocation-test-banner')).not.toBeInTheDocument();
 
       // Model dropdown pre-populated from ?model=sienna
       const modelSelect = screen.getByTestId('us-model-select') as HTMLSelectElement;

@@ -553,11 +553,13 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
 
         {(modelConfig.slug === 'rav4' ||
           modelConfig.slug === 'sienna' ||
-          modelConfig.slug === 'grand-highlander') && (
+          modelConfig.slug === 'grand-highlander' ||
+          modelConfig.slug === 'corolla-cross') && (
           <Suspense fallback={<Skeleton className="h-20 w-full rounded-2xl my-4" />}>
             <AllocationTestBanner
               modelSlug={modelConfig.slug}
-              modelName={modelConfig.name}
+              modelName={modelConfig.shortName || modelConfig.name}
+              placement="wait_times"
             />
           </Suspense>
         )}

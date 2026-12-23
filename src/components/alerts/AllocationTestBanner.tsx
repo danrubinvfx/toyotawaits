@@ -8,19 +8,26 @@ import { isAnalyticsOptedOut, trackUserEvent } from '@/lib/analytics';
 export interface AllocationTestBannerProps {
   modelSlug: string;
   modelName: string;
+  placement?: 'wait_times' | 'inventory';
+  initialRegion?: string;
   className?: string;
 }
 
 export function AllocationTestBanner({
   modelSlug,
   modelName,
+  placement,
+  initialRegion,
   className = '',
 }: AllocationTestBannerProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleOpen = () => {
     if (!isAnalyticsOptedOut()) {
-      trackUserEvent('allocation_test_banner_clicked', { model: modelSlug });
+      trackUserEvent('allocation_test_banner_clicked', {
+        model: modelSlug,
+        ...(placement ? { placement } : {}),
+      });
     }
     setIsModalOpen(true);
   };
@@ -60,6 +67,8 @@ export function AllocationTestBanner({
             onClose={() => setIsModalOpen(false)}
             modelSlug={modelSlug}
             modelName={modelName}
+            placement={placement}
+            initialRegion={initialRegion}
           />
         )}
       </Suspense>

@@ -814,4 +814,18 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
       hostSpy.mockRestore();
     }
   });
+
+  it('renders AllocationTestBanner with Corolla Cross copy on /wait-times/corolla-cross', async () => {
+    const jsx = await ModelWaitTimePage({
+      params: Promise.resolve({ model: 'corolla-cross' }),
+    });
+    render(jsx);
+
+    expect(screen.getByTestId('allocation-test-banner')).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /Skip the waitlist: Get an instant alert the minute an unreserved Corolla Cross hits a lot in your region\./i
+      )
+    ).toBeInTheDocument();
+  });
 });

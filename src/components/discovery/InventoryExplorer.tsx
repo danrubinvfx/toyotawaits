@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { AllocationTestBanner } from '@/components/alerts/AllocationTestBanner';
 import {
   VehicleListingCard,
   VehicleListingCardProps,
@@ -44,6 +45,28 @@ import {
   normalizeModelName,
   normalizeTrimLabel,
 } from '../../../lib/discovery/normalize';
+
+function resolveAllocationBannerTarget(modelFilter?: string): {
+  modelSlug: string;
+  modelName: string;
+} {
+  const clean = (modelFilter || '').toLowerCase().trim();
+  if (clean && clean !== 'all') {
+    if (clean.includes('grand highlander') || clean.includes('grand-highlander')) {
+      return { modelSlug: 'grand-highlander', modelName: 'Grand Highlander' };
+    }
+    if (clean.includes('corolla cross') || clean.includes('corolla-cross')) {
+      return { modelSlug: 'corolla-cross', modelName: 'Corolla Cross' };
+    }
+    if (clean.includes('rav4')) {
+      return { modelSlug: 'rav4', modelName: 'RAV4' };
+    }
+    if (clean.includes('sienna')) {
+      return { modelSlug: 'sienna', modelName: 'Sienna' };
+    }
+  }
+  return { modelSlug: 'rav4', modelName: 'Toyota' };
+}
 
 function getListingProvince(item: VehicleListingCardProps): 'BC' | 'ON' | 'AB' {
   if (item.dealerProvince) {
@@ -1316,6 +1339,22 @@ export function InventoryExplorer({
         cancellationsCount={cancellationsCount}
         onToggleCancellations={handleToggleCancellations}
       />
+
+      {/* Allocation Priority Pass Validation Banner (CA Active Inventory only) */}
+      {isCanadianMarket && (() => {
+        const allocationTarget = resolveAllocationBannerTarget(filters.model);
+        return (
+          <Suspense fallback={null}>
+            <AllocationTestBanner
+              modelSlug={allocationTarget.modelSlug}
+              modelName={allocationTarget.modelName}
+              placement="inventory"
+              initialRegion={activeRegion ?? undefined}
+              className="my-2"
+            />
+          </Suspense>
+        );
+      })()}
 
       {/* Contextual In-Feed Drop Alert Prompt for Specific Searches */}
       {filters.model && filters.model.toLowerCase() !== 'all' && filteredListings.length > 0 && (
