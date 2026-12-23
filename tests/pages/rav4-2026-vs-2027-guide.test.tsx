@@ -27,10 +27,10 @@ describe('2026 vs. 2027 Toyota RAV4 Guide Page', () => {
   it('has valid SEO metadata matching specification requirements', async () => {
     const meta = await generateMetadata();
     expect(meta.title).toBe(
-      '2026 vs 2027 Toyota RAV4 Canada: NACS Port, 321-HP PHEV & $2,500 EVAP Rebate | ToyotaWaits'
+      '2027 Toyota RAV4 Canada: Release Date, Price, 2026 vs. 2027 & Wait Times'
     );
     expect(meta.description).toBe(
-      '$49,555 CAD PHEV SE EVAP cap check, native NACS charging port, and 321-hp PHEV vs. 229-hp Hybrid specs compared for 2026 vs. 2027 Toyota RAV4 buyers.'
+      '2027 Toyota RAV4 Canada release timeline, CAD pricing changes vs. 2026, Hybrid and PHEV specs, and current allocation wait times by province.'
     );
     expect(meta.alternates?.canonical).toBe(
       'https://www.toyotawaits.ca/guides/toyota-rav4-2026-vs-2027'
@@ -63,7 +63,17 @@ describe('2026 vs. 2027 Toyota RAV4 Guide Page', () => {
     const json = JSON.parse(script!.textContent || '{}');
 
     expect(json['@type']).toBe('FAQPage');
-    expect(json.mainEntity.length).toBeGreaterThanOrEqual(2);
+    expect(json.mainEntity.length).toBeGreaterThanOrEqual(4);
+
+    expect(
+      json.mainEntity.some(
+        (item: { name: string }) =>
+          item.name === 'When is the 2027 Toyota RAV4 release date in Canada?'
+      )
+    ).toBe(true);
+    expect(
+      screen.getByText('When is the 2027 Toyota RAV4 release date in Canada?')
+    ).toBeInTheDocument();
 
     expect(json.mainEntity[0].name).toBe(
       'What are the biggest upgrades on the 2027 Toyota RAV4?'

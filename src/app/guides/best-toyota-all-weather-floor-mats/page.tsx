@@ -104,6 +104,11 @@ const comparisonTableData = [
 
 const floorMatFaqData = [
   {
+    question: 'TuxMat vs. WeatherTech (Canada): Which Floor Mats Fit Toyota Better?',
+    answer:
+      'For Canadian winters, TuxMat fits Toyota cabins better than WeatherTech thanks to 8–10 inch vertical side-wall coverage and 100% dead-pedal protection that stops salty slush from seeping behind the footrest. TuxMat 2-row sets cost ~$260–$320 CAD ($360–$420 CAD 3-row) vs. WeatherTech at ~$280–$350 CAD ($390–$460 CAD 3-row), with wide Canadian stock across RAV4, Sienna, and Grand Highlander.',
+  },
+  {
     question: 'Why does full dead pedal coverage matter so much in Canadian winters?',
     answer:
       'Your left boot rests on the dead pedal throughout your drive. In winter, this boot is caked with snow, road salt (sodium chloride and calcium chloride), and sand. As your cabin heater warms up, this slush melts immediately. If your floor mat cuts off halfway up the dead pedal (like WeatherTech and factory OEM mats), that salty brine trickles directly behind the liner, soaking the vehicle floorboard and rotting under-carpet electrical harnesses.',
@@ -398,6 +403,19 @@ export default function BestToyotaAllWeatherFloorMatsPage() {
           <ArrowRight className="h-5 w-5 text-zinc-400 group-hover:text-sky-500 transition-transform group-hover:translate-x-1 shrink-0 ml-3" />
         </Link>
       </div>
+
+      {/* TuxMat vs. WeatherTech Canada Comparison Summary */}
+      <section
+        data-testid="tuxmat-vs-weathertech-summary"
+        className="rounded-2xl border border-amber-500/30 bg-amber-500/5 dark:bg-zinc-900/60 p-5 sm:p-6 space-y-3"
+      >
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          TuxMat vs. WeatherTech (Canada): Which Floor Mats Fit Toyota Better?
+        </h2>
+        <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+          For Canadian Toyota drivers, <strong>TuxMat</strong> outperforms <strong>WeatherTech</strong> in winter containment. TuxMat wraps 8–10&quot; up the footwell sidewalls and covers 100% of the left dead pedal, whereas WeatherTech stops halfway up the footrest with a 1.5–2&quot; rigid lip. Both are stocked across Canada for RAV4, Sienna, and Grand Highlander, with TuxMat typically priced lower at <strong>$260–$320 CAD</strong> (2-row) / <strong>$360–$420 CAD</strong> (3-row) vs. WeatherTech at <strong>$280–$350 CAD</strong> / <strong>$390–$460 CAD</strong>.
+        </p>
+      </section>
 
       {/* Head-to-Head Comparison Table */}
       <section className="space-y-4">

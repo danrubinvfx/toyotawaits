@@ -46,9 +46,9 @@ export const { instant } = { instant: false };
 export async function generateMetadata(): Promise<Metadata> {
   return buildGuideMetadata({
     slug: 'toyota-rav4-2026-vs-2027',
-    caTitle: '2026 vs 2027 Toyota RAV4 Canada: NACS Port, 321-HP PHEV & $2,500 EVAP Rebate | ToyotaWaits',
+    caTitle: '2027 Toyota RAV4 Canada: Release Date, Price, 2026 vs. 2027 & Wait Times',
     caDescription:
-      '$49,555 CAD PHEV SE EVAP cap check, native NACS charging port, and 321-hp PHEV vs. 229-hp Hybrid specs compared for 2026 vs. 2027 Toyota RAV4 buyers.',
+      '2027 Toyota RAV4 Canada release timeline, CAD pricing changes vs. 2026, Hybrid and PHEV specs, and current allocation wait times by province.',
     usTitle: '2026 vs 2027 Toyota RAV4: Native NACS Charging, 321-HP PHEV & Wait Times | ToyotaWaits',
     usDescription:
       'Native NACS charging port, 321-hp PHEV vs. 229-hp Hybrid specs, U.S. MSRP changes, and allocation wait times compared for 2026 vs. 2027 Toyota RAV4.',
@@ -70,6 +70,11 @@ const faqData = [
     question: 'Will my 2026 RAV4 allocation roll over into a 2027 model year?',
     answer:
       'In Toyota\'s bi-weekly dealer allocation system, 2026 RAV4 build slots clearing Japanese or North American plants between November and January will transition to 2027 VINs under allocation rollover rules without losing queue position.',
+  },
+  {
+    question: 'When is the 2027 Toyota RAV4 release date in Canada?',
+    answer:
+      'The 2027 Toyota RAV4 begins arriving at Canadian dealerships from late 2026 into early 2027 as unbuilt November–January factory allocations transition to 2027 VINs, with Hybrid and PHEV queues continuing across all provinces.',
   },
 ];
 

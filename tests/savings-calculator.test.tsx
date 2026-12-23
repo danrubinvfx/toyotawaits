@@ -408,10 +408,10 @@ describe('Stage 2: ToyotaWaits.ca Savings Calculator (Energy MVP)', () => {
       const metadata = await generateCalculatorMetadata();
       expect(metadata.alternates?.canonical).toBe('https://toyotawaits.ca/calculator');
       expect(metadata.title).toBe(
-        'Wait vs. Switch & Hybrid Payback Calculator (2026–2027 Canada) | ToyotaWaits'
+        'Toyota Wait-Time & Hybrid Payback Calculator (Canada) | Buy Now vs. Wait'
       );
       expect(metadata.description).toBe(
-        'Use our Wait vs. Switch & Hybrid Payback Calculator to compare CAD fuel savings, monthly payback, and waiting vs. switching to an in-stock or CPO Toyota in Canada.'
+        'Compare the cost of waiting for a Toyota Hybrid vs. buying gas or switching trims today using Canadian fuel prices, financing rates, and live wait times.'
       );
 
       await act(async () => {

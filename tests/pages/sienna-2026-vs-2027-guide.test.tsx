@@ -28,10 +28,10 @@ describe('2026 vs. 2027 Toyota Sienna Guide Page', () => {
   it('has valid SEO metadata matching specification requirements', async () => {
     const meta = await generateMetadata();
     expect(meta.title).toBe(
-      '2026 vs 2027 Toyota Sienna Canada: 251-HP Hybrid, $3,580 Price Hike & Wait Times | ToyotaWaits'
+      '2027 Toyota Sienna Price Canada & 2026 vs. 2027 Changes | Wait Times'
     );
     expect(meta.description).toBe(
-      '+$3,580 CAD MSRP hike, 251-hp 6th-gen hybrid & TSS 4.0 upgrades compared across 2026 vs. 2027 Toyota Sienna trims and real-world Canadian wait times.'
+      'See 2027 Toyota Sienna Canada pricing, MSRP increases over 2026, hybrid powertrain specs, and current provincial dealership wait times.'
     );
     expect(meta.alternates?.canonical).toBe(
       'https://www.toyotawaits.ca/guides/toyota-sienna-2026-vs-2027'
@@ -59,7 +59,7 @@ describe('2026 vs. 2027 Toyota Sienna Guide Page', () => {
     const json = JSON.parse(script!.textContent || '{}');
 
     expect(json['@type']).toBe('FAQPage');
-    expect(json.mainEntity).toHaveLength(3);
+    expect(json.mainEntity).toHaveLength(4);
 
     expect(json.mainEntity[0].name).toBe(
       'Are there mechanical differences between the 2026 and 2027 Toyota Sienna?'
@@ -81,6 +81,13 @@ describe('2026 vs. 2027 Toyota Sienna Guide Page', () => {
     );
     expect(json.mainEntity[2].acceptedAnswer.text).toContain('sport-tuned dampers');
     expect(json.mainEntity[2].acceptedAnswer.text).toContain('12.9-inch rear entertainment touchscreen');
+
+    expect(json.mainEntity[3].name).toBe(
+      'How much does the 2027 Toyota Sienna cost in Canada?'
+    );
+    expect(
+      screen.getByText('How much does the 2027 Toyota Sienna cost in Canada?')
+    ).toBeInTheDocument();
   });
 
   it('renders page header, Pass or Take It verdict, and 2026 vs 2027 comparison table', async () => {

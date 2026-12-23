@@ -63,6 +63,22 @@ describe('Gear Guides Disclosure Placement & Above-the-Fold Gear Cards', () => {
     const html = container.innerHTML;
     expect(html.indexOf(cue.outerHTML)).toBeLessThan(html.indexOf(firstCard.outerHTML));
     expect(html.indexOf(firstCard.outerHTML)).toBeLessThan(html.indexOf(bottomDisclosure.outerHTML));
+
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: 'TuxMat vs. WeatherTech (Canada): Which Floor Mats Fit Toyota Better?',
+      })
+    ).toBeInTheDocument();
+    expect(screen.getByTestId('tuxmat-vs-weathertech-summary')).toHaveTextContent(/sidewalls/i);
+
+    const faqScript = Array.from(container.querySelectorAll('script[type="application/ld+json"]')).find(
+      (el) => (el.textContent || '').includes('"FAQPage"')
+    );
+    expect(faqScript).toBeDefined();
+    expect(faqScript!.textContent).toContain(
+      'TuxMat vs. WeatherTech (Canada): Which Floor Mats Fit Toyota Better?'
+    );
   });
 
   it('renders compact 1-line cue at top, Muslogy 2% off shelf, and full disclosure at bottom on Sienna Mods guide', () => {

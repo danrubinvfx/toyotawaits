@@ -42,13 +42,13 @@ export const { instant } = { instant: false };
 export async function generateMetadata(): Promise<Metadata> {
   return buildGuideMetadata({
     slug: 'toyota-grand-highlander-2026-vs-2027',
-    caTitle: '2026 vs. 2027 Toyota Grand Highlander Canada: Woodland Edition, Trims & Wait Times | ToyotaWaits',
+    caTitle: '2026 vs. 2027 Grand Highlander Canada: Price, Hybrid MAX & Wait Times',
     caDescription:
-      'Compare the 2026 and 2027 Grand Highlander in Canada: new Hybrid Woodland Edition, +12mm lift, 1,500W inverter, blacked-out MAX Platinum, and Indiana factory queue rollovers.',
+      'Compare 2026 vs. 2027 Toyota Grand Highlander changes in Canada, including CAD MSRP updates, Hybrid vs. Hybrid MAX specs, and real-world dealer wait times.',
     usTitle: '2026 vs. 2027 Toyota Grand Highlander: Woodland Edition, Trims & US Wait Times | ToyotaWaits',
     usDescription:
       'Compare the 2026 and 2027 Toyota Grand Highlander in the US: new Hybrid Woodland Edition (+12mm lift, 1500W outlet), blacked-out MAX Platinum, standard XLE heated wheel, and live dealer allocation waits.',
-    caTwitterTitle: '2026 vs. 2027 Toyota Grand Highlander Canada: Woodland Edition, Trims & Wait Times',
+    caTwitterTitle: '2026 vs. 2027 Grand Highlander Canada: Price, Hybrid MAX & Wait Times',
   });
 }
 
@@ -67,6 +67,11 @@ const faqData = [
     question: 'Should I pass on a 2026 Grand Highlander to wait for a 2027?',
     answer:
       'Unless holding out specifically for the rugged Woodland Edition (+12 mm lift, Falken Wildpeak A/T tires, 1,500W inverter, removable 6-can cooler), Hybrid buyers should accept an incoming 2026 allocation immediately. Passing resets your position in an 8–12 month backlog and exposes you to 2027 MSRP increases starting at $53,180+ CAD for XLE AWD.',
+  },
+  {
+    question: 'What changed between the 2026 and 2027 Toyota Grand Highlander in Canada?',
+    answer:
+      'In Canada, the 2027 Toyota Grand Highlander adds a new Hybrid Woodland Edition (+12 mm lift, Falken Wildpeak A/T tires, 1,500W outlet, removable 6-can cooler), a standard heated steering wheel on XLE ($53,180+ CAD XLE AWD starting MSRP), and a blacked-out Hybrid MAX Platinum trim, while Hybrid and Hybrid MAX powertrains carry over.',
   },
 ];
 

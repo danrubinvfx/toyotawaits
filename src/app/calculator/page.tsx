@@ -58,9 +58,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL('https://toyotawaits.ca'),
-    title: 'Wait vs. Switch & Hybrid Payback Calculator (2026–2027 Canada) | ToyotaWaits',
+    title: 'Toyota Wait-Time & Hybrid Payback Calculator (Canada) | Buy Now vs. Wait',
     description:
-      'Use our Wait vs. Switch & Hybrid Payback Calculator to compare CAD fuel savings, monthly payback, and waiting vs. switching to an in-stock or CPO Toyota in Canada.',
+      'Compare the cost of waiting for a Toyota Hybrid vs. buying gas or switching trims today using Canadian fuel prices, financing rates, and live wait times.',
     keywords: [
       'toyota savings calculator',
       'toyota hybrid fuel savings canada',
@@ -76,9 +76,9 @@ export async function generateMetadata(): Promise<Metadata> {
       languages: alternatesLanguages,
     },
     openGraph: {
-      title: 'Wait vs. Switch & Hybrid Payback Calculator (2026–2027 Canada) | ToyotaWaits',
+      title: 'Toyota Wait-Time & Hybrid Payback Calculator (Canada) | Buy Now vs. Wait',
       description:
-        'Use our Wait vs. Switch & Hybrid Payback Calculator to compare CAD fuel savings, monthly payback, and waiting vs. switching to an in-stock or CPO Toyota in Canada.',
+        'Compare the cost of waiting for a Toyota Hybrid vs. buying gas or switching trims today using Canadian fuel prices, financing rates, and live wait times.',
       url: 'https://toyotawaits.ca/calculator',
       siteName: 'ToyotaWaits.ca',
       locale: 'en_CA',
@@ -86,9 +86,9 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Wait vs. Switch & Hybrid Payback Calculator (2026–2027 Canada) | ToyotaWaits',
+      title: 'Toyota Wait-Time & Hybrid Payback Calculator (Canada) | Buy Now vs. Wait',
       description:
-        'Use our Wait vs. Switch & Hybrid Payback Calculator to compare CAD fuel savings, monthly payback, and waiting vs. switching to an in-stock or CPO Toyota in Canada.',
+        'Compare the cost of waiting for a Toyota Hybrid vs. buying gas or switching trims today using Canadian fuel prices, financing rates, and live wait times.',
     },
   };
 }

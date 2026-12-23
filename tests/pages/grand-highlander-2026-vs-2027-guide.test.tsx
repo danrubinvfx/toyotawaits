@@ -29,10 +29,10 @@ describe('2026 vs. 2027 Toyota Grand Highlander Guide Page', () => {
   it('has valid SEO metadata matching specification requirements', async () => {
     const meta = await generateMetadata();
     expect(meta.title).toBe(
-      '2026 vs. 2027 Toyota Grand Highlander Canada: Woodland Edition, Trims & Wait Times | ToyotaWaits'
+      '2026 vs. 2027 Grand Highlander Canada: Price, Hybrid MAX & Wait Times'
     );
     expect(meta.description).toBe(
-      'Compare the 2026 and 2027 Grand Highlander in Canada: new Hybrid Woodland Edition, +12mm lift, 1,500W inverter, blacked-out MAX Platinum, and Indiana factory queue rollovers.'
+      'Compare 2026 vs. 2027 Toyota Grand Highlander changes in Canada, including CAD MSRP updates, Hybrid vs. Hybrid MAX specs, and real-world dealer wait times.'
     );
     expect(meta.alternates?.canonical).toBe(
       'https://www.toyotawaits.ca/guides/toyota-grand-highlander-2026-vs-2027'
@@ -85,7 +85,17 @@ describe('2026 vs. 2027 Toyota Grand Highlander Guide Page', () => {
     const json = JSON.parse(script!.textContent || '{}');
 
     expect(json['@type']).toBe('FAQPage');
-    expect(json.mainEntity.length).toBeGreaterThanOrEqual(2);
+    expect(json.mainEntity.length).toBeGreaterThanOrEqual(4);
+
+    expect(
+      json.mainEntity.some(
+        (item: { name: string }) =>
+          item.name === 'What changed between the 2026 and 2027 Toyota Grand Highlander in Canada?'
+      )
+    ).toBe(true);
+    expect(
+      screen.getByText('What changed between the 2026 and 2027 Toyota Grand Highlander in Canada?')
+    ).toBeInTheDocument();
 
     expect(json.mainEntity[0].name).toBe(
       'What are the major changes for the 2027 Toyota Grand Highlander?'

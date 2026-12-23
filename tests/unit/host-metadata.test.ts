@@ -248,6 +248,15 @@ describe('Host-Aware Server Metadata (toyotawaits.com vs. toyotawaits.ca)', () =
       expect(tundraGuide.alternates?.canonical).toBe(
         'https://www.toyotawaits.ca/guides/toyota-tundra-2026-vs-2027'
       );
+
+      const caCalcMeta = await generateCalculatorMetadata();
+      expect(caCalcMeta.title).toBe(
+        'Toyota Wait-Time & Hybrid Payback Calculator (Canada) | Buy Now vs. Wait'
+      );
+      expect(caCalcMeta.description).toBe(
+        'Compare the cost of waiting for a Toyota Hybrid vs. buying gas or switching trims today using Canadian fuel prices, financing rates, and live wait times.'
+      );
+      expect(caCalcMeta.alternates?.canonical).toBe('https://toyotawaits.ca/calculator');
     });
   });
 

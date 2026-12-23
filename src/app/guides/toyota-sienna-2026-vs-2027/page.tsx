@@ -46,9 +46,9 @@ export const { instant } = { instant: false };
 export async function generateMetadata(): Promise<Metadata> {
   return buildGuideMetadata({
     slug: 'toyota-sienna-2026-vs-2027',
-    caTitle: '2026 vs 2027 Toyota Sienna Canada: 251-HP Hybrid, $3,580 Price Hike & Wait Times | ToyotaWaits',
+    caTitle: '2027 Toyota Sienna Price Canada & 2026 vs. 2027 Changes | Wait Times',
     caDescription:
-      '+$3,580 CAD MSRP hike, 251-hp 6th-gen hybrid & TSS 4.0 upgrades compared across 2026 vs. 2027 Toyota Sienna trims and real-world Canadian wait times.',
+      'See 2027 Toyota Sienna Canada pricing, MSRP increases over 2026, hybrid powertrain specs, and current provincial dealership wait times.',
     usTitle: '2026 vs 2027 Toyota Sienna: 251-HP Hybrid, TSS 4.0 & Order Rollover Guide | ToyotaWaits',
     usDescription:
       'Compare 2026 vs. 2027 Toyota Sienna MSRP changes, 251-hp hybrid updates, trim allocations, and U.S. dealer wait times.',
@@ -70,6 +70,11 @@ const faqData = [
     question: 'What is the difference between the Sienna XSE and LE suspension, and what is new for 2027?',
     answer:
       'The XSE features exclusive sport-tuned dampers and thicker anti-sway bars for flatter cornering, whereas LE, XLE, and Platinum use standard soft-ride comfort tuning. For 2027, the LE adds a hands-free rear liftgate kick sensor (without tow hitch) and upgrades from an 8-inch screen and 7-inch MID to standard 12.3-inch dual displays (touchscreen + digital gauge cluster), while XSE gains ventilated front seats, seat memory, Panoramic View Monitor, and a 10" Head-Up Display, XSE AWD and Platinum AWD gain a 12.9-inch rear entertainment touchscreen, and Storm Cloud paint is added.',
+  },
+  {
+    question: 'How much does the 2027 Toyota Sienna cost in Canada?',
+    answer:
+      'In Canada, the 2027 Toyota Sienna starts at $54,000 CAD MSRP for the LE FWD (+$3,580 over 2026) and scales to $73,000 CAD MSRP for the Platinum AWD ($76,658 estimated with freight, PDI, and fees) across 7 consolidated trims.',
   },
 ];
 
