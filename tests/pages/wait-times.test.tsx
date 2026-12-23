@@ -83,10 +83,10 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     });
 
     expect(siennaMetadata.title).toBe(
-      'Toyota Sienna Wait Times Canada (2026 Tracker) — Ontario & BC Backlog | ToyotaWaits'
+      'Toyota Sienna Tracker & Wait Times Canada (2026–2027) | Allocation & Waitlist'
     );
     expect(siennaMetadata.description).toBe(
-      'Current crowdsourced wait times for the 2026 Toyota Sienna Hybrid across Canada. Check real delivery timelines for Ontario (GTA), British Columbia, and Alberta.'
+      'Track 2026–2027 Toyota Sienna hybrid allocations, Canadian dealer waitlists, and real-world delivery timelines by province and trim.'
     );
     expect(siennaMetadata.alternates?.canonical).toBe('https://www.toyotawaits.ca/wait-times/sienna');
   });
@@ -128,12 +128,15 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
       container = rendered.container;
     });
 
-    // Verify exact H1 search target: {Model} Wait Times Canada (Updated {Month Year})
+    // Verify exact H1 search target for Sienna Tracker & Wait Times
     const heading = screen.getByRole('heading', {
       level: 1,
-      name: `Toyota Sienna Wait Times Canada (Updated ${currentMonthYear})`,
+      name: 'Toyota Sienna Tracker & Wait Times (2026–2027)',
     });
     expect(heading).toBeInTheDocument();
+    expect(screen.getByTestId('sienna-hero-subtitle')).toHaveTextContent(
+      /live 2026–2027 Toyota Sienna hybrid allocations.*waitlist movement.*trim-level delivery timelines/i
+    );
 
     // Verify Featured Snippet Position Zero Answer Box
     const snippetBox = screen.getByTestId('featured-snippet-box');
@@ -723,6 +726,92 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
       } else {
         process.env.US_INSURANCE_AFFILIATE_URL = originalUsInsuranceUrl;
       }
+    }
+  });
+
+  it('reframes /wait-times/sienna metadata, H1, subtitle, and tracker FAQs + JSON-LD for both isUS === true and isUS === false', async () => {
+    const expectedTrackerQuestions = [
+      'How does the Toyota Sienna tracker work?',
+      'How long is the 2026–2027 Toyota Sienna waitlist?',
+      'How often are Toyota Sienna allocations updated?',
+    ];
+
+    // 1. CA (isUS === false)
+    const caMeta = await generateMetadata({ params: Promise.resolve({ model: 'sienna' }) });
+    expect(caMeta.title).toBe(
+      'Toyota Sienna Tracker & Wait Times Canada (2026–2027) | Allocation & Waitlist'
+    );
+    expect(caMeta.description).toBe(
+      'Track 2026–2027 Toyota Sienna hybrid allocations, Canadian dealer waitlists, and real-world delivery timelines by province and trim.'
+    );
+
+    const caJsx = await ModelWaitTimePage({ params: Promise.resolve({ model: 'sienna' }) });
+    const caRender = render(caJsx);
+    expect(
+      caRender.getByRole('heading', {
+        level: 1,
+        name: 'Toyota Sienna Tracker & Wait Times (2026–2027)',
+      })
+    ).toBeInTheDocument();
+    expect(caRender.getByTestId('sienna-hero-subtitle')).toHaveTextContent(
+      /live 2026–2027 Toyota Sienna hybrid allocations/i
+    );
+    for (const q of expectedTrackerQuestions) {
+      expect(caRender.getByText(q)).toBeInTheDocument();
+    }
+    const caSchemas = Array.from(
+      caRender.container.querySelectorAll('script[type="application/ld+json"]')
+    ).map((el) => el.textContent || '');
+    for (const q of expectedTrackerQuestions) {
+      expect(caSchemas.every((s) => s.includes(q))).toBe(true);
+    }
+    caRender.unmount();
+
+    // 2. US (isUS === true)
+    const hostSpy = vi.spyOn(hostMetadata, 'getRequestMarketMetadata').mockImplementation(async (path = '') => ({
+      market: 'US',
+      isUS: true,
+      baseUrl: 'https://www.toyotawaits.com',
+      alternatesLanguages: {
+        'en-CA': `https://www.toyotawaits.ca${path}`,
+        'en-US': `https://www.toyotawaits.com${path}`,
+        'x-default': `https://www.toyotawaits.ca${path}`,
+      },
+    }));
+
+    try {
+      const usMeta = await generateMetadata({ params: Promise.resolve({ model: 'sienna' }) });
+      expect(usMeta.title).toBe(
+        'Toyota Sienna Tracker & Wait Times (2026–2027) | Live Allocation & Waitlist'
+      );
+      expect(usMeta.description).toBe(
+        'Track 2026–2027 Toyota Sienna hybrid allocations, dealership waitlist movement, and real-world delivery timelines across the U.S. Updated wait times by trim.'
+      );
+      expect(usMeta.alternates?.canonical).toBe('https://www.toyotawaits.com/wait-times/sienna');
+
+      const usJsx = await ModelWaitTimePage({ params: Promise.resolve({ model: 'sienna' }) });
+      const usRender = render(usJsx);
+      expect(
+        usRender.getByRole('heading', {
+          level: 1,
+          name: 'Toyota Sienna Tracker & Wait Times (2026–2027)',
+        })
+      ).toBeInTheDocument();
+      expect(usRender.getByTestId('sienna-hero-subtitle')).toHaveTextContent(
+        /live 2026–2027 Toyota Sienna hybrid allocations/i
+      );
+      for (const q of expectedTrackerQuestions) {
+        expect(usRender.getByText(q)).toBeInTheDocument();
+      }
+      const usSchemas = Array.from(
+        usRender.container.querySelectorAll('script[type="application/ld+json"]')
+      ).map((el) => el.textContent || '');
+      for (const q of expectedTrackerQuestions) {
+        expect(usSchemas.every((s) => s.includes(q))).toBe(true);
+      }
+      usRender.unmount();
+    } finally {
+      hostSpy.mockRestore();
     }
   });
 });

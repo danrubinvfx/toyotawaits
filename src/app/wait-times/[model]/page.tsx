@@ -182,8 +182,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   if (isUS) {
-    const title = `${modelConfig.name} Wait Times & Dealer Markups (2026–2027 US Tracker) | ToyotaWaits`;
-    const description = `Track real-time 2026–2027 ${modelConfig.name} allocation transit times, state-by-state queues, and dealer markups (ADM) across the United States.`;
+    const isSienna = modelConfig.slug === 'sienna';
+    const title = isSienna
+      ? 'Toyota Sienna Tracker & Wait Times (2026–2027) | Live Allocation & Waitlist'
+      : `${modelConfig.name} Wait Times & Dealer Markups (2026–2027 US Tracker) | ToyotaWaits`;
+    const description = isSienna
+      ? 'Track 2026–2027 Toyota Sienna hybrid allocations, dealership waitlist movement, and real-world delivery timelines across the U.S. Updated wait times by trim.'
+      : `Track real-time 2026–2027 ${modelConfig.name} allocation transit times, state-by-state queues, and dealer markups (ADM) across the United States.`;
     const canonical = `${baseUrl}/wait-times/${modelConfig.slug}`;
 
     return {
@@ -211,13 +216,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const currentDate = new Date();
   const currentMonthYear = currentDate.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+  const isSienna = modelConfig.slug === 'sienna';
 
-  const title =
-    modelConfig.title ||
-    `${modelConfig.name} Wait Times Canada (Updated ${currentMonthYear}) | Live Delivery Tracker`;
-  const description =
-    (['corolla', 'sienna', 'rav4'].includes(modelConfig.slug) && modelConfig.metaDescription) ||
-    `Track real-time crowdsourced ${modelConfig.name} delivery wait times and allocations across Canada (Updated ${currentMonthYear}). Compare lead times by powertrain, trim, and province.`;
+  const title = isSienna
+    ? 'Toyota Sienna Tracker & Wait Times Canada (2026–2027) | Allocation & Waitlist'
+    : modelConfig.title ||
+      `${modelConfig.name} Wait Times Canada (Updated ${currentMonthYear}) | Live Delivery Tracker`;
+  const description = isSienna
+    ? 'Track 2026–2027 Toyota Sienna hybrid allocations, Canadian dealer waitlists, and real-world delivery timelines by province and trim.'
+    : (['corolla', 'rav4'].includes(modelConfig.slug) && modelConfig.metaDescription) ||
+      `Track real-time crowdsourced ${modelConfig.name} delivery wait times and allocations across Canada (Updated ${currentMonthYear}). Compare lead times by powertrain, trim, and province.`;
   const canonical = `https://www.toyotawaits.ca/wait-times/${modelConfig.slug}`;
 
   return {
@@ -348,15 +356,47 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
     },
   ];
 
+  const siennaTrackerFaqs =
+    modelConfig.slug === 'sienna'
+      ? isUS
+        ? [
+            {
+              question: 'How does the Toyota Sienna tracker work?',
+              answer:
+                'The ToyotaWaits Sienna tracker aggregates real-world U.S. dealer allocation matches, waitlist deposit dates, and verified delivery timelines across TMNA and regional distributors (SET/GST). Buyers can compare wait times by trim, drivetrain, and state to benchmark dealership queues and ADM pricing.',
+            },
+            {
+              question: 'How long is the 2026–2027 Toyota Sienna waitlist?',
+              answer:
+                'Once a 2026–2027 Toyota Sienna allocation is matched to your deposit, rail and truck transit from Princeton, Indiana (TMMI) typically takes 30–90 days. Including dealer waitlist time, most U.S. buyers wait 2 to 6+ months depending on trim, AWD demand, and dealer ADM policies.',
+            },
+            {
+              question: 'How often are Toyota Sienna allocations updated?',
+              answer:
+                'Toyota distributes U.S. Sienna allocations to dealerships twice per month (semi-monthly cycles). ToyotaWaits updates tracker benchmarks continuously as new community allocation reports and verified deliveries are submitted.',
+            },
+          ]
+        : [
+            {
+              question: 'How does the Toyota Sienna tracker work?',
+              answer:
+                'The ToyotaWaits Sienna tracker aggregates crowdsourced Canadian dealer allocation matches, deposit dates, and verified delivery timelines across every province. You can compare wait times by trim, drivetrain, and region to benchmark your dealership waitlist.',
+            },
+            {
+              question: 'How long is the 2026–2027 Toyota Sienna waitlist?',
+              answer: `The Canadian national median wait time for a 2026–2027 Toyota Sienna Hybrid is approximately ${formatWaitMonthsLabel(stats.medianDays)} (${stats.medianDays} days), with typical deliveries ranging from ${stats.minWaitMonths} to ${stats.maxWaitMonths} months depending on province and trim level.`,
+            },
+            {
+              question: 'How often are Toyota Sienna allocations updated?',
+              answer:
+                'Toyota Canada distributes Sienna allocations to dealerships on a semi-monthly cadence rather than custom factory orders. ToyotaWaits updates its Canadian tracker continuously as buyers log new allocation matches and deliveries.',
+            },
+          ]
+      : [];
+
   const usModelFaqs =
     modelConfig.slug === 'sienna'
-      ? [
-          {
-            question: 'How does the U.S. Toyota Sienna allocation & waitlist tracker work?',
-            answer:
-              'Toyota distributes the Sienna across the United States via semi-monthly dealer allocations from TMNA and independent distributors (SET/GST) rather than custom factory orders. Once a Sienna allocation is matched to your dealer waitlist, rail and truck transit from Princeton, Indiana (TMMI) typically takes 30–90 days, while high-demand AWD and XSE/Platinum queues can span 3 to 9+ months depending on ADM policies.',
-          },
-        ]
+      ? siennaTrackerFaqs
       : modelConfig.slug === 'prius'
         ? [
             {
@@ -389,6 +429,7 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
     ? usCoreFaqs
     : [
         ...coreFaqs,
+        ...siennaTrackerFaqs,
         ...modelConfig.faqs.filter((faq) => {
           const qLower = faq.question.toLowerCase();
           return (
@@ -406,7 +447,9 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
     slowestProvince: stats.slowestProvince,
     powertrainBreakdown: stats.powertrainGrid,
     totalReports: stats.sampleSize,
-    additionalFaqs: isUS ? [] : modelConfig.faqs,
+    additionalFaqs: isUS
+      ? siennaTrackerFaqs
+      : [...siennaTrackerFaqs, ...modelConfig.faqs],
     market: isUS ? 'US' : 'CA',
   };
 
@@ -490,10 +533,23 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
         </div>
 
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
-          {isUS
-            ? `${modelConfig.name} Wait Times & Dealer Markups US (Updated ${currentMonthYear})`
-            : modelConfig.h1 || `${modelConfig.name} Wait Times Canada (Updated ${currentMonthYear})`}
+          {modelConfig.slug === 'sienna'
+            ? 'Toyota Sienna Tracker & Wait Times (2026–2027)'
+            : isUS
+              ? `${modelConfig.name} Wait Times & Dealer Markups US (Updated ${currentMonthYear})`
+              : modelConfig.h1 || `${modelConfig.name} Wait Times Canada (Updated ${currentMonthYear})`}
         </h1>
+
+        {modelConfig.slug === 'sienna' && (
+          <p
+            data-testid="sienna-hero-subtitle"
+            className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 max-w-3xl leading-relaxed"
+          >
+            {isUS
+              ? 'Track live 2026–2027 Toyota Sienna hybrid allocations, dealership waitlist movement, and real-world trim-level delivery timelines across the U.S.'
+              : 'Track live 2026–2027 Toyota Sienna hybrid allocations, Canadian dealer waitlist movement, and real-world trim-level delivery timelines by province.'}
+          </p>
+        )}
 
         {(modelConfig.slug === 'rav4' ||
           modelConfig.slug === 'sienna' ||
