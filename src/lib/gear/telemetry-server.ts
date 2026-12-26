@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
  * that should not be recorded as genuine human affiliate clicks.
  */
 export const BOT_USER_AGENT_REGEX =
-  /(bot|crawler|spider|preview|facebookexternalhit|slackbot|twitterbot|discordbot|whatsapp|googlebot|bingbot|headlesschrome|curl|wget)/i;
+  /(bot|crawl|spider|slurp|facebookexternalhit|whatsapp|imessage|twitterbot|slackbot|discordbot|telegrambot|linkedinbot|preview|curl|wget|headless|lighthouse|pingdom|uptimerobot)/i;
 
 const DEFAULT_SERVER_DEDUP_WINDOW_MS = 3000;
 const MAX_CACHE_ENTRIES = 1000;
@@ -21,15 +21,23 @@ export function isBotUserAgent(userAgent: string | null | undefined): boolean {
 export function isPrefetchOrPreviewRequest(headers: Headers): boolean {
   const secPurpose = (headers.get('sec-purpose') || '').toLowerCase();
   const purpose = (headers.get('purpose') || '').toLowerCase();
-  const xMoz = (headers.get('x-moz') || '').toLowerCase();
+  const xMoz = (headers.get('x-moz') || '').trim().toLowerCase();
 
   return (
     secPurpose.includes('prefetch') ||
     secPurpose.includes('preview') ||
     purpose.includes('prefetch') ||
     purpose.includes('preview') ||
-    xMoz.includes('prefetch')
+    xMoz === 'prefetch'
   );
+}
+
+export function isLikelyBotOrPrefetch(headers: Headers): boolean {
+  const userAgent = headers.get('user-agent');
+  if (!userAgent || userAgent.trim() === '') {
+    return true;
+  }
+  return isPrefetchOrPreviewRequest(headers) || isBotUserAgent(userAgent);
 }
 
 export function shouldSkipAffiliateTelemetry(

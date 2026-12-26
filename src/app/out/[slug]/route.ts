@@ -3,7 +3,10 @@ import { affiliateSlugSchema } from '@/lib/validations/schemas';
 import { getAffiliateRedirect } from '@/lib/db/affiliates';
 import { createServerClient } from '@/lib/supabase/server';
 import { buildAmazonDeepLinks, buildAmazonAffiliateUrl } from '@/lib/gear/affiliate';
-import { shouldSkipAffiliateTelemetry } from '@/lib/gear/telemetry-server';
+import {
+  isLikelyBotOrPrefetch,
+  shouldSkipAffiliateTelemetry,
+} from '@/lib/gear/telemetry-server';
 import {
   getInsuranceAffiliateUrl,
   getUsInsuranceAffiliateUrl,
@@ -234,7 +237,7 @@ export async function GET(
 
     // Telemetry click logging: skip if admin opt-out, bot UA, prefetch/preview header, or HEAD/OPTIONS
     const telemetryGuard = shouldSkipAffiliateTelemetry(request, ['GET']);
-    if (!isOptOut && !telemetryGuard.skip) {
+    if (!isOptOut && !isLikelyBotOrPrefetch(request.headers) && !telemetryGuard.skip) {
       try {
         const placementParam = searchParams.get('placement');
         const validPlacements = ['inventory_feed', 'submission_modal', 'donation_toast', 'guide_rav4_mods', 'guide_sienna_mods', 'while_you_wait', 'guide_ecp_warranty', 'guide_warranty'];

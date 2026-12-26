@@ -124,7 +124,11 @@ describe('MapleTorque Canadian Sponsored Placements & Tracking', () => {
     it.each(EXPECTED_SLUGS)(
       'returns 307 redirect and logs telemetry_affiliate_clicks for /out/$slug',
       async ({ slug, productPath }) => {
-        const req = new NextRequest(`https://www.toyotawaits.ca/out/${slug}?model=rav4`);
+        const req = new NextRequest(`https://www.toyotawaits.ca/out/${slug}?model=rav4`, {
+          headers: {
+            'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0 Safari/537.36',
+          },
+        });
         const res = await GET(req, { params: Promise.resolve({ slug }) });
 
         expect(res.status).toBe(307);

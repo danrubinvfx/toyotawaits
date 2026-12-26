@@ -50,6 +50,7 @@ import {
 } from '@/lib/gear/telemetry';
 import {
   isBotUserAgent,
+  isLikelyBotOrPrefetch,
   isPrefetchOrPreviewRequest,
   resetServerAffiliateClickCache,
   shouldSkipAffiliateTelemetry,
@@ -85,17 +86,65 @@ describe('Affiliate Telemetry Hardening (Bot/Prefetch Filtering & Deduplication)
       'CustomCrawler/1.0',
       'MySpider/0.1',
       'LinkPreviewFetcher/1.0',
+      'Mozilla/5.0 (compatible; Yahoo! Slurp; http://help.yahoo.com/help/us/ysearch/slurp)',
+      'com.apple.iMessage/1.0',
+      'TelegramBot (like TwitterBot)',
+      'LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)',
+      'Mozilla/5.0 (X11; Linux x86_64) Chrome/120.0.0.0 Chrome-Lighthouse',
+      'Pingdom.com_bot_version_1.4',
+      'UptimeRobot/2.0',
+      '',
     ])('identifies bot User-Agent %s and skips /out/[slug] telemetry insert', async (ua) => {
-      expect(isBotUserAgent(ua)).toBe(true);
+      if (ua) {
+        expect(isBotUserAgent(ua)).toBe(true);
+      }
 
-      const slug = 'mapletorque-rav4-hybrid-liners';
+      const slug = 'muslogy-rav4';
+      const req = new NextRequest(`https://www.toyotawaits.ca/out/${slug}?model=rav4`, {
+        headers: ua ? { 'user-agent': ua } : {},
+      });
+
+      expect(isLikelyBotOrPrefetch(req.headers)).toBe(true);
+
+      const res = await outGet(req, { params: Promise.resolve({ slug }) });
+      expect(res.status).toBe(307);
+      expect(res.headers.get('location')).toBe(
+        'https://muslogy.net/discount/Toyotawaits?redirect=/products/muslogy-center-console-organizer-for-2026-toyota-rav4-accessories-black&rs_ref=3f6lkniA'
+      );
+      expect(mockInsert).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      {
+        label: 'iOS Safari',
+        ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1',
+      },
+      {
+        label: 'Desktop Chrome',
+        ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+      },
+    ])('returns HTTP 307 and logs telemetry_affiliate_clicks for normal browser ($label)', async ({ ua }) => {
+      const slug = 'muslogy-rav4';
       const req = new NextRequest(`https://www.toyotawaits.ca/out/${slug}?model=rav4`, {
         headers: { 'user-agent': ua },
       });
 
+      expect(isLikelyBotOrPrefetch(req.headers)).toBe(false);
+
       const res = await outGet(req, { params: Promise.resolve({ slug }) });
       expect(res.status).toBe(307);
-      expect(mockInsert).not.toHaveBeenCalled();
+      expect(res.headers.get('location')).toBe(
+        'https://muslogy.net/discount/Toyotawaits?redirect=/products/muslogy-center-console-organizer-for-2026-toyota-rav4-accessories-black&rs_ref=3f6lkniA'
+      );
+      expect(mockFrom).toHaveBeenCalledWith('telemetry_affiliate_clicks');
+      expect(mockInsert).toHaveBeenCalledTimes(1);
+      expect(mockInsert).toHaveBeenCalledWith({
+        accessory_id: 'muslogy-rav4',
+        placement: 'while_you_wait',
+        model_context: 'rav4',
+        target_url:
+          'https://muslogy.net/discount/Toyotawaits?redirect=/products/muslogy-center-console-organizer-for-2026-toyota-rav4-accessories-black&rs_ref=3f6lkniA',
+      });
     });
 
     it('rejects sec-purpose: prefetch, purpose: preview, and x-moz: prefetch on /out/[slug] while still redirecting', async () => {

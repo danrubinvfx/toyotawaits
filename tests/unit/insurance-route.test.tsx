@@ -80,6 +80,7 @@ describe('Host-Aware /out/insurance Routing & U.S. Comparison Cards', () => {
     const request = new NextRequest('https://toyotawaits.com/out/insurance', {
       headers: {
         host: 'toyotawaits.com',
+        'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0 Safari/537.36',
       },
     });
 
@@ -97,6 +98,7 @@ describe('Host-Aware /out/insurance Routing & U.S. Comparison Cards', () => {
     const request = new NextRequest('https://toyotawaits.com/out/insurance', {
       headers: {
         host: 'toyotawaits.com',
+        'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0 Safari/537.36',
       },
     });
 
