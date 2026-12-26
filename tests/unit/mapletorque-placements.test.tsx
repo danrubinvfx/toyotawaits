@@ -4,6 +4,8 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { NextRequest } from 'next/server';
 import { resetMapleTorqueClickCooldown } from '@/lib/analytics';
 import { resetAffiliateClickCooldown } from '@/lib/gear/telemetry';
+import { getCurrentPromoConfig } from '@/lib/gear/promotions';
+import { AMAZON_DEAL_FILTER_PARAM } from '@/lib/gear/affiliate';
 
 const { mockTrack, mockInsert, mockFrom } = vi.hoisted(() => {
   const mockInsert = vi.fn().mockReturnValue({
@@ -615,10 +617,11 @@ describe('MapleTorque Canadian Sponsored Placements & Tracking', () => {
         </MarketProvider>
       );
 
+      const dealSuffix = getCurrentPromoConfig().applyDealFilter ? AMAZON_DEAL_FILTER_PARAM : '';
       const fitcamxLink = screen.getByRole('link', { name: /Search on Amazon/i });
       expect(fitcamxLink).toHaveAttribute(
         'href',
-        'https://www.amazon.ca/s?k=Fitcamx%204K%20dash%20cam%20Toyota%20RAV4&tag=toyotawaits-20'
+        `https://www.amazon.ca/s?k=Fitcamx%204K%20dash%20cam%20Toyota%20RAV4&tag=toyotawaits-20${dealSuffix}`
       );
       expect(fitcamxLink.getAttribute('href')).not.toContain('/dp/');
       unmount();
