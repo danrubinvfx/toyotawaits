@@ -6,7 +6,7 @@ import { ToolChecklist } from '@/components/guides/tool-checklist';
 import { GearItemCard, QuickJumpGrid, type QuickJumpItem } from '@/components/guides/GearItemCard';
 import { GearCard } from '@/components/gear/GearCard';
 import { CupHolderDiagram, type CupHolderDiagramVariant } from '@/components/gear/CupHolderDiagram';
-import { MapleTorqueGuideBanner } from '@/components/gear/MapleTorqueGuideBanner';
+import { MapleTorqueSlot1Card } from '@/components/gear/MapleTorqueSlot1Card';
 import { GuideDisclaimer } from '@/components/common/GuideDisclaimer';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -156,9 +156,6 @@ export default function SiennaModsGuidePage() {
       <p className="text-xs text-zinc-400">
         Curated owner picks &middot; Qualifying Amazon &amp; partner links support ToyotaWaits.
       </p>
-
-      {/* Featured Canadian Retailer Hero Banner (CA-Only) */}
-      <MapleTorqueGuideBanner lockedModel="sienna" placement="guide_hero_banner" />
 
       <QuickJumpGrid
         title="Quick-Jump Sienna Mechanical & Cabin Mods"
@@ -378,6 +375,8 @@ export default function SiennaModsGuidePage() {
 
       {/* Upgrades Section */}
       <section className="space-y-3">
+        <MapleTorqueSlot1Card modelKey="sienna" variant="list" />
+
         {/* Muslogy 2% Off Direct Partner Gear Shelf */}
         <div
           data-testid="sienna-muslogy-partner-shelf"

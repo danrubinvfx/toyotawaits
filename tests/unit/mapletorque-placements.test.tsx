@@ -47,6 +47,7 @@ import {
 } from '@/components/gear/MapleTorqueGuideBanner';
 import BestToyotaAllWeatherFloorMatsPage from '@/app/guides/best-toyota-all-weather-floor-mats/page';
 import Rav4MustHaveAccessoriesPage from '@/app/guides/toyota-rav4-must-have-accessories/page';
+import SiennaMustHaveAccessoriesPage from '@/app/guides/toyota-sienna-must-have-accessories/page';
 import SiennaModsGuidePage from '@/app/guides/sienna-mods/page';
 import GrandHighlanderModsGuidePage from '@/app/guides/grand-highlander-mods/page';
 import { MarketProvider } from '@/context/MarketContext';
@@ -875,46 +876,81 @@ describe('MapleTorque Canadian Sponsored Placements & Tracking', () => {
       {
         name: 'RAV4 Must-Have Accessories',
         Component: Rav4MustHaveAccessoriesPage,
-        expectedHref: '/out/mapletorque-rav4-hybrid-liners',
+        modelKey: 'rav4',
+        primarySlug: 'mapletorque-rav4-hybrid-liners',
+        secondarySlugs: ['mapletorque-rav4-gas-liners', 'mapletorque-rav4-cargo'],
+      },
+      {
+        name: 'Sienna Must-Have Accessories',
+        Component: SiennaMustHaveAccessoriesPage,
+        modelKey: 'sienna',
+        primarySlug: 'mapletorque-sienna-2021-2026',
+        secondarySlugs: ['mapletorque-sienna-2011-2020'],
       },
       {
         name: 'Sienna Mods',
         Component: SiennaModsGuidePage,
-        expectedHref: '/out/mapletorque-sienna-2021-2026',
+        modelKey: 'sienna',
+        primarySlug: 'mapletorque-sienna-2021-2026',
+        secondarySlugs: ['mapletorque-sienna-2011-2020'],
       },
       {
         name: 'Grand Highlander Mods',
         Component: GrandHighlanderModsGuidePage,
-        expectedHref: '/out/mapletorque-grand-highlander-liners',
+        modelKey: 'grand-highlander',
+        primarySlug: 'mapletorque-grand-highlander-liners',
+        secondarySlugs: ['mapletorque-grand-highlander-cargo'],
       },
     ])(
-      'mounts locked MapleTorqueGuideBanner on $name on CA and hides on US',
-      ({ Component, expectedHref }) => {
+      'renders native Slot #1 MapleTorque card on $name in CA mode with no duplicate banner, hides on US, and fires accessory_guide_slot1 telemetry',
+      ({ Component, modelKey, primarySlug, secondarySlugs }) => {
         const { unmount } = render(
           <MarketProvider initialMarket="CA">
             <Component />
           </MarketProvider>
         );
 
-        const banner = screen.getByTestId('mapletorque-guide-hero-banner');
-        expect(banner).toBeInTheDocument();
-        expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+        expect(screen.queryByTestId('mapletorque-guide-hero-banner')).not.toBeInTheDocument();
+        const slot1Cards = screen.getAllByTestId('mapletorque-slot1-card');
+        expect(slot1Cards).toHaveLength(1);
 
-        const links = banner.querySelectorAll('a');
-        expect(links.length).toBeGreaterThanOrEqual(2);
-        expect(links[0]).toHaveAttribute('href', expectedHref);
-        links.forEach((link) => {
+        const card = slot1Cards[0];
+        expect(card).toHaveTextContent('Sponsored · Canadian Partner (ON)');
+        expect(card).toHaveTextContent(
+          'Husky WeatherBeater · Priced in CAD, Ships from Ontario (No Duties)'
+        );
+
+        const mapleLinks = Array.from(card.querySelectorAll('a')).filter((a) =>
+          (a.getAttribute('href') || '').startsWith('/out/mapletorque-')
+        );
+        expect(mapleLinks.length).toBe(1 + secondarySlugs.length);
+        expect(mapleLinks[0]).toHaveAttribute('href', `/out/${primarySlug}`);
+        secondarySlugs.forEach((secSlug, idx) => {
+          expect(mapleLinks[idx + 1]).toHaveAttribute('href', `/out/${secSlug}`);
+        });
+
+        mapleLinks.forEach((link) => {
           expect(link).toHaveAttribute('target', '_blank');
           expect(link).toHaveAttribute('rel', 'sponsored noopener noreferrer nofollow');
         });
+
+        fireEvent.click(mapleLinks[0]);
+        expect(mockTrack).toHaveBeenCalledWith('sponsored_retailer_clicked', {
+          partner: 'mapletorque',
+          accessoryId: primarySlug,
+          model: modelKey,
+          placement: 'accessory_guide_slot1',
+        });
         unmount();
 
-        render(
+        const { container } = render(
           <MarketProvider initialMarket="US">
             <Component />
           </MarketProvider>
         );
+        expect(screen.queryByTestId('mapletorque-slot1-card')).not.toBeInTheDocument();
         expect(screen.queryByTestId('mapletorque-guide-hero-banner')).not.toBeInTheDocument();
+        expect(container.querySelectorAll('a[href*="/out/mapletorque-"]')).toHaveLength(0);
       }
     );
 

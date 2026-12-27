@@ -6,7 +6,7 @@ import { ShareButton } from '@/components/ui/ShareButton';
 import { GuideDisclaimer } from '@/components/common/GuideDisclaimer';
 import { Badge } from '@/components/ui/badge';
 import { GearCard } from '@/components/gear/GearCard';
-import { MapleTorqueGuideBanner } from '@/components/gear/MapleTorqueGuideBanner';
+import { MapleTorqueSlot1Card } from '@/components/gear/MapleTorqueSlot1Card';
 import { SeasonalDealBanner } from '@/components/monetization/SeasonalDealBanner';
 import {
   Car,
@@ -152,12 +152,13 @@ export default function Rav4MustHaveAccessoriesPage() {
         </p>
       </div>
 
-      {/* Above-the-Fold Featured Canadian Retailer Hero Banner (CA-Only) */}
-      <MapleTorqueGuideBanner lockedModel="rav4" placement="guide_hero_banner" />
-
       {/* Top 7 RAV4 GearCard Grid (Above the Fold) */}
       <section aria-label="Top 7 RAV4 Delivery Day Essentials" className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <MapleTorqueSlot1Card
+            modelKey="rav4"
+            variant="grid"
+            fallback={
           <GearCard
             item={{
               id: 'tuxmat-rav4-delivery',
@@ -183,6 +184,8 @@ export default function Rav4MustHaveAccessoriesPage() {
             placement="guide_rav4_accessories"
             showCheckbox={false}
             className="w-full"
+          />
+            }
           />
 
           <GearCard

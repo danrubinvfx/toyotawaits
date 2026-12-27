@@ -5,7 +5,7 @@ import { GuideHero } from '@/components/guides/guide-hero';
 import { ToolChecklist } from '@/components/guides/tool-checklist';
 import { ModComparisonCard } from '@/components/guides/mod-comparison-card';
 import { GearCard } from '@/components/gear/GearCard';
-import { MapleTorqueGuideBanner } from '@/components/gear/MapleTorqueGuideBanner';
+import { MapleTorqueSlot1Card } from '@/components/gear/MapleTorqueSlot1Card';
 import { GuideDisclaimer } from '@/components/common/GuideDisclaimer';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -62,11 +62,10 @@ export default function GrandHighlanderModsGuidePage() {
         Curated owner picks · Qualifying Amazon &amp; partner links support ToyotaWaits.
       </p>
 
-      {/* Featured Canadian Retailer Hero Banner (CA-Only) */}
-      <MapleTorqueGuideBanner lockedModel="grand-highlander" placement="guide_hero_banner" />
-
       {/* Upgrades Section */}
       <section className="space-y-6">
+        <MapleTorqueSlot1Card modelKey="grand-highlander" variant="list" />
+
         {/* Muslogy 2% Off Direct Partner Gear Shelf */}
         <div
           data-testid="grand-highlander-muslogy-partner-shelf"

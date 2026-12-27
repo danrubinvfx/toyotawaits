@@ -6,6 +6,7 @@ import { ShareButton } from '@/components/ui/ShareButton';
 import { GuideDisclaimer } from '@/components/common/GuideDisclaimer';
 import { Badge } from '@/components/ui/badge';
 import { GearItemCard, QuickJumpGrid, type QuickJumpItem } from '@/components/guides/GearItemCard';
+import { MapleTorqueSlot1Card } from '@/components/gear/MapleTorqueSlot1Card';
 import { SeasonalDealBanner } from '@/components/monetization/SeasonalDealBanner';
 import {
   Car,
@@ -168,23 +169,29 @@ export default function SiennaMustHaveAccessoriesPage() {
 
       {/* Top 12 Sienna GearItemCard List (High-Contrast Mobile Scannability) */}
       <section aria-label="Top 7 Sienna Delivery Day Essentials" className="space-y-6">
-        <GearItemCard
-          rank={1}
-          slug="high-wall-floor-liners-sienna"
-          badgeText="Day-One Essential"
-          title="3W / TuxMat High-Wall 3-Row & Cargo All-Weather Floor Liners"
-          fitmentPill="Fits 2021–2027"
-          priceEst="$330 – $420 CAD"
-          bestFor="Protecting 3-row carpets and deep sunken cargo well from winter salt brine."
-          bullets={[
-            'Fitment Note: Contours cleanly around 2nd-row Super-Long Slide tracks without blocking hybrid battery intake vents.',
-            'Why It’s Worth It: Full-height sidewall coverage catches melted slush and kid spills that factory rubber mats miss.',
-          ]}
-          imageUrl="/assets/gear/tuxmat-floor-liners.webp"
-          illustration="floor-mat"
-          asin="B0CFV5R8QM"
-          searchQuery="TuxMat Toyota Sienna 2021-2027 all weather floor mats"
-          ctaLabel="View TuxMat on Amazon ↗"
+        <MapleTorqueSlot1Card
+          modelKey="sienna"
+          variant="list"
+          fallback={
+            <GearItemCard
+              rank={1}
+              slug="high-wall-floor-liners-sienna"
+              badgeText="Day-One Essential"
+              title="3W / TuxMat High-Wall 3-Row & Cargo All-Weather Floor Liners"
+              fitmentPill="Fits 2021–2027"
+              priceEst="$330 – $420 CAD"
+              bestFor="Protecting 3-row carpets and deep sunken cargo well from winter salt brine."
+              bullets={[
+                'Fitment Note: Contours cleanly around 2nd-row Super-Long Slide tracks without blocking hybrid battery intake vents.',
+                'Why It’s Worth It: Full-height sidewall coverage catches melted slush and kid spills that factory rubber mats miss.',
+              ]}
+              imageUrl="/assets/gear/tuxmat-floor-liners.webp"
+              illustration="floor-mat"
+              asin="B0CFV5R8QM"
+              searchQuery="TuxMat Toyota Sienna 2021-2027 all weather floor mats"
+              ctaLabel="View TuxMat on Amazon ↗"
+            />
+          }
         />
 
         <GearItemCard
