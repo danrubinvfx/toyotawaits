@@ -89,16 +89,58 @@ describe('GoogleAnalytics', () => {
     expect(configScript.textContent).toContain("gtag('config', 'G-US87654321', { anonymize_ip: true })");
   });
 
-  it('falls back to NEXT_PUBLIC_GA4_ID when domain-specific env var is unset', () => {
+  it('falls back to G-XGP9RNS78S on www.toyotawaits.ca and toyotawaits.ca when env vars are unset', () => {
+    delete process.env.NEXT_PUBLIC_GA4_ID_CA;
     delete process.env.NEXT_PUBLIC_GA4_ID_US;
-    process.env.NEXT_PUBLIC_GA4_ID = 'G-SHARED9999';
-    setHostname('www.toyotawaits.com');
+    delete process.env.NEXT_PUBLIC_GA4_ID;
+
+    for (const host of ['www.toyotawaits.ca', 'toyotawaits.ca']) {
+      setHostname(host);
+      render(<GoogleAnalytics />);
+      const loader = screen.getByTestId('next-script-loader');
+      expect(loader).toHaveAttribute(
+        'data-src',
+        'https://www.googletagmanager.com/gtag/js?id=G-XGP9RNS78S'
+      );
+      cleanup();
+    }
+  });
+
+  it('falls back to G-HH7LQE0K9R on www.toyotawaits.com and toyotawaits.com when env vars are unset', () => {
+    delete process.env.NEXT_PUBLIC_GA4_ID_CA;
+    delete process.env.NEXT_PUBLIC_GA4_ID_US;
+    delete process.env.NEXT_PUBLIC_GA4_ID;
+
+    for (const host of ['www.toyotawaits.com', 'toyotawaits.com']) {
+      setHostname(host);
+      render(<GoogleAnalytics />);
+      const loader = screen.getByTestId('next-script-loader');
+      expect(loader).toHaveAttribute(
+        'data-src',
+        'https://www.googletagmanager.com/gtag/js?id=G-HH7LQE0K9R'
+      );
+      cleanup();
+    }
+  });
+
+  it('renders null on non-production hosts such as localhost or preview deployments', () => {
+    for (const host of ['localhost', 'toyotawaits-preview.vercel.app']) {
+      setHostname(host);
+      const { container } = render(<GoogleAnalytics />);
+      expect(container).toBeEmptyDOMElement();
+      cleanup();
+    }
+  });
+
+  it('trims whitespace on resolved GA4 ID before validation', () => {
+    process.env.NEXT_PUBLIC_GA4_ID_CA = '  G-XGP9RNS78S  ';
+    setHostname('www.toyotawaits.ca');
 
     render(<GoogleAnalytics />);
     const loader = screen.getByTestId('next-script-loader');
     expect(loader).toHaveAttribute(
       'data-src',
-      'https://www.googletagmanager.com/gtag/js?id=G-SHARED9999'
+      'https://www.googletagmanager.com/gtag/js?id=G-XGP9RNS78S'
     );
   });
 
@@ -122,15 +164,6 @@ describe('GoogleAnalytics', () => {
 
   it('renders null when NODE_ENV is not production', () => {
     vi.stubEnv('NODE_ENV', 'development');
-    const { container } = render(<GoogleAnalytics />);
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it('renders null when GA4 env vars are unset', () => {
-    delete process.env.NEXT_PUBLIC_GA4_ID_CA;
-    delete process.env.NEXT_PUBLIC_GA4_ID_US;
-    delete process.env.NEXT_PUBLIC_GA4_ID;
-
     const { container } = render(<GoogleAnalytics />);
     expect(container).toBeEmptyDOMElement();
   });

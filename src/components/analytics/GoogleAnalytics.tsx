@@ -34,11 +34,15 @@ export function isGaOptedOut(): boolean {
 
 export function resolveGa4MeasurementId(hostname: string): string | null {
   const normalizedHost = hostname.trim().toLowerCase();
-  const rawId = normalizedHost.endsWith('toyotawaits.com')
-    ? process.env.NEXT_PUBLIC_GA4_ID_US || process.env.NEXT_PUBLIC_GA4_ID
-    : process.env.NEXT_PUBLIC_GA4_ID_CA || process.env.NEXT_PUBLIC_GA4_ID;
+  const US_GA4_ID = process.env.NEXT_PUBLIC_GA4_ID_US || 'G-HH7LQE0K9R';
+  const CA_GA4_ID = process.env.NEXT_PUBLIC_GA4_ID_CA || 'G-XGP9RNS78S';
 
-  if (!rawId) {
+  let rawId: string;
+  if (normalizedHost.endsWith('toyotawaits.com')) {
+    rawId = US_GA4_ID;
+  } else if (normalizedHost.endsWith('toyotawaits.ca')) {
+    rawId = CA_GA4_ID;
+  } else {
     return null;
   }
 
