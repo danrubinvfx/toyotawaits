@@ -3,14 +3,25 @@
 import { useSyncExternalStore } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { GoogleAnalytics } from './GoogleAnalytics';
 
 export const ADMIN_OPT_OUT_KEY = 'tw_admin_opt_out';
 
 function readAdminOptOut(): boolean {
   try {
-    return window.localStorage.getItem(ADMIN_OPT_OUT_KEY) === 'true' || window.localStorage.getItem('tw_ignore_analytics') === 'true';
+    if (
+      window.localStorage.getItem(ADMIN_OPT_OUT_KEY) === 'true' ||
+      window.localStorage.getItem('tw_ignore_analytics') === 'true'
+    ) {
+      return true;
+    }
   } catch {
-    // Storage blocked (privacy mode / sandboxed iframe): treat as a regular visitor.
+    // Storage blocked (privacy mode / sandboxed iframe): continue to cookie check.
+  }
+
+  try {
+    return document.cookie.includes('tw_admin_opt_out=true');
+  } catch {
     return false;
   }
 }
@@ -41,6 +52,7 @@ export function AnalyticsWrapper() {
     <>
       <Analytics />
       <SpeedInsights />
+      <GoogleAnalytics />
     </>
   );
 }
