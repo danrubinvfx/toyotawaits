@@ -10,6 +10,7 @@ export interface MarketContextType {
   setMarket: (market: Market) => void;
   toggleMarket: () => void;
   isUs: boolean;
+  hasProvider: boolean;
 }
 
 const STORAGE_KEY = 'toyotawaits_market';
@@ -115,6 +116,7 @@ export function MarketProvider({
         setMarket,
         toggleMarket,
         isUs: market === 'US',
+        hasProvider: true,
       }}
     >
       {children}
@@ -131,6 +133,7 @@ export function useMarket(): MarketContextType {
       setMarket: () => {},
       toggleMarket: () => {},
       isUs: false,
+      hasProvider: false,
     };
   }
   return context;

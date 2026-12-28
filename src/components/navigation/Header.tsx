@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Clock,
   PlusCircle,
@@ -45,21 +45,18 @@ export interface HeaderProps {
 }
 
 export function Header({ initialRegion }: HeaderProps = {}) {
-  const { market: ctxMarket, setMarket: ctxSetMarket } = useMarket();
-  const [overrideMarket, setOverrideMarket] = useState<'CA' | 'US' | undefined>(initialRegion);
+  const router = useRouter();
+  const { market: ctxMarket, setMarket: ctxSetMarket, hasProvider } = useMarket();
+  const [localMarket, setLocalMarket] = useState<'CA' | 'US'>(initialRegion ?? 'CA');
 
-  const prevCtxMarketRef = React.useRef(ctxMarket);
-  useEffect(() => {
-    if (prevCtxMarketRef.current !== ctxMarket) {
-      prevCtxMarketRef.current = ctxMarket;
-      setOverrideMarket(undefined);
-    }
-  }, [ctxMarket]);
-
-  const market = overrideMarket ?? ctxMarket;
+  const market = hasProvider ? ctxMarket : localMarket;
   const setMarket = (newM: 'CA' | 'US') => {
-    setOverrideMarket(newM);
-    ctxSetMarket(newM);
+    if (hasProvider) {
+      ctxSetMarket(newM);
+    } else {
+      setLocalMarket(newM);
+    }
+    router.refresh?.();
   };
   const isUs = market === 'US';
   const [isOpen, setIsOpen] = useState(false);

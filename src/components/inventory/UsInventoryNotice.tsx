@@ -6,11 +6,11 @@ import { Globe, ArrowRight, PlusCircle } from 'lucide-react';
 import { useMarket } from '@/context/MarketContext';
 
 export function UsInventoryNotice() {
-  const { market } = useMarket();
+  const { market, hasProvider } = useMarket();
   const isHostUS =
     typeof window !== 'undefined' &&
     window.location.hostname.toLowerCase().includes('toyotawaits.com');
-  const isUS = market === 'US' || isHostUS;
+  const isUS = hasProvider ? market === 'US' : market === 'US' || isHostUS;
 
   if (!isUS) {
     return null;

@@ -28,6 +28,9 @@ vi.mock('next/navigation', () => ({
 
 import InventoryPage, { generateMetadata } from '@/app/inventory/page';
 import { USAllocationLauncher } from '@/components/discovery/USAllocationLauncher';
+import { InventoryMarketView } from '@/components/inventory/InventoryMarketView';
+import { Header } from '@/components/layout/header';
+import { MarketProvider } from '@/context/MarketContext';
 import { INITIAL_US_COMMUNITY_RECORDS } from '@/lib/data/community-records';
 
 describe('/inventory host-aware market branching', () => {
@@ -184,6 +187,70 @@ describe('/inventory host-aware market branching', () => {
         'href',
         '/submit'
       );
+    });
+  });
+
+  describe('Navbar CA/US toggle sync with Live Stock view', () => {
+    it('immediately switches Live Stock view from US to CA and back when clicking navbar toggle on toyotawaits.com', () => {
+      const originalLocation = window.location;
+      Object.defineProperty(window, 'location', {
+        value: new URL('https://www.toyotawaits.com/inventory'),
+        writable: true,
+        configurable: true,
+      });
+
+      try {
+        localStorage.clear();
+        document.cookie = 'toyotawaits_market=; path=/; max-age=0';
+
+        render(
+          <MarketProvider initialMarket="CA">
+            <Header initialRegion="CA" />
+            <InventoryMarketView
+              serverIsUS={true}
+              initialZip=""
+              usSubmissions={INITIAL_US_COMMUNITY_RECORDS.slice(0, 4)}
+              isCaFeatureEnabled={true}
+            />
+          </MarketProvider>
+        );
+
+        const toggleCa = screen.getByTestId('market-toggle-ca');
+        const toggleUs = screen.getByTestId('market-toggle-us');
+
+        // Initially on toyotawaits.com: US toggle is active and US Live Stock is shown
+        expect(toggleUs).toHaveClass('bg-amber-500');
+        expect(toggleCa).not.toHaveClass('bg-amber-500');
+        expect(screen.getByTestId('us-smartpath-badge')).toBeInTheDocument();
+        expect(screen.getByText('United States (50 States)')).toBeInTheDocument();
+        expect(screen.getByTestId('us-allocation-launcher')).toBeInTheDocument();
+
+        // Click CA in navbar: CA highlights and Live Stock switches to Canadian view
+        fireEvent.click(toggleCa);
+
+        expect(toggleCa).toHaveClass('bg-amber-500');
+        expect(toggleUs).not.toHaveClass('bg-amber-500');
+        expect(screen.queryByTestId('us-allocation-launcher')).not.toBeInTheDocument();
+        expect(screen.queryByTestId('us-smartpath-badge')).not.toBeInTheDocument();
+        expect(screen.queryByTestId('us-inventory-notice')).not.toBeInTheDocument();
+        expect(screen.getByText('Toyota Public Inventory')).toBeInTheDocument();
+        expect(screen.getByText('BC & ON Fleet (30 Dealers)')).toBeInTheDocument();
+
+        // Click US in navbar: US highlights and Live Stock switches back to US view
+        fireEvent.click(toggleUs);
+
+        expect(toggleUs).toHaveClass('bg-amber-500');
+        expect(toggleCa).not.toHaveClass('bg-amber-500');
+        expect(screen.getByTestId('us-allocation-launcher')).toBeInTheDocument();
+        expect(screen.getByTestId('us-smartpath-badge')).toBeInTheDocument();
+        expect(screen.queryByText('BC & ON Fleet (30 Dealers)')).not.toBeInTheDocument();
+      } finally {
+        Object.defineProperty(window, 'location', {
+          value: originalLocation,
+          writable: true,
+          configurable: true,
+        });
+      }
     });
   });
 });
