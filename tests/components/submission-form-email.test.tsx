@@ -64,7 +64,7 @@ describe('SubmissionForm - Queue Tracking Email Card', () => {
     });
   });
 
-  it('submits email and reminder_opt_in when a valid email is provided', async () => {
+  it('keeps reminder_opt_in unchecked by default and only sets reminder_opt_in=true when explicitly checked', async () => {
     let capturedBody: any = null;
     global.fetch = vi.fn().mockImplementation(async (url: string, opts?: any) => {
       if (opts?.method === 'POST') {
@@ -93,6 +93,9 @@ describe('SubmissionForm - Queue Tracking Email Card', () => {
       </MarketProvider>
     );
 
+    const optInCheckbox = screen.getByTestId('submission-reminder-optin');
+    expect(optInCheckbox).not.toBeChecked();
+
     const emailInput = screen.getByPlaceholderText('name@example.com (optional)');
     fireEvent.change(emailInput, { target: { value: 'buyer@example.ca' } });
 
@@ -102,6 +105,18 @@ describe('SubmissionForm - Queue Tracking Email Card', () => {
 
     await waitFor(() => {
       expect(capturedBody).not.toBeNull();
+      expect(capturedBody.email).toBe('buyer@example.ca');
+      expect(capturedBody.reminder_opt_in).toBe(false);
+    });
+
+    fireEvent.click(optInCheckbox);
+    expect(optInCheckbox).toBeChecked();
+    fireEvent.change(screen.getByPlaceholderText('name@example.com (optional)'), {
+      target: { value: 'buyer@example.ca' },
+    });
+    fireEvent.submit(form);
+
+    await waitFor(() => {
       expect(capturedBody.email).toBe('buyer@example.ca');
       expect(capturedBody.reminder_opt_in).toBe(true);
     });

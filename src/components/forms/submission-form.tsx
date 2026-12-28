@@ -120,6 +120,7 @@ export function SubmissionForm({ initialOrderDate, initialTurnstileToken }: Subm
   const [usAdmAmount, setUsAdmAmount] = useState<string>('');
   const [notes, setNotes] = useState<string>('');
   const [email, setEmail] = useState<string>('');
+  const [reminderOptIn, setReminderOptIn] = useState<boolean>(false);
   const [subscribeWeeklyBrief, setSubscribeWeeklyBrief] = useState<boolean>(false);
   const [turnstileToken, setTurnstileToken] = useState<string>(initialTurnstileToken || '');
   const [honeypot, setHoneypot] = useState<string>('');
@@ -192,6 +193,8 @@ export function SubmissionForm({ initialOrderDate, initialTurnstileToken }: Subm
     setUsAdmAmount('');
     setNotes('');
     setEmail('');
+    setReminderOptIn(false);
+    setSubscribeWeeklyBrief(false);
     setTurnstileToken('');
     setHoneypot('');
     setFieldErrors({});
@@ -434,7 +437,7 @@ export function SubmissionForm({ initialOrderDate, initialTurnstileToken }: Subm
         rollover_price_status: Number(modelYear) === 2027 ? rolloverPriceStatus : undefined,
         notes: notes.trim() || undefined,
         email: trimmedEmail || undefined,
-        reminder_opt_in: Boolean(trimmedEmail),
+        reminder_opt_in: Boolean(trimmedEmail) && reminderOptIn,
         turnstileToken: resolvedTurnstileToken,
         honeypot,
       };
@@ -1207,8 +1210,24 @@ export function SubmissionForm({ initialOrderDate, initialTurnstileToken }: Subm
                   <p className="text-xs text-rose-500 font-medium">{fieldErrors['email'][0]}</p>
                 )}
                 <label
+                  htmlFor={`${formId}-reminder-optin`}
+                  className="flex items-start gap-2 pt-1 text-xs text-zinc-200 cursor-pointer select-none"
+                >
+                  <input
+                    id={`${formId}-reminder-optin`}
+                    data-testid="submission-reminder-optin"
+                    type="checkbox"
+                    checked={reminderOptIn}
+                    onChange={(e) => setReminderOptIn(e.target.checked)}
+                    className="mt-0.5 h-3.5 w-3.5 rounded border-zinc-700 bg-zinc-950 text-emerald-500 focus:ring-emerald-500"
+                  />
+                  <span>
+                    Send me a single 1-click check-in if I&apos;m still waiting in 90 days (no spam, unsubscribe anytime).
+                  </span>
+                </label>
+                <label
                   htmlFor={`${formId}-newsletter-optin`}
-                  className="flex items-start gap-2 pt-1 text-xs text-zinc-300 cursor-pointer select-none"
+                  className="flex items-start gap-2 pt-0.5 text-xs text-zinc-300 cursor-pointer select-none"
                 >
                   <input
                     id={`${formId}-newsletter-optin`}
