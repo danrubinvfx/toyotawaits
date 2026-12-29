@@ -46,9 +46,15 @@ interface CommunityBenchmark {
 }
 
 export interface OtdCalculatorClientProps {
+  defaultCountry?: OtdMarket;
   initialMarket?: OtdMarket;
   initialModelSlug?: string;
 }
+
+const DEFAULT_QUOTED_OTD: Record<OtdMarket, string> = {
+  CA: '46500',
+  US: '39500',
+};
 
 function formatMoney(amount: number, currency: 'CAD' | 'USD'): string {
   const abs = Math.abs(Math.round(amount));
@@ -101,25 +107,29 @@ function getVerdictStyle(verdict: OtdVerdictTier): {
 }
 
 export function OtdCalculatorClient({
-  initialMarket = 'CA',
+  defaultCountry,
+  initialMarket,
   initialModelSlug = 'rav4',
 }: OtdCalculatorClientProps) {
+  const resolvedDefaultCountry: OtdMarket = defaultCountry ?? initialMarket ?? 'CA';
   const models = useMemo(() => getOtdModels(), []);
   const startingModel = useMemo(
     () => getOtdModelBySlug(initialModelSlug),
     [initialModelSlug]
   );
 
-  const [market, setMarket] = useState<OtdMarket>(initialMarket);
+  const [market, setMarket] = useState<OtdMarket>(resolvedDefaultCountry);
   const [mode, setMode] = useState<OtdMode>('reverse');
   const [modelSlug, setModelSlug] = useState<string>(startingModel.slug);
   const [trimId, setTrimId] = useState<string>(startingModel.trims[0]?.id || '');
   const [regionCode, setRegionCode] = useState<string>(
-    initialMarket === 'CA' ? 'ON' : 'TX'
+    resolvedDefaultCountry === 'CA' ? 'ON' : 'TX'
   );
 
   // Reverse mode quoted OTD input
-  const [quotedOtdInput, setQuotedOtdInput] = useState<string>('46500');
+  const [quotedOtdInput, setQuotedOtdInput] = useState<string>(
+    DEFAULT_QUOTED_OTD[resolvedDefaultCountry]
+  );
 
   // Collapsible optional overrides
   const [overridesOpen, setOverridesOpen] = useState<boolean>(false);
@@ -167,6 +177,7 @@ export function OtdCalculatorClient({
     if (nextMarket === market) return;
     setMarket(nextMarket);
     setRegionCode(nextMarket === 'CA' ? 'ON' : getDefaultRegion('US'));
+    setQuotedOtdInput(DEFAULT_QUOTED_OTD[nextMarket]);
     setTaxRateOverridePct('');
     setDocFeeOverrideInput('');
     setSubmitState('idle');
@@ -531,7 +542,7 @@ export function OtdCalculatorClient({
                       setQuotedOtdInput(e.target.value);
                       setSubmitState('idle');
                     }}
-                    placeholder="e.g. 48500"
+                    placeholder={market === 'CA' ? 'e.g. 46500' : 'e.g. 39500'}
                     className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 pl-9 pr-14 py-2.5 text-base font-bold font-mono text-zinc-950 dark:text-zinc-50 focus:outline-none focus:ring-2 focus:ring-red-500"
                   />
                   <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-zinc-400">
