@@ -66,7 +66,13 @@ export function MarketProvider({
   children: React.ReactNode;
   initialMarket?: Market;
 }) {
-  const [market, setMarketState] = useState<Market>(() => getClientDetectedMarket(initialMarket));
+  // Initialize with initialMarket to match SSR HTML cleanly, then sync client domain/storage in useEffect
+  const [market, setMarketState] = useState<Market>(initialMarket);
+
+  useEffect(() => {
+    const detected = getClientDetectedMarket(initialMarket);
+    setMarketState((prev) => (prev !== detected ? detected : prev));
+  }, [initialMarket]);
 
   const setMarket = useCallback((newMarket: Market) => {
     setMarketState(newMarket);

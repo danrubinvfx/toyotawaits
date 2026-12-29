@@ -49,6 +49,17 @@ export function Header({ initialRegion }: HeaderProps = {}) {
   const { market: ctxMarket, setMarket: ctxSetMarket, hasProvider } = useMarket();
   const [localMarket, setLocalMarket] = useState<'CA' | 'US'>(initialRegion ?? 'CA');
 
+  useEffect(() => {
+    if (!hasProvider && !initialRegion && typeof window !== 'undefined') {
+      const hostname = window.location.hostname.toLowerCase();
+      if (hostname === 'toyotawaits.com' || hostname.endsWith('.toyotawaits.com')) {
+        setLocalMarket('US');
+      } else if (hostname === 'toyotawaits.ca' || hostname.endsWith('.toyotawaits.ca')) {
+        setLocalMarket('CA');
+      }
+    }
+  }, [hasProvider, initialRegion]);
+
   const market = hasProvider ? ctxMarket : localMarket;
   const setMarket = (newM: 'CA' | 'US') => {
     if (hasProvider) {
