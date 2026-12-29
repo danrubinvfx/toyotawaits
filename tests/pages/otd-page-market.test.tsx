@@ -8,12 +8,21 @@ vi.mock('next/headers', () => ({
   headers: () => mockHeaders(),
 }));
 
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/otd',
+  useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
+}));
+
 import OtdPage from '@/app/otd/page';
 import { OtdCalculatorClient } from '@/components/otd/OtdCalculatorClient';
+import { Header } from '@/components/layout/header';
+import { MarketProvider } from '@/context/MarketContext';
 
-describe('/otd Host-Based Country Default & Toggle Reset', () => {
+describe('/otd Host-Based Country Default & Header Toggle Sync', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    localStorage.clear();
+    document.cookie = 'toyotawaits_market=; path=/; max-age=0';
     global.fetch = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({
@@ -59,21 +68,30 @@ describe('/otd Host-Based Country Default & Toggle Reset', () => {
     expect(quotedInput.value).toBe('46500');
   });
 
-  it('resets region and quoted OTD input when toggling between CA and US', () => {
-    render(<OtdCalculatorClient defaultCountry="CA" />);
+  it('syncs region and quoted OTD input when toggling CA | US from the Header', () => {
+    render(
+      <MarketProvider initialMarket="CA">
+        <Header initialRegion="CA" />
+        <OtdCalculatorClient defaultCountry="CA" />
+      </MarketProvider>
+    );
+
+    // Confirm no duplicate inner toggle exists (only header desktop toggle has market-toggle-ca/us)
+    expect(screen.getAllByTestId('market-toggle-us')).toHaveLength(1);
+    expect(screen.getAllByTestId('market-toggle-ca')).toHaveLength(1);
 
     const quotedInput = screen.getByLabelText(/Dealer's Quoted OTD Price/i) as HTMLInputElement;
     fireEvent.change(quotedInput, { target: { value: '52000' } });
     expect(quotedInput.value).toBe('52000');
 
-    // Switch to US -> should reset region to CA (US default) and quoted OTD to 39500
+    // Switch to US via Header -> should reset region to CA (US default) and quoted OTD to 39500
     fireEvent.click(screen.getByTestId('market-toggle-us'));
 
     const usRegionSelect = screen.getByLabelText(/State \/ Jurisdiction/i) as HTMLSelectElement;
     expect(usRegionSelect.value).toBe('CA');
     expect((screen.getByLabelText(/Dealer's Quoted OTD Price \(USD\)/i) as HTMLInputElement).value).toBe('39500');
 
-    // Switch back to CA -> should reset region to ON and quoted OTD to 46500
+    // Switch back to CA via Header -> should reset region to ON and quoted OTD to 46500
     fireEvent.click(screen.getByTestId('market-toggle-ca'));
 
     const caRegionSelect = screen.getByLabelText(/Province \/ Territory/i) as HTMLSelectElement;

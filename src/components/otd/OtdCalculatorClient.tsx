@@ -36,6 +36,7 @@ import {
 import { getInsuranceAffiliateUrl } from '@/config/affiliates';
 import { buildAmazonAffiliateUrl } from '@/utils/affiliate';
 import { CalculatorToolSwitcher } from '@/components/navigation/CalculatorToolSwitcher';
+import { useMarket } from '@/context/MarketContext';
 
 type OtdMode = 'reverse' | 'forward';
 
@@ -112,24 +113,26 @@ export function OtdCalculatorClient({
   initialMarket,
   initialModelSlug = 'rav4',
 }: OtdCalculatorClientProps) {
+  const { market: ctxMarket, hasProvider } = useMarket();
   const resolvedDefaultCountry: OtdMarket = defaultCountry ?? initialMarket ?? 'CA';
+  const market: OtdMarket = hasProvider ? ctxMarket : resolvedDefaultCountry;
+
   const models = useMemo(() => getOtdModels(), []);
   const startingModel = useMemo(
     () => getOtdModelBySlug(initialModelSlug),
     [initialModelSlug]
   );
 
-  const [market, setMarket] = useState<OtdMarket>(resolvedDefaultCountry);
   const [mode, setMode] = useState<OtdMode>('reverse');
   const [modelSlug, setModelSlug] = useState<string>(startingModel.slug);
   const [trimId, setTrimId] = useState<string>(startingModel.trims[0]?.id || '');
   const [regionCode, setRegionCode] = useState<string>(
-    resolvedDefaultCountry === 'CA' ? 'ON' : 'TX'
+    market === 'CA' ? 'ON' : 'TX'
   );
 
   // Reverse mode quoted OTD input
   const [quotedOtdInput, setQuotedOtdInput] = useState<string>(
-    DEFAULT_QUOTED_OTD[resolvedDefaultCountry]
+    DEFAULT_QUOTED_OTD[market]
   );
 
   // Collapsible optional overrides
@@ -181,16 +184,17 @@ export function OtdCalculatorClient({
     setSubmitState('idle');
   };
 
-  // Switch CA | US cleanly
-  const handleMarketToggle = (nextMarket: OtdMarket) => {
-    if (nextMarket === market) return;
-    setMarket(nextMarket);
-    setRegionCode(nextMarket === 'CA' ? 'ON' : getDefaultRegion('US'));
-    setQuotedOtdInput(DEFAULT_QUOTED_OTD[nextMarket]);
+  // Keep region, quoted OTD baseline, and overrides in sync when active market changes via Header
+  const prevMarketRef = React.useRef<OtdMarket>(market);
+  useEffect(() => {
+    if (prevMarketRef.current === market) return;
+    prevMarketRef.current = market;
+    setRegionCode(market === 'CA' ? 'ON' : getDefaultRegion('US'));
+    setQuotedOtdInput(DEFAULT_QUOTED_OTD[market]);
     setTaxRateOverridePct('');
     setDocFeeOverrideInput('');
     setSubmitState('idle');
-  };
+  }, [market]);
 
   const parsedTaxOverride = useMemo(() => {
     const trimmed = taxRateOverridePct.trim();
@@ -383,76 +387,42 @@ export function OtdCalculatorClient({
         </p>
       </header>
 
-      {/* Single-Row Mode Tabs + Compact CA | US Toggle */}
-      <div className="flex items-center gap-2">
-        <div
-          role="tablist"
-          aria-label="Calculation mode"
-          className="grid grid-cols-2 gap-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/70 p-1 flex-1"
+      {/* Full-Width Single-Row Mode Tabs */}
+      <div
+        role="tablist"
+        aria-label="Calculation mode"
+        className="grid grid-cols-2 gap-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/70 p-1 w-full"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === 'reverse'}
+          data-testid="tab-reverse-otd"
+          onClick={() => setMode('reverse')}
+          className={`flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs sm:text-sm font-bold transition-all ${
+            mode === 'reverse'
+              ? 'bg-white dark:bg-zinc-950 text-zinc-950 dark:text-white shadow-xs border border-zinc-200/80 dark:border-zinc-800'
+              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-200'
+          }`}
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'reverse'}
-            data-testid="tab-reverse-otd"
-            onClick={() => setMode('reverse')}
-            className={`flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs sm:text-sm font-bold transition-all ${
-              mode === 'reverse'
-                ? 'bg-white dark:bg-zinc-950 text-zinc-950 dark:text-white shadow-xs border border-zinc-200/80 dark:border-zinc-800'
-                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-200'
-            }`}
-          >
-            <ShieldAlert className="h-3.5 w-3.5 text-red-600 dark:text-red-400 shrink-0" />
-            <span>Reverse OTD</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'forward'}
-            data-testid="tab-forward-otd"
-            onClick={() => setMode('forward')}
-            className={`flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs sm:text-sm font-bold transition-all ${
-              mode === 'forward'
-                ? 'bg-white dark:bg-zinc-950 text-zinc-950 dark:text-white shadow-xs border border-zinc-200/80 dark:border-zinc-800'
-                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-200'
-            }`}
-          >
-            <Calculator className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-            <span>Forward Estimate</span>
-          </button>
-        </div>
-
-        {/* Compact CA | US Toggle */}
-        <div
-          role="group"
-          aria-label="Country selector"
-          className="inline-flex shrink-0 items-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 p-1"
+          <ShieldAlert className="h-3.5 w-3.5 text-red-600 dark:text-red-400 shrink-0" />
+          <span>Reverse OTD</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === 'forward'}
+          data-testid="tab-forward-otd"
+          onClick={() => setMode('forward')}
+          className={`flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs sm:text-sm font-bold transition-all ${
+            mode === 'forward'
+              ? 'bg-white dark:bg-zinc-950 text-zinc-950 dark:text-white shadow-xs border border-zinc-200/80 dark:border-zinc-800'
+              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-200'
+          }`}
         >
-          <button
-            type="button"
-            data-testid="market-toggle-ca"
-            onClick={() => handleMarketToggle('CA')}
-            className={`px-2.5 sm:px-3 py-2 rounded-lg text-xs font-bold transition-colors ${
-              market === 'CA'
-                ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
-                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-            }`}
-          >
-            CA
-          </button>
-          <button
-            type="button"
-            data-testid="market-toggle-us"
-            onClick={() => handleMarketToggle('US')}
-            className={`px-2.5 sm:px-3 py-2 rounded-lg text-xs font-bold transition-colors ${
-              market === 'US'
-                ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
-                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-            }`}
-          >
-            US
-          </button>
-        </div>
+          <Calculator className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+          <span>Forward Estimate</span>
+        </button>
       </div>
 
       {/* Main Grid: Inputs Left, Results Right */}
