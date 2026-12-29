@@ -191,4 +191,47 @@ describe('Forward & Reverse OTD Math', () => {
     expect(classifyOtdVerdict(1200)).toBe('Slight Markup');
     expect(classifyOtdVerdict(3200)).toBe('High Markup / Walk Away');
   });
+
+  it('includes US-only Sienna Woodland Edition AWD ($53,000 MSRP + $1,595 dest) and excludes it from CA', () => {
+    const models = getOtdModels();
+    const sienna = models.find((m) => m.slug === 'sienna');
+    expect(sienna).toBeDefined();
+
+    const woodland = sienna!.trims.find((t) => t.id === 'us-sienna-woodland-awd');
+    expect(woodland).toBeDefined();
+    expect(woodland!.label).toBe('Hybrid (HEV) — Woodland Edition AWD (7-Passenger)');
+    expect(woodland!.msrpUsd).toBe(53000);
+    expect(woodland!.destinationUsdOverride).toBe(1595);
+    expect(woodland!.markets).toEqual(['US']);
+
+    const caTrims = sienna!.trims.filter((t) => !t.markets || t.markets.includes('CA'));
+    expect(caTrims.some((t) => t.id === 'us-sienna-woodland-awd')).toBe(false);
+
+    const forward = calculateForwardOtd({
+      market: 'US',
+      regionCode: 'TX',
+      msrp: woodland!.msrpUsd,
+      freightPdi: woodland!.destinationUsdOverride ?? sienna!.destinationUsd,
+    });
+
+    // TX: 6.25% tax, $225 doc fee, $195 title/reg
+    // taxableBase = 53000 + 1595 + 225 = 54820
+    // salesTax = Math.round(54820 * 0.0625) = 3426
+    // estimatedOtd = 54820 + 3426 + 195 = 58441
+    expect(forward.taxableBase).toBe(54820);
+    expect(forward.salesTax).toBe(3426);
+    expect(forward.estimatedOtd).toBe(58441);
+
+    const reverse = calculateReverseOtd({
+      market: 'US',
+      regionCode: 'TX',
+      msrp: woodland!.msrpUsd,
+      freightPdi: woodland!.destinationUsdOverride ?? sienna!.destinationUsd,
+      quotedOtd: forward.estimatedOtd,
+    });
+
+    expect(reverse.impliedSellingPrice).toBe(54595); // 53000 + 1595
+    expect(reverse.varianceVsMsrp).toBe(0);
+    expect(reverse.verdict).toBe('Fair MSRP Baseline');
+  });
 });

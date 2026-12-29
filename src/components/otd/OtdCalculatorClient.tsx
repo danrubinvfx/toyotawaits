@@ -153,9 +153,17 @@ export function OtdCalculatorClient({
     [models, modelSlug]
   );
 
+  const visibleTrims = useMemo(
+    () =>
+      selectedModel.trims.filter(
+        (t) => !t.markets || t.markets.includes(market)
+      ),
+    [selectedModel, market]
+  );
+
   const selectedTrim = useMemo(
-    () => selectedModel.trims.find((t) => t.id === trimId) || selectedModel.trims[0],
-    [selectedModel, trimId]
+    () => visibleTrims.find((t) => t.id === trimId) || visibleTrims[0],
+    [visibleTrims, trimId]
   );
 
   const regionsList = market === 'CA' ? CANADIAN_PROVINCES_LIST : US_STATES_LIST;
@@ -211,7 +219,9 @@ export function OtdCalculatorClient({
 
   const activeMsrp = market === 'CA' ? selectedTrim.msrpCad : selectedTrim.msrpUsd;
   const activeFreightPdi =
-    market === 'CA' ? selectedModel.freightPdiCad : selectedModel.destinationUsd;
+    market === 'CA'
+      ? selectedModel.freightPdiCad
+      : (selectedTrim.destinationUsdOverride ?? selectedModel.destinationUsd);
 
   const forwardResult = useMemo(
     () =>
@@ -483,14 +493,20 @@ export function OtdCalculatorClient({
                   setTrimId(e.target.value);
                   setSubmitState('idle');
                 }}
-                className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3.5 py-2.5 text-sm font-medium text-zinc-950 dark:text-zinc-50 focus:outline-none focus:ring-2 focus:ring-red-500"
+                className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 sm:px-3.5 py-2.5 text-xs sm:text-sm font-medium text-zinc-950 dark:text-zinc-50 focus:outline-none focus:ring-2 focus:ring-red-500"
               >
-                {selectedModel.trims.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.label} ({formatMoney(market === 'CA' ? t.msrpCad : t.msrpUsd, currency)})
-                  </option>
-                ))}
+                {visibleTrims.map((t) => {
+                  const trimMsrp = market === 'CA' ? t.msrpCad : t.msrpUsd;
+                  return (
+                    <option key={t.id} value={t.id}>
+                      {t.trimName} — ${trimMsrp.toLocaleString('en-US')} {currency}
+                    </option>
+                  );
+                })}
               </select>
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                {selectedTrim.powertrain} · Base MSRP {formatMoney(activeMsrp, currency)}
+              </p>
             </div>
 
             {/* Province / State */}

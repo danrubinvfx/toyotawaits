@@ -26,6 +26,8 @@ export interface OtdTrimOption {
   trimName: string;
   msrpCad: number;
   msrpUsd: number;
+  markets?: OtdMarket[];
+  destinationUsdOverride?: number;
 }
 
 export interface OtdModelOption {
@@ -179,8 +181,30 @@ export function getOtdModels(): OtdModelOption[] {
           trimName: trim.name,
           msrpCad: trim.msrpCad,
           msrpUsd: resolveTrimMsrpUsd(model.slug, trim.msrpCad, trimIndex === 0),
+          markets: ['CA', 'US'],
         });
         trimIndex += 1;
+      }
+    }
+
+    // US-only trims not present in CANADIAN_VEHICLE_CATALOG
+    if (model.slug === 'sienna') {
+      const woodlandTrim: OtdTrimOption = {
+        id: 'us-sienna-woodland-awd',
+        label: 'Hybrid (HEV) — Woodland Edition AWD (7-Passenger)',
+        powertrain: 'Hybrid (HEV)',
+        trimName: 'Woodland Edition AWD (7-Passenger)',
+        msrpCad: 0,
+        msrpUsd: 53000,
+        markets: ['US'],
+        destinationUsdOverride: 1595,
+      };
+      // Insert Woodland Edition AWD after XLE and before XSE, matching Toyota US lineup order
+      const xleIdx = trims.findIndex((t) => t.trimName.startsWith('XLE'));
+      if (xleIdx >= 0) {
+        trims.splice(xleIdx + 1, 0, woodlandTrim);
+      } else {
+        trims.push(woodlandTrim);
       }
     }
 
