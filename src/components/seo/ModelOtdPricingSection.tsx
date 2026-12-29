@@ -166,12 +166,22 @@ export function ModelOtdPricingSection({
               2026–2027 {brandedName} Out-the-Door Price &amp; Dealer Markup (ADM) Guide
             </h2>
           </div>
-          <Link
-            href={`/tools/quote-auditor?model=${modelSlug}`}
-            className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-red-600 hover:bg-red-700 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors whitespace-nowrap"
-          >
-            Check Dealer Addendum &amp; ADM ↗
-          </Link>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {(modelSlug === 'rav4' || modelSlug === 'sienna') && (
+              <Link
+                href={`/otd?model=${modelSlug}&market=US`}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 hover:bg-zinc-100 dark:hover:bg-zinc-800 px-3.5 py-2.5 text-xs font-bold text-zinc-900 dark:text-zinc-100 transition-colors whitespace-nowrap"
+              >
+                Reverse OTD Sanity Check →
+              </Link>
+            )}
+            <Link
+              href={`/tools/quote-auditor?model=${modelSlug}`}
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-red-600 hover:bg-red-700 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors whitespace-nowrap"
+            >
+              Check Dealer Addendum &amp; ADM ↗
+            </Link>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -276,12 +286,22 @@ export function ModelOtdPricingSection({
             2026–2027 {brandedName} Out-the-Door Price &amp; Dealer Fees in Canada
           </h2>
         </div>
-        <Link
-          href={`/tools/quote-auditor?model=${modelSlug}`}
-          className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-red-600 hover:bg-red-700 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors whitespace-nowrap"
-        >
-          Audit Your Dealer Quote ↗
-        </Link>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {(modelSlug === 'rav4' || modelSlug === 'sienna') && (
+            <Link
+              href={`/otd?model=${modelSlug}`}
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 hover:bg-zinc-100 dark:hover:bg-zinc-800 px-3.5 py-2.5 text-xs font-bold text-zinc-900 dark:text-zinc-100 transition-colors whitespace-nowrap"
+            >
+              Reverse OTD Sanity Check →
+            </Link>
+          )}
+          <Link
+            href={`/tools/quote-auditor?model=${modelSlug}`}
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-red-600 hover:bg-red-700 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors whitespace-nowrap"
+          >
+            Audit Your Dealer Quote ↗
+          </Link>
+        </div>
       </div>
 
       {/* Base Canadian Fee Stack */}
