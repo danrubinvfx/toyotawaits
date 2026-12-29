@@ -364,98 +364,98 @@ export function OtdCalculatorClient({
   const isInsuranceExternal = insuranceUrl.startsWith('http');
 
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8 sm:py-10 space-y-8">
-      {/* Header + CA | US Toggle */}
-      <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-6">
-        <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400">
-            <Scale className="h-3.5 w-3.5" />
-            <span>Out-the-Door Sanity Check</span>
-          </div>
-          <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
-            Toyota Out-the-Door (OTD) Price Calculator &amp; Quote Audit
-          </h1>
-          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Reverse-calculate a dealer quote to see the implied selling price before taxes and fees, or estimate your MSRP Out-the-Door baseline across Canada and the United States.
-          </p>
+    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-4 sm:py-8 space-y-3 md:space-y-5">
+      {/* Compact Header */}
+      <header className="space-y-1.5 mb-2 md:mb-3">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-red-500/30 bg-red-500/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-red-600 dark:text-red-400">
+          <Scale className="h-3 w-3" />
+          <span>Out-the-Door Sanity Check</span>
+        </div>
+        <h1 className="text-xl sm:text-3xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
+          Toyota Out-the-Door (OTD) Price Calculator
+        </h1>
+        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-snug max-w-2xl">
+          Reverse-calculate a dealer quote to see the implied selling price before taxes and fees, or estimate your MSRP Out-the-Door baseline.
+        </p>
+      </header>
+
+      {/* Single-Row Mode Tabs + Compact CA | US Toggle */}
+      <div className="flex items-center gap-2">
+        <div
+          role="tablist"
+          aria-label="Calculation mode"
+          className="grid grid-cols-2 gap-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/70 p-1 flex-1"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'reverse'}
+            data-testid="tab-reverse-otd"
+            onClick={() => setMode('reverse')}
+            className={`flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs sm:text-sm font-bold transition-all ${
+              mode === 'reverse'
+                ? 'bg-white dark:bg-zinc-950 text-zinc-950 dark:text-white shadow-xs border border-zinc-200/80 dark:border-zinc-800'
+                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-200'
+            }`}
+          >
+            <ShieldAlert className="h-3.5 w-3.5 text-red-600 dark:text-red-400 shrink-0" />
+            <span>Reverse OTD</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'forward'}
+            data-testid="tab-forward-otd"
+            onClick={() => setMode('forward')}
+            className={`flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs sm:text-sm font-bold transition-all ${
+              mode === 'forward'
+                ? 'bg-white dark:bg-zinc-950 text-zinc-950 dark:text-white shadow-xs border border-zinc-200/80 dark:border-zinc-800'
+                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-200'
+            }`}
+          >
+            <Calculator className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <span>Forward Estimate</span>
+          </button>
         </div>
 
-        {/* CA | US Toggle */}
+        {/* Compact CA | US Toggle */}
         <div
           role="group"
           aria-label="Country selector"
-          className="inline-flex shrink-0 items-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 p-1 self-start md:self-auto"
+          className="inline-flex shrink-0 items-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 p-1"
         >
           <button
             type="button"
             data-testid="market-toggle-ca"
             onClick={() => handleMarketToggle('CA')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors ${
+            className={`px-2.5 sm:px-3 py-2 rounded-lg text-xs font-bold transition-colors ${
               market === 'CA'
                 ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
             }`}
           >
-            CA (CAD)
+            CA
           </button>
           <button
             type="button"
             data-testid="market-toggle-us"
             onClick={() => handleMarketToggle('US')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors ${
+            className={`px-2.5 sm:px-3 py-2 rounded-lg text-xs font-bold transition-colors ${
               market === 'US'
                 ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
             }`}
           >
-            US (USD)
+            US
           </button>
         </div>
-      </header>
-
-      {/* Mode Tabs */}
-      <div
-        role="tablist"
-        aria-label="Calculation mode"
-        className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/70 p-1.5"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === 'reverse'}
-          data-testid="tab-reverse-otd"
-          onClick={() => setMode('reverse')}
-          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition-all ${
-            mode === 'reverse'
-              ? 'bg-white dark:bg-zinc-950 text-zinc-950 dark:text-white shadow-sm border border-zinc-200/80 dark:border-zinc-800'
-              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-200'
-          }`}
-        >
-          <ShieldAlert className="h-4 w-4 text-red-600 dark:text-red-400" />
-          <span>Reverse OTD Check (I was quoted $X)</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === 'forward'}
-          data-testid="tab-forward-otd"
-          onClick={() => setMode('forward')}
-          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition-all ${
-            mode === 'forward'
-              ? 'bg-white dark:bg-zinc-950 text-zinc-950 dark:text-white shadow-sm border border-zinc-200/80 dark:border-zinc-800'
-              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-200'
-          }`}
-        >
-          <Calculator className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-          <span>Forward MSRP OTD Estimator</span>
-        </button>
       </div>
 
       {/* Main Grid: Inputs Left, Results Right */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-6 items-start">
         {/* Input Card */}
-        <section className="lg:col-span-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-5 sm:p-6 shadow-xs space-y-5">
-          <div className="space-y-4">
+        <section className="lg:col-span-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-4 md:p-6 shadow-xs space-y-3.5">
+          <div className="space-y-3">
             {/* Model */}
             <div className="space-y-1.5">
               <label
