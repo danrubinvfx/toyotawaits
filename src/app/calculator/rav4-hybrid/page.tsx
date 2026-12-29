@@ -51,11 +51,15 @@ export async function generateMetadata(): Promise<Metadata> {
     };
   }
 
+  const shortMonthYear = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
+  const caTitle = `Is a Toyota RAV4 Hybrid Worth the Wait? (${shortMonthYear} Canada Fuel & Payback Math) | ToyotaWaits`;
+  const caDescription =
+    'Find out if waiting for a 2026–2027 Toyota RAV4 Hybrid beats buying gas today in Canada. Compare NRCan fuel savings, provincial gas prices, and dealer wait times.';
+
   return {
     metadataBase: new URL('https://toyotawaits.ca'),
-    title: 'Is the 2026–2027 Toyota RAV4 Hybrid Worth the Wait? Canada Payback Calculator | ToyotaWaits',
-    description:
-      'Compare 2026–2027 RAV4 Hybrid vs. gas fuel costs in Canada using real NRCan ratings, local gas prices, and dealer delivery wait times.',
+    title: caTitle,
+    description: caDescription,
     keywords: [
       'toyota rav4 hybrid fuel savings',
       'rav4 hybrid vs gas savings canada',
@@ -68,9 +72,8 @@ export async function generateMetadata(): Promise<Metadata> {
       languages: alternatesLanguages,
     },
     openGraph: {
-      title: 'Is the 2026–2027 Toyota RAV4 Hybrid Worth the Wait? Canada Payback Calculator | ToyotaWaits',
-      description:
-        'Compare 2026–2027 RAV4 Hybrid vs. gas fuel costs in Canada using real NRCan ratings, local gas prices, and dealer delivery wait times.',
+      title: caTitle,
+      description: caDescription,
       url: 'https://toyotawaits.ca/calculator/rav4-hybrid',
       siteName: 'ToyotaWaits.ca',
       locale: 'en_CA',
@@ -78,9 +81,8 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Is the 2026–2027 Toyota RAV4 Hybrid Worth the Wait? Canada Payback Calculator | ToyotaWaits',
-      description:
-        'Compare 2026–2027 RAV4 Hybrid vs. gas fuel costs in Canada using real NRCan ratings, local gas prices, and dealer delivery wait times.',
+      title: caTitle,
+      description: caDescription,
     },
   };
 }

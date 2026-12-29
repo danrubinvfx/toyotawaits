@@ -216,16 +216,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const currentDate = new Date();
   const currentMonthYear = currentDate.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+  const shortMonthYear = currentDate.toLocaleString('en-US', { month: 'short', year: 'numeric' });
   const isSienna = modelConfig.slug === 'sienna';
+  const isRav4 = modelConfig.slug === 'rav4';
 
   const title = isSienna
-    ? 'Toyota Sienna Tracker & Wait Times Canada (2026–2027) | Allocation & Waitlist'
-    : modelConfig.title ||
-      `${modelConfig.name} Wait Times Canada (Updated ${currentMonthYear}) | Live Delivery Tracker`;
+    ? `[${shortMonthYear}] Toyota Sienna Wait Time Canada & Ontario (~12 Mo Median)`
+    : isRav4
+      ? `[${shortMonthYear}] Toyota RAV4 Wait Times Canada: Hybrid (HEV) & PHEV (ON, BC, QC, AB)`
+      : modelConfig.title ||
+        `${modelConfig.name} Wait Times Canada (Updated ${currentMonthYear}) | Live Delivery Tracker`;
   const description = isSienna
-    ? 'Track 2026–2027 Toyota Sienna hybrid allocations, Canadian dealer waitlists, and real-world delivery timelines by province and trim.'
-    : (['corolla', 'rav4'].includes(modelConfig.slug) && modelConfig.metaDescription) ||
-      `Track real-time crowdsourced ${modelConfig.name} delivery wait times and allocations across Canada (Updated ${currentMonthYear}). Compare lead times by powertrain, trim, and province.`;
+    ? `[${shortMonthYear}] Updated 2026–2027 Toyota Sienna wait times in Ontario & Canada (~12–14 mo median). Compare real dealer waitlist timelines, Hybrid AWD/FWD trim spreads, and 2027 rollover allocations.`
+    : isRav4
+      ? `[${shortMonthYear}] Live 2026–2027 Toyota RAV4 Hybrid (HEV, ~4–9 mo) and Plug-in Hybrid (PHEV, ~10–14 mo) wait times across ON, BC, QC, and AB. Compare provincial spreads, dealer allocations, and 2027 rollover updates.`
+      : (modelConfig.slug === 'corolla' && modelConfig.metaDescription) ||
+        `Track real-time crowdsourced ${modelConfig.name} delivery wait times and allocations across Canada (Updated ${currentMonthYear}). Compare lead times by powertrain, trim, and province.`;
   const canonical = `https://www.toyotawaits.ca/wait-times/${modelConfig.slug}`;
 
   return {
@@ -2280,6 +2286,61 @@ export default async function ModelWaitTimePage({ params }: PageProps) {
           <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
             {usModelFaqs[0]?.answer}
           </p>
+        </section>
+      )}
+
+      {/* Canadian 2026-to-2027 Rollover, Trade-In & Allocation Q&A (Visible HTML H2/H3) */}
+      {!isUS && (modelConfig.slug === 'rav4' || modelConfig.slug === 'sienna') && (
+        <section
+          aria-label={`2026 to 2027 ${modelConfig.shortName} Order Rollover, Trade-In and Allocation Q&A`}
+          data-testid="ca-rollover-tradein-qa"
+          className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-5 sm:p-6 space-y-5"
+        >
+          <div className="space-y-1">
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+              2026–2027 {modelConfig.shortName} Order Rollover, Trade-In &amp; Allocation Q&amp;A
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
+              Direct answers for Canadian buyers navigating model-year rollovers, trade-in reappraisals, and cancelled dealer allocations.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            <article className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/40 p-4 space-y-2">
+              <h3 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                What happens if my 2026 {modelConfig.shortName} order rolls over into a 2027 model year?
+              </h3>
+              <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                {modelConfig.slug === 'sienna'
+                  ? 'Under Toyota Canada’s semi-monthly dealer allocation system, unbuilt late-2026 Sienna allocations automatically roll over into 2027 VINs without losing your place in the dealer queue. For 2027, Toyota consolidated the Canadian Sienna lineup to 7 grades and upgraded to the 251-hp 6th-gen hybrid system and TSS 4.0, with base LE FWD MSRP starting at $54,000 CAD (+$3,580 over 2026’s $50,420 CAD).'
+                  : 'Under Toyota Canada’s semi-monthly dealer allocation system, unbuilt late-2026 RAV4 allocations transition to 2027 VINs without losing your queue position. Expect a model-year MSRP adjustment (modeled around +$1,500 CAD depending on trim, with 2027 PHEV trims also adding native NACS charging and DC fast charging).'}
+              </p>
+              <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                <strong>Price protection in Canada:</strong> Toyota Canada does not automatically lock 2026 pricing on rolled-over 2027 allocations unless you hold a signed Bill of Sale or written Price Protection Addendum explicitly locking MSRP. Verbal promises are not enforceable at delivery, and your pre-VIN deposit remains refundable under provincial rules (OMVIC in Ontario, AMVIC in Alberta, VSA in BC) if the 2027 MSRP increase exceeds your budget.
+              </p>
+            </article>
+
+            <article className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/40 p-4 space-y-2">
+              <h3 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                How do long wait times affect trade-in reappraisals and provincial tax credit math?
+              </h3>
+              <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                Because dealer trade-in quotes are not locked for 6 to 14 months, your vehicle will be reappraised when your {modelConfig.shortName} VIN arrives to reflect added kilometres, seasonal demand, and market depreciation.
+              </p>
+              <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                <strong>Private sale vs. trade-in tax credit:</strong> In Canadian provinces with sales tax on the net difference, trading in at the dealership reduces the taxable purchase price of your new Toyota—saving you 13% HST in Ontario, 12% GST+PST in BC, 5% GST in Alberta, or 14.975% GST+QST in Quebec on the trade-in amount. A private sale only comes out ahead if the private offer exceeds the dealer’s reappraised value by more than that tax savings (for example, on a $20,000 CAD trade-in in Ontario at 13% HST, a private buyer must pay over $22,600 CAD just to break even).
+              </p>
+            </article>
+
+            <article className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/40 p-4 space-y-2">
+              <h3 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                How can I find unassigned or cancelled incoming {modelConfig.shortName} allocations faster?
+              </h3>
+              <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                Toyota Canada allocates vehicles twice a month rather than building custom factory orders, so cancelled buyer deposits and unassigned incoming units surface between allocation cycles. To catch one sooner: place refundable pre-VIN deposits at two separate high-allocation dealership groups (and check mid-sized regional dealers outside major urban centres), stay flexible on exterior/interior color or port-installed accessories (such as tow hitches that add 2–3 weeks of dock processing), and watch incoming inventory or drop alerts so you can claim an abandoned slot before it hits the public lot.
+              </p>
+            </article>
+          </div>
         </section>
       )}
 

@@ -50,11 +50,15 @@ export async function generateMetadata(): Promise<Metadata> {
     };
   }
 
+  const shortMonthYear = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
+  const caTitle = `Is a Grand Highlander Hybrid Worth the Wait? (${shortMonthYear} Canada Payback) | ToyotaWaits`;
+  const caDescription =
+    'Compare Grand Highlander Hybrid fuel savings vs 3-row gas SUVs. Real-world Canadian pump prices, break-even mileage, and wait-time trade-off math.';
+
   return {
     metadataBase: new URL('https://toyotawaits.ca'),
-    title: 'Grand Highlander Hybrid vs Gas Payback Calculator (2026 Canada) | ToyotaWaits',
-    description:
-      'Compare Grand Highlander Hybrid fuel savings vs 3-row gas SUVs. Real-world Canadian pump prices, break-even mileage, and wait-time trade-off math.',
+    title: caTitle,
+    description: caDescription,
     keywords: [
       'toyota grand highlander hybrid fuel savings',
       'grand highlander hybrid vs gas suv canada',
@@ -67,9 +71,8 @@ export async function generateMetadata(): Promise<Metadata> {
       languages: alternatesLanguages,
     },
     openGraph: {
-      title: 'Grand Highlander Hybrid vs Gas Payback Calculator (2026 Canada) | ToyotaWaits',
-      description:
-        'Compare Grand Highlander Hybrid fuel savings vs 3-row gas SUVs. Real-world Canadian pump prices, break-even mileage, and wait-time trade-off math.',
+      title: caTitle,
+      description: caDescription,
       url: 'https://toyotawaits.ca/calculator/grand-highlander',
       siteName: 'ToyotaWaits.ca',
       locale: 'en_CA',
@@ -77,9 +80,8 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Grand Highlander Hybrid vs Gas Payback Calculator (2026 Canada) | ToyotaWaits',
-      description:
-        'Compare Grand Highlander Hybrid fuel savings vs 3-row gas SUVs. Real-world Canadian pump prices, break-even mileage, and wait-time trade-off math.',
+      title: caTitle,
+      description: caDescription,
     },
   };
 }

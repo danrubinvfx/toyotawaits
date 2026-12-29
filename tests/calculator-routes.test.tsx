@@ -40,12 +40,13 @@ describe('Stage 5: Search Rollout & Site Integration', () => {
 
   describe('1. Programmatic Model Routes', () => {
     it('verifies RAV4 Hybrid page metadata, canonical, and static table', async () => {
+      const shortMonthYear = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
       const rav4Metadata = await generateRav4Metadata();
       expect(rav4Metadata.title).toBe(
-        'Is the 2026–2027 Toyota RAV4 Hybrid Worth the Wait? Canada Payback Calculator | ToyotaWaits'
+        `Is a Toyota RAV4 Hybrid Worth the Wait? (${shortMonthYear} Canada Fuel & Payback Math) | ToyotaWaits`
       );
       expect(rav4Metadata.description).toBe(
-        'Compare 2026–2027 RAV4 Hybrid vs. gas fuel costs in Canada using real NRCan ratings, local gas prices, and dealer delivery wait times.'
+        'Find out if waiting for a 2026–2027 Toyota RAV4 Hybrid beats buying gas today in Canada. Compare NRCan fuel savings, provincial gas prices, and dealer wait times.'
       );
       expect(rav4Metadata.alternates?.canonical).toBe(
         'https://toyotawaits.ca/calculator/rav4-hybrid'
@@ -67,12 +68,13 @@ describe('Stage 5: Search Rollout & Site Integration', () => {
     });
 
     it('verifies Sienna Hybrid page metadata, canonical, and static table', async () => {
+      const shortMonthYear = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
       const siennaMetadata = await generateSiennaMetadata();
       expect(siennaMetadata.title).toBe(
-        'Is the 2026–2027 Toyota Sienna Hybrid Worth the Wait? Canada Savings Calculator | ToyotaWaits'
+        `Is a Toyota Sienna Hybrid Worth the Wait? (${shortMonthYear} Canada Fuel & Payback Math) | ToyotaWaits`
       );
       expect(siennaMetadata.description).toBe(
-        'Calculate annual fuel savings and payback timelines for the 2026–2027 Toyota Sienna Hybrid across Canadian provinces.'
+        'Is the 2026–2027 Toyota Sienna Hybrid worth a 12-month wait in Canada? Compare annual fuel savings vs. V6 minivans and break-even timelines by province.'
       );
       expect(siennaMetadata.alternates?.canonical).toBe(
         'https://toyotawaits.ca/calculator/sienna-hybrid'
@@ -94,9 +96,10 @@ describe('Stage 5: Search Rollout & Site Integration', () => {
     });
 
     it('verifies Grand Highlander Hybrid page metadata, canonical, and static table', async () => {
+      const shortMonthYear = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
       const ghMetadata = await generateGhMetadata();
       expect(ghMetadata.title).toBe(
-        'Grand Highlander Hybrid vs Gas Payback Calculator (2026 Canada) | ToyotaWaits'
+        `Is a Grand Highlander Hybrid Worth the Wait? (${shortMonthYear} Canada Payback) | ToyotaWaits`
       );
       expect(ghMetadata.description).toBe(
         'Compare Grand Highlander Hybrid fuel savings vs 3-row gas SUVs. Real-world Canadian pump prices, break-even mileage, and wait-time trade-off math.'

@@ -56,11 +56,15 @@ export async function generateMetadata(): Promise<Metadata> {
     };
   }
 
+  const shortMonthYear = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
+  const caTitle = `Is a Toyota Hybrid Worth the Wait? (${shortMonthYear} Canada Payback & Fuel Math) | ToyotaWaits`;
+  const caDescription =
+    'Is waiting for a Toyota Hybrid worth it in Canada? Compare fuel savings, financing rates, and wait-time costs vs. buying gas or switching trims today.';
+
   return {
     metadataBase: new URL('https://toyotawaits.ca'),
-    title: 'Toyota Wait-Time & Hybrid Payback Calculator (Canada) | Buy Now vs. Wait',
-    description:
-      'Compare the cost of waiting for a Toyota Hybrid vs. buying gas or switching trims today using Canadian fuel prices, financing rates, and live wait times.',
+    title: caTitle,
+    description: caDescription,
     keywords: [
       'toyota savings calculator',
       'toyota hybrid fuel savings canada',
@@ -76,9 +80,8 @@ export async function generateMetadata(): Promise<Metadata> {
       languages: alternatesLanguages,
     },
     openGraph: {
-      title: 'Toyota Wait-Time & Hybrid Payback Calculator (Canada) | Buy Now vs. Wait',
-      description:
-        'Compare the cost of waiting for a Toyota Hybrid vs. buying gas or switching trims today using Canadian fuel prices, financing rates, and live wait times.',
+      title: caTitle,
+      description: caDescription,
       url: 'https://toyotawaits.ca/calculator',
       siteName: 'ToyotaWaits.ca',
       locale: 'en_CA',
@@ -86,9 +89,8 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Toyota Wait-Time & Hybrid Payback Calculator (Canada) | Buy Now vs. Wait',
-      description:
-        'Compare the cost of waiting for a Toyota Hybrid vs. buying gas or switching trims today using Canadian fuel prices, financing rates, and live wait times.',
+      title: caTitle,
+      description: caDescription,
     },
   };
 }

@@ -233,11 +233,12 @@ describe('Host-Aware Server Metadata (toyotawaits.com vs. toyotawaits.ca)', () =
       );
       expect(homeMeta.alternates?.canonical).toBe('https://www.toyotawaits.ca/');
 
+      const shortMonthYear = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
       const rav4Meta = await generateWaitTimesMetadata({
         params: Promise.resolve({ model: 'rav4' }),
       });
       expect(rav4Meta.title).toBe(
-        'Toyota RAV4 Wait Times Canada (2026–2027 Delivery Tracker) | ToyotaWaits'
+        `[${shortMonthYear}] Toyota RAV4 Wait Times Canada: Hybrid (HEV) & PHEV (ON, BC, QC, AB)`
       );
       expect(rav4Meta.alternates?.canonical).toBe('https://www.toyotawaits.ca/wait-times/rav4');
 
@@ -251,10 +252,10 @@ describe('Host-Aware Server Metadata (toyotawaits.com vs. toyotawaits.ca)', () =
 
       const caCalcMeta = await generateCalculatorMetadata();
       expect(caCalcMeta.title).toBe(
-        'Toyota Wait-Time & Hybrid Payback Calculator (Canada) | Buy Now vs. Wait'
+        `Is a Toyota Hybrid Worth the Wait? (${shortMonthYear} Canada Payback & Fuel Math) | ToyotaWaits`
       );
       expect(caCalcMeta.description).toBe(
-        'Compare the cost of waiting for a Toyota Hybrid vs. buying gas or switching trims today using Canadian fuel prices, financing rates, and live wait times.'
+        'Is waiting for a Toyota Hybrid worth it in Canada? Compare fuel savings, financing rates, and wait-time costs vs. buying gas or switching trims today.'
       );
       expect(caCalcMeta.alternates?.canonical).toBe('https://toyotawaits.ca/calculator');
     });

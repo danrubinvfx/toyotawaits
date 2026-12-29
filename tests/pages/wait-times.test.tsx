@@ -66,15 +66,16 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
   });
 
   it('generates high-intent dynamic metadata with canonical URL and dynamic freshness date', async () => {
+    const shortMonthYear = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
     const metadata = await generateMetadata({
       params: Promise.resolve({ model: 'rav4' }),
     });
 
     expect(metadata.title).toBe(
-      'Toyota RAV4 Wait Times Canada (2026–2027 Delivery Tracker) | ToyotaWaits'
+      `[${shortMonthYear}] Toyota RAV4 Wait Times Canada: Hybrid (HEV) & PHEV (ON, BC, QC, AB)`
     );
     expect(metadata.description).toBe(
-      'Real Canadian wait times and MSRP breakdown for the 100% electrified 2026–2027 Toyota RAV4 Hybrid and Plug-in Hybrid (gas-only discontinued after 2025). Crowdsourced dealer delivery reports for BC, Ontario, and Alberta.'
+      `[${shortMonthYear}] Live 2026–2027 Toyota RAV4 Hybrid (HEV, ~4–9 mo) and Plug-in Hybrid (PHEV, ~10–14 mo) wait times across ON, BC, QC, and AB. Compare provincial spreads, dealer allocations, and 2027 rollover updates.`
     );
     expect(metadata.alternates?.canonical).toBe('https://www.toyotawaits.ca/wait-times/rav4');
 
@@ -83,10 +84,10 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     });
 
     expect(siennaMetadata.title).toBe(
-      'Toyota Sienna Tracker & Wait Times Canada (2026–2027) | Allocation & Waitlist'
+      `[${shortMonthYear}] Toyota Sienna Wait Time Canada & Ontario (~12 Mo Median)`
     );
     expect(siennaMetadata.description).toBe(
-      'Track 2026–2027 Toyota Sienna hybrid allocations, Canadian dealer waitlists, and real-world delivery timelines by province and trim.'
+      `[${shortMonthYear}] Updated 2026–2027 Toyota Sienna wait times in Ontario & Canada (~12–14 mo median). Compare real dealer waitlist timelines, Hybrid AWD/FWD trim spreads, and 2027 rollover allocations.`
     );
     expect(siennaMetadata.alternates?.canonical).toBe('https://www.toyotawaits.ca/wait-times/sienna');
   });
@@ -336,6 +337,12 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     expect(rav4Render.getByText(/MSRP ~\$48,750 CAD/)).toBeInTheDocument();
     expect(rav4Render.getByText(/Average Wait: ~10–14 months/)).toBeInTheDocument();
     expect(rav4Render.getByText(/100% electrified.*In Canada, the average wait time for a RAV4 Hybrid is currently .* months, with fastest deliveries reported in Alberta and longer queues in BC and Ontario\./i)).toBeInTheDocument();
+    const rav4RolloverQa = rav4Render.getByTestId('ca-rollover-tradein-qa');
+    expect(rav4RolloverQa).toBeInTheDocument();
+    expect(within(rav4RolloverQa).getByRole('heading', { level: 2 })).toHaveTextContent(
+      /2026–2027 RAV4 Order Rollover, Trade-In & Allocation Q&A/i
+    );
+    expect(within(rav4RolloverQa).getAllByRole('heading', { level: 3 }).length).toBe(3);
     rav4Render.unmount();
 
     // 2. Tacoma
@@ -737,12 +744,13 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     ];
 
     // 1. CA (isUS === false)
+    const shortMonthYear = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
     const caMeta = await generateMetadata({ params: Promise.resolve({ model: 'sienna' }) });
     expect(caMeta.title).toBe(
-      'Toyota Sienna Tracker & Wait Times Canada (2026–2027) | Allocation & Waitlist'
+      `[${shortMonthYear}] Toyota Sienna Wait Time Canada & Ontario (~12 Mo Median)`
     );
     expect(caMeta.description).toBe(
-      'Track 2026–2027 Toyota Sienna hybrid allocations, Canadian dealer waitlists, and real-world delivery timelines by province and trim.'
+      `[${shortMonthYear}] Updated 2026–2027 Toyota Sienna wait times in Ontario & Canada (~12–14 mo median). Compare real dealer waitlist timelines, Hybrid AWD/FWD trim spreads, and 2027 rollover allocations.`
     );
 
     const caJsx = await ModelWaitTimePage({ params: Promise.resolve({ model: 'sienna' }) });
@@ -756,6 +764,12 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     expect(caRender.getByTestId('sienna-hero-subtitle')).toHaveTextContent(
       /live 2026–2027 Toyota Sienna hybrid allocations/i
     );
+    const rolloverQa = caRender.getByTestId('ca-rollover-tradein-qa');
+    expect(rolloverQa).toBeInTheDocument();
+    expect(within(rolloverQa).getByRole('heading', { level: 2 })).toHaveTextContent(
+      /2026–2027 Sienna Order Rollover, Trade-In & Allocation Q&A/i
+    );
+    expect(within(rolloverQa).getAllByRole('heading', { level: 3 }).length).toBe(3);
     for (const q of expectedTrackerQuestions) {
       expect(caRender.getByText(q)).toBeInTheDocument();
     }

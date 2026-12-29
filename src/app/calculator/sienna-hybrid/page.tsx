@@ -50,11 +50,15 @@ export async function generateMetadata(): Promise<Metadata> {
     };
   }
 
+  const shortMonthYear = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
+  const caTitle = `Is a Toyota Sienna Hybrid Worth the Wait? (${shortMonthYear} Canada Fuel & Payback Math) | ToyotaWaits`;
+  const caDescription =
+    'Is the 2026–2027 Toyota Sienna Hybrid worth a 12-month wait in Canada? Compare annual fuel savings vs. V6 minivans and break-even timelines by province.';
+
   return {
     metadataBase: new URL('https://toyotawaits.ca'),
-    title: 'Is the 2026–2027 Toyota Sienna Hybrid Worth the Wait? Canada Savings Calculator | ToyotaWaits',
-    description:
-      'Calculate annual fuel savings and payback timelines for the 2026–2027 Toyota Sienna Hybrid across Canadian provinces.',
+    title: caTitle,
+    description: caDescription,
     keywords: [
       'toyota sienna hybrid fuel savings',
       'sienna hybrid vs gas minivan canada',
@@ -67,9 +71,8 @@ export async function generateMetadata(): Promise<Metadata> {
       languages: alternatesLanguages,
     },
     openGraph: {
-      title: 'Is the 2026–2027 Toyota Sienna Hybrid Worth the Wait? Canada Savings Calculator | ToyotaWaits',
-      description:
-        'Calculate annual fuel savings and payback timelines for the 2026–2027 Toyota Sienna Hybrid across Canadian provinces.',
+      title: caTitle,
+      description: caDescription,
       url: 'https://toyotawaits.ca/calculator/sienna-hybrid',
       siteName: 'ToyotaWaits.ca',
       locale: 'en_CA',
@@ -77,9 +80,8 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Is the 2026–2027 Toyota Sienna Hybrid Worth the Wait? Canada Savings Calculator | ToyotaWaits',
-      description:
-        'Calculate annual fuel savings and payback timelines for the 2026–2027 Toyota Sienna Hybrid across Canadian provinces.',
+      title: caTitle,
+      description: caDescription,
     },
   };
 }

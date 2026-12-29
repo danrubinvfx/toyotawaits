@@ -102,9 +102,10 @@ describe('Corolla Cross vs RAV4 Hybrid Guide & Calculator Route', () => {
 
   describe('3. Programmatic Calculator Route', () => {
     it('exports compliant SEO metadata and canonical url', async () => {
+      const shortMonthYear = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
       const calculatorMetadata = await generateCalculatorMetadata();
       expect(calculatorMetadata.title).toBe(
-        'Toyota Corolla Cross Hybrid Fuel Savings & Payback Calculator (2026–2027 Canada) | ToyotaWaits'
+        `Is a Toyota Corolla Cross Hybrid Worth the Wait? (${shortMonthYear} Canada Payback) | ToyotaWaits`
       );
       expect(calculatorMetadata.alternates?.canonical).toBe(
         'https://www.toyotawaits.ca/calculator/corolla-cross-hybrid'

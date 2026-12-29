@@ -51,11 +51,15 @@ export async function generateMetadata(): Promise<Metadata> {
     };
   }
 
+  const shortMonthYear = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
+  const caTitle = `Is a Toyota Corolla Cross Hybrid Worth the Wait? (${shortMonthYear} Canada Payback) | ToyotaWaits`;
+  const caDescription =
+    'Find out if waiting for a 2026–2027 Corolla Cross Hybrid beats buying gas today in Canada. Compare break-even mileage and BC, Ontario, and Alberta pump prices.';
+
   return {
     metadataBase: new URL('https://www.toyotawaits.ca'),
-    title: 'Toyota Corolla Cross Hybrid Fuel Savings & Payback Calculator (2026–2027 Canada) | ToyotaWaits',
-    description:
-      'Calculate break-even mileage and annual gas savings for the Corolla Cross Hybrid vs Gas in Canada. Factoring in BC, Ontario, and Alberta pump prices.',
+    title: caTitle,
+    description: caDescription,
     keywords: [
       'corolla cross hybrid vs gas savings canada',
       'corolla cross payback calculator',
@@ -68,9 +72,8 @@ export async function generateMetadata(): Promise<Metadata> {
       languages: alternatesLanguages,
     },
     openGraph: {
-      title: 'Toyota Corolla Cross Hybrid Fuel Savings & Payback Calculator (2026–2027 Canada) | ToyotaWaits',
-      description:
-        'Calculate break-even mileage and annual gas savings for the Corolla Cross Hybrid vs Gas in Canada. Factoring in BC, Ontario, and Alberta pump prices.',
+      title: caTitle,
+      description: caDescription,
       url: 'https://www.toyotawaits.ca/calculator/corolla-cross-hybrid',
       siteName: 'ToyotaWaits.ca',
       locale: 'en_CA',
@@ -78,9 +81,8 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Toyota Corolla Cross Hybrid Fuel Savings & Payback Calculator (2026–2027 Canada) | ToyotaWaits',
-      description:
-        'Calculate break-even mileage and annual gas savings for the Corolla Cross Hybrid vs Gas in Canada. Factoring in BC, Ontario, and Alberta pump prices.',
+      title: caTitle,
+      description: caDescription,
     },
   };
 }

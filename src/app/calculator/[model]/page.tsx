@@ -329,20 +329,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
+  const shortMonthYear = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
   const title = isRav4Hybrid
-    ? 'Is the RAV4 Hybrid Worth the Wait? (2026 Fuel Savings & Payback Calculator) | ToyotaWaits'
+    ? `Is a Toyota RAV4 Hybrid Worth the Wait? (${shortMonthYear} Canada Fuel & Payback Math) | ToyotaWaits`
     : isSiennaHybrid
-      ? 'Toyota Sienna Hybrid Fuel Savings Calculator (2026 Canada) | ToyotaWaits'
+      ? `Is a Toyota Sienna Hybrid Worth the Wait? (${shortMonthYear} Canada Fuel & Payback Math) | ToyotaWaits`
       : isGrandHighlander
-        ? 'Grand Highlander Hybrid vs Gas Payback Calculator (2026 Canada) | ToyotaWaits'
-    : `${info.year} Toyota ${info.name} Fuel Savings & Payback Calculator | ToyotaWaits`;
+        ? `Is a Grand Highlander Hybrid Worth the Wait? (${shortMonthYear} Canada Payback) | ToyotaWaits`
+        : `Is a ${info.year} Toyota ${info.name} Worth the Wait? (${shortMonthYear} Canada Payback) | ToyotaWaits`;
   const description = isRav4Hybrid
-    ? 'Compare RAV4 Hybrid vs Gas break-even timelines in Canada. Calculate real annual fuel savings, PHEV electric driving costs, and the true cost of queue delays.'
+    ? 'Find out if waiting for a 2026–2027 Toyota RAV4 Hybrid beats buying gas today in Canada. Compare NRCan fuel savings, provincial gas prices, and dealer wait times.'
     : isSiennaHybrid
-      ? 'Calculate Sienna Hybrid fuel savings vs standard V6 minivans. Real Canadian fuel prices, annual mileage break-even, and provincial payback timelines.'
+      ? 'Is the 2026–2027 Toyota Sienna Hybrid worth a 12-month wait in Canada? Compare annual fuel savings vs. V6 minivans and break-even timelines by province.'
       : isGrandHighlander
         ? 'Compare Grand Highlander Hybrid fuel savings vs 3-row gas SUVs. Real-world Canadian pump prices, break-even mileage, and wait-time trade-off math.'
-    : `Compare Toyota ${info.name} Hybrid vs gas operating costs. Calculate annual dollar savings, monthly fuel reduction, and payback timeline.`;
+        : `Compare Toyota ${info.name} Hybrid vs gas operating costs in Canada. Calculate annual dollar savings, monthly fuel reduction, and wait-time payback.`;
 
   return {
     metadataBase: new URL('https://toyotawaits.ca'),
