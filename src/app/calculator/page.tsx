@@ -7,6 +7,7 @@ import { StaticEnergyTable } from '@/components/calculator/StaticEnergyTable';
 import { CalculatorNewsWire } from '@/components/news/CalculatorNewsWire';
 import { CalculatorGearCards } from '@/components/gear/CalculatorGearCards';
 import { ShieldCheck, Fuel, Zap, HelpCircle } from 'lucide-react';
+import { CalculatorToolSwitcher } from '@/components/navigation/CalculatorToolSwitcher';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { getRequestMarketMetadata } from '@/lib/seo/host-metadata';
 
@@ -156,7 +157,10 @@ export default function CalculatorPage() {
       <div className="container mx-auto max-w-6xl px-3 sm:px-6 space-y-4 sm:space-y-6">
         {/* Navigation & Clean Header */}
         <div className="space-y-2 sm:space-y-3">
-          <BackButton fallbackHref="/" label="← Back to Wait Time Tracker" />
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <BackButton fallbackHref="/" label="← Back to Wait Time Tracker" />
+            <CalculatorToolSwitcher activeTool="payback" />
+          </div>
 
           <div>
             <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">

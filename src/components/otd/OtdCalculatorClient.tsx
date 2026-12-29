@@ -35,6 +35,7 @@ import {
 } from '@/lib/otd-calculator';
 import { getInsuranceAffiliateUrl } from '@/config/affiliates';
 import { buildAmazonAffiliateUrl } from '@/utils/affiliate';
+import { CalculatorToolSwitcher } from '@/components/navigation/CalculatorToolSwitcher';
 
 type OtdMode = 'reverse' | 'forward';
 
@@ -367,9 +368,12 @@ export function OtdCalculatorClient({
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-4 sm:py-8 space-y-3 md:space-y-5">
       {/* Compact Header */}
       <header className="space-y-1.5 mb-2 md:mb-3">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-red-500/30 bg-red-500/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-red-600 dark:text-red-400">
-          <Scale className="h-3 w-3" />
-          <span>Out-the-Door Sanity Check</span>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <CalculatorToolSwitcher activeTool="otd" />
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-red-500/30 bg-red-500/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-red-600 dark:text-red-400">
+            <Scale className="h-3 w-3" />
+            <span>Out-the-Door Sanity Check</span>
+          </div>
         </div>
         <h1 className="text-xl sm:text-3xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
           Toyota Out-the-Door (OTD) Price Calculator

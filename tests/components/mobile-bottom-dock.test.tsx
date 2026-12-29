@@ -11,6 +11,7 @@ import {
 } from '@/components/layout/MobileBottomDock';
 import { MarketProvider } from '@/context/MarketContext';
 import { CalculatorProvider } from '@/context/CalculatorContext';
+import { CalculatorToolSwitcher } from '@/components/navigation/CalculatorToolSwitcher';
 
 // Mock next/navigation
 let mockPathname = '/';
@@ -453,5 +454,42 @@ describe('MobileBottomDock Component & Dynamic Gear Drawer', () => {
     expect(updatedCards[0]).toHaveAttribute('data-testid', 'mobile-gear-card-muslogy-rav4-organizer');
     expect(screen.getByTestId('most-popular-badge-muslogy-rav4-organizer')).toHaveTextContent('🔥 Most Popular');
     expect(screen.getByText('Partner Deal · 2% Off')).toBeInTheDocument();
+  });
+
+  it('highlights Calculator bottom-nav tab when pathname is /otd or /calculator', () => {
+    mockPathname = '/otd';
+    const { rerender } = render(
+      <MarketProvider>
+        <MobileBottomDock />
+      </MarketProvider>
+    );
+
+    const calcTabOtd = screen.getByTestId('mobile-dock-calculator');
+    expect(calcTabOtd).toHaveClass('text-amber-400', 'font-bold');
+
+    mockPathname = '/calculator/rav4-hybrid';
+    rerender(
+      <MarketProvider>
+        <MobileBottomDock />
+      </MarketProvider>
+    );
+
+    const calcTabSub = screen.getByTestId('mobile-dock-calculator');
+    expect(calcTabSub).toHaveClass('text-amber-400', 'font-bold');
+  });
+
+  it('renders CalculatorToolSwitcher with active pill for /calculator and /otd', () => {
+    mockPathname = '/otd';
+    const { rerender } = render(<CalculatorToolSwitcher />);
+
+    expect(screen.getByTestId('switcher-hybrid-payback')).toHaveAttribute('href', '/calculator');
+    expect(screen.getByTestId('switcher-otd-audit')).toHaveAttribute('href', '/otd');
+    expect(screen.getByTestId('switcher-otd-audit')).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByTestId('switcher-hybrid-payback')).not.toHaveAttribute('aria-current');
+
+    mockPathname = '/calculator';
+    rerender(<CalculatorToolSwitcher />);
+    expect(screen.getByTestId('switcher-hybrid-payback')).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByTestId('switcher-otd-audit')).not.toHaveAttribute('aria-current');
   });
 });

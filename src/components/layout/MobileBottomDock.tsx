@@ -997,7 +997,10 @@ export function MobileBottomDock() {
   const isTrackerActive = pathname === '/' || pathname === '';
   const isInventoryActive = pathname === '/inventory';
   const isGuidesActive = pathname.startsWith('/guides') || pathname === '/winter-prep' || pathname.startsWith('/camping');
-  const isCalculatorActive = pathname.startsWith('/calculator');
+  const isCalculatorActive =
+    pathname.startsWith('/calculator') ||
+    pathname === '/otd' ||
+    pathname.startsWith('/otd/');
 
   const ActiveCollapsedIcon = useMemo(() => {
     if (isInventoryActive) return Ship;
