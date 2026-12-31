@@ -23,6 +23,10 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: 'https://www.toyotawaits.ca/tools/fee-auditor',
+    languages: {
+      'en-CA': 'https://www.toyotawaits.ca/tools/fee-auditor',
+      'x-default': 'https://www.toyotawaits.ca/tools/fee-auditor',
+    },
   },
   openGraph: {
     title: 'Toyota Dealer Fee Auditor Canada | AMVIC & OMVIC All-In Pricing Compliance',
@@ -66,6 +70,13 @@ export default function FeeAuditorPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 mt-4 pt-4 border-t border-zinc-800/80 text-xs">
+            <Link
+              href="/otd"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold transition-colors"
+            >
+              <span>Full Reverse-OTD Calculator</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
             <Link
               href="/delivery-prep"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 font-semibold transition-colors"

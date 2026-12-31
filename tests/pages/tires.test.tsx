@@ -8,11 +8,9 @@ describe('TiresPage Route', async () => {
   it('defines correct page metadata matching Canadian Toyota seasonal tire specifications', async () => {
     const metadata = await generateMetadata();
     expect(metadata.title).toBe(
-      'Canadian Toyota Winter Tire Sizing & 17-Inch Downsizing Guide (2020–2027) | ToyotaWaits'
+      'Toyota Winter & All-Weather Tire Guide: OEM Sizes, Costs & Top Picks'
     );
-    expect(metadata.description).toBe(
-      'Canadian seasonal winter tire fitment, 17-inch downsizing (225/65R17), OEM bolt patterns, and offsets for 2020–2027 RAV4, Sienna, Grand Highlander, Corolla Cross, and Tacoma.'
-    );
+    expect(metadata.description).toContain('225/65R17');
     expect(metadata.alternates?.canonical).toBe('https://www.toyotawaits.ca/tires');
   });
 

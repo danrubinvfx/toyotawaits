@@ -405,15 +405,12 @@ describe('Stage 2: ToyotaWaits.ca Savings Calculator (Energy MVP)', () => {
 
   describe('Page & Verification Gates: CalculatorPage', () => {
     it('renders server component page with metadata and canonical URL', async () => {
-      const shortMonthYear = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
       const metadata = await generateCalculatorMetadata();
-      expect(metadata.alternates?.canonical).toBe('https://toyotawaits.ca/calculator');
+      expect(metadata.alternates?.canonical).toBe('https://www.toyotawaits.ca/calculator');
       expect(metadata.title).toBe(
-        `Is a Toyota Hybrid Worth the Wait? (${shortMonthYear} Canada Payback & Fuel Math) | ToyotaWaits`
+        'Toyota Hybrid Payback Calculator: Gas vs Hybrid Break-Even Years'
       );
-      expect(metadata.description).toBe(
-        'Is waiting for a Toyota Hybrid worth it in Canada? Compare fuel savings, financing rates, and wait-time costs vs. buying gas or switching trims today.'
-      );
+      expect(metadata.description).toContain('break-even years in Canada');
 
       await act(async () => {
         render(<CalculatorPage />);

@@ -17,6 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
     usDescription:
       'Ontario OMVIC All-In Price Advertising quote checker. For US Monroney MSRP, PIO/DIO, and Additional Dealer Markup (ADM) audits, use our US Delivery Prep & Fee Auditor.',
     type: 'website',
+    marketScope: 'CA',
   });
 }
 

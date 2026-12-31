@@ -78,6 +78,26 @@ export interface GuideMetadataOptions {
   usDescription: string;
   caTwitterTitle?: string;
   caTwitterDescription?: string;
+  marketScope?: 'both' | 'CA' | 'US';
+}
+
+function scopeAlternatesLanguages(
+  alternatesLanguages: RequestMarketMetadata['alternatesLanguages'],
+  marketScope: 'both' | 'CA' | 'US' = 'both'
+): Record<string, string> {
+  if (marketScope === 'CA') {
+    return {
+      'en-CA': alternatesLanguages['en-CA'],
+      'x-default': alternatesLanguages['en-CA'],
+    };
+  }
+  if (marketScope === 'US') {
+    return {
+      'en-US': alternatesLanguages['en-US'],
+      'x-default': alternatesLanguages['en-US'],
+    };
+  }
+  return alternatesLanguages;
 }
 
 /**
@@ -88,6 +108,7 @@ export async function buildGuideMetadata(options: GuideMetadataOptions): Promise
   const path = `/guides/${options.slug}`;
   const { isUS, baseUrl, alternatesLanguages } = await getRequestMarketMetadata(path);
   const canonical = `${baseUrl}${path}`;
+  const languages = scopeAlternatesLanguages(alternatesLanguages, options.marketScope);
 
   if (isUS) {
     return {
@@ -95,7 +116,7 @@ export async function buildGuideMetadata(options: GuideMetadataOptions): Promise
       description: options.usDescription,
       alternates: {
         canonical,
-        languages: alternatesLanguages,
+        languages,
       },
       openGraph: {
         title: options.usTitle,
@@ -118,7 +139,7 @@ export async function buildGuideMetadata(options: GuideMetadataOptions): Promise
     description: options.caDescription,
     alternates: {
       canonical,
-      languages: alternatesLanguages,
+      languages,
     },
     openGraph: {
       title: options.caTitle,
@@ -145,6 +166,7 @@ export interface HostAwarePageMetadataOptions {
   keywords?: string[];
   caSiteName?: string;
   type?: 'website' | 'article';
+  marketScope?: 'both' | 'CA' | 'US';
 }
 
 /**
@@ -158,6 +180,7 @@ export async function buildHostAwarePageMetadata(
   const canonical = `${baseUrl}${options.path}`;
   const title = isUS ? options.usTitle : options.caTitle;
   const description = isUS ? options.usDescription : options.caDescription;
+  const languages = scopeAlternatesLanguages(alternatesLanguages, options.marketScope);
 
   return {
     metadataBase: new URL(baseUrl),
@@ -166,7 +189,7 @@ export async function buildHostAwarePageMetadata(
     ...(options.keywords ? { keywords: options.keywords } : {}),
     alternates: {
       canonical,
-      languages: alternatesLanguages,
+      languages,
     },
     openGraph: {
       title,

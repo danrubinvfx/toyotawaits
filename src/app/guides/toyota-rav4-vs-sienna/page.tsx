@@ -39,12 +39,12 @@ export const { instant } = { instant: false };
 export async function generateMetadata(): Promise<Metadata> {
   return buildGuideMetadata({
     slug: 'toyota-rav4-vs-sienna',
-    caTitle: '2026–2027 Toyota RAV4 Hybrid vs. Sienna: Wait Times, Cargo & Real-World Cost',
+    caTitle: 'RAV4 vs Sienna (2026/2027): Real Price Gap, Cargo Space & Wait Times',
     caDescription:
-      'Compare 2026–2027 Toyota RAV4 Hybrid vs. Sienna AWD: family cargo capacity, hybrid fuel economy, Canadian MSRP spread, and current dealer delivery wait times.',
-    usTitle: '2026–2027 Toyota RAV4 Hybrid vs. Sienna: Wait Times, Cargo & Real-World Cost',
+      'Compare 2026–2027 Toyota RAV4 Hybrid vs. Sienna AWD: real Canadian price gap, family cargo capacity, hybrid fuel economy, and current dealer delivery wait times.',
+    usTitle: 'RAV4 vs Sienna (2026/2027): Real Price Gap, Cargo Space & Wait Times',
     usDescription:
-      'Compare 2026–2027 Toyota RAV4 Hybrid vs. Sienna: family cargo capacity, hybrid fuel economy, U.S. MSRP spread, and current dealer allocation wait times.',
+      'Compare 2026–2027 Toyota RAV4 Hybrid vs. Sienna: real U.S. MSRP gap, family cargo capacity, hybrid fuel economy, and current dealer allocation wait times.',
   });
 }
 

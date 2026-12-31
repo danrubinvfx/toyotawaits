@@ -346,17 +346,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         : `Compare Toyota ${info.name} Hybrid vs gas operating costs in Canada. Calculate annual dollar savings, monthly fuel reduction, and wait-time payback.`;
 
   return {
-    metadataBase: new URL('https://toyotawaits.ca'),
+    metadataBase: new URL('https://www.toyotawaits.ca'),
     title,
     description,
     alternates: {
-      canonical: `https://toyotawaits.ca/calculator/${model}`,
+      canonical: `https://www.toyotawaits.ca/calculator/${model}`,
       languages: alternatesLanguages,
     },
     openGraph: {
       title,
       description,
-      url: `https://toyotawaits.ca/calculator/${model}`,
+      url: `https://www.toyotawaits.ca/calculator/${model}`,
       siteName: 'ToyotaWaits.ca',
       locale: 'en_CA',
       type: 'website',

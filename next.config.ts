@@ -168,6 +168,17 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/:model(rav4|sienna|corolla-cross|grand-highlander|camry|land-cruiser|tacoma|tundra|sequoia|4runner|highlander|corolla|crown-signia|prius|lexus-gx550|lexus-tx|lexus-nx|lexus-rx)/:powertrain/:province(ab|bc|mb|nb|nl|ns|nt|nu|on|pe|qc|sk|yt)',
+        has: [
+          {
+            type: 'host',
+            value: '(?:www\\.)?toyotawaits\\.com',
+          },
+        ],
+        destination: 'https://www.toyotawaits.ca/:model/:powertrain/:province',
+        permanent: true,
+      },
+      {
         source: '/:model(rav4|sienna|corolla-cross|grand-highlander|camry|land-cruiser|tacoma|tundra|sequoia|4runner|highlander|corolla|crown-signia|prius|lexus-gx550|lexus-tx|lexus-nx|lexus-rx)/:powertrain/:province',
         destination: '/wait-times/:model',
         permanent: true,

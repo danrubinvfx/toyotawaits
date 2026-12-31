@@ -184,7 +184,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (isUS) {
     const isSienna = modelConfig.slug === 'sienna';
     const title = isSienna
-      ? 'Toyota Sienna Tracker & Wait Times (2026–2027) | Live Allocation & Waitlist'
+      ? 'Toyota Sienna Live Tracker (2026–2027): Real Wait Times by State'
       : `${modelConfig.name} Wait Times & Dealer Markups (2026–2027 US Tracker) | ToyotaWaits`;
     const description = isSienna
       ? 'Track 2026–2027 Toyota Sienna hybrid allocations, dealership waitlist movement, and real-world delivery timelines across the U.S. Updated wait times by trim.'
@@ -221,7 +221,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const isRav4 = modelConfig.slug === 'rav4';
 
   const title = isSienna
-    ? `[${shortMonthYear}] Toyota Sienna Wait Time Canada & Ontario (~12 Mo Median)`
+    ? `[${shortMonthYear}] Toyota Sienna Live Tracker (2026–2027): Real Wait Times by Province`
     : isRav4
       ? `[${shortMonthYear}] Toyota RAV4 Wait Times Canada: Hybrid (HEV) & PHEV (ON, BC, QC, AB)`
       : modelConfig.title ||

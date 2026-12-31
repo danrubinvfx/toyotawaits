@@ -42,13 +42,13 @@ export const { instant } = { instant: false };
 export async function generateMetadata(): Promise<Metadata> {
   return buildGuideMetadata({
     slug: 'toyota-grand-highlander-2026-vs-2027',
-    caTitle: '2026 vs. 2027 Grand Highlander Canada: Price, Hybrid MAX & Wait Times',
+    caTitle: '2026 vs 2027 Grand Highlander (Canada): MSRP Delta, Hybrid MAX & Wait Times',
     caDescription:
-      'Compare 2026 vs. 2027 Toyota Grand Highlander changes in Canada, including CAD MSRP updates, Hybrid vs. Hybrid MAX specs, and real-world dealer wait times.',
-    usTitle: '2026 vs. 2027 Toyota Grand Highlander: Woodland Edition, Trims & US Wait Times | ToyotaWaits',
+      'Compare 2026 vs. 2027 Toyota Grand Highlander CAD MSRP deltas ($53,180+ XLE AWD), Hybrid vs. Hybrid MAX & Woodland changes, and real 8–14 month dealer allocation reality.',
+    usTitle: '2026 vs 2027 Grand Highlander (US): MSRP Delta, Woodland Hybrid & Wait Times',
     usDescription:
-      'Compare the 2026 and 2027 Toyota Grand Highlander in the US: new Hybrid Woodland Edition (+12mm lift, 1500W outlet), blacked-out MAX Platinum, standard XLE heated wheel, and live dealer allocation waits.',
-    caTwitterTitle: '2026 vs. 2027 Grand Highlander Canada: Price, Hybrid MAX & Wait Times',
+      'Compare 2026 vs. 2027 Toyota Grand Highlander USD MSRP deltas, Hybrid vs. Hybrid MAX & new Woodland Edition changes, and live dealer allocation wait times.',
+    caTwitterTitle: '2026 vs 2027 Grand Highlander (Canada): MSRP Delta, Hybrid MAX & Wait Times',
   });
 }
 

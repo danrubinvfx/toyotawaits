@@ -28,20 +28,19 @@ describe('2026 vs. 2027 Toyota Sienna Guide Page', () => {
   it('has valid SEO metadata matching specification requirements', async () => {
     const meta = await generateMetadata();
     expect(meta.title).toBe(
-      '2027 Toyota Sienna Price Canada & 2026 vs. 2027 Changes | Wait Times'
+      '2026 vs 2027 Sienna (Canada): +$3,580 Price Gap, THS 6 & Live Wait Times'
     );
-    expect(meta.description).toBe(
-      'See 2027 Toyota Sienna Canada pricing, MSRP increases over 2026, hybrid powertrain specs, and current provincial dealership wait times.'
-    );
+    expect(meta.description).toContain('+$3,580 CAD');
     expect(meta.alternates?.canonical).toBe(
       'https://www.toyotawaits.ca/guides/toyota-sienna-2026-vs-2027'
     );
 
     mockHeaders.mockResolvedValue(new Headers({ host: 'www.toyotawaits.com' }));
     const usMeta = await generateMetadata();
-    expect(usMeta.description).toBe(
-      'Compare 2026 vs. 2027 Toyota Sienna MSRP changes, 251-hp hybrid updates, trim allocations, and U.S. dealer wait times.'
+    expect(usMeta.title).toBe(
+      '2026 vs 2027 Sienna (US): Exact MSRP Gap, 251-HP THS 6 & Live Wait Times'
     );
+    expect(usMeta.description).toContain('USD MSRP differences');
     expect(usMeta.alternates?.canonical).toBe(
       'https://www.toyotawaits.com/guides/toyota-sienna-2026-vs-2027'
     );
@@ -237,11 +236,9 @@ describe('2026 vs. 2027 Toyota Sienna Guide Page', () => {
 
     const meta = await generateMetadata();
     expect(meta.title).toBe(
-      '2026 vs 2027 Toyota Sienna: 251-HP Hybrid, TSS 4.0 & Order Rollover Guide | ToyotaWaits'
+      '2026 vs 2027 Sienna (US): Exact MSRP Gap, 251-HP THS 6 & Live Wait Times'
     );
-    expect(meta.description).toBe(
-      'Compare 2026 vs. 2027 Toyota Sienna MSRP changes, 251-hp hybrid updates, trim allocations, and U.S. dealer wait times.'
-    );
+    expect(meta.description).toContain('USD MSRP differences');
     expect(meta.alternates?.canonical).toBe(
       'https://www.toyotawaits.com/guides/toyota-sienna-2026-vs-2027'
     );

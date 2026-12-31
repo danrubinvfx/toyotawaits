@@ -19,9 +19,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const { isUS, baseUrl, alternatesLanguages } = await getRequestMarketMetadata('/calculator');
 
   if (isUS) {
-    const title = 'Wait vs. Switch & Hybrid Payback Calculator (2026–2027 US) | ToyotaWaits';
+    const title = 'Toyota Hybrid Payback Calculator: Gas vs Hybrid Break-Even Years';
     const description =
-      'Use our Wait vs. Switch & Hybrid Payback Calculator to compare USD fuel savings, monthly payback, and waiting vs. switching to an in-stock or CPO Toyota across the United States.';
+      'Use our Toyota Hybrid Payback Calculator to compare USD fuel savings, gas vs. hybrid break-even years, and waiting vs. switching to an in-stock Toyota across the United States.';
     const canonical = `${baseUrl}/calculator`;
 
     return {
@@ -57,13 +57,12 @@ export async function generateMetadata(): Promise<Metadata> {
     };
   }
 
-  const shortMonthYear = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
-  const caTitle = `Is a Toyota Hybrid Worth the Wait? (${shortMonthYear} Canada Payback & Fuel Math) | ToyotaWaits`;
+  const caTitle = 'Toyota Hybrid Payback Calculator: Gas vs Hybrid Break-Even Years';
   const caDescription =
-    'Is waiting for a Toyota Hybrid worth it in Canada? Compare fuel savings, financing rates, and wait-time costs vs. buying gas or switching trims today.';
+    'Calculate exact gas vs. hybrid break-even years in Canada. Compare NRCan fuel savings, financing rates, and wait-time costs vs. buying gas or switching trims today.';
 
   return {
-    metadataBase: new URL('https://toyotawaits.ca'),
+    metadataBase: new URL('https://www.toyotawaits.ca'),
     title: caTitle,
     description: caDescription,
     keywords: [
@@ -77,13 +76,13 @@ export async function generateMetadata(): Promise<Metadata> {
       'toyota wait times canada savings',
     ],
     alternates: {
-      canonical: 'https://toyotawaits.ca/calculator',
+      canonical: 'https://www.toyotawaits.ca/calculator',
       languages: alternatesLanguages,
     },
     openGraph: {
       title: caTitle,
       description: caDescription,
-      url: 'https://toyotawaits.ca/calculator',
+      url: 'https://www.toyotawaits.ca/calculator',
       siteName: 'ToyotaWaits.ca',
       locale: 'en_CA',
       type: 'website',

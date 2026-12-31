@@ -29,11 +29,9 @@ describe('2026 vs. 2027 Toyota Grand Highlander Guide Page', () => {
   it('has valid SEO metadata matching specification requirements', async () => {
     const meta = await generateMetadata();
     expect(meta.title).toBe(
-      '2026 vs. 2027 Grand Highlander Canada: Price, Hybrid MAX & Wait Times'
+      '2026 vs 2027 Grand Highlander (Canada): MSRP Delta, Hybrid MAX & Wait Times'
     );
-    expect(meta.description).toBe(
-      'Compare 2026 vs. 2027 Toyota Grand Highlander changes in Canada, including CAD MSRP updates, Hybrid vs. Hybrid MAX specs, and real-world dealer wait times.'
-    );
+    expect(meta.description).toContain('CAD MSRP deltas');
     expect(meta.alternates?.canonical).toBe(
       'https://www.toyotawaits.ca/guides/toyota-grand-highlander-2026-vs-2027'
     );
@@ -49,11 +47,9 @@ describe('2026 vs. 2027 Toyota Grand Highlander Guide Page', () => {
 
     const usMeta = await generateMetadata();
     expect(usMeta.title).toBe(
-      '2026 vs. 2027 Toyota Grand Highlander: Woodland Edition, Trims & US Wait Times | ToyotaWaits'
+      '2026 vs 2027 Grand Highlander (US): MSRP Delta, Woodland Hybrid & Wait Times'
     );
-    expect(usMeta.description).toBe(
-      'Compare the 2026 and 2027 Toyota Grand Highlander in the US: new Hybrid Woodland Edition (+12mm lift, 1500W outlet), blacked-out MAX Platinum, standard XLE heated wheel, and live dealer allocation waits.'
-    );
+    expect(usMeta.description).toContain('USD MSRP deltas');
     expect(usMeta.alternates?.canonical).toBe(
       'https://www.toyotawaits.com/guides/toyota-grand-highlander-2026-vs-2027'
     );

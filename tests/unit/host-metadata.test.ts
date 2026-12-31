@@ -151,7 +151,9 @@ describe('Host-Aware Server Metadata (toyotawaits.com vs. toyotawaits.ca)', () =
 
     it('emits US metadata dropping "Canada" and "CAD" across calculator routes', async () => {
       const calcMeta = await generateCalculatorMetadata();
-      expect(String(calcMeta.title)).toContain('Wait vs. Switch & Hybrid Payback Calculator');
+      expect(String(calcMeta.title)).toBe(
+        'Toyota Hybrid Payback Calculator: Gas vs Hybrid Break-Even Years'
+      );
       expect(String(calcMeta.title)).not.toContain('Canada');
       expect(calcMeta.description).toContain('USD');
       expect(calcMeta.description).not.toContain('CAD');
@@ -186,7 +188,7 @@ describe('Host-Aware Server Metadata (toyotawaits.com vs. toyotawaits.ca)', () =
     it('emits US metadata for 2026-vs-2027 guide routes with United States (2026–2027 Guide)', async () => {
       const rav4Guide = await generateRav4GuideMetadata();
       expect(String(rav4Guide.title)).toBe(
-        '2026 vs 2027 Toyota RAV4: Native NACS Charging, 321-HP PHEV & Wait Times | ToyotaWaits'
+        '2026 vs 2027 RAV4 (US): Exact MSRP Gap, Specs & Which to Buy'
       );
       expect(String(rav4Guide.title)).not.toContain('Canada');
       expect(rav4Guide.description).not.toContain('Canadian');
@@ -201,7 +203,7 @@ describe('Host-Aware Server Metadata (toyotawaits.com vs. toyotawaits.ca)', () =
 
       const siennaGuide = await generateSiennaGuideMetadata();
       expect(String(siennaGuide.title)).toBe(
-        '2026 vs 2027 Toyota Sienna: 251-HP Hybrid, TSS 4.0 & Order Rollover Guide | ToyotaWaits'
+        '2026 vs 2027 Sienna (US): Exact MSRP Gap, 251-HP THS 6 & Live Wait Times'
       );
       expect(String(siennaGuide.title)).not.toContain('Canada');
       expect(siennaGuide.alternates?.canonical).toBe(
@@ -252,12 +254,10 @@ describe('Host-Aware Server Metadata (toyotawaits.com vs. toyotawaits.ca)', () =
 
       const caCalcMeta = await generateCalculatorMetadata();
       expect(caCalcMeta.title).toBe(
-        `Is a Toyota Hybrid Worth the Wait? (${shortMonthYear} Canada Payback & Fuel Math) | ToyotaWaits`
+        'Toyota Hybrid Payback Calculator: Gas vs Hybrid Break-Even Years'
       );
-      expect(caCalcMeta.description).toBe(
-        'Is waiting for a Toyota Hybrid worth it in Canada? Compare fuel savings, financing rates, and wait-time costs vs. buying gas or switching trims today.'
-      );
-      expect(caCalcMeta.alternates?.canonical).toBe('https://toyotawaits.ca/calculator');
+      expect(caCalcMeta.description).toContain('break-even years in Canada');
+      expect(caCalcMeta.alternates?.canonical).toBe('https://www.toyotawaits.ca/calculator');
     });
   });
 

@@ -84,7 +84,7 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     });
 
     expect(siennaMetadata.title).toBe(
-      `[${shortMonthYear}] Toyota Sienna Wait Time Canada & Ontario (~12 Mo Median)`
+      `[${shortMonthYear}] Toyota Sienna Live Tracker (2026–2027): Real Wait Times by Province`
     );
     expect(siennaMetadata.description).toBe(
       `[${shortMonthYear}] Updated 2026–2027 Toyota Sienna wait times in Ontario & Canada (~12–14 mo median). Compare real dealer waitlist timelines, Hybrid AWD/FWD trim spreads, and 2027 rollover allocations.`
@@ -747,7 +747,7 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     const shortMonthYear = new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
     const caMeta = await generateMetadata({ params: Promise.resolve({ model: 'sienna' }) });
     expect(caMeta.title).toBe(
-      `[${shortMonthYear}] Toyota Sienna Wait Time Canada & Ontario (~12 Mo Median)`
+      `[${shortMonthYear}] Toyota Sienna Live Tracker (2026–2027): Real Wait Times by Province`
     );
     expect(caMeta.description).toBe(
       `[${shortMonthYear}] Updated 2026–2027 Toyota Sienna wait times in Ontario & Canada (~12–14 mo median). Compare real dealer waitlist timelines, Hybrid AWD/FWD trim spreads, and 2027 rollover allocations.`
@@ -796,7 +796,7 @@ describe('Dedicated SEO Route: /wait-times/[model]', () => {
     try {
       const usMeta = await generateMetadata({ params: Promise.resolve({ model: 'sienna' }) });
       expect(usMeta.title).toBe(
-        'Toyota Sienna Tracker & Wait Times (2026–2027) | Live Allocation & Waitlist'
+        'Toyota Sienna Live Tracker (2026–2027): Real Wait Times by State'
       );
       expect(usMeta.description).toBe(
         'Track 2026–2027 Toyota Sienna hybrid allocations, dealership waitlist movement, and real-world delivery timelines across the U.S. Updated wait times by trim.'

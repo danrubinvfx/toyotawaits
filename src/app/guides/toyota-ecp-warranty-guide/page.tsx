@@ -32,12 +32,13 @@ export const { instant } = { instant: false };
 export async function generateMetadata(): Promise<Metadata> {
   return buildGuideMetadata({
     slug: 'toyota-ecp-warranty-guide',
-    caTitle: 'Toyota Canada Warranty (3yr/60k & 8yr Hybrid) + Real ECP Extended Warranty Cost | ToyotaWaits',
+    caTitle: 'Toyota ECP Warranty (Canada): Exact Dealer Cost vs Break-Even Math',
     caDescription:
-      "Full breakdown of Toyota's 3-year comprehensive, 5-year powertrain, and 8-year hybrid battery warranties—plus real dealer wholesale vs. retail pricing on Toyota ECP / VSA Platinum plans.",
+      'Compare Toyota Canada ECP Platinum & Gold retail quotes ($2,800–$3,200 CAD) against wholesale cost ($1,900–$2,100), factory 8-year/160,000 km hybrid coverage, and break-even math.',
     usTitle: 'Toyota Factory Warranty + Real Toyota Platinum VSA Extended Warranty Cost | ToyotaWaits',
     usDescription:
       "Full breakdown of Toyota's 3-year comprehensive, 5-year powertrain, and 8-year hybrid battery warranties—plus real dealer wholesale vs. retail pricing on Toyota ECP / VSA Platinum plans.",
+    marketScope: 'CA',
   });
 }
 

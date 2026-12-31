@@ -17,9 +17,9 @@ describe('Canadian Dealer Quote Auditor Component & Page', () => {
   it('exports valid metadata for SEO and canonical URL', async () => {
     const metadata = await generateMetadata();
     expect(metadata.title).toBe(
-      'Toyota Dealer Quote Auditor Canada | Check AMVIC, OMVIC & VSA Fees'
+      'Toyota Dealer Bill of Sale & Worksheet Parser (Canada) | AMVIC & OMVIC'
     );
-    expect(metadata.description).toContain('Audit your Toyota dealership bill of sale or quote');
+    expect(metadata.description).toContain('Paste your Toyota dealership worksheet or bill of sale');
     expect(metadata.alternates?.canonical).toBe('https://www.toyotawaits.ca/tools/quote-auditor');
   });
 

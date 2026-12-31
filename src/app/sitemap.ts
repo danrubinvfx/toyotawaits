@@ -16,12 +16,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { isUS, baseUrl } = await getRequestMarketMetadata();
   const now = new Date();
 
-  const buildAlternates = (path: string) => ({
-    languages: {
-      'en-CA': `https://www.toyotawaits.ca${path}`,
-      'en-US': `https://www.toyotawaits.com${path}`,
-    },
-  });
+  const CA_ONLY_PATHS = new Set([
+    '/inventory',
+    '/tools/omvic-checker',
+    '/tools/fee-auditor',
+    '/guides/toyota-ecp-warranty-guide',
+  ]);
+
+  const buildAlternates = (path: string) => {
+    if (CA_ONLY_PATHS.has(path)) {
+      return {
+        languages: {
+          'en-CA': `https://www.toyotawaits.ca${path}`,
+        },
+      };
+    }
+    return {
+      languages: {
+        'en-CA': `https://www.toyotawaits.ca${path}`,
+        'en-US': `https://www.toyotawaits.com${path}`,
+      },
+    };
+  };
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -152,12 +168,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
-    {
-      url: `${baseUrl}/guides/toyota-ecp-warranty-guide`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
+    ...(!isUS
+      ? [
+          {
+            url: `${baseUrl}/guides/toyota-ecp-warranty-guide`,
+            lastModified: now,
+            changeFrequency: 'monthly' as const,
+            priority: 0.8,
+          },
+        ]
+      : []),
     {
       url: `${baseUrl}/guides/toyota-first-wash-paint-care`,
       lastModified: now,

@@ -16,14 +16,16 @@ describe('ToyotaEcpWarrantyGuidePage Route', () => {
   it('defines high-CTR metadata for toyota warranty and ECP searches', async () => {
     const metadata = await generateMetadata();
     expect(metadata.title).toBe(
-      'Toyota Canada Warranty (3yr/60k & 8yr Hybrid) + Real ECP Extended Warranty Cost | ToyotaWaits'
+      'Toyota ECP Warranty (Canada): Exact Dealer Cost vs Break-Even Math'
     );
-    expect(metadata.description).toBe(
-      "Full breakdown of Toyota's 3-year comprehensive, 5-year powertrain, and 8-year hybrid battery warranties—plus real dealer wholesale vs. retail pricing on Toyota ECP / VSA Platinum plans."
-    );
+    expect(metadata.description).toContain('ECP Platinum');
     expect(metadata.alternates?.canonical).toBe(
       'https://www.toyotawaits.ca/guides/toyota-ecp-warranty-guide'
     );
+    expect(metadata.alternates?.languages).toEqual({
+      'en-CA': 'https://www.toyotawaits.ca/guides/toyota-ecp-warranty-guide',
+      'x-default': 'https://www.toyotawaits.ca/guides/toyota-ecp-warranty-guide',
+    });
   });
 
   it('renders factory coverage summary box and FAQPage JSON-LD schema covering factory coverage, ECP value/pricing, and 31-day rule', async () => {

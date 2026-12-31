@@ -1,6 +1,39 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
+const CA_PROVINCE_SLUGS = new Set([
+  'ab',
+  'bc',
+  'mb',
+  'nb',
+  'nl',
+  'ns',
+  'nt',
+  'nu',
+  'on',
+  'pe',
+  'qc',
+  'sk',
+  'yt',
+]);
+
+const NON_MODEL_PREFIXES = new Set([
+  'api',
+  '_next',
+  'guides',
+  'tools',
+  'calculator',
+  'wait-times',
+  'camping',
+  'legal',
+  'edit',
+  'orders',
+  'update-status',
+  'out',
+  'us',
+  'ig',
+]);
+
 export function middleware(request: NextRequest) {
   const rawHostHeader =
     request.headers.get('x-forwarded-host') || request.headers.get('host') || '';
@@ -14,11 +47,30 @@ export function middleware(request: NextRequest) {
   const region = isUsDomain ? 'US' : 'CA';
   const domain = isUsDomain ? 'toyotawaits.com' : 'toyotawaits.ca';
 
-  // Enforce single-hop 301 canonical redirect for legacy prius-prime slugs and apex domains
+  // Enforce single-hop 301 canonical redirect for legacy prius-prime slugs, CA province slugs on .com, and apex/http domains
   const targetOrigin = isUsDomain
     ? 'https://www.toyotawaits.com'
     : 'https://www.toyotawaits.ca';
   const normalizedPathname = request.nextUrl.pathname.toLowerCase();
+
+  // Redirect Canadian province/territory slugs requested on toyotawaits.com -> https://www.toyotawaits.ca/...
+  if (isUsDomain) {
+    const segments = normalizedPathname.split('/').filter(Boolean);
+    if (segments.length === 3) {
+      const [firstSegment, , regionSegment] = segments;
+      if (!NON_MODEL_PREFIXES.has(firstSegment) && CA_PROVINCE_SLUGS.has(regionSegment)) {
+        const redirectUrl = new URL(
+          `${request.nextUrl.pathname}${request.nextUrl.search}`,
+          'https://www.toyotawaits.ca'
+        );
+        const redirectResponse = NextResponse.redirect(redirectUrl, 301);
+        redirectResponse.headers.set('x-region', 'CA');
+        redirectResponse.headers.set('x-domain', 'toyotawaits.ca');
+        return redirectResponse;
+      }
+    }
+  }
+
   const isLegacyPriusPrime =
     normalizedPathname === '/prius-prime' ||
     normalizedPathname.startsWith('/prius-prime/') ||
@@ -36,9 +88,19 @@ export function middleware(request: NextRequest) {
     return redirectResponse;
   }
 
-  // Enforce 301 canonical redirect from apex domain to www within the same TLD
+  // Enforce 301 canonical redirect from apex domain or plain HTTP to https://www. within the same TLD
   // preserving pathname and query string without looping on /wait-times/*
-  if (host === 'toyotawaits.com' || host === 'toyotawaits.ca') {
+  const forwardedProto = request.headers
+    .get('x-forwarded-proto')
+    ?.split(',')[0]
+    .trim()
+    .toLowerCase();
+  const isHttpOnCanonicalWww =
+    (forwardedProto === 'http' ||
+      (!forwardedProto && request.nextUrl.protocol === 'http:')) &&
+    (host === 'www.toyotawaits.ca' || host === 'www.toyotawaits.com');
+
+  if (host === 'toyotawaits.com' || host === 'toyotawaits.ca' || isHttpOnCanonicalWww) {
     const redirectUrl = new URL(
       `${request.nextUrl.pathname}${request.nextUrl.search}`,
       targetOrigin

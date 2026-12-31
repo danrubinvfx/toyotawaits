@@ -34,12 +34,12 @@ export const revalidate = 86400;
 export async function generateMetadata(): Promise<Metadata> {
   return buildHostAwarePageMetadata({
     path: '/tires',
-    caTitle: 'Canadian Toyota Winter Tire Sizing & 17-Inch Downsizing Guide (2020–2027) | ToyotaWaits',
+    caTitle: 'Toyota Winter & All-Weather Tire Guide: OEM Sizes, Costs & Top Picks',
     caDescription:
-      'Canadian seasonal winter tire fitment, 17-inch downsizing (225/65R17), OEM bolt patterns, and offsets for 2020–2027 RAV4, Sienna, Grand Highlander, Corolla Cross, and Tacoma.',
-    usTitle: 'Toyota & Lexus OEM Winter Tire Downsizing Chart (2020–2027) | Bolt Patterns & Offsets',
+      'Verified OEM tire sizes, 17-inch downsizing (225/65R17), bolt patterns, offsets, and real package costs for 2020–2027 RAV4, Sienna, Grand Highlander, Corolla Cross, and Tacoma.',
+    usTitle: 'Toyota Winter & All-Weather Tire Guide: OEM Sizes, Costs & Top Picks',
     usDescription:
-      'Verified OEM bolt patterns, hub bore, offsets, and winter tire/wheel downsizing sizes across 2020–2027 RAV4, Sienna, Grand Highlander, Corolla Cross, and Tacoma.',
+      'Verified OEM tire sizes, 17-inch downsizing, bolt patterns, hub bore, offsets, and top winter/all-weather picks for 2020–2027 RAV4, Sienna, Grand Highlander, Corolla Cross, and Tacoma.',
     keywords: [
       'toyota winter tire sizing',
       'toyota rav4 17 inch winter downsizing',

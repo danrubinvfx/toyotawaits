@@ -46,12 +46,12 @@ export const { instant } = { instant: false };
 export async function generateMetadata(): Promise<Metadata> {
   return buildGuideMetadata({
     slug: 'toyota-rav4-2026-vs-2027',
-    caTitle: '2027 Toyota RAV4 Canada: Release Date, Price, 2026 vs. 2027 & Wait Times',
+    caTitle: '2026 vs 2027 RAV4 (Canada): Real Price Gap, Wait Times & Which to Buy',
     caDescription:
-      '2027 Toyota RAV4 Canada release timeline, CAD pricing changes vs. 2026, Hybrid and PHEV specs, and current allocation wait times by province.',
-    usTitle: '2026 vs 2027 Toyota RAV4: Native NACS Charging, 321-HP PHEV & Wait Times | ToyotaWaits',
+      'Compare exact 2026 vs. 2027 Toyota RAV4 CAD price gaps, 321-hp PHEV NACS fast charging vs. 229-hp Hybrid updates, live buyer wait-time data, and our OTD calculator.',
+    usTitle: '2026 vs 2027 RAV4 (US): Exact MSRP Gap, Specs & Which to Buy',
     usDescription:
-      'Native NACS charging port, 321-hp PHEV vs. 229-hp Hybrid specs, U.S. MSRP changes, and allocation wait times compared for 2026 vs. 2027 Toyota RAV4.',
+      'Compare exact 2026 vs. 2027 Toyota RAV4 USD MSRP gaps, native NACS charging & 321-hp PHEV vs. 229-hp Hybrid specs, real buyer wait times, and our OTD price calculator.',
   });
 }
 

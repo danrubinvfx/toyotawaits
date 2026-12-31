@@ -40,10 +40,10 @@ export const { instant } = { instant: false };
 export async function generateMetadata(): Promise<Metadata> {
   return buildGuideMetadata({
     slug: 'toyota-tacoma-2026-vs-2027',
-    caTitle: '2026 vs. 2027 Toyota Tacoma Canada: Unbundled Options, Pricing & Wait Times | ToyotaWaits',
+    caTitle: '2026 vs 2027 Toyota Tacoma (Canada): Exact Price Changes & Wait Times',
     caDescription:
       'Compare the 2026 and 2027 Toyota Tacoma & i-FORCE MAX (Nov 27–28, 2026 update). Carryover 278/326-hp powertrains, Honeycomb TRD Pro paint, unbundled options, and US MSRP +$820 / +$480 adjustments (Canadian maintenance terms unchanged).',
-    usTitle: '2026 vs. 2027 Toyota Tacoma United States: $32,725 MSRP, Unbundled Options & ToyotaCare | ToyotaWaits',
+    usTitle: '2026 vs 2027 Toyota Tacoma: Exact Price Changes & Trim Updates',
     usDescription:
       'Compare the 2026 and 2027 Toyota Tacoma in the United States (Nov 27–28, 2026 update). Starting at $32,725 USD MSRP ($34,470 delivered) up to $64,930 TRD Pro, +$820 Double Cab / +$480 adjustments, Honeycomb paint, and 1-year/10,000-mile ToyotaCare.',
   });

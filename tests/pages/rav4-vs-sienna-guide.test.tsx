@@ -22,11 +22,11 @@ describe('2026-2027 Toyota RAV4 vs. Sienna Guide Metadata', () => {
   it('renders sharpened title, description, and bidirectional hreflang alternates for CA and US', async () => {
     const caMeta = await generateMetadata();
     expect(caMeta.title).toBe(
-      '2026–2027 Toyota RAV4 Hybrid vs. Sienna: Wait Times, Cargo & Real-World Cost'
+      'RAV4 vs Sienna (2026/2027): Real Price Gap, Cargo Space & Wait Times'
     );
     expect(caMeta.description).toContain('cargo capacity');
     expect(caMeta.description).toContain('hybrid fuel economy');
-    expect(caMeta.description).toContain('MSRP spread');
+    expect(caMeta.description).toContain('price gap');
     expect(caMeta.description).toContain('wait times');
     expect(caMeta.alternates?.canonical).toBe(
       'https://www.toyotawaits.ca/guides/toyota-rav4-vs-sienna'
@@ -40,9 +40,9 @@ describe('2026-2027 Toyota RAV4 vs. Sienna Guide Metadata', () => {
     mockHeaders.mockResolvedValue(new Headers({ host: 'www.toyotawaits.com' }));
     const usMeta = await generateMetadata();
     expect(usMeta.title).toBe(
-      '2026–2027 Toyota RAV4 Hybrid vs. Sienna: Wait Times, Cargo & Real-World Cost'
+      'RAV4 vs Sienna (2026/2027): Real Price Gap, Cargo Space & Wait Times'
     );
-    expect(usMeta.description).toContain('U.S. MSRP spread');
+    expect(usMeta.description).toContain('U.S. MSRP gap');
     expect(usMeta.alternates?.canonical).toBe(
       'https://www.toyotawaits.com/guides/toyota-rav4-vs-sienna'
     );

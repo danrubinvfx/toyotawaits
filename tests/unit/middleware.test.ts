@@ -196,4 +196,39 @@ it('enforces single-hop 301 redirect from https://toyotawaits.ca/wait-times/priu
     expect(canonicalResponse.status).toBe(200);
     expect(canonicalResponse.headers.get('location')).toBeNull();
   });
+
+  it('301-redirects Canadian province slugs on toyotawaits.com to https://www.toyotawaits.ca preserving path', () => {
+    const caSlugPaths = [
+      '/grand-highlander/hybrid-max/on',
+      '/rav4/hev/nu',
+      '/corolla/gas/mb',
+      '/tacoma/hev/nb',
+      '/corolla-cross/gas/bc',
+    ];
+
+    for (const path of caSlugPaths) {
+      const request = new NextRequest(`https://www.toyotawaits.com${path}`, {
+        headers: { host: 'www.toyotawaits.com' },
+      });
+      const response = middleware(request);
+      expect(response.status).toBe(301);
+      expect(response.headers.get('location')).toBe(`https://www.toyotawaits.ca${path}`);
+    }
+  });
+
+  it('301-redirects plain HTTP requests on www.toyotawaits.ca and www.toyotawaits.com to HTTPS', () => {
+    const caHttpReq = new NextRequest('http://www.toyotawaits.ca/otd', {
+      headers: { host: 'www.toyotawaits.ca', 'x-forwarded-proto': 'http' },
+    });
+    const caHttpRes = middleware(caHttpReq);
+    expect(caHttpRes.status).toBe(301);
+    expect(caHttpRes.headers.get('location')).toBe('https://www.toyotawaits.ca/otd');
+
+    const comHttpReq = new NextRequest('http://www.toyotawaits.com/otd', {
+      headers: { host: 'www.toyotawaits.com', 'x-forwarded-proto': 'http' },
+    });
+    const comHttpRes = middleware(comHttpReq);
+    expect(comHttpRes.status).toBe(301);
+    expect(comHttpRes.headers.get('location')).toBe('https://www.toyotawaits.com/otd');
+  });
 });

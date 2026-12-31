@@ -27,11 +27,9 @@ describe('2026 vs. 2027 Toyota RAV4 Guide Page', () => {
   it('has valid SEO metadata matching specification requirements', async () => {
     const meta = await generateMetadata();
     expect(meta.title).toBe(
-      '2027 Toyota RAV4 Canada: Release Date, Price, 2026 vs. 2027 & Wait Times'
+      '2026 vs 2027 RAV4 (Canada): Real Price Gap, Wait Times & Which to Buy'
     );
-    expect(meta.description).toBe(
-      '2027 Toyota RAV4 Canada release timeline, CAD pricing changes vs. 2026, Hybrid and PHEV specs, and current allocation wait times by province.'
-    );
+    expect(meta.description).toContain('OTD calculator');
     expect(meta.alternates?.canonical).toBe(
       'https://www.toyotawaits.ca/guides/toyota-rav4-2026-vs-2027'
     );
@@ -43,9 +41,10 @@ describe('2026 vs. 2027 Toyota RAV4 Guide Page', () => {
 
     mockHeaders.mockResolvedValue(new Headers({ host: 'www.toyotawaits.com' }));
     const usMeta = await generateMetadata();
-    expect(usMeta.description).toBe(
-      'Native NACS charging port, 321-hp PHEV vs. 229-hp Hybrid specs, U.S. MSRP changes, and allocation wait times compared for 2026 vs. 2027 Toyota RAV4.'
+    expect(usMeta.title).toBe(
+      '2026 vs 2027 RAV4 (US): Exact MSRP Gap, Specs & Which to Buy'
     );
+    expect(usMeta.description).toContain('OTD price calculator');
     expect(usMeta.alternates?.canonical).toBe(
       'https://www.toyotawaits.com/guides/toyota-rav4-2026-vs-2027'
     );

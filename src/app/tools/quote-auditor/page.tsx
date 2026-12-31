@@ -16,12 +16,12 @@ export const { instant } = { instant: false };
 export async function generateMetadata(): Promise<Metadata> {
   return buildHostAwarePageMetadata({
     path: '/tools/quote-auditor',
-    caTitle: 'Toyota Dealer Quote Auditor Canada | Check AMVIC, OMVIC & VSA Fees',
+    caTitle: 'Toyota Dealer Bill of Sale & Worksheet Parser (Canada) | AMVIC & OMVIC',
     caDescription:
-      'Audit your Toyota dealership bill of sale or quote. Strip doc fees, $800 block heaters, and unnecessary protection packages before signing.',
-    usTitle: 'Toyota Dealer Quote & ADM Auditor (US) | Check Monroney, PIO & Doc Fees',
+      'Paste your Toyota dealership worksheet or bill of sale to flag doc fees, $800 block heaters, and unrequested add-ons before signing.',
+    usTitle: 'Toyota Dealer Worksheet Parser & ADM Flag Checker (US) | Monroney & PIO',
     usDescription:
-      'Audit your US Toyota dealership bill of sale or quote. Flag Additional Dealer Markup (ADM), inflated doc fees, and unrequested dealer add-ons before signing.',
+      'Paste your US Toyota dealership worksheet or bill of sale to flag Additional Dealer Markup (ADM), inflated doc fees, and unrequested PIO/DIO add-ons.',
     type: 'website',
   });
 }
@@ -35,6 +35,28 @@ export default async function QuoteAuditorPage() {
   return (
     <Suspense fallback={<div className="min-h-screen bg-zinc-950" />}>
       <QuoteAuditorClient>
+        <section
+          aria-label="Full Reverse-OTD Calculator"
+          className="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-950/30 via-zinc-900/90 to-zinc-950 p-5 sm:p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <div className="space-y-1 max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+              Primary Out-the-Door Math Tool
+            </p>
+            <h2 className="text-base sm:text-lg font-black tracking-tight text-white">
+              Need to reverse-calculate a single Out-the-Door (OTD) quote?
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              Use our primary Full Reverse-OTD Calculator to strip provincial/state taxes, Freight/PDI, and doc fees from your total quoted price in seconds.
+            </p>
+          </div>
+          <Link
+            href="/otd"
+            className="shrink-0 inline-flex items-center justify-center rounded-xl bg-emerald-500 hover:bg-emerald-400 px-4 py-2.5 text-xs font-bold text-zinc-950 shadow-md transition-colors"
+          >
+            Full Reverse-OTD Calculator →
+          </Link>
+        </section>
         <section
           aria-label="Toyota ECP Extended Warranty Audit Benchmark"
           className="rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-950/30 via-zinc-900/90 to-zinc-950 p-5 sm:p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4"
